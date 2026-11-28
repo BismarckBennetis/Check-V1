@@ -2962,7 +2962,7 @@ ESCOPO: SOMENTE MOBILE
 
     /* HORÁRIO — DESCER SOMENTE O VALOR */
     #painel-compromisso #lista-compromissos-pendentes
-    > .compromisso-pendencia-item:first-child
+    > .compromisso-pendencia-item
     > .compromisso-evento-dados
     > .compromisso-evento-dado:nth-child(3) > strong {
         position: relative;
@@ -2980,7 +2980,7 @@ ESCOPO: SOMENTE MOBILE
 
     /* DATA — DESCER SOMENTE O VALOR */
     #painel-compromisso #lista-compromissos-pendentes
-    > .compromisso-pendencia-item:first-child
+    > .compromisso-pendencia-item
     > .compromisso-evento-dados
     > .compromisso-evento-dado:nth-child(2) > strong {
         position: relative;
@@ -3154,12 +3154,6 @@ ESCOPO: SOMENTE MOBILE
             line-height: 12px;
 
             margin: 0;
-        }
-
-        /* SUBIR SOMENTE O TÍTULO ÀS */
-        #painel-compromisso .compromisso-evento-aviso
-        .comcompromisso-aviso-campo:last-child > span {
-            top: -2px;
         }
 
         /* SUBIR SOMENTE O TÍTULO ME AVISE */
