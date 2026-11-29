@@ -4616,8 +4616,8 @@ left: -15px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     grid-template-areas:
-        "local local"
-        "data horario";
+        "local data"
+        "horario aviso";
 
     column-gap: 8px;
     row-gap: 11px;
@@ -4705,35 +4705,118 @@ left: -15px;
     padding-bottom: 0;
 
     width: 170px;
-    max-width: 100%;
+    max-width: 170%;
 
-    justify-self: center;
+    justify-self: start;
 }
 
 /* DATA — SEGUNDA LINHA */
 
 #painel-lembrete .lembrete-tarefa-dado:nth-child(2) {
     grid-area: data;
-    width: auto;
+    width: 75%;
+    justify-self: end;
 }
 
 /* HORÁRIO — SEGUNDA LINHA */
 
 #painel-lembrete .lembrete-tarefa-dado:nth-child(3) {
     grid-area: horario;
-    width: auto;
+    width: 60%;
+    max-width: 60%;
+    justify-self: start;
+}
+
+#painel-lembrete .lembrete-tarefa-dado:nth-child(4) {
+    grid-area: aviso;
+    width: 140%;
+    max-width: 140%;
+    justify-self: end;
+}
+
+/* DARK-212A | AVISO — DATA E HORÁRIO NA MESMA LINHA */
+
+#painel-lembrete .lembrete-tarefa-aviso .lembrete-aviso-valores {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    margin-top: 3px;
+    z-index: 1;
+}
+
+#painel-lembrete .lembrete-tarefa-aviso .lembrete-aviso-as {
+    position: absolute;
+    top: -6px;
+    right: 18%;
+    left: auto;
+    z-index: 2;
+}
+
+#painel-lembrete .lembrete-tarefa-dado.lembrete-tarefa-aviso .lembrete-aviso-data {
+    text-align: left;
+}
+
+/* DATA DO AVISO — DESLOCAR À DIREITA EM PENDÊNCIAS */
+#painel-lembrete .lembrete-resumo-pendencias
+.lembrete-tarefa-dado.lembrete-tarefa-aviso
+.lembrete-aviso-data {
+    translate: 8px 0;
+}
+
+/* DESLOCAR VALOR LOCAL — SOMENTE PENDÊNCIAS */
+#painel-lembrete .lembrete-resumo-pendencias
+.lembrete-tarefa-dado:first-child > strong {
+    translate: -55px 0;
+}
+
+/* DESLOCAR HORÁRIO DO AVISO — LISTA HOJE */
+#painel-lembrete .lembrete-resumo-hoje
+.lembrete-tarefa-dado.lembrete-tarefa-aviso
+.lembrete-aviso-horario {
+    translate: -18px 0;
+}
+
+/* VALOR LOCAL — ESQUERDA — LISTA HOJE */
+#painel-lembrete .lembrete-resumo-hoje
+.lembrete-tarefa-dado:first-child > strong {
+    translate: -55px 0;
+}
+
+/* DATA DO AVISO — DIREITA — LISTA HOJE */
+#painel-lembrete .lembrete-resumo-hoje
+.lembrete-tarefa-dado.lembrete-tarefa-aviso
+.lembrete-aviso-data {
+    translate: 8px 0;
+}
+
+#painel-lembrete .lembrete-tarefa-dado.lembrete-tarefa-aviso .lembrete-aviso-horario {
+    text-align: right;
+}
+
+/* DESLOCAMENTO DO HORÁRIO — SOMENTE PENDÊNCIAS */
+
+#painel-lembrete .lembrete-resumo-pendencias
+.lembrete-tarefa-dado.lembrete-tarefa-aviso
+.lembrete-aviso-horario {
+    translate: -18px 0;
+}
+
+#painel-lembrete .lembrete-tarefa-dado.lembrete-tarefa-aviso .lembrete-aviso-valores > strong {
+    padding: 0;
+    margin-top: 0;
+    overflow: visible;
+    text-overflow: clip;
 }
 
 /* RÓTULOS — MESMA TIPOGRAFIA DO COMPROMISSO */
 
 #painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-dado > span,
 #painel-lembrete .lembrete-resumo-ontem .lembrete-tarefa-dado > span,
-#painel-lembrete .lembrete-resumo-hoje .lembrete-tarefa-dado > span {
-    position: absolute;
-    top: -6px;
-    left: 7px;
-    z-index: 2;
-
+#painel-lembrete .lembrete-resumo-hoje .lembrete-tarefa-dado > span,
+#painel-lembrete .lembrete-tarefa-aviso .lembrete-aviso-as {
     display: inline-block;
     width: max-content;
     max-width: calc(100% - 14px);
@@ -4747,18 +4830,28 @@ left: -15px;
     color: #39ed80;
 
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 700;
     line-height: 10px;
 
     white-space: nowrap;
 }
 
+#painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-dado > span,
+#painel-lembrete .lembrete-resumo-ontem .lembrete-tarefa-dado > span,
+#painel-lembrete .lembrete-resumo-hoje .lembrete-tarefa-dado > span {
+    position: absolute;
+    top: -6px;
+    left: 7px;
+    z-index: 2;
+}
+
 /* VALORES — MESMA TIPOGRAFIA DO COMPROMISSO */
 
 #painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-dado > strong,
 #painel-lembrete .lembrete-resumo-ontem .lembrete-tarefa-dado > strong,
-#painel-lembrete .lembrete-resumo-hoje .lembrete-tarefa-dado > strong {
+#painel-lembrete .lembrete-resumo-hoje .lembrete-tarefa-dado > strong,
+#painel-lembrete .lembrete-tarefa-aviso .lembrete-aviso-valores > strong {
     display: block;
     position: relative;
     z-index: 1;
@@ -4775,7 +4868,7 @@ left: -15px;
 
     color: #e7f1e9;
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.25;
 
@@ -4812,7 +4905,8 @@ left: -15px;
     );
 }
 
-#painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-dado > span {
+#painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-dado > span,
+#painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa-aviso .lembrete-aviso-as {
     border-color: rgba(224, 87, 96, .58);
 
     background: #241316;
