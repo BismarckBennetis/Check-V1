@@ -1641,12 +1641,12 @@
         /* ÍCONE DO BOTÃO METAS */
         .card-estudo .estudo-botao-metas
         > .estudo-meta-icone {
-            transform: translateX(-2px);
+            transform: translateX(2px);
         }
 
         /* TEXTO METAS — AUMENTAR FONTE */
         .card-estudo .estudo-botao-metas > span {
-            font-size: 20px;
+            font-size: 15px;
         }
 
         /* DATA DE INÍCIO — 50% */
@@ -1681,7 +1681,7 @@
             box-sizing: border-box;
 
             position: relative;
-            left: 22px;
+            left: 12px;
         }
 
         /* ==========================================================
@@ -1711,20 +1711,6 @@
         .card-estudo .estudo-horas-diarias
         > .estudo-campo-icone {
             transform: translate(-10px, -1px);
-        }
-
-        /* METAS — 60% */
-        .card-estudo .estudo-area-central
-        > .estudo-botao-metas {
-            grid-column: 5 / span 6;
-
-            width: 90%;
-            max-width: 90%;
-            min-width: 0;
-
-            box-sizing: border-box;
-            position: relative;
-            left: 14px;
         }
 
         /* FONT-SIZE — VALORES DE DATA E HORÁRIO */
@@ -1846,7 +1832,7 @@
             padding-left: 18px;
         }
 
-                /* MOB-070 — AUMENTAR FONTE DOS NOMES DAS TAREFAS */
+        /* MOB-070 — AUMENTAR FONTE DOS NOMES DAS TAREFAS */
         #card-agenda-hoje #lista-agenda-hoje
         .rotina-item-horario > .rotina-atividade {
             font-size: 13px;
@@ -2003,17 +1989,19 @@
         }
 
         /* HOJE — REDUZIR LARGURA DO CABEÇALHO CENTRALIZADO */
+        /* MOB — ESTRUTURA DO CABEÇALHO HOJE */
         #card-agenda-hoje > .rotina-agenda-cabecalho {
-            width: 85%;
-            max-width: 85%;
+
+            width: auto;
+            max-width: none;
             min-width: 0;
 
             left: 0;
             right: 0;
-            margin-left: auto;
-            margin-right: auto;
 
+            margin: 0;
             transform: none;
+
             box-sizing: border-box;
         }
 
@@ -2391,13 +2379,13 @@ ESCOPO: SOMENTE MOBILE
 
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta-anterior {
-        left: 7px;
+        left: 50px;
         right: auto;
     }
 
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta-proxima {
-        right: 7px;
+        right: 72px;
         left: auto;
     }
 }
@@ -2453,8 +2441,21 @@ ESCOPO: SOMENTE MOBILE
         width: 100%;
         height: 60px;
         min-height: 60px;
-
+        
         box-sizing: border-box;
+    }
+
+    /* MOB-101 | REF: PANEL.COMMITMENT.PRIORITY.ADD.POSITION */
+
+    #painel-compromisso .compromisso-prioridade-adicionar {
+    grid-column: 1;
+    grid-row: 2;
+
+    justify-self: center;
+    align-self: center;
+
+    position: relative;
+    top: -40px;
     }
 
     /* CAMPO PRIORIDADE */
@@ -2481,8 +2482,10 @@ ESCOPO: SOMENTE MOBILE
 
         margin: 0 auto;
 
-        transform: translateY(-30px);
+        transform: none;
 
+        position: relative;
+        top: -28px;
         box-sizing: border-box;
     }
 
@@ -2612,7 +2615,7 @@ ESCOPO: SOMENTE MOBILE
 
     #painel-compromisso .compromisso-prioridade-slot
     .compromisso-prioridade-relogio-icone {
-        order: 5;
+        order: 6;
 
         margin: 0;
         translate: 40px 0;
@@ -2628,7 +2631,7 @@ ESCOPO: SOMENTE MOBILE
 
     #painel-compromisso .compromisso-prioridade-slot
     .compromisso-prioridade-horario {
-        order: 6;
+        order: 7;
 
         margin: 0;
         translate: 40px 0;
@@ -2645,41 +2648,22 @@ ESCOPO: SOMENTE MOBILE
         white-space: nowrap;
     }
 
-
-    /* ÁREA VAZIA — PRESERVAR POSIÇÃO ORIGINAL */
-
-    #painel-compromisso .compromisso-conteudo::before {
-        content: "";
-        display: block;
-
-        grid-column: 1;
-        grid-row: 1;
-
-        width: 100%;
-        height: 60px;
-        min-height: 60px;
-
-        visibility: hidden;
-        pointer-events: none;
-    }
-
-
-    /* HOJE — SEGUNDA POSIÇÃO */
+    /* HOJE — TERCEIRA POSIÇÃO */
 
     #painel-compromisso #agenda-compromissos-hoje {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-
-    /* PENDENTES — TERCEIRA POSIÇÃO */
-
-    #painel-compromisso .compromisso-pendencias {
         grid-column: 1;
         grid-row: 3;
     }
 
-}
+
+    /* PENDENTES — QUARTA POSIÇÃO */
+
+    #painel-compromisso .compromisso-pendencias {
+        grid-column: 1;
+        grid-row: 4;
+    }
+
+    }
 
 
 /* ==========================================================
@@ -2689,9 +2673,13 @@ CHECK — COMPENSAÇÃO DA LARGURA DO CAMPO
 @media (max-width: 650px) {
 
     #painel-compromisso .compromisso-prioridade-slot {
-        position: relative;
-        left: 7.5px;
+        position: static;
+        left: auto;
+
         width: calc(100% + 15px);
+
+        margin-left: 0;
+        margin-right: 0;
     }
 
 }
@@ -2745,12 +2733,14 @@ ESCOPO: SOMENTE MOBILE
 
     /* CONTÊINER HOJE */
     #painel-compromisso #agenda-compromissos-hoje.compromisso-agenda {
-        top: 20px;
+        top: 1px;
+        left: -8px;
     }
 
     /* CONTÊINER PENDENTES */
     #painel-compromisso .compromisso-pendencias {
-        top: 50px;
+        top: 30px;
+        left: -8px;
     }
 
 }
@@ -3274,23 +3264,54 @@ ESCOPO: SOMENTE MOBILE
         padding: 0;
         box-sizing: border-box;
 
-        border: 1px solid rgba(91, 231, 139, .55);
+        /* MESMA IDENTIDADE VISUAL DO COMPROVANTES */
+        border: 1px solid rgba(91, 231, 139, .34);
         border-radius: 50%;
 
-        background: linear-gradient(
-            145deg,
-            var(--ci-surface-3),
-            var(--ci-surface)
-        );
+        background:
+            linear-gradient(
+                225deg,
+                rgba(255,255,255,.012) 0%,
+                rgba(255,255,255,.005) 14%,
+                transparent 32%,
+                transparent 48%,
+                rgba(0,25,8,.01) 76%,
+                rgba(0,20,5,.025) 100%
+            ),
+            radial-gradient(
+                ellipse 65% 110% at 5% 0%,
+                rgba(115,255,155,.045) 0%,
+                rgba(45,215,85,.015) 45%,
+                transparent 78%
+            ),
+            radial-gradient(
+                ellipse 52% 120% at 100% 0%,
+                rgba(95,255,130,.04) 0%,
+                rgba(35,190,70,.012) 48%,
+                transparent 82%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(255,255,255,.006) 0%,
+                transparent 55%
+            ),
+            linear-gradient(
+                110deg,
+                rgba(6,71,25,.38) 0%,
+                rgba(7,91,33,.38) 35%,
+                rgba(11,125,43,.38) 68%,
+                rgba(27,162,71,.38) 100%
+            );
 
-        color: var(--ci-green-bright);
+        color: #ffffff;
 
+        /* MESMAS SOMBRAS NEUMÓRFICAS */
         box-shadow:
-            -8px -8px 16px rgba(200, 200, 200, .05),
-            9px 9px 19px rgba(0, 0, 0, .78),
-            0 0 10px rgba(35, 180, 85, .10),
-            inset 2px 2px 4px rgba(255, 255, 255, .12),
-            inset -3px -4px 7px rgba(0, 35, 15, .35);
+            -8px -8px 16px rgba(200,200,200,.05),
+            9px 9px 19px rgba(0,0,0,.78),
+            0 0 10px rgba(35,180,85,.10),
+            inset 2px 2px 4px rgba(255,255,255,.28),
+            inset -3px -4px 7px rgba(0,35,15,.35);
 
         font-family: "Segoe UI", Arial, sans-serif;
         font-size: 30px;
@@ -3298,18 +3319,459 @@ ESCOPO: SOMENTE MOBILE
         line-height: 1;
 
         cursor: pointer;
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            filter .2s ease;
     }
 
-    /* EFEITO DE CLIQUE */
+    /* MOB-099A — CENTRALIZAÇÃO DO SINAL */
+    .card-financeiro .botao-nova-despesa > span {
+        display: block;
+        line-height: 1;
+        transform: translateY(-2px);
+    }
+
+    /* MOB-099B — HOVER: MESMO BRILHO DO COMPROVANTES */
+    .card-financeiro .botao-nova-despesa:hover {
+        filter: brightness(1.07);
+
+        box-shadow:
+            inset 2px 2px 4px rgba(255,255,255,.32),
+            inset -3px -4px 7px rgba(0,35,15,.30),
+            5px 8px 14px rgba(0,75,35,.30),
+            0 0 12px rgba(43,219,103,.28);
+    }
+
+    /* MOB-099C — PRESSÃO */
     .card-financeiro .botao-nova-despesa:active {
         transform: scale(.95);
     }
 
-    /* ACESSIBILIDADE */
+    /* MOB-099D — ACESSIBILIDADE */
     .card-financeiro .botao-nova-despesa:focus-visible {
         outline: 2px solid var(--ci-green-bright);
         outline-offset: 3px;
     }
+
+}
+
+/* ==========================================================
+   MOB-100 | REF: PANEL.STUDY.NEW_PLANNING
+   FUNÇÃO: BOTÃO CIRCULAR DE ADIÇÃO
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+@media (max-width: 652px) {
+
+    .card-estudo .estudo-botao-adicionar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+
+        padding: 0;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(91, 231, 139, .34);
+        border-radius: 50%;
+
+        background:
+        linear-gradient(
+            225deg,
+            rgba(255,255,255,.012) 0%,
+            rgba(255,255,255,.005) 14%,
+            transparent 32%,
+            transparent 48%,
+            rgba(0,25,8,.01) 76%,
+            rgba(0,20,5,.025) 100%
+        ),
+        radial-gradient(
+            ellipse 65% 110% at 5% 0%,
+            rgba(115,255,155,.045) 0%,
+            rgba(45,215,85,.015) 45%,
+        transparent 78%
+        ),
+        radial-gradient(
+            ellipse 52% 120% at 100% 0%,
+            rgba(95,255,130,.04) 0%,
+            rgba(35,190,70,.012) 48%,
+            transparent 82%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.006) 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            110deg,
+            rgba(6,71,25,.38) 0%,
+            rgba(7,91,33,.38) 35%,
+            rgba(11,125,43,.38) 68%,
+            rgba(27,162,71,.38) 100%
+        );
+
+        color: #ffffff;
+
+        box-shadow:
+            -8px -8px 16px rgba(200,200,200,.05),
+            9px 9px 19px rgba(0,0,0,.78),
+            0 0 10px rgba(35,180,85,.10),
+            inset 2px 2px 4px rgba(255,255,255,.28),
+            inset -3px -4px 7px rgba(0,35,15,.35);
+
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            filter .2s ease;
+    }
+
+        /* CENTRALIZAÇÃO DO SINAL */
+        .card-estudo .estudo-botao-adicionar > span {
+            display: block;
+            line-height: 1;
+            transform: translateY(-2px);
+        }
+
+        /* HOVER */
+        .card-estudo .estudo-botao-adicionar:hover {
+            filter: brightness(1.07);
+
+            box-shadow:
+                inset 2px 2px 4px rgba(255, 255, 255, .32),
+                inset -3px -4px 7px rgba(0, 35, 15, .30),
+                5px 8px 14px rgba(0, 75, 35, .30),
+                0 0 12px rgba(43, 219, 103, .28);
+        }
+
+        /* ACTIVE */
+        .card-estudo .estudo-botao-adicionar:active {
+            transform: scale(.95);
+        }
+
+        /* FOCO */
+        .card-estudo .estudo-botao-adicionar:focus-visible {
+            outline: 2px solid var(--ci-green-bright);
+            outline-offset: 3px;
+        }
+
+        /* MOB-101 | REF: PANEL.STUDY.PLANNING.POSITION */
+    .card-estudo .estudo-area-central
+    > .estudo-botao-metas {
+
+        grid-column: 5 / span 5;
+
+        width: 80%;
+        max-width: 80%;
+        min-width: 0;
+
+        box-sizing: border-box;
+
+        justify-self: start;
+        align-self: center;
+
+        position: relative;
+        left: -8px;
+    }
+
+
+    /* MOB-102 | REF: PANEL.STUDY.NEW_PLANNING.POSITION */
+    .card-estudo .estudo-area-central
+    > .estudo-botao-adicionar {
+
+        grid-column: 10 / span 1;
+
+        justify-self: start;
+        align-self: center;
+
+        position: relative;
+        left: -35px;
+    }
+
+    /* ==========================================================
+   MOB-103 | REF: PANEL.ROUTINE.NEW_EVENT
+   FUNÇÃO: BOTÃO CIRCULAR DE ADIÇÃO
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+@media (max-width: 652px) {
+
+    #card-agenda-hoje .rotina-agenda-cabecalho
+    > .rotina-botao-adicionar {
+
+        position: absolute;
+        right: 6px;
+        top: calc(50% - 4px);
+        translate: 0 -50%;
+        z-index: 2;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 38px;
+        min-width: 38px;
+        height: 38px;
+        min-height: 38px;
+        font-size: 27px;
+
+        padding: 0;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(91, 231, 139, .34);
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                225deg,
+                rgba(255,255,255,.012) 0%,
+                rgba(255,255,255,.005) 14%,
+                transparent 32%,
+                transparent 48%,
+                rgba(0,25,8,.01) 76%,
+                rgba(0,20,5,.025) 100%
+            ),
+            radial-gradient(
+                ellipse 65% 110% at 5% 0%,
+                rgba(115,255,155,.045) 0%,
+                rgba(45,215,85,.015) 45%,
+                transparent 78%
+            ),
+            radial-gradient(
+                ellipse 52% 120% at 100% 0%,
+                rgba(95,255,130,.04) 0%,
+                rgba(35,190,70,.012) 48%,
+                transparent 82%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(255,255,255,.006) 0%,
+                transparent 55%
+            ),
+            linear-gradient(
+                110deg,
+                rgba(6,71,25,.38) 0%,
+                rgba(7,91,33,.38) 35%,
+                rgba(11,125,43,.38) 68%,
+                rgba(27,162,71,.38) 100%
+            );
+
+        color: #ffffff;
+
+        box-shadow:
+            -8px -8px 16px rgba(200,200,200,.05),
+            9px 9px 19px rgba(0,0,0,.78),
+            0 0 10px rgba(35,180,85,.10),
+            inset 2px 2px 4px rgba(255,255,255,.28),
+            inset -3px -4px 7px rgba(0,35,15,.35);
+
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            filter .2s ease;
+    }
+
+    /* CENTRALIZAÇÃO DO SINAL */
+    #card-agenda-hoje .rotina-botao-adicionar > span {
+        display: block;
+        line-height: 1;
+        transform: translateY(-2px);
+    }
+
+    /* HOVER */
+    #card-agenda-hoje .rotina-botao-adicionar:hover {
+        filter: brightness(1.07);
+
+        box-shadow:
+            inset 2px 2px 4px rgba(255,255,255,.32),
+            inset -3px -4px 7px rgba(0,35,15,.30),
+            5px 8px 14px rgba(0,75,35,.30),
+            0 0 12px rgba(43,219,103,.28);
+    }
+
+    /* ACTIVE */
+    #card-agenda-hoje .rotina-botao-adicionar:active {
+        transform: scale(.95);
+    }
+
+    /* FOCO */
+    #card-agenda-hoje .rotina-botao-adicionar:focus-visible {
+        outline: 2px solid var(--ci-green-bright);
+        outline-offset: 3px;
+    }
+
+}
+
+/* ==========================================================
+   MOB-102 | REF: PANEL.COMMITMENT.PRIORITY.ADD
+   FUNÇÃO: IDENTIDADE VISUAL DO BOTÃO DE ADIÇÃO
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+/* ==========================================================
+   MOB-102 | REF: PANEL.COMMITMENT.PRIORITY.ADD
+   FUNÇÃO: ACABAMENTO VISUAL PREMIUM DO BOTÃO
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+@media (max-width: 652px) {
+
+    #painel-compromisso .compromisso-prioridade-adicionar {
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        min-height: 40px;
+
+        padding: 0;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(91, 231, 139, .34);
+        border-radius: 50%;
+
+        background:
+            linear-gradient(
+                225deg,
+                rgba(255,255,255,.012) 0%,
+                rgba(255,255,255,.005) 14%,
+                transparent 32%,
+                transparent 48%,
+                rgba(0,25,8,.01) 76%,
+                rgba(0,20,5,.025) 100%
+            ),
+            radial-gradient(
+                ellipse 65% 110% at 5% 0%,
+                rgba(115,255,155,.045) 0%,
+                rgba(45,215,85,.015) 45%,
+                transparent 78%
+            ),
+            radial-gradient(
+                ellipse 52% 120% at 100% 0%,
+                rgba(95,255,130,.04) 0%,
+                rgba(35,190,70,.012) 48%,
+                transparent 82%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(255,255,255,.006) 0%,
+                transparent 55%
+            ),
+            linear-gradient(
+                110deg,
+                rgba(6,71,25,.38) 0%,
+                rgba(7,91,33,.38) 35%,
+                rgba(11,125,43,.38) 68%,
+                rgba(27,162,71,.38) 100%
+            );
+
+        color: var(--ci-green-bright);
+
+        box-shadow:
+            -8px -8px 16px rgba(200,200,200,.05),
+            9px 9px 19px rgba(0,0,0,.78),
+            0 0 10px rgba(35,180,85,.10),
+            inset 2px 2px 4px rgba(255,255,255,.28),
+            inset -3px -4px 7px rgba(0,35,15,.35);
+
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1;
+
+        cursor: pointer;
+
+        transition:
+            transform .2s ease,
+            box-shadow .2s ease,
+            filter .2s ease;
+    }
+
+        /* CENTRALIZAÇÃO DO SINAL */
+        #painel-compromisso
+        .compromisso-prioridade-adicionar > span {
+            display: block;
+            line-height: 1;
+            transform: translateY(-2px);
+        }
+
+        /* HOVER */
+        #painel-compromisso
+        .compromisso-prioridade-adicionar:hover {
+            filter: brightness(1.07);
+
+            box-shadow:
+                inset 2px 2px 4px rgba(255,255,255,.32),
+                inset -3px -4px 7px rgba(0,35,15,.30),
+                5px 8px 14px rgba(0,75,35,.30),
+                0 0 12px rgba(43,219,103,.28);
+        }
+
+        /* ACTIVE */
+        #painel-compromisso
+        .compromisso-prioridade-adicionar:active {
+            transform: scale(.95);
+        }
+
+        /* FOCO */
+        #painel-compromisso
+        .compromisso-prioridade-adicionar:focus-visible {
+            outline: 2px solid var(--ci-green-bright);
+            outline-offset: 3px;
+        }
+
+    }
+
+    #painel-compromisso
+    .compromisso-prioridade-adicionar > span {
+        display: block;
+        line-height: 1;
+        transform: translateY(-2px);
+    }
+
+    #painel-compromisso
+    .compromisso-prioridade-adicionar:hover {
+        filter: brightness(1.07);
+
+        box-shadow:
+            inset 2px 2px 4px rgba(255, 255, 255, .32),
+            inset -3px -4px 7px rgba(0, 35, 15, .30),
+            5px 8px 14px rgba(0, 75, 35, .30),
+            0 0 12px rgba(43, 219, 103, .28);
+    }
+
+    #painel-compromisso
+    .compromisso-prioridade-adicionar:active {
+        transform: scale(.95);
+    }
+
+    #painel-compromisso
+    .compromisso-prioridade-adicionar:focus-visible {
+        outline: 2px solid var(--ci-green-bright);
+        outline-offset: 3px;
+    }
+}
 
 }
 

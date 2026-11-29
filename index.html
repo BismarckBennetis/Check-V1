@@ -2555,9 +2555,9 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                 </div>
 
 
+                <!-- ID: HT-156 | REF: PANEL.STUDY.ACTIONS -->
+                <!-- ID: HT-156A | REF: PANEL.STUDY.PLANNING -->
                 <button class="estudo-botao-metas" type="button">
-
-                  <!-- Ícone vetorial de crescimento -->
                   <svg
                     class="estudo-meta-icone"
                     viewBox="0 0 260 254"
@@ -2571,19 +2571,27 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                     <g transform="translate(0 254) scale(1 -1)">
                       <path
                         d="
-          M259 254 L211 222 L226 213
-          L189 144 L134 174 L91 89
-          L44 116 L0 1 L52 93 L99 67
-          L143 146 L197 116 L246 204
-          L259 197 Z
-        "
+                          M259 254 L211 222 L226 213
+                          L189 144 L134 174 L91 89
+                          L44 116 L0 1 L52 93 L99 67
+                          L143 146 L197 116 L246 204
+                          L259 197 Z
+                        "
                         fill="currentColor"
                       />
                     </g>
                   </svg>
 
                   <span>Planejamento</span>
+                </button>
 
+                <!-- ID: HT-156B | REF: PANEL.STUDY.NEW_PLANNING -->
+                <button
+                  class="estudo-botao-adicionar"
+                  type="button"
+                  aria-label="Adicionar planejamento"
+                  title="Adicionar planejamento">
+                  <span aria-hidden="true">+</span>
                 </button>
 
 
@@ -3410,6 +3418,15 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                     class="rotina-agenda-seta rotina-agenda-seta-proxima"
                     aria-label="Próximo dia">›</button>
 
+                    <!-- ID: HT-157 | REF: PANEL.ROUTINE.NEW_EVENT -->
+                <button
+                  class="rotina-botao-adicionar"
+                  type="button"
+                  aria-label="Adicionar atividade à rotina"
+                  title="Adicionar atividade">
+                  <span aria-hidden="true">+</span>
+                </button>
+
                 </header>
 
                 <!-- LISTA DE HORÁRIOS -->
@@ -3744,6 +3761,8 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
             15/11/2026
         </span>
 
+        <!-- ID: HT-112A | REF: PANEL.COMMITMENT.PRIORITY.ADD -->
+
         <strong class="estudo-prioridade-texto">
             Consulta
         </strong>
@@ -3751,123 +3770,93 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
     </div>
 
 </div>
+<!-- ID: HT-112A | REF: PANEL.COMMITMENT.PRIORITY.ADD -->
+<button
+    class="compromisso-prioridade-adicionar"
+    type="button"
+    aria-label="Adicionar compromisso"
+    title="Adicionar compromisso">
+    <span aria-hidden="true">+</span>
+</button>
 
-                <!-- ID: HT-113 | REF: PANEL.COMMITMENT.PENDING | PENDÊNCIAS -->
-                <section class="compromisso-pendencias">
 
-                  <h3 class="estudo-campo-rotulo compromisso-pendencias-rotulo"> Pendentes
-                  </h3>
+<!-- ID: HT-113 | REF: PANEL.COMMITMENT.PENDING | PENDÊNCIAS -->
+<section class="compromisso-pendencias">
 
+    <h3 class="estudo-campo-rotulo compromisso-pendencias-rotulo">
+        Pendentes
+    </h3>
 
-                  <!-- ID: HT-114 | REF: PANEL.COMMITMENT.PENDING.LIST -->
-                  <!-- HT-115 | VIEWPORT DE RECORTE DOS PENDENTES -->
-                  <div class="compromisso-pendencias-viewport">
-                    <div
-                      class="compromisso-lista-pendentes"
-                      id="lista-compromissos-pendentes"
+    <!-- ID: HT-114 | REF: PANEL.COMMITMENT.PENDING.LIST -->
+    <!-- HT-115 | VIEWPORT DE RECORTE DOS PENDENTES -->
+    <div class="compromisso-pendencias-viewport">
+        <div
+            class="compromisso-lista-pendentes"
+            id="lista-compromissos-pendentes"
+        >
+
+            <!-- ID: HT-116 | REF: PANEL.COMMITMENT.PENDING.ITEM.TEST -->
+            <article class="compromisso-pendencia-item">
+
+                <header class="compromisso-evento-cabecalho">
+
+                    <svg
+                        viewBox="0 0 36 36"
+                        width="26"
+                        height="26"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
                     >
+                        <circle
+                            cx="18"
+                            cy="18"
+                            r="14"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                        />
 
-                      <!-- ID: HT-116 | REF: PANEL.COMMITMENT.PENDING.ITEM.TEST -->
-                      <article class="compromisso-pendencia-item">
+                        <path
+                            d="M13.5 6.8
+                               C15 6 16.5 5.6 18 5.6
+                               C19.5 5.6 21 6 22.5 6.8"
+                            stroke="currentColor"
+                            stroke-width="1"
+                            stroke-linecap="round"
+                            opacity=".65"
+                        />
 
-                        <header class="compromisso-evento-cabecalho">
+                        <svg
+                            class="rotina-status-svg rotina-status-svg--alerta"
+                            x="15.2727"
+                            y="11"
+                            width="5.4545"
+                            height="15"
+                            viewBox="0 0 8 22"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+                            <rect x="2.53" y="1" width="2.94" height="13.5" rx="1.47" />
+                            <circle cx="4" cy="19.28" r="1.78" />
+                        </svg>
+                    </svg>
 
-                          <svg
-                            viewBox="0 0 36 36"
-                            width="26"
-                            height="26"
+                    <h4>Aniversario do luis</h4>
+
+                    <span class="compromisso-fixar compromisso-lixeira-icone" aria-hidden="true">
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="15"
+                            height="15"
                             xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                          >
-                            <!-- CÍRCULO DO DESENHO -->
-                            <circle
-                              cx="18"
-                              cy="18"
-                              r="14"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                            />
+                            preserveAspectRatio="xMidYMid meet"
+                        >
+                            <use href="#icone-lixeira-reutilizavel" />
+                        </svg>
+                    </span>
 
-                            <!-- ARCO SUPERIOR -->
-                            <path
-                              d="M13.5 6.8
-       C15 6 16.5 5.6 18 5.6
-       C19.5 5.6 21 6 22.5 6.8"
-                              stroke="currentColor"
-                              stroke-width="1"
-                              stroke-linecap="round"
-                              opacity=".65"
-                            />
+                              </header>
 
-                            <svg
-                              class="rotina-status-svg rotina-status-svg--alerta"
-                              x="15.2727"
-                              y="11"
-                              width="5.4545"
-                              height="15"
-                              viewBox="0 0 8 22"
-                              aria-hidden="true"
-                              focusable="false"
-                            >
-                              <rect x="2.53" y="1" width="2.94" height="13.5" rx="1.47" />
-                              <circle cx="4" cy="19.28" r="1.78" />
-                            </svg>
-                          </svg>
-
-                          <h4>Aniversario do luis</h4>
-
-                          <span class="compromisso-fixar compromisso-lixeira-icone" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"
-                              width="15"
-                              height="15"
-                              xmlns="http://www.w3.org/2000/svg"
-                              preserveAspectRatio="xMidYMid meet">
-                              <use href="#icone-lixeira-reutilizavel" />
-                            </svg>
-                          </span>
-
-                        </header>
-
-                        <div class="compromisso-evento-dados">
-                            <div class="compromisso-evento-dado">
-                              <span>Local</span>
-                              <strong>Reunião</strong>
-                            </div>
-
-
-
-
-                          <div class="compromisso-evento-dado">
-                            <span>Data</span>
-                            <strong>06 / 11 / 2026</strong>
-                          </div>
-
-                          
-
-                          <div class="compromisso-evento-dado">
-                            <span>Horário</span>
-                            <strong>15 : 00h</strong>
-                          </div>
-
-                         <!-- HT-117 | CAMPO VISUAL DE AVISO (SEM ÍCONES) -->
-<div class="compromisso-evento-dado compromisso-evento-aviso" aria-label="Aviso do compromisso">
-
-    <div class="compromisso-aviso-campo">
-        <span>Me Avise:</span>
-        <strong>12 / 08 / 2026</strong>
-    </div>
-
-    <div class="compromisso-aviso-campo">
-        <span>às:</span>
-        <strong>02 : 00h</strong>
-    </div>
-
-</div>
-
-                        </div>
-
-                      </article>
-
+            </article>
                       <!-- ID: HT-118 | REF: PANEL.COMMITMENT.PENDING.ITEM.TEST -->
                       <article class="compromisso-pendencia-item">
 
