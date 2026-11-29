@@ -3338,7 +3338,7 @@ ESCOPO: SOMENTE MOBILE
     .card-financeiro .botao-nova-despesa > span {
         display: block;
         line-height: 1;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
     }
 
     /* MOB-099B — HOVER: MESMO BRILHO DO COMPROVANTES */
@@ -3450,7 +3450,7 @@ ESCOPO: SOMENTE MOBILE
         .card-estudo .estudo-botao-adicionar > span {
             display: block;
             line-height: 1;
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         /* HOVER */
@@ -3602,7 +3602,7 @@ ESCOPO: SOMENTE MOBILE
     #card-agenda-hoje .rotina-botao-adicionar > span {
         display: block;
         line-height: 1;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
     }
 
     /* HOVER */
@@ -3722,7 +3722,7 @@ ESCOPO: SOMENTE MOBILE
         .compromisso-prioridade-adicionar > span {
             display: block;
             line-height: 1;
-            transform: translateY(-2px);
+            transform: translateY(-1px);
         }
 
         /* HOVER */
@@ -3756,7 +3756,7 @@ ESCOPO: SOMENTE MOBILE
     .compromisso-prioridade-adicionar > span {
         display: block;
         line-height: 1;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
     }
 
     #painel-compromisso
@@ -3903,7 +3903,7 @@ ESCOPO: SOMENTE MOBILE
     #painel-lembrete .lembrete-semanal-adicionar > span {
         display: block;
         line-height: 1;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
     }
 
     /* HOVER */
