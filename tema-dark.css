@@ -7909,6 +7909,7 @@ letter-spacing: -0.3px;
     gap: 10px;
 
     position: relative;
+    top: -7px;
 
     flex: 0 0 60px;
     position: relative;
