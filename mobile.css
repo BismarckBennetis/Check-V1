@@ -3824,7 +3824,7 @@ ESCOPO: SOMENTE MOBILE
 
     /* BOTÃO + — ACABAMENTO NEUMÓRFICO */
 
-#painel-lembrete .lembrete-semanal-adicionar {
+    #painel-lembrete .lembrete-semanal-adicionar {
     display: flex;
     flex: 0 0 40px;
 
@@ -3927,6 +3927,55 @@ ESCOPO: SOMENTE MOBILE
         outline: 2px solid var(--ci-green-bright);
         outline-offset: 3px;
     }
+
+    /* ==========================================================
+   MOB-106 | REF: PANEL.REMINDER.TODAY.TITLE.ARROWS
+   FUNÇÃO: SETAS VISUAIS AO LADO DO TÍTULO HOJE
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+@media (max-width: 652px) {
+
+    /* BASE DAS DUAS SETAS */
+    #painel-lembrete #card-lembrete-hoje
+    > h3.estudo-campo-rotulo::before,
+
+    #painel-lembrete #card-lembrete-hoje
+    > h3.estudo-campo-rotulo::after {
+
+        position: absolute;
+        top: calc(50% - 9px);
+        z-index: 3;
+
+        display: block;
+
+        color: #39d879;
+
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1;
+
+        transform: translateY(-50%);
+
+        pointer-events: none;
+    }
+
+    /* SETA ESQUERDA */
+    #painel-lembrete #card-lembrete-hoje
+    > h3.estudo-campo-rotulo::before {
+        content: "‹";
+        right: calc(100% + 70px);
+    }
+
+    /* SETA DIREITA */
+    #painel-lembrete #card-lembrete-hoje
+    > h3.estudo-campo-rotulo::after {
+        content: "›";
+        left: calc(100% + 70px);
+    }
+
+}
 
 }
 
