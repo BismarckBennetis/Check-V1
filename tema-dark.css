@@ -3851,7 +3851,7 @@ header.cabecalho::after {
 #painel-compromisso #lista-compromissos-hoje
 .compromisso-evento-dado > span {
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 700;
 }
 
@@ -6445,7 +6445,7 @@ left: -15px;
 
   color: #ff858c;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 13px;
 

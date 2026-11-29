@@ -2942,6 +2942,19 @@ ESCOPO: SOMENTE MOBILE
         font-size: 12px;
     }
 
+    #painel-compromisso #lista-compromissos-pendentes
+    > .compromisso-pendencia-item
+    > .compromisso-evento-dados
+    > .compromisso-evento-dado > span,
+
+    #painel-compromisso #lista-compromissos-pendentes
+    > .compromisso-pendencia-item
+    > .compromisso-evento-dados
+    > .compromisso-evento-dado
+    .compromisso-aviso-campo > span {
+        font-size: 9px;
+    }
+
     /* LOCAL — TÍTULO */
     #painel-compromisso #lista-compromissos-pendentes
     > .compromisso-pendencia-item
@@ -3024,6 +3037,28 @@ ESCOPO: SOMENTE MOBILE
         top: 4px;
         transform: none;
     }
+
+
+    /* MOB-095A — TEXTO LAVAR A MOTO (HT-118) */
+    #painel-compromisso #lista-compromissos-pendentes
+    > .compromisso-pendencia-item:first-child
+    > .compromisso-evento-dados
+    > .compromisso-evento-dado:first-child > strong {
+        position: relative;
+        left: -30px;
+        top: 4px;
+        transform: none;
+    }
+
+    /* MOB-095B — TEXTO JOGO DA SELEÇÃO (HT-120) */
+    #painel-compromisso #lista-compromissos-pendentes
+    > .compromisso-pendencia-item:nth-of-type(2)
+    > .compromisso-evento-dados
+    > .compromisso-evento-dado:first-child > strong {
+        position: relative;
+        left: -25px;
+    }
+
 
     /* DATA — SEGUNDA COLUNA */
     #painel-compromisso #lista-compromissos-pendentes
