@@ -3944,7 +3944,7 @@ ESCOPO: SOMENTE MOBILE
     > h3.estudo-campo-rotulo::after {
 
         position: absolute;
-        top: calc(50% - 9px);
+        top: calc(50% - 8px);
         z-index: 3;
 
         display: block;
