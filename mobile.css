@@ -66,7 +66,7 @@
         REF: APP.HEADER.LOGO
         SELETOR: header.cabecalho .logo-simbolo
         FUNÇÃO: DIMENSIONAMENTO DO SÍMBOLO
-            REFERÊNCIA ORIGINAL: DARK-129
+            REFERÊNCIA ORIGINAL: DARK-118
             ====================================================== */
 
         header.cabecalho .logo-simbolo {
@@ -83,7 +83,7 @@
         REF: APP.HEADER.LOGO
         SELETOR: header.cabecalho .logo-nome
         FUNÇÃO: DIMENSIONAMENTO DO NOME DO CHECK
-            REFERÊNCIA ORIGINAL: DARK-111
+            REFERÊNCIA ORIGINAL: DARK-100
             ====================================================== */
 
         header.cabecalho .logo-nome {
@@ -140,7 +140,7 @@
         REF: APP.HEADER.NOTIFICATIONS
         SELETOR: .contador-notificacao
         FUNÇÃO: CONTADOR ANCORADO NO CANTO SUPERIOR DIREITO
-            REFERÊNCIA ORIGINAL: DARK-142
+            REFERÊNCIA ORIGINAL: DARK-127
             ====================================================== */
 
         header.cabecalho .notificacoes .contador-notificacao {
@@ -315,13 +315,13 @@
     }
 
     /* ==========================================================
-    GRUPO MOB-016 A MOB-045 — NAVEGAÇÃO, MENU, CALENDÁRIO E CABEÇALHOS
+    GRUPO MOB-015 A MOB-036 — NAVEGAÇÃO, MENU, CALENDÁRIO E CABEÇALHOS
     BREAKPOINT PRINCIPAL: 652px
     ========================================================== */
     @media (max-width: 652px) {
 
         /* ==========================================================
-        ID: MOB-016
+        ID: MOB-015
         REF: APP.NAVIGATION.PRIMARY.TOGGLE_SIZE
         FUNÇÃO: REDUZIR A ALTURA DO BOTÃO MENU LATERAL
         ESCOPO: SOMENTE MOBILE
@@ -349,7 +349,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-017
+        ID: MOB-016
         REF: APP.NAVIGATION.REMINDER_BUTTON.ALIGNMENT
         FUNÇÃO: DESLOCAR ÍCONE E TEXTO DO BOTÃO LEMBRETE
         ESCOPO: SOMENTE MOBILE
@@ -361,7 +361,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-018
+        ID: MOB-017
         REF: APP.NAVIGATION.PRIMARY.BUTTONS_SIZE
         FUNÇÃO: REDUZIR A ALTURA DOS DEMAIS BOTÕES
         ESCOPO: SOMENTE MOBILE
@@ -374,7 +374,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-019
+        ID: MOB-018
         REF: APP.SIDEBAR.WIDTH
         FUNÇÃO: REDUZIR A LARGURA DO PAINEL LATERAL
         ESCOPO: SOMENTE MOBILE
@@ -389,7 +389,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-020
+        ID: MOB-019
         REF: APP.SIDEBAR.SEARCH.WIDTH
         FUNÇÃO: AJUSTAR A LARGURA E A POSIÇÃO DA PESQUISA
         ESCOPO: SOMENTE MOBILE
@@ -401,7 +401,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-021
+        ID: MOB-020
         REF: APP.NAVIGATION.PRIMARY.POSITION
         FUNÇÃO: DESLOCAR VERTICALMENTE O BLOCO DE BOTÕES
         ESCOPO: SOMENTE MOBILE
@@ -412,7 +412,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-022
+        ID: MOB-021
         REF: APP.NAVIGATION.PRIMARY.SECOND_ROW
         FUNÇÃO: POSICIONAR E DESLOCAR A SEGUNDA LINHA DE BOTÕES
         ESCOPO: SOMENTE MOBILE
@@ -424,8 +424,8 @@
         }
 
         /* ==========================================================
-        ID: MOB-024
-        ID: MOB-025
+        ID: MOB-022
+        ID: MOB-023
         REF: APP.SIDEBAR.BUTTONS.SPACING
         FUNÇÃO: AJUSTAR O ESPAÇAMENTO E A POSIÇÃO DO BLOCO DE BOTÕES
         ESCOPO: SOMENTE MOBILE
@@ -437,7 +437,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-026
+        ID: MOB-024
         REF: APP.SIDEBAR.CLOCK.SPACING
         FUNÇÃO: AJUSTAR O ESPAÇAMENTO DO RELÓGIO E DA DATA
         ESCOPO: SOMENTE MOBILE
@@ -447,7 +447,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-030
+        ID: MOB-025
         REF: APP.SIDEBAR.NOTIFICATION.TITLE
         FUNÇÃO: REDUZIR O TÍTULO NOTIFIQUE-ME
         ESCOPO: SOMENTE MOBILE
@@ -458,7 +458,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-031
+        ID: MOB-026
         REF: APP.SIDEBAR.NOTIFICATION.BUTTON
         FUNÇÃO: REDUZIR O BOTÃO CIRCULAR DE NOTIFICAÇÃO
         ESCOPO: SOMENTE MOBILE
@@ -470,7 +470,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-032
+        ID: MOB-027
         REF: APP.SIDEBAR.NOTIFICATION.ICON
         FUNÇÃO: REDUZIR PROPORCIONALMENTE O ÍCONE INTERNO
         ESCOPO: SOMENTE MOBILE
@@ -482,7 +482,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-035
+        ID: MOB-028
         REF: APP.NAVIGATION.PRIMARY.TOGGLE_STATE
         FUNÇÃO: ROTACIONAR A SETA QUANDO O MENU ESTÁ RECOLHIDO
         ESCOPO: SOMENTE MOBILE
@@ -493,7 +493,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-036
+        ID: MOB-029
         REF: APP.SIDEBAR.WATERFALL
         FUNÇÃO: ABERTURA DESCENDENTE DO PAINEL LATERAL
         ESCOPO: SOMENTE MOBILE
@@ -522,13 +522,13 @@
         }
 
         /* ==========================================================
-        ID: MOB-037
+        ID: MOB-030
         REF: APP.LAYOUT.MOBILE.ORDER
         FUNÇÃO: SOBREPOSIÇÃO DO PAINEL LATERAL NO MOBILE
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
-            /* MOB-037-A — Referência de posicionamento do painel */
+            /* MOB-031 — Referência de posicionamento do painel */
         .conteudo-principal {
             position: relative;
         }
@@ -559,7 +559,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-038
+        ID: MOB-032
         REF: PANEL.CALENDAR.SPACING
         FUNÇÃO: ESPAÇAMENTO UNIFORME ENTRE OS DIAS
         ESCOPO: SOMENTE MOBILE
@@ -576,7 +576,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-042
+        ID: MOB-033
         REF: PANEL.CALENDAR.WEEKDAY.FONT
         FUNÇÃO: AUMENTAR A FONTE DOS DIAS DA SEMANA
             ========================================================== */
@@ -587,7 +587,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-043
+        ID: MOB-034
         REF: PANEL.FINANCIAL.HEADER.MOBILE
         FUNÇÃO: ALINHAR TÍTULO E BOTÕES NA MESMA LINHA
         ESCOPO: SOMENTE MOBILE
@@ -630,7 +630,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-044
+        ID: MOB-035
         REF: PANEL.FINANCIAL.PRIORITY.ORDER
         FUNÇÃO: CONTA PRIORITÁRIA ANTES DE RENDA MENSAL
         ESCOPO: SOMENTE MOBILE
@@ -641,7 +641,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-045
+        ID: MOB-036
         REF: PANEL.FINANCIAL.HEADER.HIERARCHY
         FUNÇÃO: REDUZIR DESTAQUE DOS CONTROLES DO CABEÇALHO
         ESCOPO: SOMENTE MOBILE
@@ -656,7 +656,7 @@
     }
 
     /* ==========================================================
-    ID: MOB-046
+    ID: MOB-037
     REF: APP.UI.HIDDEN_STATE
     FUNÇÃO: RESPEITAR O ATRIBUTO HIDDEN SEM OCULTAR A BARRA VERTICAL CUSTOMIZADA
     ESCOPO: REGRA FUNCIONAL GLOBAL DO CHECK MOBILE
@@ -672,7 +672,7 @@
     ========================================================== */
     @media (max-width: 652px) {
         /* ==========================================================
-        ID: MOB-048
+        ID: MOB-038
         REF: PANEL.FINANCIAL.INDICATORS.TRANSFORM
         FUNÇÃO: NEUTRALIZAR DESLOCAMENTOS HERDADOS EM DOIS ELEMENTOS
         ESCOPO: SOMENTE MOBILE
@@ -703,7 +703,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-049
+        ID: MOB-039
         REF: PANEL.COMMITMENT.YESTERDAY
         FUNÇÃO: OCULTAR ONTEM SOMENTE NO MOBILE
             ========================================================== */
@@ -713,7 +713,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-050
+        ID: MOB-040
         REF: PANEL.COMMITMENT.PENDING.VIEWPORT
         FUNÇÃO: CRIAR ÁREA INDEPENDENTE DE RECORTE PARA PENDENTES
         ESCOPO: SOMENTE MOBILE
@@ -746,7 +746,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-051
+        ID: MOB-041
         REF: PANEL.COMMITMENT.TODAY.VIEWPORT
         FUNÇÃO: RECORTE COM PROTEÇÃO DAS BORDAS DOS CARDS
         ESCOPO: SOMENTE MOBILE
@@ -817,7 +817,7 @@
         }
 
         /* ========================================================
-        ID: MOB-052
+        ID: MOB-042
         REF: PANEL.COMMITMENT.PENDING.POSITION
         FUNÇÃO: DESLOCAR TODO O CONTAINER PARA BAIXO
         ESCOPO: SOMENTE MOBILE
@@ -828,7 +828,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-053
+        ID: MOB-043
         REF: PANEL.COMMITMENT.PENDING.ITEM.WIDTH
         FUNÇÃO: REDUZIR E ALINHAR SOMENTE OS CARDS DE PENDENTES
         ESCOPO: SOMENTE MOBILE
@@ -845,7 +845,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-054
+        ID: MOB-044
         REF: APP.LAYOUT.MOBILE.PANEL.HORIZONTAL_CAROUSEL
         FUNÇÃO: EXIBIR OS CINCO PAINÉIS LADO A LADO COM DESLIZE HORIZONTAL
         ESCOPO: SOMENTE MOBILE
@@ -881,7 +881,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-055
+        ID: MOB-045
         REF: APP.LAYOUT.MOBILE.PANEL.HEIGHT.STANDARDIZATION
         FUNÇÃO: MANTER 725px DE ALTURA E USAR 100% DA LARGURA POR PAINEL
         ESCOPO: SOMENTE MOBILE
@@ -906,7 +906,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-056
+        ID: MOB-046
         REF: APP.LAYOUT.MOBILE.PANEL.CAROUSEL.DEPTH_TRANSITION
         FUNÇÃO: APLICAR PROFUNDIDADE 3D SUAVE DURANTE O DESLIZE
         ESCOPO: SOMENTE MOBILE
@@ -943,7 +943,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-057
+        ID: MOB-047
         REF: PANEL.FINANCIAL.TODAY_AGENDA.ALIGNMENT
         FUNÇÃO: CORRIGIR CENTRALIZAÇÃO HORIZONTAL
             ========================================================== */
@@ -953,10 +953,10 @@
         }
 
         /* ==========================================================
-        ID: MOB-058
+        ID: MOB-048
         REF: PANEL.STUDY.HEADER.MOBILE
         FUNÇÃO: ALINHAR MÊS E VER DETALHES NA MESMA LINHA
-            PADRÃO DE REFERÊNCIA: MOB-043 — FINANCEIRO
+            PADRÃO DE REFERÊNCIA: MOB-034 — FINANCEIRO
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
@@ -997,7 +997,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-059
+        ID: MOB-049
         REF: PANEL.STUDY.ACTIVITIES.VIEWPORT
         FUNÇÃO: CRIAR SUBCONTAINER DE RECORTE DAS ATIVIDADES
         ESCOPO: SOMENTE MOBILE
@@ -1026,7 +1026,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-060
+        ID: MOB-050
         REF: PANEL.ROUTINE.PENDING.TITLE
         FUNÇÃO: APLICAR VERMELHO AO TÍTULO PENDENTE NO MOBILE
         ESCOPO: SOMENTE MOBILE
@@ -1043,7 +1043,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-062
+        ID: MOB-051
         REF: PANEL.FINANCIAL.OVERDUE_AMOUNT.ICON
         FUNÇÃO: DESLOCAR O ÍCONE VALOR ATRASADO 4PX À DIREITA
         ESCOPO: SOMENTE MOBILE
@@ -1056,7 +1056,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-063
+        ID: MOB-052
         REF: PANEL.FINANCIAL.TODAY_AGENDA.HEADER_ICON
         FUNÇÃO: OCULTAR ÍCONE MONETÁRIO DO CABEÇALHO CONTAS
         ESCOPO: SOMENTE MOBILE
@@ -1068,7 +1068,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-064
+        ID: MOB-053
         REF: PANEL.FINANCIAL.TODAY_AGENDA.POSITION
         FUNÇÃO: PRESERVAR A POSIÇÃO AJUSTADA DA AGENDA CONTAS
         ESCOPO: SOMENTE MOBILE
@@ -1080,7 +1080,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-065
+        ID: MOB-054
         REF: PANEL.REMINDER.HEADER
         FUNÇÃO: ORGANIZAR TÍTULO, MÊS, DETALHES E CATEGORIAS
         ESCOPO: SOMENTE MOBILE
@@ -1193,7 +1193,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-066
+        ID: MOB-055
         REF: PANEL.REMINDER.HEADER.CATEGORIES.COMPACT
         FUNÇÃO: COMPACTAR OS TRÊS BOTÕES EM TELAS MUITO ESTREITAS
         ESCOPO: MOBILE ATÉ 310px
@@ -1231,7 +1231,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-067
+        ID: MOB-056
         REF: PANEL.REMINDER.WEEKLY.MOBILE.POSITION
         FUNÇÃO: MANTER O RESUMO SEMANAL ABAIXO DOS CONTROLES DO CABEÇALHO
         ESCOPO: SOMENTE MOBILE
@@ -1242,7 +1242,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-070
+        ID: MOB-057
         REF: PANEL.FINANCIAL.INDICATORS.GRID
         FUNÇÃO: ORGANIZAR OS QUATRO INDICADORES EM DUAS COLUNAS
         ESCOPO: SOMENTE MOBILE
@@ -1323,7 +1323,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-071
+        ID: MOB-058
         REF: PANEL.FINANCIAL.RECEIPTS.FONT
         FUNÇÃO: AUMENTAR FONTE DO BOTÃO COMPROVANTES
         ESCOPO: SOMENTE MOBILE
@@ -1335,7 +1335,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-072
+        ID: MOB-059
         REF: PANEL.FINANCIAL.BILLS_DUE.VIEWPORT
         FUNÇÃO: SUBCONTAINER DE RECORTE E LISTAS MAIS LARGAS
         ESCOPO: SOMENTE MOBILE
@@ -1453,7 +1453,7 @@
                 inset -1px -1px 3px rgba(210, 60, 75, .16);
         }
 
-        /* CURSOR DA BARRA — DIMENSÃO CONTROLADA PELO JS-006 */
+        /* CURSOR DA BARRA — DIMENSÃO CONTROLADA PELO JAS-002 */
         #barra-horizontal-financeiro-vencidas
         .rotina-barra-cursor {
 
@@ -1488,7 +1488,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-073
+        ID: MOB-060
         REF: PANEL.FINANCIAL.TODAY_AGENDA.HEADER.HEIGHT
         FUNÇÃO: AUMENTAR ALTURA VISUAL DO CAMPO CONTAS
         ESCOPO: SOMENTE MOBILE
@@ -1504,7 +1504,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-074
+        ID: MOB-061
         REF: PANEL.FINANCIAL.TODAY_AGENDA.HEADER.FONT
         FUNÇÃO: AUMENTAR FONTE DO TÍTULO CONTAS
         ESCOPO: SOMENTE MOBILE
@@ -1518,7 +1518,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-075
+        ID: MOB-062
         REF: PANEL.STUDY.WEEK.ALIGNMENT.TYPOGRAPHY
         FUNÇÃO: CENTRALIZAR QUADRO SEMANAL E AUMENTAR FONTE
         ESCOPO: SOMENTE MOBILE
@@ -1536,7 +1536,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-076
+        ID: MOB-063
         REF: PANEL.STUDY.WEEK.FIELDS.WIDTH
         FUNÇÃO: PADRONIZAR LARGURA DOS CAMPOS SEMANAIS
         ESCOPO: SOMENTE MOBILE
@@ -1589,7 +1589,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-077
+        ID: MOB-064
         REF: PANEL.ROUTINE.HEADER.MONTH.DETAILS
         FUNÇÃO: ALINHAR MÊS E VER DETALHES NA MESMA LINHA
         PADRÃO: PAINEL FINANCEIRO
@@ -1608,7 +1608,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-078
+        ID: MOB-065
         REF: PANEL.STUDY.PRIORITY.WIDTH
         FUNÇÃO: REDUZIR E CENTRALIZAR O CAMPO PRIORIDADE
         ESCOPO: SOMENTE MOBILE
@@ -1628,7 +1628,7 @@
         }
 
         /* ==========================================================
-        MOB-079 — PAINEL ESTUDO
+        MOB-066 — PAINEL ESTUDO
         DISTRIBUIÇÃO DOS CAMPOS E AJUSTES DOS ÍCONES
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
@@ -1735,7 +1735,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-080
+        ID: MOB-067
         REF: PANEL.ROUTINE.PERIODS.MOBILE.HORIZONTAL
         FUNÇÃO: ORGANIZAÇÃO DOS CARDS DA ROTINA
         ESCOPO: SOMENTE MOBILE
@@ -1834,31 +1834,31 @@
             translate: 0 0;
         }
 
-        /* MOB-081 — DESLOCAR HORÁRIO E TAREFA PARA A DIREITA */
+        /* MOB-068 — DESLOCAR HORÁRIO E TAREFA PARA A DIREITA */
         #card-agenda-hoje #lista-agenda-hoje .rotina-horario,
         #card-agenda-hoje #lista-agenda-hoje .rotina-atividade {
             transform: translateX(10px);
         }
 
-        /* MOB-082 — DESLOCAR SOMENTE O TEXTO DAS TAREFAS */
+        /* MOB-069 — DESLOCAR SOMENTE O TEXTO DAS TAREFAS */
         #card-agenda-hoje #lista-agenda-hoje
         .rotina-item-horario > .rotina-atividade {
             padding-left: 18px;
         }
 
-                /* MOB-083 — AUMENTAR FONTE DOS NOMES DAS TAREFAS */
+                /* MOB-070 — AUMENTAR FONTE DOS NOMES DAS TAREFAS */
         #card-agenda-hoje #lista-agenda-hoje
         .rotina-item-horario > .rotina-atividade {
             font-size: 13px;
         }
 
-        /* MOB-084 — AUMENTAR MARCADORES DA LISTA HOJE */
+        /* MOB-071 — AUMENTAR MARCADORES DA LISTA HOJE */
         #card-agenda-hoje #lista-agenda-hoje .rotina-status {
             transform: scale(1.25);
             transform-origin: center;
         }
 
-        /* MOB-085 — DESLOCAR NOMES DAS TAREFAS DE ONTEM */
+        /* MOB-072 — DESLOCAR NOMES DAS TAREFAS DE ONTEM */
         #card-agenda-ontem #lista-agenda-ontem
         .rotina-item-horario > .rotina-atividade {
             padding-left: 18px;
@@ -1870,20 +1870,20 @@
             transform: translateX(10px);
         }
 
-        /* MOB-086 — AUMENTAR MARCADORES DE ONTEM */
+        /* MOB-073 — AUMENTAR MARCADORES DE ONTEM */
         #card-agenda-ontem #lista-agenda-ontem
         .rotina-item-horario > .rotina-status {
             transform: scale(1.25);
             transform-origin: center;
         }
 
-        /* MOB-087 — DESLOCAR BARRA DIVISÓRIA E TEXTO */
+        /* MOB-074 — DESLOCAR BARRA DIVISÓRIA E TEXTO */
         #card-agenda-hoje #lista-agenda-hoje .rotina-item-horario > .rotina-atividade,
         #card-agenda-ontem #lista-agenda-ontem .rotina-item-horario > .rotina-atividade {
             transform: translateX(10px);
         }
 
-        /* MOB-088 — DESLOCAR CONTEÚDO SEM MOVER O ÍCONE */
+        /* MOB-075 — DESLOCAR CONTEÚDO SEM MOVER O ÍCONE */
         #card-rotina-pendente
         #lista-pendencias-rotina
         > .rotina-pendencia-item
@@ -1899,7 +1899,7 @@
             transform: translateX(-2px);
         }
 
-        /* MOB-089 — ESPAÇAMENTO INTERNO DO DIA DA SEMANA */
+        /* MOB-076 — ESPAÇAMENTO INTERNO DO DIA DA SEMANA */
 
         #card-rotina-pendente
         #lista-pendencias-rotina
@@ -1908,7 +1908,7 @@
             text-indent: 8px;
         }
 
-        /* MOB-090 — AUMENTAR FONTE DAS PENDÊNCIAS */
+        /* MOB-077 — AUMENTAR FONTE DAS PENDÊNCIAS */
         #card-rotina-pendente #lista-pendencias-rotina
         > .rotina-pendencia-item
         > .rotina-pendencia-horario,
@@ -2018,7 +2018,7 @@
         }
 
         /* ==========================================================
-        ID: MOB-091
+        ID: MOB-078
         REF: PANEL.FINANCIAL.CARDS.ORDER
         FUNÇÃO: INVERTER CONTAS HOJE E CONTAS VENCIDAS
         ESCOPO: SOMENTE MOBILE
@@ -2034,13 +2034,13 @@
             order: 2;
         }
 
-        /* MOB-092 — DESLOCAR CABEÇALHO E CATEGORIAS JUNTOS */
+        /* MOB-079 — DESLOCAR CABEÇALHO E CATEGORIAS JUNTOS */
         #painel-compromisso > .compromisso-cabecalho {
             top: -18px;
         }
 
         /* ==========================================================
-        ID: MOB-093
+        ID: MOB-080
         REF: PANEL.COMMITMENT.HEADER.IDENTIFICATION.POSITION
         FUNÇÃO: DESLOCAR ÍCONE E TÍTULO PARA A ESQUERDA
         ESCOPO: SOMENTE MOBILE
@@ -2050,7 +2050,7 @@
             transform: translateX(-10px);
         }
 
-        /* MOB-095 — DESLOCAR SOMENTE O RÓTULO PENDENTES */
+        /* MOB-081 — DESLOCAR SOMENTE O RÓTULO PENDENTES */
         #painel-compromisso .compromisso-pendencias
         > .compromisso-pendencias-rotulo {
             top: -20px;
@@ -2238,14 +2238,14 @@
     }
 
     /* ==========================================================
-    MOB-096 — QUATRO CAMPOS NAS DESPESAS DE HOJE
+    MOB-082 — QUATRO CAMPOS NAS DESPESAS DE HOJE
     ESCOPO: SOMENTE MOBILE
         ========================================================== */
 
     /* MOBILE — ESTRUTURA, ALTURA E APARÊNCIA DOS QUATRO CAMPOS */
     @media (max-width: 652px) {
 
-        /* MOB-096 — GRADE DOS QUATRO CAMPOS */
+        /* MOB-083 — GRADE DOS QUATRO CAMPOS */
         #lista-financeiro-hoje .compromisso-evento-dados {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             grid-template-areas:
@@ -2290,14 +2290,14 @@
             display: flex;
         }
 
-        /* MOB-097 — ALTURA DOS ITENS DE DESPESA */
+        /* MOB-084 — ALTURA DOS ITENS DE DESPESA */
         .card-financeiro > .financeiro-agenda-hoje-wrap
         #lista-financeiro-hoje > .compromisso-evento {
             min-height: 100px;
             height: auto;
         }
 
-        /* MOB-098 — REMOVER BORDAS E SUBIR SOMENTE OS CAMPOS */
+        /* MOB-085 — REMOVER BORDAS E SUBIR SOMENTE OS CAMPOS */
         .card-financeiro > .financeiro-agenda-hoje-wrap
         #lista-financeiro-hoje .compromisso-evento-dado {
             border: none;
@@ -2306,7 +2306,7 @@
         }
     }
 
-    /* MOB-099 — REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
+    /* MOB-086 — REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
     SOMENTE MOBILE */
 
     @media (max-width: 652px) {
@@ -2352,7 +2352,7 @@
 }
 
 /* ==========================================================
-ID: MOB-100
+ID: MOB-087
 REF: PANEL.ROUTINE.AGENDA.TODAY.ICON.ALIGN
 FUNÇÃO: DESLOCAR SOMENTE O ÍCONE DE CALENDÁRIO
 ESCOPO: SOMENTE MOBILE
@@ -2367,7 +2367,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 /* ==========================================================
-ID: MOB-101
+ID: MOB-088
 REF: PANEL.ROUTINE.AGENDA.TODAY.ARROWS.ALIGN
 FUNÇÃO: SUBIR AS DUAS SETAS DO CABEÇALHO
 ESCOPO: SOMENTE MOBILE
@@ -2381,7 +2381,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 /* ==========================================================
-ID: MOB-102
+ID: MOB-089
 REF: PANEL.ROUTINE.AGENDA.TODAY.ARROWS.HORIZONTAL
 FUNÇÃO: DESLOCAR AS SETAS PARA DENTRO
 ESCOPO: SOMENTE MOBILE
@@ -2403,7 +2403,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 /* ==========================================================
-ID: MOB-103
+ID: MOB-090
 REF: PANEL.ROUTINE.AGENDA.TODAY.TITLE.ALIGN
 FUNÇÃO: DESLOCAR O TÍTULO HOJE PARA A ESQUERDA
 ESCOPO: SOMENTE MOBILE
@@ -2424,7 +2424,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 /* ==========================================================
-ID: MOB-104
+ID: MOB-091
 REF: PANEL.COMMITMENT.MOBILE.ORDER
 FUNÇÃO: ORGANIZAÇÃO DO CAMPO PRIORIDADE E POSIÇÃO DOS PAINÉIS
 ESCOPO: SOMENTE MOBILE
@@ -2735,7 +2735,7 @@ CHECK — COMPROMISSO — TRÊS CATEGORIAS HORIZONTAIS
     }
 
 /* ==========================================================
-ID: MOB-105
+ID: MOB-092
 REF: PANEL.COMMITMENT.MOBILE.CONTAINERS.POSITION
 FUNÇÃO: DESLOCAR HOJE E PENDENTES PARA BAIXO
 ESCOPO: SOMENTE MOBILE
@@ -2756,7 +2756,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
     /* ==========================================================
-       MOB-106 | REF: PANEL.COMMITMENT.EVENT.FIELDS.MOBILE
+       MOB-093 | REF: PANEL.COMMITMENT.EVENT.FIELDS.MOBILE
        FUNÇÃO: LOCAL E DATA NA PRIMEIRA LINHA; HORÁRIO ABAIXO
        ESCOPO: SOMENTE MOBILE — LISTAS HOJE/ONTEM
     ========================================================== */
@@ -2777,7 +2777,7 @@ ESCOPO: SOMENTE MOBILE
             align-items: stretch;
         }
 
-        /* MOB-106 — ALINHAR VALOR DO LOCAL À DIREITA */
+        /* MOB-094 — ALINHAR VALOR DO LOCAL À DIREITA */
 
         @media (max-width: 652px) {
 
@@ -2878,7 +2878,7 @@ ESCOPO: SOMENTE MOBILE
 
    
 /* ==========================================================
-   MOB-107 | REF: PANEL.COMMITMENT.PENDING.FIELDS.MOBILE
+   MOB-095 | REF: PANEL.COMMITMENT.PENDING.FIELDS.MOBILE
    FUNÇÃO: REUNIR LOCAL, DATA E HORÁRIO NA MESMA GRADE
    ESCOPO: SOMENTE MOBILE — PENDENTES
 ========================================================== */
@@ -3060,7 +3060,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 
-    /* MOB-108 | REF: PANEL.COMMITMENT.REMINDER_FIELD
+    /* MOB-096 | REF: PANEL.COMMITMENT.REMINDER_FIELD
        CAMPO DE AVISO COM DOIS RÓTULOS FLUTUANTES — SEM ÍCONES */
     .compromisso-evento-aviso {
         display: none;
@@ -3118,7 +3118,7 @@ ESCOPO: SOMENTE MOBILE
         }
 
         /* ==========================================================
-        MOB-109 — ALINHAMENTO DOS TÍTULOS DO AVISO
+        MOB-097 — ALINHAMENTO DOS TÍTULOS DO AVISO
         REFERÊNCIA VISUAL: TÍTULO HORÁRIO
         ========================================================== */
 
@@ -3183,7 +3183,7 @@ ESCOPO: SOMENTE MOBILE
             text-overflow: ellipsis;
         }
 
-        /* MOB-109 — DESLOCAR SOMENTE O HORÁRIO DO AVISO */
+        /* MOB-098 — DESLOCAR SOMENTE O HORÁRIO DO AVISO */
         #painel-compromisso .compromisso-evento-aviso
         .compromisso-aviso-campo:last-child > strong {
             left: -12px;
@@ -3227,6 +3227,88 @@ ESCOPO: SOMENTE MOBILE
 
     html.check-restaurando-painel .grade-cards {
         visibility: hidden;
+    }
+
+}
+
+/* ==========================================================
+ID: MOB-099
+REF: PANEL.FINANCIAL.NEW_EXPENSE
+FUNÇÃO: POSICIONAR COMPROVANTES E NOVA DESPESA LADO A LADO
+ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+@media (max-width: 652px) {
+
+    /* ÁREA DE AÇÕES FINANCEIRAS */
+    .card-financeiro .financeiro-acoes {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* BOTÃO COMPROVANTES */
+    .card-financeiro .financeiro-acoes > .botao-comprovantes {
+        flex: 0 1 60%;
+        width: 60%;
+        max-width: 60%;
+        min-width: 0;
+    }
+
+    /* BOTÃO NOVA DESPESA */
+    .card-financeiro .botao-nova-despesa {
+        display: flex;
+        flex: 0 0 44px;
+        align-items: center;
+        justify-content: center;
+
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+
+        padding: 0;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(91, 231, 139, .55);
+        border-radius: 50%;
+
+        background: linear-gradient(
+            145deg,
+            var(--ci-surface-3),
+            var(--ci-surface)
+        );
+
+        color: var(--ci-green-bright);
+
+        box-shadow:
+            -8px -8px 16px rgba(200, 200, 200, .05),
+            9px 9px 19px rgba(0, 0, 0, .78),
+            0 0 10px rgba(35, 180, 85, .10),
+            inset 2px 2px 4px rgba(255, 255, 255, .12),
+            inset -3px -4px 7px rgba(0, 35, 15, .35);
+
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1;
+
+        cursor: pointer;
+    }
+
+    /* EFEITO DE CLIQUE */
+    .card-financeiro .botao-nova-despesa:active {
+        transform: scale(.95);
+    }
+
+    /* ACESSIBILIDADE */
+    .card-financeiro .botao-nova-despesa:focus-visible {
+        outline: 2px solid var(--ci-green-bright);
+        outline-offset: 3px;
     }
 
 }

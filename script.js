@@ -119,7 +119,7 @@ if (calendarioAtual) {
     preencherCalendario(mesAtual, anoAtual);
 }
 
-/* ID: JS-008 | FERIADOS NACIONAIS */
+/* ID: JAS-001 | FERIADOS NACIONAIS */
 function calcularPascoa(ano) {
     var a = ano % 19;
     var b = Math.floor(ano / 100);
@@ -221,7 +221,7 @@ verificarDataEAgendarAtualizacao();
 function limitarValor(valor, minimo, maximo) {
     return Math.max(minimo, Math.min(maximo, valor));
 }
-/* ID: JS-006 | REF: COMPONENT.SCROLLBAR.HORIZONTAL | SELETOR: .rotina-barra-horizontal[data-scroll-for] */
+/* ID: JAS-002 | REF: COMPONENT.SCROLLBAR.HORIZONTAL | SELETOR: .rotina-barra-horizontal[data-scroll-for] */
 /* UMA ROTINA COMPARTILHADA: CADA BARRA CONTROLA SOMENTE scrollLeft */
 (function configurarBarrasHorizontais() {
     var barras = document.querySelectorAll('.rotina-barra-horizontal[data-scroll-for]');
@@ -359,7 +359,7 @@ function limitarValor(valor, minimo, maximo) {
         atualizarBarra();
     });
 })();
-/* ID: JS-007 | REF: COMPONENT.SCROLLBAR.VERTICAL | CONTROLADORES INDEPENDENTES */
+/* ID: JAS-003 | REF: COMPONENT.SCROLLBAR.VERTICAL | CONTROLADORES INDEPENDENTES */
 /* Cada barra manipula exclusivamente o scrollTop do elemento indicado em data-scrollbar-for. */
 (function configurarBarrasVerticais() {
     var barras = document.querySelectorAll('.ci-scrollbar-vertical[data-scrollbar-for]');
@@ -513,7 +513,7 @@ function limitarValor(valor, minimo, maximo) {
         atualizar();
     });
 })();
-/* ID: JS-009 | REF: APP.SIDEBAR.SEARCH | FILTRO DOS ITENS DO MENU LATERAL */
+/* ID: JAS-004 | REF: APP.SIDEBAR.SEARCH | FILTRO DOS ITENS DO MENU LATERAL */
 (function configurarPesquisaLateral() {
     var campo = document.querySelector(".menu-lateral-pesquisa input[type='search']");
     var botoes = Array.from(document.querySelectorAll(".menu-lateral-botoes .botao-menu-lateral"));

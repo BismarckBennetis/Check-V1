@@ -10,7 +10,7 @@
     "use strict";
 
     /* ==========================================================
-       MOBJS-001 | MENU LATERAL MOBILE
+       JAM-001 | MENU LATERAL MOBILE
     ========================================================== */
     var botaoMenu = document.querySelector("[data-menu-lateral-toggle]");
     var painelLateral = document.getElementById("painel-esquerdo");
@@ -63,7 +63,7 @@
     }
 
     /* ==========================================================
-       MOBJS-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
+       JAM-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
     ========================================================== */
     function atualizarFormatoDatasVencimento() {
         var datas = document.querySelectorAll(".financeiro-conta-data[datetime]");
@@ -83,7 +83,7 @@
     atualizarFormatoDatasVencimento();
 
     /* ==========================================================
-       MOBJS-003 | EFEITO DE PROFUNDIDADE DO CARROSSEL MOBILE
+       JAM-003 | EFEITO DE PROFUNDIDADE DO CARROSSEL MOBILE
     ========================================================== */
     function configurarEfeitoProfundidadeCarrossel() {
         var faixaCarrossel = document.querySelector(".grade-cards");
@@ -161,7 +161,7 @@
     configurarEfeitoProfundidadeCarrossel();
 
     /* ==========================================================
-       MOBJS-004 | RESTAURAR PAINEL ATIVO APÓS ATUALIZAÇÃO
+       JAM-004 | RESTAURAR PAINEL ATIVO APÓS ATUALIZAÇÃO
        REF: APP.MOBILE.CAROUSEL.STATE.RESTORE
 
        FUNÇÃO:

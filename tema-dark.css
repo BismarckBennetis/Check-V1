@@ -167,7 +167,7 @@ text-shadow:
 
 /* PERFIL — ACABAMENTO PRATA METÁLICO */
 
-/* ID: DARK-008 | REF: APP.BASE | SELETOR: .perfil-cabeca, .perfil-corpo */
+/* ID: DARK-007 | REF: APP.BASE | SELETOR: .perfil-cabeca, .perfil-corpo */
 .perfil-cabeca,
 .perfil-corpo {
     background: linear-gradient(
@@ -185,7 +185,7 @@ text-shadow:
         0 1px 2px rgba(0, 0, 0, .25);
 }
 /* Navegação superior */
-/* ID: DARK-009 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu */
+/* ID: DARK-008 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu */
 .botao-menu {
   border: 1px solid rgba(75, 146, 99, .38);
   border-radius: 15px;
@@ -198,13 +198,13 @@ text-shadow:
   transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
-/* ID: DARK-010 | REF: APP.BASE | SELETOR: .botao-icone */
+/* ID: DARK-009 | REF: APP.BASE | SELETOR: .botao-icone */
 .botao-icone {
   color: #41ed86;
   color: var(--ci-green-bright);
 }
 
-/* ID: DARK-011 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover */
+/* ID: DARK-010 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover */
 .botao-menu:hover {
   border-color: rgba(60, 224, 119, .75);
   background: linear-gradient(145deg, #116b3a, #0b3e25);
@@ -212,12 +212,12 @@ text-shadow:
   box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 19px rgba(31, 207, 101, .16);
 }
 
-/* ID: DARK-012 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover .botao-icone */
+/* ID: DARK-011 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover .botao-icone */
 .botao-menu:hover .botao-icone {
   color: #ffffff;
 }
 
-/* ID: DARK-013 | REF: PANEL.FINANCIAL | SELETOR: .botao-menu:focus-visible, .botao-menu-lateral:focus-visible, .seta-calendario:focus-visible, .card-financeiro button:focus-visible */
+/* ID: DARK-012 | REF: PANEL.FINANCIAL | SELETOR: .botao-menu:focus-visible, .botao-menu-lateral:focus-visible, .seta-calendario:focus-visible, .card-financeiro button:focus-visible */
 .botao-menu:focus-visible,
 .botao-menu-lateral:focus-visible,
 .seta-calendario:focus-visible,
@@ -227,7 +227,7 @@ text-shadow:
   outline-offset: 3px;
 }
 
-/* ID: DARK-016 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
+/* ID: DARK-013 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
 .botao-menu-lateral {
   border: 1px solid rgba(76, 139, 97, .26);
   border-radius: 11px;
@@ -236,14 +236,14 @@ text-shadow:
   color: #dce9e0;
 }
 
-/* ID: DARK-017 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after, .icone-menu-lateral, .botao-menu-lateral > svg */
+/* ID: DARK-014 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after, .icone-menu-lateral, .botao-menu-lateral > svg */
 .botao-menu-lateral::after,
 .icone-menu-lateral,
 .botao-menu-lateral > svg {
   color: #49d77e;
 }
 
-/* ID: DARK-018 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover */
+/* ID: DARK-015 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover */
 .botao-menu-lateral:hover {
   border-color: rgba(69, 224, 126, .65);
   background: linear-gradient(145deg, #116c3b, #0a4328);
@@ -251,20 +251,20 @@ text-shadow:
   box-shadow: 0 7px 16px rgba(0, 0, 0, .35), 0 0 17px rgba(32, 206, 104, .12);
 }
 
-/* ID: DARK-019 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after, .botao-menu-lateral:hover > .icone-menu-lateral, .botao-menu-lateral:hover > svg */
+/* ID: DARK-016 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after, .botao-menu-lateral:hover > .icone-menu-lateral, .botao-menu-lateral:hover > svg */
 .botao-menu-lateral:hover::after,
 .botao-menu-lateral:hover > .icone-menu-lateral,
 .botao-menu-lateral:hover > svg {
   color: #ffffff;
 }
 
-/* ID: DARK-020 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::before */
+/* ID: DARK-017 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::before */
 .botao-menu-lateral::before {
   background: radial-gradient(ellipse at 22% 50%, rgba(84, 255, 142, .11), transparent 66%);
 }
 
 /* FUNDOS TRANSPARENTES DOS CINCO ÍCONES */
-/* ID: DARK-021 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2) > svg, .menu-lateral .botao-menu-lateral:nth-child(3) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral */
+/* ID: DARK-018 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2) > svg, .menu-lateral .botao-menu-lateral:nth-child(3) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral */
 
 .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral,
 .menu-lateral .botao-menu-lateral:nth-child(2) > svg,
@@ -276,14 +276,14 @@ text-shadow:
 }
 
 /* REMOVE O FUNDO SOMENTE DO ÍCONE DO BOTÃO EM HOVER */
-/* ID: DARK-022 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:hover > svg */
+/* ID: DARK-019 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:hover > svg */
 .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral,
 .menu-lateral .botao-menu-lateral:hover > svg {
     background-color: transparent;
 }
 
 /* Calendários */
-/* ID: DARK-027 | REF: PANEL.CALENDAR | SELETOR: .calendario */
+/* ID: DARK-020 | REF: PANEL.CALENDAR | SELETOR: .calendario */
 .calendario {
   background: linear-gradient(
       145deg,
@@ -302,19 +302,19 @@ text-shadow:
       inset -8px -8px 16px rgba(210, 255, 225, .12);
 }
 
-/* ID: DARK-028 | REF: PANEL.CALENDAR | SELETOR: .calendario-titulo */
+/* ID: DARK-021 | REF: PANEL.CALENDAR | SELETOR: .calendario-titulo */
 .calendario-titulo {
   color: #edf7f0;
 }
 
-/* ID: DARK-029 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana */
+/* ID: DARK-022 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana */
 .calendario-dias-semana {
   background: linear-gradient(90deg, #123d25, #145a32);
   color: #b9f4ca;
   border: 1px solid rgba(65, 188, 108, .2);
 }
 
-/* ID: DARK-030 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia */
+/* ID: DARK-023 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia */
 .calendario-dia {
   background: #17231b;
   border: 1px solid rgba(88, 140, 101, .16);
@@ -322,13 +322,13 @@ text-shadow:
   transition: background .16s ease, border-color .16s ease, color .16s ease;
 }
 
-/* ID: DARK-031 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia:hover */
+/* ID: DARK-024 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia:hover */
 .calendario-dia:hover {
   background: #1d3827;
   border-color: rgba(69, 216, 119, .42);
 }
 
-/* ID: DARK-032 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.hoje */
+/* ID: DARK-025 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.hoje */
 .calendario-dia.hoje {
   background: linear-gradient(145deg, #35e879, #16a653);
   border: 1px solid #5af08d;
@@ -337,7 +337,7 @@ text-shadow:
 }
 
 /* DIAS PASSADOS — APARÊNCIA DISCRETA */
-/* ID: DARK-033 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.dia-passado */
+/* ID: DARK-026 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.dia-passado */
 .calendario-dia.dia-passado {
   background: #0b100d;
   color: #59665d;
@@ -345,26 +345,26 @@ text-shadow:
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .30);
 }
 
-/* ID: DARK-034 | REF: PANEL.CALENDAR | SELETOR: .calendario-ano */
+/* ID: DARK-027 | REF: PANEL.CALENDAR | SELETOR: .calendario-ano */
 .calendario-ano {
   background: linear-gradient(145deg, #176b3b, #0d4829);
   border: 1px solid rgba(73, 211, 125, .3);
   color: #e7f8ec;
 }
 
-/* ID: DARK-035 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario */
+/* ID: DARK-028 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario */
 .seta-calendario {
   color: #a8e8bc;
 }
 
-/* ID: DARK-036 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:hover */
+/* ID: DARK-029 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:hover */
 .seta-calendario:hover {
   background: #163d27;
   color: #ffffff;
 }
 
 /* Cartões principais */
-/* ID: DARK-037 | REF: APP.LAYOUT | SELETOR: .card-central */
+/* ID: DARK-030 | REF: APP.LAYOUT | SELETOR: .card-central */
 .card-central {
   background:
     linear-gradient(150deg, #101a14 0%, #0a100c 100%) padding-box,
@@ -375,7 +375,7 @@ text-shadow:
   color: var(--ci-text);
 }
 
-/* ID: DARK-038 | REF: COMPONENT.PANEL.SKEUOMORPHIC_SURFACE | SELETORES: .card-financeiro, .card-estudo, #painel-rotina, #painel-compromisso, #painel-lembrete */
+/* ID: DARK-031 | REF: COMPONENT.PANEL.SKEUOMORPHIC_SURFACE | SELETORES: DARK-031A — .card-financeiro; DARK-031B — .card-estudo; DARK-031C — #painel-rotina; DARK-031D — #painel-compromisso; DARK-031E — #painel-lembrete*/
 .card-financeiro,
 .card-estudo,
 #painel-rotina,
@@ -392,14 +392,14 @@ text-shadow:
     inset -1px 0 3px rgba(0, 0, 0, .43);
 }
 
-/* ID: DARK-039 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
+/* ID: DARK-032 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
 .card-financeiro {
   border: 1px solid transparent;
   border-radius: 16px;
   color: #e9f4ec;
 }
 
-/* ID: DARK-040 | REF: PANEL.STUDY
+/* ID: DARK-033 | REF: PANEL.STUDY
    GEOMETRIA EXTERNA PRESERVADA — SUPERFÍCIE EM DARK-0246 */
 
 .card-estudo {
@@ -408,7 +408,7 @@ text-shadow:
   color: #e9f4ec;
 }
 
-/* ID: DARK-041 | REF: COMPONENT.PANEL.TITLE.DARK_THEME | SELETOR: .titulo-card, .card-financeiro .titulo-card, .card-estudo .titulo-card */
+/* ID: DARK-034 | REF: COMPONENT.PANEL.TITLE.DARK_THEME | SELETOR: .titulo-card, .card-financeiro .titulo-card, .card-estudo .titulo-card */
 .titulo-card,
 .card-financeiro .titulo-card,
 .card-estudo .titulo-card {
@@ -417,7 +417,7 @@ text-shadow:
   text-shadow: 0 0 15px rgba(54, 206, 111, .12);
 }
 
-/* ID: DARK-042 | REF: COMPONENT.PANEL.HEADER_ICON.DARK_THEME | SELETOR: .financeiro-icone, .estudo-icone */
+/* ID: DARK-035 | REF: COMPONENT.PANEL.HEADER_ICON.DARK_THEME | SELETOR: .financeiro-icone, .estudo-icone */
 .financeiro-icone,
 .estudo-icone {
   background: linear-gradient(145deg, #1e9e55, #0a542f);
@@ -427,7 +427,7 @@ text-shadow:
 }
 
 /* CARD DO MÊS — FINANCEIRO E ESTUDO */
-/* ID: DARK-043 | REF: PANEL.FINANCIAL | EST-CARD */
+/* ID: DARK-036 | REF: PANEL.FINANCIAL | EST-CARD */
 
 /* CARD DO MÊS — ESTUDO: PRESERVA O ACABAMENTO VERDE */
 /* CARD DO MÊS — ROTINA COM O MESMO DESIGN DO ESTUDO */
@@ -566,28 +566,28 @@ text-shadow:
     transform: rotate(45deg);
 }
 
-/* ID: DARK-044 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho, .estudo-progresso-trilho */
+/* ID: DARK-037 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho, .estudo-progresso-trilho */
 .financeiro-progresso-trilho,
 .estudo-progresso-trilho {
   background: #26342b;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .42);
 }
 
-/* ID: DARK-045 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento, .estudo-progresso-preenchimento */
+/* ID: DARK-038 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento, .estudo-progresso-preenchimento */
 .financeiro-progresso-preenchimento,
 .estudo-progresso-preenchimento {
   background: linear-gradient(90deg, #08783b, #1ac967, #71ef9b);
   box-shadow: 0 0 11px rgba(32, 206, 104, .28);
 }
 
-/* ID: DARK-046 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual, .estudo-progresso-percentual */
+/* ID: DARK-039 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual, .estudo-progresso-percentual */
 .financeiro-progresso-percentual,
 .estudo-progresso-percentual {
   color: #dce9e0;
 }
 
 /* Indicadores financeiros */
-/* ID: DARK-047 | REF: PANEL.FINANCIAL.INCOME
+/* ID: DARK-040 | REF: PANEL.FINANCIAL.INCOME
    FUNDO TRANSPARENTE — NEUMORFISMO EXTERNO */
 .card-financeiro .financeiro-renda {
   background: transparent;
@@ -630,7 +630,7 @@ text-align: center;
   box-shadow: none;
 }
 
-/* ID: DARK-048 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-valor, .card-financeiro .financeiro-renda-texto, .financeiro-indicador-valor, .financeiro-indicador-valor strong */
+/* ID: DARK-041 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-valor, .card-financeiro .financeiro-renda-texto, .financeiro-indicador-valor, .financeiro-indicador-valor strong */
 .card-financeiro .financeiro-renda-valor,
 .card-financeiro .financeiro-renda-texto,
 .financeiro-indicador-valor,
@@ -638,7 +638,7 @@ text-align: center;
   color: #eef7f0;
 }
 
-/* ID: DARK-049 | REF: PANEL.FINANCIAL.CARDS
+/* ID: DARK-042 | REF: PANEL.FINANCIAL.CARDS
    FUNDO TRANSPARENTE — NEUMORFISMO EXTERNO */
 
 .card-financeiro .financeiro-indicador {
@@ -664,19 +664,19 @@ text-align: center;
   letter-spacing: 0.3px;
 }
 
-/* ID: DARK-050 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone, .financeiro-indicador-icone-verde */
+/* ID: DARK-043 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone, .financeiro-indicador-icone-verde */
 .financeiro-indicador-icone,
 .financeiro-indicador-icone-verde {
   color: #65e993;
 }
 
-/* ID: DARK-051 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
+/* ID: DARK-044 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
 .financeiro-alfinete-icone {
   color: #39d879;
   filter: drop-shadow(0 0 4px rgba(57, 222, 117, .22));
 }
 
-/* ID: DARK-052 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
+/* ID: DARK-045 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
 .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo,
 .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo {
   background: #241316;
@@ -684,14 +684,14 @@ text-align: center;
   color: #ff9ba2;
 }
 
-/* ID: DARK-053 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-atrasadas-numero, .financeiro-valor-atrasado-icone, .financeiro-alerta-icone */
+/* ID: DARK-046 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-atrasadas-numero, .financeiro-valor-atrasado-icone, .financeiro-alerta-icone */
 .card-financeiro .financeiro-atrasadas-numero,
 .financeiro-valor-atrasado-icone,
 .financeiro-alerta-icone {
   color: #ff7b83;
 }
 
-/* ID: DARK-054 | REF: PANEL.FINANCIAL.BILLS_DUE
+/* ID: DARK-047 | REF: PANEL.FINANCIAL.BILLS_DUE
    NEUMORFISMO EXTERNO COM FUNDO VERMELHO SUTIL */
 
 .financeiro-vencidas {
@@ -710,7 +710,7 @@ text-align: center;
      1px  1px 2px rgba(0, 0, 0, 0.22);
 }
 
-/* ID: DARK-055 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
+/* ID: DARK-048 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
 .financeiro-vencidas-titulo {
   background: linear-gradient(145deg, #63232b, #40171d);
   border: 1px solid rgba(244, 120, 128, .44);
@@ -745,7 +745,7 @@ text-align: center;
     0 2px 5px rgba(0, 0, 0, .18);
 }
 
-/* ID: DARK-058 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
+/* ID: DARK-049 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
 .financeiro-conta-icone {
   background: transparent;
   border: none;
@@ -769,7 +769,7 @@ text-align: center;
   color: #e29296;
 }
 
-/* ID: DARK-059 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome-texto, .financeiro-conta .financeiro-conta-vencimento, .financeiro-conta .financeiro-conta-valor */
+/* ID: DARK-050 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome-texto, .financeiro-conta .financeiro-conta-vencimento, .financeiro-conta .financeiro-conta-valor */
 .financeiro-conta .financeiro-conta-nome-texto,
 .financeiro-conta .financeiro-conta-vencimento,
 .financeiro-conta .financeiro-conta-valor {
@@ -779,17 +779,17 @@ text-align: center;
   box-shadow: none;
 }
 
-/* ID: DARK-060 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
+/* ID: DARK-051 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
 .financeiro-conta .financeiro-conta-vencimento-rotulo {
   color: #cdaeb2;
 }
 
-/* ID: DARK-061 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
+/* ID: DARK-052 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
 .financeiro-conta .financeiro-conta-data {
   color: #f0e4e6;
 }
 
-/* ID: DARK-062 | REF: PANEL.FINANCIAL.BILLS_DUE */
+/* ID: DARK-053 | REF: PANEL.FINANCIAL.BILLS_DUE */
 .financeiro-vencidas .financeiro-conta-excluir {
   background: transparent;
   border: none;
@@ -797,15 +797,15 @@ text-align: center;
   box-shadow: none;
 }
 
-/* ID: DARK-063 | REF: PANEL.FINANCIAL.BILLS_DUE */
+/* ID: DARK-054 | REF: PANEL.FINANCIAL.BILLS_DUE */
 .financeiro-vencidas .financeiro-conta-excluir:hover {
   background: transparent;
 }
 
-/* Regras nativas aposentadas: trilho independente no HTML e JS-007. */
+/* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
 /* QUADRO DOS DIAS — NEUMORFISMO EXTERNO */
-/* ID: DARK-064 | REF: PANEL.STUDY | SELETOR: .estudo-semana */
+/* ID: DARK-055 | REF: PANEL.STUDY | SELETOR: .estudo-semana */
 .estudo-semana {
   background: linear-gradient(
     145deg,
@@ -821,24 +821,24 @@ text-align: center;
      0 0 8px rgba(39, 190, 95, .10);
 }
 
-/* ID: DARK-065 | REF: PANEL.STUDY | SELETOR: .estudo-semana-dia */
+/* ID: DARK-056 | REF: PANEL.STUDY | SELETOR: .estudo-semana-dia */
 .estudo-semana-dia {
   color: #c6e8d0;
 }
 
-/* ID: DARK-066 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.neutro */
+/* ID: DARK-057 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.neutro */
 .estudo-dia-circulo.neutro {
   background: #415047;
   color: #e2ebe5;
 }
 
-/* ID: DARK-067 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.pendente */
+/* ID: DARK-058 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.pendente */
 .estudo-dia-circulo.pendente {
   background: #a93440;
   color: #ffffff;
 }
 
-/* ID: DARK-068 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.concluido */
+/* ID: DARK-059 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.concluido */
 .estudo-dia-circulo.concluido {
   background: linear-gradient(145deg, #20bc62, #08783b);
   color: #ffffff;
@@ -881,7 +881,7 @@ text-align: center;
     drop-shadow(0 .75px .4px rgba(0,0,0,.48));
 }
 
-/* ID: DARK-069 | REF: PANEL.STUDY | SUPERFÍCIES DOS CAMPOS */
+/* ID: DARK-060 | REF: PANEL.STUDY | SUPERFÍCIES DOS CAMPOS */
 .estudo-campo,
 .estudo-prioridade,
 .estudo-atividade-dado {
@@ -891,7 +891,7 @@ text-align: center;
   color: #e7f1e9;
 }
 
-/* ID: DARK-070 | REF: PANEL.STUDY | SELETOR: .estudo-campo-rotulo, .estudo-prioridade-rotulo, .estudo-atividade-dado span */
+/* ID: DARK-061 | REF: PANEL.STUDY | SELETOR: .estudo-campo-rotulo, .estudo-prioridade-rotulo, .estudo-atividade-dado span */
 .estudo-campo-rotulo,
 .estudo-prioridade-rotulo,
 .estudo-atividade-dado span {
@@ -899,19 +899,19 @@ text-align: center;
   color: #b2ebc2;
 }
 
-/* ID: DARK-071 | REF: PANEL.STUDY | SELETOR: .estudo-campo-icone */
+/* ID: DARK-062 | REF: PANEL.STUDY | SELETOR: .estudo-campo-icone */
 .estudo-campo-icone {
   color: #63dc8d;
 }
 
-/* ID: DARK-072 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto, .estudo-prioridade-texto, .estudo-atividade-dado strong */
+/* ID: DARK-063 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto, .estudo-prioridade-texto, .estudo-atividade-dado strong */
 .estudo-campo-texto,
 .estudo-prioridade-texto,
 .estudo-atividade-dado strong {
   color: #eaf3ec;
 }
 
-/* ID: DARK-073 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias .estudo-campo-rotulo, .estudo-campo-pendencias .estudo-campo-icone, .estudo-campo-pendencias .estudo-campo-texto, .estudo-atividade-pendencias span, .es... */
+/* ID: DARK-064 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias .estudo-campo-rotulo, .estudo-campo-pendencias .estudo-campo-icone, .estudo-campo-pendencias .estudo-campo-texto, .estudo-atividade-pendencias span, .es... */
 .estudo-campo-pendencias .estudo-campo-rotulo,
 .estudo-campo-pendencias .estudo-campo-icone,
 .estudo-campo-pendencias .estudo-campo-texto,
@@ -920,13 +920,13 @@ text-align: center;
   color: #ff858c;
 }
 
-/* ID: DARK-075 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade-concluida */
+/* ID: DARK-065 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade-concluida */
 .estudo-prioridade-concluida {
   background: linear-gradient(145deg, #20bc62, #08783b);
   box-shadow: 0 0 10px rgba(30, 201, 99, .2);
 }
 
-/* ID: DARK-076 | REF: PANEL.STUDY */
+/* ID: DARK-066 | REF: PANEL.STUDY */
 /* NEUMORFISMO EXTERNO E INTERNO — METAS */
 
 .card-central.card-estudo .estudo-botao-metas {
@@ -948,7 +948,7 @@ text-align: center;
     inset -3px -4px 7px rgba(0, 35, 15, .35);
 }
 
-/* ID: DARK-077 | REF: PANEL.STUDY */
+/* ID: DARK-067 | REF: PANEL.STUDY */
 /* NEUMORFISMO IGUAL AO CARD PRIORIDADE */
 
 .estudo-atividade-card {
@@ -972,7 +972,7 @@ text-align: center;
         0 2px 5px rgba(0, 0, 0, .24);
 }
 
-/* ID: DARK-078 | REF: PANEL.STUDY.ACTIVITY.CONTAINER
+/* ID: DARK-068 | REF: PANEL.STUDY.ACTIVITY.CONTAINER
    FUNDO GRAFITE-VERDE — ÁREA DE ATIVIDADES */
 
 .estudo-area-direita {
@@ -982,11 +982,11 @@ text-align: center;
   box-shadow: none;
 }
 
-/* ID: DARK-079 | REF: PANEL.STUDY | ÍCONE SEM FUNDO */
+/* ID: DARK-069 | REF: PANEL.STUDY | ÍCONE SEM FUNDO */
 
 /* ÍCONE DO LIVRO — TAMANHO E COR */
 
-/* ID: DARK-080 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-cabecalho h3 */
+/* ID: DARK-070 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-cabecalho h3 */
 
 .estudo-atividade-cabecalho h3 {
   background: none;
@@ -998,7 +998,7 @@ text-align: center;
 }
 
 /* Botão Comprovantes: refinamento do verde sem alterar dimensões */
-/* ID: DARK-081 | REF: COMPONENT.ACTION.BUTTONS.DARK_THEME | SELETOR: .botao-comprovantes */
+/* ID: DARK-071 | REF: COMPONENT.ACTION.BUTTONS.DARK_THEME | SELETOR: .botao-comprovantes */
 .botao-comprovantes {
   border-color: rgba(91, 231, 139, .34);
   box-shadow: 0 5px 14px rgba(0,0,0,.34), 0 0 14px rgba(29, 198, 94, .12);
@@ -1034,39 +1034,39 @@ text-align: center;
 }
 
 /* Rodapé */
-/* ID: DARK-082 | REF: APP.FOOTER | SELETOR: .rodape */
+/* ID: DARK-072 | REF: APP.FOOTER | SELETOR: .rodape */
 .rodape {
   background: #070c09;
   border-top: 1px solid rgba(72, 139, 92, .2);
   color: #8fa196;
 }
 
-/* ID: DARK-083 | REF: APP.FOOTER | SELETOR: .rodape-destaque */
+/* ID: DARK-073 | REF: APP.FOOTER | SELETOR: .rodape-destaque */
 .rodape-destaque {
   color: #58d985;
 }
 
-/* ID: DARK-084 | REF: APP.FOOTER | SELETOR: .rodape::before */
+/* ID: DARK-074 | REF: APP.FOOTER | SELETOR: .rodape::before */
 .rodape::before {
   background: #28bd67;
   box-shadow: 0 0 9px rgba(40, 189, 103, .28);
 }
 
 /* Estado de seleção e acessibilidade */
-/* ID: DARK-085 | REF: APP.BASE | SELETOR: ::selection */
+/* ID: DARK-075 | REF: APP.BASE | SELETOR: ::selection */
 ::selection {
   background: rgba(42, 198, 104, .35);
   color: #ffffff;
 }
 
-/* ID: DARK-086 | REF: APP.BASE | SELETOR: :focus-visible */
+/* ID: DARK-076 | REF: APP.BASE | SELETOR: :focus-visible */
 :focus-visible {
   scroll-margin: 12px;
 }
 
 /* GRUPO TEMA ESCURO: @media (max-width: 600px) */
 @media (max-width: 600px) {
-  /* ID: DARK-087 | REF: APP.HEADER | SELETOR: .cabecalho::before | @media (max-width: 600px) */
+  /* ID: DARK-077 | REF: APP.HEADER | SELETOR: .cabecalho::before | @media (max-width: 600px) */
   .cabecalho::before {
     top: 6px;
     right: 8px;
@@ -1078,7 +1078,7 @@ text-align: center;
 
 /* GRUPO TEMA ESCURO: @media (prefers-reduced-motion: reduce) */
 @media (prefers-reduced-motion: reduce) {
-  /* ID: DARK-088 | REF: APP.BASE | SELETOR: *, *::before, *::after | @media (prefers-reduced-motion: reduce) */
+  /* ID: DARK-078 | REF: APP.BASE | SELETOR: *, *::before, *::after | @media (prefers-reduced-motion: reduce) */
   *, *::before, *::after {
     scroll-behavior: auto;
     animation-duration: .01ms;
@@ -1090,14 +1090,14 @@ text-align: center;
 /* Empilhamento mobile: corrige a largura intrínseca dos cartões antigos. */
 /* GRUPO TEMA ESCURO: @media (max-width: 652px) */
 @media (max-width: 652px) {
-  /* ID: DARK-090 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo | @media (max-width: 652px) */
+  /* ID: DARK-079 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo | @media (max-width: 652px) */
   .painel-esquerdo {
     width: 100%;
     max-width: 100%;
     margin: 0;
   }
 
-  /* ID: DARK-091 | REF: APP.LAYOUT | SELETOR: .area-conteudo | @media (max-width: 652px) */
+  /* ID: DARK-080 | REF: APP.LAYOUT | SELETOR: .area-conteudo | @media (max-width: 652px) */
   .area-conteudo {
     width: 100%;
     min-width: 0;
@@ -1105,27 +1105,27 @@ text-align: center;
     padding: 0;
   }
 
-  /* ID: DARK-092 | REF: APP.LAYOUT | SELETOR: .grade-cards | @media (max-width: 652px) */
+  /* ID: DARK-081 | REF: APP.LAYOUT | SELETOR: .grade-cards | @media (max-width: 652px) */
   .grade-cards {
     width: 100%;
     max-width: 100%;
   }
 
-  /* ID: DARK-093 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro, .card-estudo | @media (max-width: 652px) */
+  /* ID: DARK-082 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro, .card-estudo | @media (max-width: 652px) */
   .card-financeiro,
   .card-estudo {
     width: 100%;
     min-width: 0;
   }
 
-  /* ID: DARK-094 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-cabecalho, .estudo-cabecalho | @media (max-width: 652px) */
+  /* ID: DARK-083 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-cabecalho, .estudo-cabecalho | @media (max-width: 652px) */
   .financeiro-cabecalho,
   .estudo-cabecalho {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
   }
 
-  /* ID: DARK-095 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso, .estudo-progresso | @media (max-width: 652px) */
+  /* ID: DARK-084 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso, .estudo-progresso | @media (max-width: 652px) */
   .financeiro-progresso,
   .estudo-progresso {
     grid-column: 1;
@@ -1133,19 +1133,19 @@ text-align: center;
     width: 100%;
   }
 
-  /* ID: DARK-096 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores | @media (max-width: 652px) */
+  /* ID: DARK-085 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores | @media (max-width: 652px) */
   .financeiro-indicadores {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 10px;
     row-gap: 14px;
   }
 
-  /* ID: DARK-097 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda | @media (max-width: 652px) */
+  /* ID: DARK-086 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda | @media (max-width: 652px) */
   .financeiro-renda {
     grid-column: 1 / -1;
   }
 
-  /* ID: DARK-098 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado, .botao-comprovantes | @media (max-width: 652px) */
+  /* ID: DARK-087 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado, .botao-comprovantes | @media (max-width: 652px) */
   .financeiro-indicador-pago,
   .financeiro-indicador-prioritaria,
   .financeiro-indicador-atrasadas,
@@ -1155,23 +1155,23 @@ text-align: center;
     min-width: 0;
   }
 
-  /* ID: DARK-099 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor | @media (max-width: 652px) */
+  /* ID: DARK-088 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor | @media (max-width: 652px) */
   .financeiro-indicador-valor {
     max-width: 100%;
     gap: 4px;
   }
 
-  /* ID: DARK-100 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas | @media (max-width: 652px) */
+  /* ID: DARK-089 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas | @media (max-width: 652px) */
   .financeiro-vencidas {
     width: 100%;
   }
 
-  /* ID: DARK-101 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta | @media (max-width: 652px) */
+  /* ID: DARK-090 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta | @media (max-width: 652px) */
   .financeiro-conta {
     padding: 2px 4px;
   }
 
-  /* ID: DARK-102 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento | @media (max-width: 652px) */
+  /* ID: DARK-091 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento | @media (max-width: 652px) */
   .financeiro-conta-vencimento {
     flex-wrap: wrap;
     gap: 2px;
@@ -1179,19 +1179,19 @@ text-align: center;
     font-size: 9px;
   }
 
-  /* ID: DARK-103 | REF: PANEL.STUDY | SELETOR: .estudo-conteudo | @media (max-width: 652px) */
+  /* ID: DARK-092 | REF: PANEL.STUDY | SELETOR: .estudo-conteudo | @media (max-width: 652px) */
   .estudo-conteudo {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
-  /* ID: DARK-104 | REF: PANEL.STUDY | SELETOR: .estudo-area-central | @media (max-width: 652px) */
+  /* ID: DARK-093 | REF: PANEL.STUDY | SELETOR: .estudo-area-central | @media (max-width: 652px) */
   .estudo-area-central {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     transform: none;
   }
 
-  /* ID: DARK-105 | REF: PANEL.STUDY | SELETOR: .estudo-data-inicio, .estudo-horario-inicio, .estudo-horas-diarias, .estudo-botao-metas | @media (max-width: 652px) */
+  /* ID: DARK-094 | REF: PANEL.STUDY | SELETOR: .estudo-data-inicio, .estudo-horario-inicio, .estudo-horas-diarias, .estudo-botao-metas | @media (max-width: 652px) */
   .estudo-data-inicio,
   .estudo-horario-inicio,
   .estudo-horas-diarias,
@@ -1199,18 +1199,18 @@ text-align: center;
     transform: none;
   }
 
-  /* ID: DARK-106 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade | @media (max-width: 652px) */
+  /* ID: DARK-095 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade | @media (max-width: 652px) */
   .estudo-prioridade {
     grid-column: 1 / -1;
   }
 
-  /* ID: DARK-107 | REF: PANEL.STUDY | SELETOR: .estudo-area-direita | @media (max-width: 652px) */
+  /* ID: DARK-096 | REF: PANEL.STUDY | SELETOR: .estudo-area-direita | @media (max-width: 652px) */
   .estudo-area-direita {
     height: auto;
     min-height: 230px;
   }
 
-  /* ID: DARK-108 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios | @media (max-width: 652px) */
+  /* ID: DARK-097 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios | @media (max-width: 652px) */
   .painel-calendarios {
     width: 100%;
     max-width: 100%;
@@ -1218,7 +1218,7 @@ text-align: center;
     margin: 0;
   }
 
-  /* ID: DARK-109 | REF: PANEL.CALENDAR | SELETOR: .calendario | @media (max-width: 652px) */
+  /* ID: DARK-098 | REF: PANEL.CALENDAR | SELETOR: .calendario | @media (max-width: 652px) */
   .calendario {
     width: 100%;
     max-width: 320px;
@@ -1227,13 +1227,13 @@ text-align: center;
 
 /* GRUPO TEMA ESCURO: @media (max-width: 652px) */
 @media (max-width: 652px) {
-  /* ID: DARK-110 | REF: APP.HEADER | SELETOR: .logo | @media (max-width: 652px) */
+  /* ID: DARK-099 | REF: APP.HEADER | SELETOR: .logo | @media (max-width: 652px) */
   .logo {
     gap: 2px;
     padding-right: 4px;
     transform: none;
   }
-  /* ID: DARK-111 | REF: APP.HEADER | SELETOR: .logo-nome | @media (max-width: 652px) */
+  /* ID: DARK-100 | REF: APP.HEADER | SELETOR: .logo-nome | @media (max-width: 652px) */
   .logo-nome {
     font-size: 6vw;
     font-size: clamp(22px, 6vw, 27px);
@@ -1241,27 +1241,27 @@ text-align: center;
     white-space: nowrap;
   }
 
-  /* ID: DARK-112 | REF: APP.HEADER | SELETOR: .acoes-cabecalho | @media (max-width: 652px) */
+  /* ID: DARK-101 | REF: APP.HEADER | SELETOR: .acoes-cabecalho | @media (max-width: 652px) */
   .acoes-cabecalho {
     gap: 8px;
     padding: 8px;
     transform: none;
   }
 
-  /* ID: DARK-113 | REF: APP.HEADER | SELETOR: .notificacoes, .icone-sino | @media (max-width: 652px) */
+  /* ID: DARK-102 | REF: APP.HEADER | SELETOR: .notificacoes, .icone-sino | @media (max-width: 652px) */
   .notificacoes,
   .icone-sino {
     width: 34px;
     height: 34px;
   }
 
-  /* ID: DARK-114 | REF: APP.HEADER | SELETOR: .perfil-usuario | @media (max-width: 652px) */
+  /* ID: DARK-103 | REF: APP.HEADER | SELETOR: .perfil-usuario | @media (max-width: 652px) */
   .perfil-usuario {
     width: 42px;
     height: 42px;
   }
 
-  /* ID: DARK-115 | REF: APP.BASE | SELETOR: .perfil-cabeca | @media (max-width: 652px) */
+  /* ID: DARK-104 | REF: APP.BASE | SELETOR: .perfil-cabeca | @media (max-width: 652px) */
   .perfil-cabeca {
     top: 7px;
     left: 14px;
@@ -1269,7 +1269,7 @@ text-align: center;
     height: 14px;
   }
 
-  /* ID: DARK-116 | REF: APP.BASE | SELETOR: .perfil-corpo | @media (max-width: 652px) */
+  /* ID: DARK-105 | REF: APP.BASE | SELETOR: .perfil-corpo | @media (max-width: 652px) */
   .perfil-corpo {
     bottom: 5px;
     left: 9px;
@@ -1277,7 +1277,7 @@ text-align: center;
     height: 17px;
   }
 
-  /* ID: DARK-117 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores | @media (max-width: 652px) */
+  /* ID: DARK-106 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores | @media (max-width: 652px) */
   .financeiro-indicadores {
     display: flex;
     flex-direction: column;
@@ -1285,7 +1285,7 @@ text-align: center;
     gap: 14px;
   }
 
-  /* ID: DARK-118 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda, .financeiro-indicador, .botao-comprovantes | @media (max-width: 652px) */
+  /* ID: DARK-107 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda, .financeiro-indicador, .botao-comprovantes | @media (max-width: 652px) */
   .financeiro-renda,
   .financeiro-indicador,
   .botao-comprovantes {
@@ -1294,44 +1294,44 @@ text-align: center;
     flex: 0 0 auto;
   }
 
-  /* ID: DARK-119 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador | @media (max-width: 652px) */
+  /* ID: DARK-108 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador | @media (max-width: 652px) */
   .financeiro-indicador {
     min-height: 44px;
     height: 44px;
   }
 
-  /* ID: DARK-120 | REF: APP.BASE | SELETOR: .financeiro-lista-vencidas | @media (max-width: 652px) */
+  /* ID: DARK-109 | REF: APP.BASE | SELETOR: .financeiro-lista-vencidas | @media (max-width: 652px) */
   .financeiro-lista-vencidas {
     max-height: 112px;
   }
 
-  /* ID: DARK-121 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta | @media (max-width: 652px) */
+  /* ID: DARK-110 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta | @media (max-width: 652px) */
   .financeiro-conta {
     grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) 52px 22px;
     gap: 3px;
     font-size: 8px;
   }
 
-  /* ID: DARK-122 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-nome | @media (max-width: 652px) */
+  /* ID: DARK-111 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-nome | @media (max-width: 652px) */
   .financeiro-conta-nome {
     gap: 4px;
     font-size: 9px;
   }
 
-  /* ID: DARK-123 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone | @media (max-width: 652px) */
+  /* ID: DARK-112 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone | @media (max-width: 652px) */
   .financeiro-conta-icone {
     width: 16px;
     height: 16px;
     flex-basis: 16px;
   }
 
-  /* ID: DARK-124 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento | @media (max-width: 652px) */
+  /* ID: DARK-113 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento | @media (max-width: 652px) */
   .financeiro-conta .financeiro-conta-vencimento {
     font-size: 8px;
     padding: 2px 3px;
   }
 
-  /* ID: DARK-125 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor | @media (max-width: 652px) */
+  /* ID: DARK-114 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor | @media (max-width: 652px) */
   .financeiro-conta .financeiro-conta-valor {
     font-size: 9px;
   }
@@ -1342,7 +1342,7 @@ text-align: center;
    Uma imagem única; sem máscaras ou camadas animadas.
 ========================================================== */
 
-/* ID: DARK-126 | REF: APP.HEADER | SELETOR: header.cabecalho */
+/* ID: DARK-115 | REF: APP.HEADER | SELETOR: header.cabecalho */
 header.cabecalho {
     height: 145px;
     min-height: 145px;
@@ -1353,7 +1353,7 @@ header.cabecalho {
     justify-content: space-between;
 }
 
-/* ID: DARK-127 | REF: APP.HEADER | SELETOR: header.cabecalho .logo */
+/* ID: DARK-116 | REF: APP.HEADER | SELETOR: header.cabecalho .logo */
 header.cabecalho .logo {
     display: inline-flex;
     align-items: center;
@@ -1365,7 +1365,7 @@ header.cabecalho .logo {
     transform: none;
 }
 
-/* ID: DARK-128 | REF: APP.HEADER | SELETOR: header.cabecalho .logo-simbolo */
+/* ID: DARK-117 | REF: APP.HEADER | SELETOR: header.cabecalho .logo-simbolo */
 header.cabecalho .logo-simbolo {
     display: block;
     position: static;
@@ -1380,7 +1380,7 @@ header.cabecalho .logo-simbolo {
 
 /* GRUPO TEMA ESCURO: @media (max-width: 652px) */
 @media (max-width: 652px) {
-    /* ID: DARK-129 | REF: APP.HEADER | SELETOR: header.cabecalho .logo-simbolo | @media (max-width: 652px) */
+    /* ID: DARK-118 | REF: APP.HEADER | SELETOR: header.cabecalho .logo-simbolo | @media (max-width: 652px) */
     header.cabecalho .logo-simbolo {
     width: 78px;
     height: 78px;
@@ -1391,7 +1391,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* NEUMORFISMO EXTERNO — BOTÕES DO PAINEL ESQUERDO */
-/* ID: DARK-131 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral */
+/* ID: DARK-119 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral */
 .painel-esquerdo .menu-lateral .botao-menu-lateral {
     box-shadow:
         inset -2px -2px 4px rgba(255, 255, 255, 0.015),
@@ -1410,7 +1410,7 @@ header.cabecalho .logo-simbolo {
         box-shadow .25s ease,
         transform .25s ease;
 }
-/* ID: DARK-132 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover */
+/* ID: DARK-120 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover */
 .painel-esquerdo .menu-lateral .botao-menu-lateral:hover {
     box-shadow:
         inset 2px 2px 4px rgba(255, 255, 255, .16),
@@ -1435,7 +1435,7 @@ header.cabecalho .logo-simbolo {
 ========================================== */
 
 /* Sombra externa e luminosidade */
-/* ID: DARK-136 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .icone-sino */
+/* ID: DARK-121 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .icone-sino */
 .acoes-cabecalho .notificacoes .icone-sino {
 
     overflow: visible;
@@ -1443,7 +1443,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Corpo esmeralda */
-/* ID: DARK-137 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-corpo */
+/* ID: DARK-122 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-corpo */
 .acoes-cabecalho .notificacoes .sino-corpo {
     fill: url(#sino-gradiente-corpo);
     stroke: url(#sino-contorno);
@@ -1452,7 +1452,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Reflexo superior */
-/* ID: DARK-138 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-reflexo */
+/* ID: DARK-123 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-reflexo */
 .acoes-cabecalho .notificacoes .sino-reflexo {
     fill: none;
     stroke: url(#sino-reflexo);
@@ -1461,7 +1461,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Reflexo lateral */
-/* ID: DARK-139 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-reflexo-lateral */
+/* ID: DARK-124 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-reflexo-lateral */
 .acoes-cabecalho .notificacoes .sino-reflexo-lateral {
     fill: none;
     stroke: rgba(186, 255, 208, .48);
@@ -1470,7 +1470,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Base luminosa */
-/* ID: DARK-140 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-base */
+/* ID: DARK-125 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-base */
 .acoes-cabecalho .notificacoes .sino-base {
     fill: none;
     stroke: #8bffb3;
@@ -1479,7 +1479,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Realce ao passar o mouse */
-/* ID: DARK-141 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes:hover .icone-sino */
+/* ID: DARK-126 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes:hover .icone-sino */
 .acoes-cabecalho .notificacoes:hover .icone-sino {
     filter:
         drop-shadow(-2px -2px 3px rgba(190, 255, 215, .22))
@@ -1491,7 +1491,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Contador vermelho premium */
-/* ID: DARK-142 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .contador-notificacao */
+/* ID: DARK-127 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .contador-notificacao */
 .acoes-cabecalho .contador-notificacao {
     background: linear-gradient(
         145deg,
@@ -1510,7 +1510,7 @@ header.cabecalho .logo-simbolo {
 
 /* NEUMORFISMO — ÍCONE DE PERFIL/LOGIN */
 
-/* ID: DARK-143 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .perfil-usuario */
+/* ID: DARK-128 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .perfil-usuario */
 .acoes-cabecalho .perfil-usuario {
     box-shadow:
         -6px -6px 13px rgba(210, 255, 225, .09),
@@ -1521,7 +1521,7 @@ header.cabecalho .logo-simbolo {
 
 /* SINO — NEUMORFISMO DO ÍCONE DE PERFIL */
 
-/* ID: DARK-144 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .icone-sino */
+/* ID: DARK-129 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .icone-sino */
 .acoes-cabecalho .notificacoes .icone-sino {
     filter:
         drop-shadow(-6px -6px 13px rgba(210, 255, 225, .09))
@@ -1535,7 +1535,7 @@ header.cabecalho .logo-simbolo {
 ========================================== */
 
 /* Cinco botões superiores */
-/* ID: DARK-145 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu */
+/* ID: DARK-130 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu */
 .menu-principal > .botao-menu {
     box-shadow:
     inset -2px -2px 4px rgba(255, 255, 255, 0.015),
@@ -1551,7 +1551,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Interação — pressão suave ao passar o mouse */
-/* ID: DARK-146 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover */
+/* ID: DARK-131 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover */
 .menu-principal > .botao-menu:hover {
    box-shadow:
     inset 2px 2px 4px rgba(255, 255, 255, .16),
@@ -1566,7 +1566,7 @@ header.cabecalho .logo-simbolo {
 ========================================== */
 
 /* ÍCONES DO MENU SUPERIOR — SEM PLACAS DE FUNDO */
-/* ID: DARK-147 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu .botao-icone */
+/* ID: DARK-132 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu .botao-icone */
 
 .menu-principal > .botao-menu .botao-icone {
     box-sizing: content-box;
@@ -1587,7 +1587,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Realce dos ícones ao passar o mouse */
-/* ID: DARK-148 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover .botao-icone */
+/* ID: DARK-133 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover .botao-icone */
 .menu-principal > .botao-menu:hover .botao-icone {
     color: #ffffff;
     background: transparent;
@@ -1595,7 +1595,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Remove a borda dos cinco botões superiores */
-/* ID: DARK-149 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu */
+/* ID: DARK-134 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu */
 .menu-principal > .botao-menu {
     border: 0;
     background: linear-gradient(
@@ -1606,7 +1606,7 @@ header.cabecalho .logo-simbolo {
 }
 
 /* Mantém o efeito verde durante o hover, sem borda */
-/* ID: DARK-150 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover */
+/* ID: DARK-135 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal > .botao-menu:hover */
 .menu-principal > .botao-menu:hover {
     border: 0;
     background: linear-gradient(
@@ -1618,7 +1618,7 @@ header.cabecalho .logo-simbolo {
 
 /* REDUÇÃO DOS ÍCONES DO PAINEL ESQUERDO */
 
-/* ID: DARK-151 | REF: APP.SIDEBAR | ÁREA AZUL | CAIXAS DOS ÍCONES */
+/* ID: DARK-136 | REF: APP.SIDEBAR | ÁREA AZUL | CAIXAS DOS ÍCONES */
 .painel-esquerdo .menu-lateral .botao-menu-lateral > .icone-menu-lateral {
     display: flex;
     flex: 0 0 30px;
@@ -1630,7 +1630,7 @@ header.cabecalho .logo-simbolo {
     padding: 0;
 }
 
-/* ID: DARK-152 | REF: APP.SIDEBAR | ÁREA AZUL | DESENHOS INTERNOS */
+/* ID: DARK-137 | REF: APP.SIDEBAR | ÁREA AZUL | DESENHOS INTERNOS */
 .painel-esquerdo .menu-lateral .botao-menu-lateral > .icone-menu-lateral > svg {
     display: block;
     width: 26px;
@@ -1640,7 +1640,7 @@ header.cabecalho .logo-simbolo {
     margin: 0;
 }
 
-/* ID: DARK-153 | REF: APP.SIDEBAR | ÁREA AZUL | CALENDÁRIO DIRETO */
+/* ID: DARK-138 | REF: APP.SIDEBAR | ÁREA AZUL | CALENDÁRIO DIRETO */
 .painel-esquerdo .menu-lateral .botao-menu-lateral:nth-child(2) > svg {
     display: block;
     box-sizing: border-box;
@@ -1653,7 +1653,7 @@ header.cabecalho .logo-simbolo {
 
 /* CORREÇÃO — FUNDO DO ÍCONE NO HOVER */
 
-/* ID: DARK-154 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > svg */
+/* ID: DARK-139 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > svg */
 .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral,
 .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > svg {
     background: transparent;
@@ -1663,7 +1663,7 @@ header.cabecalho .logo-simbolo {
 /* FINANCEIRO — ÍCONE NEUMÓRFICO PREMIUM */
 
 /* ÍCONES DOS PAINÉIS — GEOMETRIA COMPARTILHADA */
-/* ID: DARK-164 | REF: PANEL.FINANCIAL | PANEL.STUDY.HEADER.ICON */
+/* ID: DARK-140 | REF: PANEL.FINANCIAL | PANEL.STUDY.HEADER.ICON */
 
 .card-financeiro .financeiro-identificacao > .financeiro-icone,
 .card-estudo .estudo-identificacao > .estudo-icone {
@@ -1723,7 +1723,7 @@ header.cabecalho .logo-simbolo {
 
 /* TÍTULOS DOS PAINÉIS — PADRÃO VISUAL DO FINANCEIRO */
 
-/* ID: DARK-165 | REF: PANEL.TITLES.STANDARDIZED */
+/* ID: DARK-141 | REF: PANEL.TITLES.STANDARDIZED */
 /* Títulos sólidos, sem efeitos decorativos */
 
 .card-estudo .estudo-identificacao .titulo-card,
@@ -1744,7 +1744,7 @@ header.cabecalho .logo-simbolo {
    FINANCEIRO — ÍCONE ESQUIOMÓRFICO EXCLUSIVO
 ========================================================= */
 
-/* ID: DARK-166 | REF: PANEL.FINANCIAL.HEADER_ICON.DARK */
+/* ID: DARK-142 | REF: PANEL.FINANCIAL.HEADER_ICON.DARK */
 /* SELETOR: .card-financeiro .financeiro-identificacao > .financeiro-icone */
 
 .card-financeiro .financeiro-identificacao > .financeiro-icone {
@@ -1781,7 +1781,7 @@ header.cabecalho .logo-simbolo {
         0 0 2px rgba(190, 255, 207, .28);
 }
 
-/* ID: DARK-167 | REF: PANEL.STUDY.WEEK | ACABAMENTO IGUAL AOS CARDS FINANCEIROS */
+/* ID: DARK-143 | REF: PANEL.STUDY.WEEK | ACABAMENTO IGUAL AOS CARDS FINANCEIROS */
 
 .card-estudo .estudo-semana {
   position: relative;
@@ -1798,14 +1798,14 @@ header.cabecalho .logo-simbolo {
      1px  1px 2px rgba(0, 0, 0, 0.22);
 }
 
-/* ID: DARK-168 | REF: PANEL.STUDY.WEEK.CONTENT | CONTEÚDO ACIMA DO REFLEXO */
+/* ID: DARK-144 | REF: PANEL.STUDY.WEEK.CONTENT | CONTEÚDO ACIMA DO REFLEXO */
 
 .card-estudo .estudo-semana > .estudo-semana-dia {
   position: relative;
   z-index: 1;
 }
 
-/* ID: DARK-169 | REF: PANEL.STUDY.ACTIVITY.FIELD_LABELS | BORDA DOS TÍTULOS */
+/* ID: DARK-145 | REF: PANEL.STUDY.ACTIVITY.FIELD_LABELS | BORDA DOS TÍTULOS */
 
 .card-estudo .estudo-atividade-dado > span {
   border: 1px solid #39c914;
@@ -1814,7 +1814,7 @@ header.cabecalho .logo-simbolo {
   z-index: 2;
 }
 
-/* ID: DARK-170 | REF: PANEL.STUDY.ACTIVITY.FIELD_LABELS | TÍTULOS BRANCOS SEM FUNDO */
+/* ID: DARK-146 | REF: PANEL.STUDY.ACTIVITY.FIELD_LABELS | TÍTULOS BRANCOS SEM FUNDO */
 
 .card-estudo .estudo-atividade-dado > span {
   background: transparent;
@@ -1834,7 +1834,7 @@ header.cabecalho .logo-simbolo {
   border: 1px solid transparent;
 }
 
-/* ID: DARK-171 | REF: PANEL.ROUTINE.WEEKLY.STATUS | SELETOR: #card-rotina-semanal .rotina-dia-status | CORES POR DIA */
+/* ID: DARK-147 | REF: PANEL.ROUTINE.WEEKLY.STATUS | SELETOR: #card-rotina-semanal .rotina-dia-status | CORES POR DIA */
 
 /* DOMINGO — CINZA */
 #card-rotina-semanal .rotina-dia:nth-child(1) .rotina-dia-status,
@@ -1977,7 +1977,7 @@ header.cabecalho .logo-simbolo {
   fill: currentColor;
 }
 
-/* ID: DARK-172 | REF: PANEL.ROUTINE.WEEKLY | SELETOR: #card-rotina-semanal | NEUMORFISMO EXTERNO */
+/* ID: DARK-148 | REF: PANEL.ROUTINE.WEEKLY | SELETOR: #card-rotina-semanal | NEUMORFISMO EXTERNO */
 
 #card-rotina-semanal {
   border: none;
@@ -1989,7 +1989,7 @@ header.cabecalho .logo-simbolo {
      1px  1px 2px rgba(0, 0, 0, 0.22);
 }
 
-/* ID: DARK-173 | REF: PANEL.ROUTINE.PENDING
+/* ID: DARK-149 | REF: PANEL.ROUTINE.PENDING
    NEUMORFISMO EXTERNO E INTERNO */
 
 #card-rotina-pendente {
@@ -2007,7 +2007,7 @@ header.cabecalho .logo-simbolo {
     inset 3px 3px 7px rgba(0, 0, 0, .38);
 }
 
-/* ID: DARK-174 | REF: PANEL.ROUTINE.AGENDA.ROW.BACKGROUND
+/* ID: DARK-150 | REF: PANEL.ROUTINE.AGENDA.ROW.BACKGROUND
    HOVER SUAVE — PADRÃO FINANCEIRO */
 
 #card-agenda-ontem .rotina-item-horario,
@@ -2040,9 +2040,9 @@ header.cabecalho .logo-simbolo {
     0 2px 5px rgba(0, 0, 0, .18);
 }-174
 
-/* Regras nativas aposentadas: trilho independente no HTML e JS-007. */
+/* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
-/* ID: DARK-175 | REF: PANEL.ROUTINE.AGENDA.HEADER | SELETORES: #card-agenda-ontem .rotina-agenda-cabecalho, #card-agenda-hoje .rotina-agenda-cabecalho, #card-agenda-ontem .rotina-agenda-cabecalho h3, #card-agenda-hoje .rotina-agenda-cabecalho h3 */
+/* ID: DARK-151 | REF: PANEL.ROUTINE.AGENDA.HEADER | SELETORES: DARK-151A — #card-agenda-ontem .rotina-agenda-cabecalho; DARK-151B — #card-agenda-hoje .rotina-agenda-cabecalho; DARK-151C — #card-agenda-ontem .rotina-agenda-cabecalho h3; DARK-151D — #card-agenda-hoje .rotina-agenda-cabecalho h3*/
 #card-agenda-ontem .rotina-agenda-cabecalho,
 #card-agenda-hoje .rotina-agenda-cabecalho {
   align-items: center;
@@ -2055,9 +2055,9 @@ header.cabecalho .logo-simbolo {
   align-self: center;
 }
 
-/* ID: DARK-176 | REF: PANEL.ROUTINE.AGENDA.TODAY.HEADER.CENTER | SELETOR: #card-agenda-hoje .rotina-agenda-cabecalho */
+/* ID: DARK-152 | REF: PANEL.ROUTINE.AGENDA.TODAY.HEADER.CENTER | SELETOR: #card-agenda-hoje .rotina-agenda-cabecalho */
 
-/* ID: DARK-177 | REF: PANEL.ROUTINE.AGENDA.CALENDAR.COLOR | SELETORES: #card-agenda-ontem .rotina-agenda-icone, #card-agenda-hoje .rotina-agenda-icone */
+/* ID: DARK-153 | REF: PANEL.ROUTINE.AGENDA.CALENDAR.COLOR | SELETORES: DARK-153A — #card-agenda-ontem .rotina-agenda-icone; DARK-153B — #card-agenda-hoje .rotina-agenda-icone*/
 #card-agenda-ontem .rotina-agenda-icone,
 #card-agenda-hoje .rotina-agenda-icone,
 #card-agenda-ontem .rotina-agenda-icone svg,
@@ -2065,7 +2065,7 @@ header.cabecalho .logo-simbolo {
   color: #39d879;
 }
 
-/* ID: DARK-178 | REF: PANEL.ROUTINE.AGENDA.ICON.SIZE | SELETORES: #card-agenda-ontem .rotina-agenda-icone, #card-agenda-hoje .rotina-agenda-icone */
+/* ID: DARK-154 | REF: PANEL.ROUTINE.AGENDA.ICON.SIZE | SELETORES: DARK-154A — #card-agenda-ontem .rotina-agenda-icone; DARK-154B — #card-agenda-hoje .rotina-agenda-icone*/
 
 #card-agenda-ontem .rotina-agenda-icone,
 #card-agenda-hoje .rotina-agenda-icone {
@@ -2086,16 +2086,16 @@ header.cabecalho .logo-simbolo {
   color: #39d879;
 }
 
-/* ID: DARK-179 | REF: PANEL.ROUTINE.AGENDA.ICON.ALIGN | SELETORES: #card-agenda-ontem .rotina-agenda-cabecalho .rotina-agenda-icone, #card-agenda-hoje .rotina-agenda-cabecalho .rotina-agenda-icone */
+/* ID: DARK-155 | REF: PANEL.ROUTINE.AGENDA.ICON.ALIGN | SELETORES: DARK-155A — #card-agenda-ontem .rotina-agenda-cabecalho .rotina-agenda-icone; DARK-155B — #card-agenda-hoje .rotina-agenda-cabecalho .rotina-agenda-icone*/
 #card-agenda-ontem .rotina-agenda-cabecalho .rotina-agenda-icone,
 #card-agenda-hoje .rotina-agenda-cabecalho .rotina-agenda-icone {
   position: relative;
   left: -9px;
 }
 
-/* ID: DARK-180 | REF: PANEL.ROUTINE.AGENDA.TODAY.ICON.ALIGN | SELETOR: #card-agenda-hoje > .rotina-agenda-cabecalho > .rotina-agenda-icone */
+/* ID: DARK-156 | REF: PANEL.ROUTINE.AGENDA.TODAY.ICON.ALIGN | SELETOR: #card-agenda-hoje > .rotina-agenda-cabecalho > .rotina-agenda-icone */
 
-/* ID: DARK-181 | REF: PANEL.ROUTINE.PENDING.LAYOUT | SELETOR: #card-rotina-pendente .rotina-pendencia-item */
+/* ID: DARK-157 | REF: PANEL.ROUTINE.PENDING.LAYOUT | SELETOR: #card-rotina-pendente .rotina-pendencia-item */
 
 /* ORGANIZAÇÃO DAS LINHAS DE PENDÊNCIAS */
 #card-rotina-pendente .rotina-pendencia-item {
@@ -2120,7 +2120,7 @@ header.cabecalho .logo-simbolo {
   white-space: nowrap;
 }
 
-/* ID: DARK-182 | REF: PANEL.ROUTINE.AGENDA.SEPARATORS | SELETORES: #card-agenda-ontem .rotina-atividade, #card-agenda-hoje .rotina-atividade */
+/* ID: DARK-158 | REF: PANEL.ROUTINE.AGENDA.SEPARATORS | SELETORES: DARK-158A — #card-agenda-ontem .rotina-atividade; DARK-158B — #card-agenda-hoje .rotina-atividade*/
 /* TRAÇO VERTICAL ENTRE HORÁRIO E ATIVIDADE */
 
 #card-agenda-ontem .rotina-item-horario .rotina-atividade,
@@ -2130,9 +2130,9 @@ header.cabecalho .logo-simbolo {
   box-sizing: border-box;
 }
 
-/* Regras nativas aposentadas: trilho independente no HTML e JS-007. */
+/* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
-/* ID: DARK-183 | REF: PANEL.ROUTINE.CUSTOM.SCROLLBARS | SELETORES: #card-rotina-pendente, #card-agenda-ontem, #card-agenda-hoje */
+/* ID: DARK-159 | REF: PANEL.ROUTINE.CUSTOM.SCROLLBARS | SELETORES: DARK-159A — #card-rotina-pendente; DARK-159B — #card-agenda-ontem; DARK-159C — #card-agenda-hoje*/
 /* ÁREA DA BARRA PERSONALIZADA — SOMENTE OS TRÊS CARTÕES DA ROTINA */
 #card-rotina-pendente .rotina-barra-horizontal,
 #card-agenda-ontem .rotina-barra-horizontal,
@@ -2187,7 +2187,7 @@ header.cabecalho .logo-simbolo {
   cursor: grab;
 }
 
-/* ID: DARK-184 | REF: PANEL.ROUTINE.PENDING.CUSTOM.SCROLLBAR | SELETOR: #card-rotina-pendente .rotina-barra-trilho, #card-rotina-pendente .rotina-barra-cursor */
+/* ID: DARK-160 | REF: PANEL.ROUTINE.PENDING.CUSTOM.SCROLLBAR | SELETOR: #card-rotina-pendente .rotina-barra-trilho, #card-rotina-pendente .rotina-barra-cursor */
 
 /* CURSOR VERMELHO — MESMO ACABAMENTO DA BARRA VERTICAL */
 #card-rotina-pendente .rotina-barra-cursor {
@@ -2207,8 +2207,8 @@ header.cabecalho .logo-simbolo {
     0 0 6px rgba(229, 9, 20, .38);
 }
 
-/* ID: DARK-185 | REF: PANEL.ROUTINE.BIAXIAL.SCROLL | SELETORES: #card-rotina-pendente, #card-agenda-ontem, #card-agenda-hoje */
-/* EIXO VERTICAL: O CONTROLADOR JS-007 GERENCIA O CURSOR INDEPENDENTE */
+/* ID: DARK-161 | REF: PANEL.ROUTINE.BIAXIAL.SCROLL | SELETORES: DARK-161A — #card-rotina-pendente; DARK-161B — #card-agenda-ontem; DARK-161C — #card-agenda-hoje*/
+/* EIXO VERTICAL: O CONTROLADOR JAS-003 GERENCIA O CURSOR INDEPENDENTE */
 #card-rotina-pendente #lista-pendencias-rotina,
 #card-agenda-ontem #lista-agenda-ontem,
 #card-agenda-hoje #lista-agenda-hoje {
@@ -2240,7 +2240,7 @@ header.cabecalho .logo-simbolo {
   min-width: 0;
 }
 
-/* ID: DARK-186 | REF: PANEL.ROUTINE.AGENDA.NEUMORPHISM */
+/* ID: DARK-162 | REF: PANEL.ROUTINE.AGENDA.NEUMORPHISM */
 /* NEUMORFISMO INTERNO SUAVE — ONTEM E HOJE */
 
 #card-agenda-ontem,
@@ -2260,7 +2260,7 @@ header.cabecalho .logo-simbolo {
     inset 3px 3px 7px rgba(0, 0, 0, .38);
 }
 
-/* ID: DARK-187 | REF: PANEL.ROUTINE.PENDING.CUSTOM.SCROLLBAR.TRACK.COLOR | SELETOR: #card-rotina-pendente .rotina-barra-trilho */
+/* ID: DARK-163 | REF: PANEL.ROUTINE.PENDING.CUSTOM.SCROLLBAR.TRACK.COLOR | SELETOR: #card-rotina-pendente .rotina-barra-trilho */
 /* CORREÇÃO V15 — TRILHO HORIZONTAL VERMELHO */
 #card-rotina-pendente .rotina-barra-trilho {
   background: linear-gradient(
@@ -2283,9 +2283,9 @@ header.cabecalho .logo-simbolo {
    Mantém a barra horizontal personalizada na base do cartão.
 ============================================================ */
 
-/* Regras nativas aposentadas: trilho independente no HTML e JS-007. */
+/* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
-/* ID: DARK-188 | REF: PANEL.ROUTINE.PENDING.CONTENT.INSET.LEFT */
+/* ID: DARK-164 | REF: PANEL.ROUTINE.PENDING.CONTENT.INSET.LEFT */
 /* LIMITE INTERNO FIXO À ESQUERDA; BASE PARA O FUTURO BOTÃO */
 #card-rotina-pendente {
   --pending-content-inset-left: 8px;
@@ -2293,7 +2293,7 @@ header.cabecalho .logo-simbolo {
   padding-left: var(--pending-content-inset-left);
 }
 
-/* ID: DARK-189 | REF: PANEL.ROUTINE.PENDING.LIST.AND.ROWS */
+/* ID: DARK-165 | REF: PANEL.ROUTINE.PENDING.LIST.AND.ROWS */
 /* LISTA COM ROLAGEM NOS DOIS EIXOS E LINHAS DE LARGURA UNIFORME */
 #card-rotina-pendente #lista-pendencias-rotina {
   display: grid;
@@ -2317,7 +2317,7 @@ header.cabecalho .logo-simbolo {
   box-sizing: border-box;
 }
 
-/* ID: DARK-189A | REF: PANEL.ROUTINE.PENDING.FIELD.WIDTHS */
+/* ID: DARK-165A | REF: PANEL.ROUTINE.PENDING.FIELD.WIDTHS */
 /* AMPLIAÇÃO DOS TRÊS CAMPOS, PRESERVANDO OS SEPARADORES */
 
 #card-rotina-pendente #lista-pendencias-rotina > .rotina-pendencia-item {
@@ -2348,7 +2348,7 @@ header.cabecalho .logo-simbolo {
   white-space: nowrap;
 }
 
-/* ID: DARK-190 | REF: PANEL.ROUTINE.PENDING.HORIZONTAL.SCROLLBAR.SIZE.POSITION */
+/* ID: DARK-166 | REF: PANEL.ROUTINE.PENDING.HORIZONTAL.SCROLLBAR.SIZE.POSITION */
 /* BARRA INFERIOR VERMELHA: 6PX, PRÓXIMA À BORDA INFERIOR */
 #card-rotina-pendente #barra-pendencias-rotina {
   flex: 0 0 6px;
@@ -2356,28 +2356,28 @@ header.cabecalho .logo-simbolo {
   transform: translateY(3px);
 }
 
-/* ID: DARK-191 | REF: PANEL.ROUTINE.PENDING.HEADER.LIST.GAP */
+/* ID: DARK-167 | REF: PANEL.ROUTINE.PENDING.HEADER.LIST.GAP */
 /* PEQUENO ESPAÇO ENTRE O RÓTULO PENDENTE E A LISTA */
 #card-rotina-pendente #lista-pendencias-rotina {
   margin-top: 5px;
 }
 
-/* ID: DARK-192 | REF: PANEL.ROUTINE.PENDING.LIST.CONTAINER.RADIUS */
+/* ID: DARK-168 | REF: PANEL.ROUTINE.PENDING.LIST.CONTAINER.RADIUS */
 #card-rotina-pendente #lista-pendencias-rotina {
   border-radius: 6px;
 
 }
 
-/* Regras nativas aposentadas: trilho independente no HTML e JS-007. */
+/* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
-/* ID: DARK-193 | REF: PANEL.ROUTINE.AGENDA.SCROLL.CLEANUP | LISTAS EIXOS */
+/* ID: DARK-169 | REF: PANEL.ROUTINE.AGENDA.SCROLL.CLEANUP | LISTAS EIXOS */
 #card-agenda-ontem #lista-agenda-ontem,
 #card-agenda-hoje #lista-agenda-hoje {
   margin-right: 0;
   box-sizing: border-box;
 }
 
-/* ID: DARK-194 | REF: PANEL.ROUTINE.AGENDA.ROW.ACTIVITY.WIDTH */
+/* ID: DARK-170 | REF: PANEL.ROUTINE.AGENDA.ROW.ACTIVITY.WIDTH */
 /* RESERVA O DESLOCAMENTO DO TÍTULO NO CÁLCULO REAL DA LINHA */
 
 #card-agenda-ontem .rotina-item-horario .rotina-atividade,
@@ -2386,7 +2386,7 @@ header.cabecalho .logo-simbolo {
   margin-left: 25px;
 }
 
-/* ID: DARK-195 | REF: PANEL.ROUTINE.AGENDA.ROWS.UNIFORM.WIDTH */
+/* ID: DARK-171 | REF: PANEL.ROUTINE.AGENDA.ROWS.UNIFORM.WIDTH */
 /* A MAIOR ATIVIDADE DEFINE A LARGURA DE TODAS AS TAREFAS */
 
 /* LISTAS: UMA COLUNA DIMENSIONADA PELO MAIOR CONTEÚDO */
@@ -2416,7 +2416,7 @@ header.cabecalho .logo-simbolo {
   box-sizing: border-box;
 }
 
-/* ID: DARK-196 | REF: PANEL.ROUTINE.AGENDA.SCROLLBAR.GAP */
+/* ID: DARK-172 | REF: PANEL.ROUTINE.AGENDA.SCROLLBAR.GAP */
 /* ESPAÇO ENTRE A LISTA E A BARRA HORIZONTAL */
 
 #card-agenda-ontem #barra-agenda-ontem,
@@ -2820,7 +2820,7 @@ header.cabecalho .logo-simbolo {
     0 3px 7px rgba(0, 0, 0, .25);
 }
 
-/* ID: DARK-197 | REF: PANEL.COMMITMENT.EVENT.CARDS.LIGHTER
+/* ID: DARK-173 | REF: PANEL.COMMITMENT.EVENT.CARDS.LIGHTER
    DIMENSÕES E APARÊNCIA DOS CARDS — ONTEM E HOJE */
 
 #painel-compromisso #lista-compromissos-ontem > .compromisso-evento,
@@ -2952,7 +2952,7 @@ header.cabecalho .logo-simbolo {
   border-color: transparent;
 }
 
-/* ID: DARK-198 | REF: PANEL.COMMITMENT.FIELD.FLOATING.LABEL */
+/* ID: DARK-174 | REF: PANEL.COMMITMENT.FIELD.FLOATING.LABEL */
 
 #painel-compromisso #lista-compromissos-ontem .compromisso-evento-dado > span,
 #painel-compromisso #lista-compromissos-hoje .compromisso-evento-dado > span {
@@ -3105,7 +3105,7 @@ header.cabecalho .logo-simbolo {
     color: #ffffff;
 }
 
-/* ID: DARK-199 | REF: PANEL.COMMITMENT.HEADER.ALIGNMENT */
+/* ID: DARK-175 | REF: PANEL.COMMITMENT.HEADER.ALIGNMENT */
 /* ALINHAMENTO DO ÍCONE COM O CABEÇALHO DA ROTINA */
 
 #painel-compromisso .compromisso-cabecalho {
@@ -3135,14 +3135,14 @@ header.cabecalho .logo-simbolo {
   transform: translateX(-3px);
 }
 
-/* ID: DARK-200 | REF: PANEL.COMMITMENT.CATEGORIES.ARROWS */
+/* ID: DARK-176 | REF: PANEL.COMMITMENT.CATEGORIES.ARROWS */
 /* REMOVE AS SETAS DOS BOTÕES DE CATEGORIA */
 
 #painel-compromisso .compromisso-categoria-seta {
   display: none;
 }
 
-/* ID: DARK-201 | REF: PANEL.ROUTINE.PERIODS.ARROWS */
+/* ID: DARK-177 | REF: PANEL.ROUTINE.PERIODS.ARROWS */
 /* REMOVE AS SETAS DOS BOTÕES DE PERÍODO */
 
 #painel-rotina .rotina-periodo-card {
@@ -3153,7 +3153,7 @@ header.cabecalho .logo-simbolo {
   display: none;
 }
 
-/* ID: DARK-202 | REF: PANEL.COMMITMENT.HEADER.CATEGORIES */
+/* ID: DARK-178 | REF: PANEL.COMMITMENT.HEADER.CATEGORIES */
 /* QUATRO BOTÕES DISTRIBUÍDOS NA FAIXA SUPERIOR */
 
 /* CABEÇALHO COM TRÊS ÁREAS */
@@ -3220,7 +3220,7 @@ header.cabecalho .logo-simbolo {
   }
 }
 
-/* ID: DARK-203 | REF: PANEL.COMMITMENT.CATEGORY.CALENDAR_ICON */
+/* ID: DARK-179 | REF: PANEL.COMMITMENT.CATEGORY.CALENDAR_ICON */
 /* REUTILIZAÇÃO DO ÍCONE CRIAR PLANO */
 
 #painel-compromisso .compromisso-categoria-icone {
@@ -3232,7 +3232,7 @@ header.cabecalho .logo-simbolo {
   color: #b9ffd0;
 }
 
-/* ID: DARK-204 | REF: PANEL.COMMITMENT.CATEGORY.ICON.SIZE */
+/* ID: DARK-180 | REF: PANEL.COMMITMENT.CATEGORY.ICON.SIZE */
 /* REDUÇÃO DOS ÍCONES DE CALENDÁRIO */
 
 #painel-compromisso .compromisso-categoria-icone svg {
@@ -3240,7 +3240,7 @@ header.cabecalho .logo-simbolo {
   height: 19px;
 }
 
-/* ID: DARK-205 | REF: PANEL.COMMITMENT.CATEGORY.URGENT.PIN */
+/* ID: DARK-181 | REF: PANEL.COMMITMENT.CATEGORY.URGENT.PIN */
 /* ÍCONE E TEXTO URGENTE */
 
 #painel-compromisso .compromisso-urgente-icone {
@@ -3256,7 +3256,7 @@ header.cabecalho .logo-simbolo {
   stroke: #ff505a;
 }
 
-/* ID: DARK-206 | REF: PANEL.COMMITMENT.CATEGORIES.3D.INTERACTION */
+/* ID: DARK-182 | REF: PANEL.COMMITMENT.CATEGORIES.3D.INTERACTION */
 /* INTERAÇÃO 3D — REFERÊNCIA CSS-0331 */
 
 /* HOVER */
@@ -3278,7 +3278,7 @@ header.cabecalho .logo-simbolo {
     0 2px 4px rgba(0,50,20,.18);
 }
 
-/* ID: DARK-207 | REF: PANEL.COMMITMENT.PENDING.LABEL + PANEL.REMINDER.SUMMARY.LABEL */
+/* ID: DARK-183 | REF: PANEL.COMMITMENT.PENDING.LABEL + PANEL.REMINDER.SUMMARY.LABEL */
 /* RÓTULO VERMELHO — PADRÃO COMPARTILHADO */
 
 #painel-compromisso .compromisso-pendencias-rotulo,
@@ -3292,7 +3292,7 @@ header.cabecalho .logo-simbolo {
 /* REGRA LEGADA APOSENTADA: SEM SELETOR ATIVO. */
 /* REGRA LEGADA DO CURSOR VERMELHO SUBSTITUÍDA PELO TRILHO INDEPENDENTE. */
 
-/* ID: DARK-208 | REF: COMPONENT.SCROLLBAR.VERTICAL.NATIVE.HIDE | LISTAS MARCADAS */
+/* ID: DARK-184 | REF: COMPONENT.SCROLLBAR.VERTICAL.NATIVE.HIDE | LISTAS MARCADAS */
 /* Oculta somente a barra nativa; o overflow e os métodos de rolagem permanecem ativos. */
 [data-scrollbar-vertical] {
   scrollbar-width: none;
@@ -3304,7 +3304,7 @@ header.cabecalho .logo-simbolo {
   height: 0;
 }
 
-/* ID: DARK-209 | REF: COMPONENT.SCROLLBAR.VERTICAL.BASE | TRILHO INDEPENDENTE */
+/* ID: DARK-185 | REF: COMPONENT.SCROLLBAR.VERTICAL.BASE | TRILHO INDEPENDENTE */
 .ci-scrollbar-vertical {
   position: absolute;
   z-index: 8;
@@ -3354,7 +3354,7 @@ header.cabecalho .logo-simbolo {
   outline-offset: 2px;
 }
 
-/* ID: DARK-210 | REF: COMPONENT.SCROLLBAR.VERTICAL.FINANCIAL.OVERDUE */
+/* ID: DARK-186 | REF: COMPONENT.SCROLLBAR.VERTICAL.FINANCIAL.OVERDUE */
 .ci-scrollbar-financeiro .ci-scrollbar-trilho,
 .ci-scrollbar-rotina-pendencias .ci-scrollbar-trilho,
 .ci-scrollbar-compromisso-pendentes .ci-scrollbar-trilho {
@@ -3379,7 +3379,7 @@ header.cabecalho .logo-simbolo {
   box-shadow: 0 0 6px rgba(229,9,20,.32);
 }
 
-/* ID: DARK-211 | REF: COMPONENT.SCROLLBAR.VERTICAL.GREEN.PANELS */
+/* ID: DARK-187 | REF: COMPONENT.SCROLLBAR.VERTICAL.GREEN.PANELS */
 .ci-scrollbar-estudo .ci-scrollbar-trilho,
 .ci-scrollbar-rotina-agenda .ci-scrollbar-trilho,
 .ci-scrollbar-compromisso-agenda .ci-scrollbar-trilho,
@@ -3394,7 +3394,7 @@ header.cabecalho .logo-simbolo {
   border-color: rgba(205,255,220,.30);
 }
 
-/* ID: DARK-212 | REF: COMPONENT.SCROLLBAR.VERTICAL.ANCHORS | ÂNCORAS ABSOLUTAS */
+/* ID: DARK-188 | REF: COMPONENT.SCROLLBAR.VERTICAL.ANCHORS | ÂNCORAS ABSOLUTAS */
 #painel-compromisso {
   position: relative;
 }
@@ -3406,7 +3406,7 @@ header.cabecalho .logo-simbolo {
   pointer-events: none;
 }
 
-/* ID: DARK-213 | REF: COMPONENT.SCROLLBAR.VERTICAL.GUTTERS | RESERVA SEM DESLOCAR CARTÕES */
+/* ID: DARK-189 | REF: COMPONENT.SCROLLBAR.VERTICAL.GUTTERS | RESERVA SEM DESLOCAR CARTÕES */
 .financeiro-lista-vencidas { padding-right: 24px; }
 
 .estudo-lista-atividades { padding-right: 14px; }
@@ -3424,7 +3424,7 @@ header.cabecalho .logo-simbolo {
   #painel-compromisso .compromisso-conteudo { padding-right: 15px; }
 }
 
-/* ID: DARK-214 | REF: PANEL.COMMITMENT.PENDING.ICON.TRASH */
+/* ID: DARK-190 | REF: PANEL.COMMITMENT.PENDING.ICON.TRASH */
 /* BOTÃO CIRCULAR — ACABAMENTO METÁLICO */
 
 #painel-compromisso .compromisso-lixeira-icone {
@@ -3673,7 +3673,7 @@ header.cabecalho .logo-simbolo {
   line-height: 1.4;
 }
 
-/* ID: DARK-216 | REF: PANEL.COMMITMENT.PENDING.HIDE_NATIVE_SCROLLBAR */
+/* ID: DARK-191 | REF: PANEL.COMMITMENT.PENDING.HIDE_NATIVE_SCROLLBAR */
 
 /* ROLAGEM VERTICAL E ESPAÇO PARA A SOMBRA ESQUERDA */
 #painel-compromisso #lista-compromissos-pendentes {
@@ -3694,7 +3694,7 @@ header.cabecalho .logo-simbolo {
   height: 0;
 }
 
-/* ID: DARK-217 | REF: PANEL.COMMITMENT.PENDING.ICON.MARK */
+/* ID: DARK-192 | REF: PANEL.COMMITMENT.PENDING.ICON.MARK */
 /* ÍCONE PRINCIPAL — TAMANHO E COR */
 
 /* POSICIONAMENTO E COR DO ÍCONE — PENDENTES */
@@ -3717,7 +3717,7 @@ header.cabecalho .logo-simbolo {
     minmax(0, .85fr);
 }
 
-/* ID: DARK-218 | REF: PANEL.COMMITMENT.PENDING.SCROLLBAR.OFFSET */
+/* ID: DARK-193 | REF: PANEL.COMMITMENT.PENDING.SCROLLBAR.OFFSET */
 /* MANTÉM A BARRA NA POSIÇÃO ORIGINAL */
 #painel-compromisso #barra-vertical-compromisso-pendentes {
   transform: translateX(-4px);
@@ -3789,7 +3789,7 @@ header.cabecalho::after {
     width: 0;
 }
 
-/* ID: DARK-219 | REF: PANEL.COMMITMENT.LISTS.ICONS.COLORS
+/* ID: DARK-194 | REF: PANEL.COMMITMENT.LISTS.ICONS.COLORS
    CORES DOS ÍCONES — ONTEM E HOJE */
 
 /* ÍCONES PRINCIPAIS — VERDE, EXCETO O ALFINETE */
@@ -3815,7 +3815,7 @@ header.cabecalho::after {
 
 /* PENDENTES — VERMELHO */
 
-/* ID: DARK-220 | REF: PANEL.COMMITMENT.TYPOGRAPHY
+/* ID: DARK-195 | REF: PANEL.COMMITMENT.TYPOGRAPHY
    TIPOGRAFIA BASEADA NO CARD FACULDADE */
 
 /* TÍTULOS DOS CARDS */
@@ -3866,7 +3866,7 @@ header.cabecalho::after {
     line-height: 13.75px;
 }
 
-/* ID: DARK-221 | ÍCONES VERDES — 6 CARTÕES
+/* ID: DARK-196 | ÍCONES VERDES — 6 CARTÕES
    DESENHO SVG COMPLETO, SEM FUNDO */
 
 #painel-compromisso #lista-compromissos-ontem
@@ -3915,7 +3915,7 @@ header.cabecalho::after {
     color: #b9c8bd;
 }
 
-/* ID: DARK-222 | REF: PANEL.COMMITMENT.ANNOTATIONS.REMOVE
+/* ID: DARK-197 | REF: PANEL.COMMITMENT.ANNOTATIONS.REMOVE
    REMOVE COMPLETAMENTE O CAMPO ANOTAÇÕES DOS CARDS */
 
 #painel-compromisso .compromisso-evento-anotacoes {
@@ -3923,7 +3923,7 @@ header.cabecalho::after {
     transform: translate(-5px, -5px);
 }
 
-/* ID: DARK-223 | ÍCONES VERMELHOS — 3 CARTÕES
+/* ID: DARK-198 | ÍCONES VERMELHOS — 3 CARTÕES
    DESENHO SVG COMPLETO, SEM FUNDO */
 
 #painel-compromisso #lista-compromissos-pendentes
@@ -3972,7 +3972,7 @@ header.cabecalho::after {
   box-shadow: none;
 }
 
-/* ID: DARK-224 | REF: PANEL.COMMITMENT.AGENDA.HEADER
+/* ID: DARK-199 | REF: PANEL.COMMITMENT.AGENDA.HEADER
    TIPOGRAFIA BASEADA NO CABEÇALHO FACULDADE */
 
 #painel-compromisso .compromisso-agenda-cabecalho h3 {
@@ -3987,13 +3987,13 @@ header.cabecalho::after {
     color: #39d879;
 }
 
-/* ID: DARK-225 | REF: APP.SIDEBAR.NATIONAL_HOLIDAYS */
+/* ID: DARK-200 | REF: APP.SIDEBAR.NATIONAL_HOLIDAYS */
 
 .data-valor .data-dia.feriado-nacional {
     color: #009eb8;
 }
 
-/* ID: DARK-226 | REF: PANEL.COMMITMENT.EVENT.PIN
+/* ID: DARK-201 | REF: PANEL.COMMITMENT.EVENT.PIN
    ALFINETE SVG ORIGINAL DO PAINEL FACULDADE */
 
 #painel-compromisso .compromisso-fixar {
@@ -4004,7 +4004,7 @@ header.cabecalho::after {
     overflow: visible;
 }
 
-/* ID: DARK-227 | REF: PANEL.COMMITMENT.PIN.CLEAN
+/* ID: DARK-202 | REF: PANEL.COMMITMENT.PIN.CLEAN
    ALFINETE SEM FUNDO */
 
 #painel-compromisso .compromisso-fixar {
@@ -4018,7 +4018,7 @@ header.cabecalho::after {
     color: #b9c8bd;
 }
 
-/* ID: DARK-228 | REF: PANEL.COMMITMENT.PIN.ORIGINAL */
+/* ID: DARK-203 | REF: PANEL.COMMITMENT.PIN.ORIGINAL */
 
 #painel-compromisso #lista-compromissos-ontem .compromisso-fixar,
 #painel-compromisso #lista-compromissos-hoje .compromisso-fixar {
@@ -4069,7 +4069,7 @@ header.cabecalho::after {
     transform: scale(1.30);
 }
 
-/* ID: DARK-229 | REF: PANEL.COMMITMENT.PIN.BACKGROUND.REMOVE
+/* ID: DARK-204 | REF: PANEL.COMMITMENT.PIN.BACKGROUND.REMOVE
    REMOVE O FUNDO DO ALFINETE ORIGINAL */
 
 /* CONTÊINER DO ALFINETE */
@@ -4101,14 +4101,14 @@ svg[viewBox="-4 -18 279 281"] {
     padding: 0;
 }
 
-/* ID: DARK-230 | REF: PANEL.COMMITMENT.FIELD.LABEL.CONTAINER */
+/* ID: DARK-205 | REF: PANEL.COMMITMENT.FIELD.LABEL.CONTAINER */
 
 #painel-compromisso #lista-compromissos-ontem .compromisso-evento-dado,
 #painel-compromisso #lista-compromissos-hoje .compromisso-evento-dado {
     position: relative;
 }
 
-/* ID: DARK-231 | REF: PANEL.COMMITMENT.EVENT.FIELDS.GRID */
+/* ID: DARK-206 | REF: PANEL.COMMITMENT.EVENT.FIELDS.GRID */
 /* PADRONIZAÇÃO DOS QUATRO CARTÕES — ONTEM E HOJE */
 
 /* GRADE DOS CAMPOS */
@@ -4240,7 +4240,7 @@ svg[viewBox="-4 -18 279 281"] {
     margin: 0;
 }
 
-/* ID: DARK-232 | REF: PANEL.COMMITMENT.YESTERDAY.FIRST.EVENT.ORPHAN */
+/* ID: DARK-207 | REF: PANEL.COMMITMENT.YESTERDAY.FIRST.EVENT.ORPHAN */
 
 #painel-compromisso #lista-compromissos-ontem
 > .compromisso-evento:first-child
@@ -4281,7 +4281,7 @@ svg[viewBox="-4 -18 279 281"] {
         drop-shadow(0 0 2px rgba(190, 255, 207, .24));
 }
 
-/* ID: DARK-233 | REF: PANEL.REMINDER.HEADER.ICON */
+/* ID: DARK-208 | REF: PANEL.REMINDER.HEADER.ICON */
 
 /* CABEÇALHO */
 
@@ -4339,7 +4339,7 @@ svg[viewBox="-4 -18 279 281"] {
     color: #ffffff;
 }
 
-/* ID: DARK-234 | REF: PANEL.REMINDER.HEADER.TITLE */
+/* ID: DARK-209 | REF: PANEL.REMINDER.HEADER.TITLE */
 
 /* TÍTULO — MESMA TIPOGRAFIA DO COMPROMISSO */
 #painel-lembrete .lembrete-identificacao #titulo-lembrete {
@@ -4357,7 +4357,7 @@ svg[viewBox="-4 -18 279 281"] {
     white-space: nowrap;
 }
 
-/* ID: DARK-235 | REF: PANEL.REMINDER.HEADER.ICON */
+/* ID: DARK-210 | REF: PANEL.REMINDER.HEADER.ICON */
 /* ÍCONE PRINCIPAL — PADRÃO NEUMÓRFICO DOS OUTROS PAINÉIS */
 
 /* POSICIONAMENTO DO CABEÇALHO */
@@ -4382,7 +4382,7 @@ svg[viewBox="-4 -18 279 281"] {
     padding: 0;
 }
 
-/* ID: DARK-236 | REF: PANEL.REMINDER.SUMMARY.CARDS */
+/* ID: DARK-211 | REF: PANEL.REMINDER.SUMMARY.CARDS */
 /* TRÊS CARDS PRINCIPAIS — DIMENSÕES PRESERVADAS */
 
 #painel-lembrete .lembrete-resumo-grade {
@@ -4471,7 +4471,7 @@ left: -15px;
     height: 0;
 }
 
-/* ID: DARK-237 | REF: PANEL.REMINDER.TASK.CARDS */
+/* ID: DARK-212 | REF: PANEL.REMINDER.TASK.CARDS */
 /* CARTÕES DE TAREFAS — PADRÃO VISUAL DO COMPROMISSO */
 
 /* CARTÃO INDIVIDUAL */
@@ -4819,7 +4819,7 @@ left: -15px;
     color: #ff9ba2;
 }
 
-/* ID: DARK-238 | REF: APP.SIDEBAR.SEARCH_AND_BUTTONS
+/* ID: DARK-213 | REF: APP.SIDEBAR.SEARCH_AND_BUTTONS
    RESTAURA PESQUISA E ESPAÇAMENTO DOS CINCO BOTÕES */
 
 /* ESPAÇAMENTO ENTRE PESQUISA E GRUPO DE BOTÕES */
@@ -4924,7 +4924,7 @@ left: -15px;
     margin-top: 14px;
 }
 
-/* ID: DARK-239 | REF: PANEL.STUDY
+/* ID: DARK-214 | REF: PANEL.STUDY
    NEUMORFISMO EXTERNO — ELEMENTOS 6 A 11 */
 
 /* ELEMENTOS VERDES: 6, 8, 9, 10 E 11 */
@@ -4970,7 +4970,7 @@ left: -15px;
      1px  1px 2px rgba(0, 0, 0, 0.22);
 }
 
-/* ID: DARK-240 | REF: PANEL.REMINDER.UPCOMING
+/* ID: DARK-215 | REF: PANEL.REMINDER.UPCOMING
    TEMA ESCURO — PRÓXIMOS LEMBRETES */
 
 /* LIBERA A ALTURA DO PAINEL LEMBRETE */
@@ -5075,7 +5075,7 @@ left: -15px;
     box-shadow: 0 0 6px rgba(32, 206, 104, .22);
 }
 
-/* ID: DARK-241 | REF: PANEL.REMINDER.UPCOMING
+/* ID: DARK-216 | REF: PANEL.REMINDER.UPCOMING
    LINHAS DOS PRÓXIMOS LEMBRETES — HOVER VERDE */
 #painel-lembrete .lembrete-proximos-item {
     background: linear-gradient(
@@ -5439,7 +5439,7 @@ left: -15px;
   transform: translateY(1px);
 }
 
-/* ID: DARK-242 | REF: APP.RESPONSIVE.V20 | REORGANIZAÇÃO RESPONSIVA DA APLICAÇÃO */
+/* ID: DARK-217 | REF: APP.RESPONSIVE.V20 | REORGANIZAÇÃO RESPONSIVA DA APLICAÇÃO */
 /* ============================================================
    RESPONSIVIDADE V20 — GRID PRINCIPAL E PAINÉIS
    Reorganiza os painéis em larguras intermediárias e mobile sem cortes.
@@ -5785,7 +5785,7 @@ left: -15px;
   }
 }
 
-/* ID: DARK-243 | REF: APP.SIDEBAR.SEARCH.EMPTY_STATE | MENSAGEM DE RESULTADOS */
+/* ID: DARK-218 | REF: APP.SIDEBAR.SEARCH.EMPTY_STATE | MENSAGEM DE RESULTADOS */
 /* A pesquisa comunica quando não há resultados e mantém a altura do menu previsível. */
 .menu-lateral-sem-resultados {
   margin: 4px 0 0;
@@ -5975,7 +5975,7 @@ left: -15px;
   margin-bottom: 0;
 }
 
-/* ID: DARK-245 | REF: PANEL.ROUTINE.AGENDA.FLOATING.HEADERS */
+/* ID: DARK-219 | REF: PANEL.ROUTINE.AGENDA.FLOATING.HEADERS */
 /* TÍTULOS EXTERNOS — ACIMA DA BORDA SUPERIOR DOS CARTÕES */
 
 #card-agenda-ontem,
@@ -6250,7 +6250,7 @@ min-height: 30px;
     left: auto;
 }
 
-/* ID: DARK-246 | REF: PANEL.COMMITMENT.INDIVIDUAL.CARDS.NEUMORPHISM */
+/* ID: DARK-220 | REF: PANEL.COMMITMENT.INDIVIDUAL.CARDS.NEUMORPHISM */
 /* CARDS INDIVIDUAIS — FUNDO TRANSPARENTE, SEM LINHA E NEUMORFISMO */
 
 #painel-compromisso #lista-compromissos-pendentes
@@ -6278,7 +6278,7 @@ min-height: 30px;
         0 2px 5px rgba(0, 0, 0, .24);
 }
 
-/* ID: DARK-247 | TÍTULO PENDENTES — POSIÇÃO E BORDA */
+/* ID: DARK-221 | TÍTULO PENDENTES — POSIÇÃO E BORDA */
 
 #painel-compromisso .compromisso-pendencias
 > .compromisso-pendencias-rotulo {
@@ -6314,7 +6314,7 @@ min-height: 30px;
   z-index: 5;
 }
 
-/* ID: DARK-248 | AJUSTE VERTICAL DOS TÍTULOS DAS TRÊS LISTAS */
+/* ID: DARK-222 | AJUSTE VERTICAL DOS TÍTULOS DAS TRÊS LISTAS */
 
 /* PENDENTES */
 
@@ -6328,7 +6328,7 @@ min-height: 30px;
   top: -7px;
 }
 
-/* ID: DARK-249 | TIPOGRAFIA DOS CABEÇALHOS — PADRÃO ROTINA */
+/* ID: DARK-223 | TIPOGRAFIA DOS CABEÇALHOS — PADRÃO ROTINA */
 
 #painel-compromisso .compromisso-agenda-cabecalho h3 {
   font-family: "Segoe UI", Arial, sans-serif;
@@ -6342,7 +6342,7 @@ min-height: 30px;
   font-weight: 700;
 }
 
-/* ID: DARK-250 | LISTAS INFERIORES — CONTAINERS SEM ACABAMENTO */
+/* ID: DARK-224 | LISTAS INFERIORES — CONTAINERS SEM ACABAMENTO */
 
 #painel-compromisso .compromisso-agenda {
 
@@ -6353,7 +6353,7 @@ min-height: 30px;
   box-shadow: none;
 }
 
-/* ID: DARK-251 | REF: PANEL.COMMITMENT.SCROLL.CONTAINERS
+/* ID: DARK-225 | REF: PANEL.COMMITMENT.SCROLL.CONTAINERS
    GEOMETRIA CONSOLIDADA — PRESERVA O AJUSTE SUPERIOR EXISTENTE
    Remove tentativas inferiores sem efeito: +67px, padding-bottom e pseudo-elemento.
 */
@@ -6475,7 +6475,7 @@ min-height: 30px;
 
 /* AJUSTE FINAL — SEPARAÇÃO DOS CABEÇALHOS ONTEM E HOJE */
 
-/* DARK-252 | PROTEÇÃO DA SOMBRA SUPERIOR — ONTEM E HOJE */
+/* DARK-226 | PROTEÇÃO DA SOMBRA SUPERIOR — ONTEM E HOJE */
 
 #painel-compromisso #lista-compromissos-ontem,
 #painel-compromisso #lista-compromissos-hoje {
@@ -7208,7 +7208,7 @@ letter-spacing: -0.3px;
 }
 
 /* ==========================================================
-   ID: DARK-253 | REF: APP.SIDEBAR
+   ID: DARK-227 | REF: APP.SIDEBAR
    CAMADA ÚNICA — RELÓGIO, DATA E NOTIFIQUE-ME
    Cascata normal, sem prioridades forçadas.
 ========================================================== */
@@ -7332,7 +7332,7 @@ letter-spacing: -0.3px;
 }
 
 /* ==========================================================
-   ID: DARK-252 | REF: PANEL.FINANCIAL.TODAY_AGENDA
+   ID: DARK-228 | REF: PANEL.FINANCIAL.TODAY_AGENDA
    HOJE — QUINTA | CÓPIA VISUAL NO PAINEL FINANCEIRO
    Todos os seletores ficam restritos ao novo container.
 ========================================================== */
@@ -7623,13 +7623,13 @@ letter-spacing: -0.3px;
   }
 }
 
-/* ID: DARK-256 | REF: PANEL.FINANCIAL.TODAY_AGENDA | ÂNCORA DA BARRA */
+/* ID: DARK-229 | REF: PANEL.FINANCIAL.TODAY_AGENDA | ÂNCORA DA BARRA */
 
 #agenda-financeiro-hoje.compromisso-agenda-financeiro {
     position: relative;
 }
 
-/* ID: DARK-257 | REF: PANEL.FINANCIAL.TODAY_AGENDA | FUNDO TRANSPARENTE */
+/* ID: DARK-230 | REF: PANEL.FINANCIAL.TODAY_AGENDA | FUNDO TRANSPARENTE */
 
 #container-agenda-financeiro-hoje,
 #container-agenda-financeiro-hoje > #agenda-financeiro-hoje {
@@ -7640,13 +7640,13 @@ letter-spacing: -0.3px;
     box-shadow: none;
 }
 
-/* ID: DARK-258 | REF: PANEL.FINANCIAL.TODAY_AGENDA | DESLOCAMENTO */
+/* ID: DARK-231 | REF: PANEL.FINANCIAL.TODAY_AGENDA | DESLOCAMENTO */
 
 #container-agenda-financeiro-hoje {
     transform: translateX(10px);
 }
 
-/* ID: DARK-259 | CABEÇALHO FINANCEIRO — LARGURA VISUAL */
+/* ID: DARK-232 | CABEÇALHO FINANCEIRO — LARGURA VISUAL */
 
 .card-financeiro > .financeiro-agenda-hoje-wrap
 #agenda-financeiro-hoje > .compromisso-agenda-cabecalho {
@@ -7692,7 +7692,7 @@ letter-spacing: -0.3px;
     pointer-events: none;
 }
 
-/* ID: DARK-260 | SETAS DENTRO DO CAMPO CONTAS */
+/* ID: DARK-233 | SETAS DENTRO DO CAMPO CONTAS */
 
 #container-agenda-financeiro-hoje
 .compromisso-agenda-seta:first-child {
@@ -7704,25 +7704,25 @@ letter-spacing: -0.3px;
     right: calc(11% + 3px);
 }
 
-/* ID: DARK-261 | SETAS — AJUSTE VERTICAL */
+/* ID: DARK-234 | SETAS — AJUSTE VERTICAL */
 
 #container-agenda-financeiro-hoje .compromisso-agenda-seta {
     top: calc(50% - 3px);
 }
 
-/* ID: DARK-262 | ÍCONE FINANCEIRO — AJUSTE HORIZONTAL */
+/* ID: DARK-235 | ÍCONE FINANCEIRO — AJUSTE HORIZONTAL */
 
 #container-agenda-financeiro-hoje .compromisso-calendario-icone {
     transform: translateX(-15px);
 }
 
-/* ID: DARK-263 | TÍTULO CONTAS — AJUSTE HORIZONTAL */
+/* ID: DARK-236 | TÍTULO CONTAS — AJUSTE HORIZONTAL */
 
 #container-agenda-financeiro-hoje .compromisso-agenda-cabecalho h3 {
     transform: translateX(-4px);
 }
 
-/* ID: DARK-264 | TÍTULO CONTAS — PESO DA FONTE */
+/* ID: DARK-237 | TÍTULO CONTAS — PESO DA FONTE */
 
 #container-agenda-financeiro-hoje
 .compromisso-agenda-cabecalho h3,
@@ -7731,7 +7731,7 @@ letter-spacing: -0.3px;
     font-weight: 600;
 }
 
-/* ID: DARK-265 | ÍCONES FINANCEIROS — REDUÇÃO DE TAMANHO */
+/* ID: DARK-238 | ÍCONES FINANCEIROS — REDUÇÃO DE TAMANHO */
 
 #lista-financeiro-hoje
 .compromisso-evento-cabecalho > svg {
@@ -7743,13 +7743,13 @@ letter-spacing: -0.3px;
     transform: translate(-5px, -8px) scale(.85);
 }
 
-/* ID: DARK-266 | ALTURA DOS 3 CARDS FINANCEIROS */
+/* ID: DARK-239 | ALTURA DOS 3 CARDS FINANCEIROS */
 #lista-financeiro-hoje .compromisso-evento {
     min-height: 72px;
     box-sizing: border-box;
 }
 
-/* ID: DARK-254 | REF: PANEL.CALENDAR.NATIONAL_HOLIDAYS
+/* ID: DARK-240 | REF: PANEL.CALENDAR.NATIONAL_HOLIDAYS
    Feriados: apenas borda e número em ciano escuro.
    O fundo continua sendo controlado pelos estados normal, hoje e passado. */
 .calendario-dia.feriado-nacional {

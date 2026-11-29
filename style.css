@@ -8,7 +8,7 @@
   CONFIGURAÇÕES GERAIS
 ========================= */
 
-/* ID: CSS-001 | REF: APP.BASE | SELETOR: :root */
+/* ID: STY-001 | REF: APP.BASE | SELETOR: :root */
 :root {
   --fonte-conteudo-card: 19px;
   --peso-conteudo-card: 700;
@@ -25,7 +25,7 @@
   --neo-red-light: #ffe5e5;
 }
 
-/* ID: CSS-002 | REF: APP.BASE | SELETOR: * */
+/* ID: STY-002 | REF: APP.BASE | SELETOR: * */
 * {
   margin: 0;
   padding: 0;
@@ -35,7 +35,7 @@
 /* O atributo HTML hidden deve ocultar o elemento em qualquer viewport.
    Exceções funcionais específicas podem redefinir display com maior especificidade. */
 
-  /* ID: CSS-003 | REF: APP.BASE | SELETOR: body */
+  /* ID: STY-003 | REF: APP.BASE | SELETOR: body */
   body {
   background-color: #e6e9e7;
 }
@@ -45,7 +45,7 @@
 ========================= */
 
 /* Organiza o logo e os ícones do cabeçalho. */
-/* ID: CSS-004 | REF: APP.HEADER | SELETOR: .cabecalho */
+/* ID: STY-004 | REF: APP.HEADER | SELETOR: .cabecalho */
 .cabecalho {
   display: flex;
   align-items: center;
@@ -66,7 +66,7 @@
    PAINEL NEUMÓRFICO ÚNICO DO CABEÇALHO
 ========================================== */
 
-/* ID: CSS-005 | REF: APP.HEADER | SELETOR: .cabecalho::before */
+/* ID: STY-005 | REF: APP.HEADER | SELETOR: .cabecalho::before */
 .cabecalho::before {
   content: "";
   position: absolute;
@@ -93,7 +93,7 @@
    LOGO — BASE NEUMÓRFICA
 ========================================== */
 
-/* ID: CSS-006 | REF: APP.HEADER | SELETOR: .logo */
+/* ID: STY-006 | REF: APP.HEADER | SELETOR: .logo */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -109,7 +109,7 @@
   align-self: center;
 }
 
-/* ID: CSS-007 | REF: APP.HEADER | SELETOR: .logo-simbolo */
+/* ID: STY-007 | REF: APP.HEADER | SELETOR: .logo-simbolo */
 .logo-simbolo {
   display: block;
 
@@ -128,7 +128,7 @@
   TEXTO CHECK — MOBILE
 ========================= */
 
-/* ID: CSS-008 | REF: APP.HEADER | SELETOR: .logo-nome */
+/* ID: STY-008 | REF: APP.HEADER | SELETOR: .logo-nome */
 .logo-nome {
   font-family: "Arvo", Georgia, serif;
 
@@ -149,24 +149,24 @@
 
 /* GRUPO RESPONSIVO: @media (max-width: 480px) */
 @media (max-width: 480px) {
-  /* ID: CSS-009 | REF: APP.HEADER | SELETOR: .cabecalho | @media (max-width: 480px) */
+  /* ID: STY-009 | REF: APP.HEADER | SELETOR: .cabecalho | @media (max-width: 480px) */
   .cabecalho {
     padding: 8px;
   }
 
-  /* ID: CSS-010 | REF: APP.HEADER | SELETOR: .logo | @media (max-width: 480px) */
+  /* ID: STY-010 | REF: APP.HEADER | SELETOR: .logo | @media (max-width: 480px) */
   .logo {
     gap: 5px;
   }
 
-  /* ID: CSS-011 | REF: APP.HEADER | SELETOR: .logo-simbolo | @media (max-width: 480px) */
+  /* ID: STY-011 | REF: APP.HEADER | SELETOR: .logo-simbolo | @media (max-width: 480px) */
   .logo-simbolo {
     width: 76px;
     height: 76px;
     object-fit: contain;
 }
 
-  /* ID: CSS-012 | REF: APP.HEADER | SELETOR: .logo-nome | @media (max-width: 480px) */
+  /* ID: STY-012 | REF: APP.HEADER | SELETOR: .logo-nome | @media (max-width: 480px) */
   .logo-nome {
     font-size: 9vw;
     font-size: clamp(34px, 9vw, 44px);
@@ -178,7 +178,7 @@
    PAINEL DIREITO — SINO E PERFIL
 ========================================== */
 
-/* ID: CSS-013 | REF: APP.HEADER | SELETOR: .acoes-cabecalho */
+/* ID: STY-013 | REF: APP.HEADER | SELETOR: .acoes-cabecalho */
 .acoes-cabecalho {
   display: flex;
   align-items: center;
@@ -203,7 +203,7 @@
   Reserva espaço para o sino e posiciona o contador.
 ================================================== */
 
-/* ID: CSS-015 | REF: APP.BASE | SELETOR: .notificacoes */
+/* ID: STY-014 | REF: APP.BASE | SELETOR: .notificacoes */
 .notificacoes {
   position: relative;
   /* Serve de referência para o contador. */
@@ -234,7 +234,7 @@
 ================================================== */
 
 /* Define o tamanho e a aparência do ícone SVG do sino. */
-/* ID: CSS-016 | REF: APP.HEADER | SELETOR: .icone-sino */
+/* ID: STY-015 | REF: APP.HEADER | SELETOR: .icone-sino */
 .icone-sino {
   width: 50px;
   /* Define a largura do ícone. */
@@ -253,7 +253,7 @@
   em um pequeno círculo vermelho sobre o sino.
 ================================================== */
 
-/* ID: CSS-017 | REF: APP.HEADER | SELETOR: .contador-notificacao */
+/* ID: STY-016 | REF: APP.HEADER | SELETOR: .contador-notificacao */
 .contador-notificacao {
   position: absolute;
   /* Permite posicionar sobre o sino */
@@ -295,7 +295,7 @@
   o acesso ao perfil no cabeçalho.
 ================================================== */
 
-/* ID: CSS-018 | REF: APP.HEADER | SELETOR: .perfil-usuario */
+/* ID: STY-017 | REF: APP.HEADER | SELETOR: .perfil-usuario */
 .perfil-usuario {
   position: relative;
   /* Serve de referência para cabeça e corpo */
@@ -321,7 +321,7 @@
   centralizada e com espaço ao redor.
 ========================================== */
 
-/* ID: CSS-019 | REF: APP.BASE | SELETOR: .perfil-cabeca */
+/* ID: STY-018 | REF: APP.BASE | SELETOR: .perfil-cabeca */
 .perfil-cabeca {
   position: absolute;
   /* Posiciona a cabeça dentro do círculo */
@@ -347,7 +347,7 @@
   mantendo uma margem preta nas laterais.
 ========================================== */
 
-/* ID: CSS-020 | REF: APP.BASE | SELETOR: .perfil-corpo */
+/* ID: STY-019 | REF: APP.BASE | SELETOR: .perfil-corpo */
 .perfil-corpo {
   position: absolute;
   /* Posiciona o corpo dentro do círculo */
@@ -373,7 +373,7 @@
   com espaçamento semelhante ao mockup.
 ================================================== */
 
-/* ID: CSS-021 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal */
+/* ID: STY-020 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal */
 .menu-principal {
   display: flex;
   /* Organiza os botões lado a lado */
@@ -398,7 +398,7 @@
   em degradê verde e a sombra dos cinco botões.
 ================================================== */
 
-/* ID: CSS-022 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu */
+/* ID: STY-021 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu */
 .botao-menu {
   display: flex;
   /* Coloca ícone e texto lado a lado */
@@ -450,7 +450,7 @@
   sem alterar a altura ou a largura dos botões.
 ================================================== */
 
-/* ID: CSS-023 | REF: APP.BASE | SELETOR: .botao-icone */
+/* ID: STY-022 | REF: APP.BASE | SELETOR: .botao-icone */
 .botao-icone {
   display: block;
   flex: 0 0 34px;
@@ -468,7 +468,7 @@
   que houver espaço suficiente.
 ================================================== */
 
-/* ID: CSS-024 | REF: APP.BASE | SELETOR: .botao-texto */
+/* ID: STY-023 | REF: APP.BASE | SELETOR: .botao-texto */
 .botao-texto {
   white-space: nowrap;
   /* Evita quebrar o texto em duas linhas */
@@ -480,7 +480,7 @@
   estiver sobre ele.
 ================================================== */
 
-/* ID: CSS-025 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover */
+/* ID: STY-024 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover */
 .botao-menu:hover {
   background:
     linear-gradient(
@@ -505,7 +505,7 @@
 }
 
 /* Ícone branco durante o hover do menu superior */
-/* ID: CSS-026 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover .botao-icone */
+/* ID: STY-025 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:hover .botao-icone */
 .botao-menu:hover .botao-icone {
   color: #ffffff;
 }
@@ -516,7 +516,7 @@
   botões usando o teclado.
 ================================================== */
 
-/* ID: CSS-027 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:focus-visible */
+/* ID: STY-026 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu:focus-visible */
 .botao-menu:focus-visible {
   outline: 3px solid #4cbf17;
   /* Destaca o botão em foco */
@@ -531,7 +531,7 @@
 
 /* GRUPO RESPONSIVO: @media (max-width: 600px) */
 @media (max-width: 600px) {
-  /* ID: CSS-028 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal | @media (max-width: 600px) */
+  /* ID: STY-027 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .menu-principal | @media (max-width: 600px) */
   .menu-principal {
     gap: 12px;
     /* Reduz o espaço entre os botões */
@@ -539,7 +539,7 @@
     /* Reduz o espaço lateral */
   }
 
-  /* ID: CSS-029 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu | @media (max-width: 600px) */
+  /* ID: STY-028 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu | @media (max-width: 600px) */
   .botao-menu {
     width: 100%;
     /* Permite ocupar a largura disponível */
@@ -556,7 +556,7 @@
   ESTRUTURA PRINCIPAL MOBILE
   Organiza calendário, menu lateral e carrossel em uma coluna.
 ========================================= */
-/* ID: CSS-030 | REF: APP.LAYOUT | SELETOR: .conteudo-principal */
+/* ID: STY-029 | REF: APP.LAYOUT | SELETOR: .conteudo-principal */
 .conteudo-principal {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -573,7 +573,7 @@
    Exibe um único calendário acima dos painéis.
 ========================================= */
 
-/* ID: CSS-031 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios */
+/* ID: STY-030 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios */
 .painel-calendarios {
     display: flex;
     flex-direction: column;
@@ -596,7 +596,7 @@
 ========================================= */
 
 /* Cartão do calendário: reproduz a borda e a sombra do mockup */
-/* ID: CSS-032 | REF: PANEL.CALENDAR | SELETOR: .calendario */
+/* ID: STY-031 | REF: PANEL.CALENDAR | SELETOR: .calendario */
 .calendario {
   width: 100%;
   max-width: 320px;
@@ -621,7 +621,7 @@
 ========================================= */
 
 /* Título do mês: centralizado e destacado como no mockup */
-/* ID: CSS-033 | REF: PANEL.CALENDAR | SELETOR: .calendario-titulo */
+/* ID: STY-032 | REF: PANEL.CALENDAR | SELETOR: .calendario-titulo */
 .calendario-titulo {
   margin: 0;
   /* Remove margens que poderiam deslocar o título. */
@@ -647,7 +647,7 @@
   GRADE DOS DIAS DA SEMANA E DOS NÚMEROS
   Organiza os elementos em sete colunas.
 ========================================= */
-/* ID: CSS-034 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana, .calendario-dias */
+/* ID: STY-033 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana, .calendario-dias */
 .calendario-dias-semana,
 .calendario-dias {
   display: grid;
@@ -663,11 +663,11 @@
 /* Grade dos números: reserva seis linhas sem pintar espaços vazios */
 
 /* Grade dos números: mantém seis linhas bem distribuídas */
-/* ID: CSS-035 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias */
-/* ID: CSS-036 | REF: PANEL.CALENDAR */
+/* ID: STY-034 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias */
+/* ID: STY-035 | REF: PANEL.CALENDAR */
 /* ESPAÇAMENTO UNIFORME ENTRE OS DIAS */
 
-/* ID: CSS-037 | REF: PANEL.CALENDAR */
+/* ID: STY-036 | REF: PANEL.CALENDAR */
 /* GRADE FIXA — SEIS SEMANAS E ESPAÇAMENTO UNIFORME */
 
 .calendario-dias {
@@ -686,7 +686,7 @@
 ========================================= */
 
 /* Faixa verde com os nomes dos dias da semana */
-/* ID: CSS-038 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana */
+/* ID: STY-037 | REF: PANEL.CALENDAR | SELETOR: .calendario-dias-semana */
 .calendario-dias-semana {
   gap: 0;
   /* Junta os nomes em uma única faixa */
@@ -714,7 +714,7 @@
 ========================================= */
 
 /* Cada dia do mês aparece dentro de uma cápsula arredondada */
-/* ID: CSS-039 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia */
+/* ID: STY-038 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia */
 .calendario-dia {
   display: flex;
   /* Permite centralizar o número */
@@ -743,7 +743,7 @@
   DIA ATUAL
   Destaca a data de hoje com fundo verde.
 ========================================= */
-/* ID: CSS-040 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.hoje */
+/* ID: STY-039 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.hoje */
 .calendario-dia.hoje {
   border: 2px solid #111111;
   /* Contorno preto para destacar a data */
@@ -757,7 +757,7 @@
 ========================================= */
 /* GRUPO RESPONSIVO: @media (max-width: 652px) */
 @media (max-width: 652px) {
-  /* ID: CSS-042 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios | @media (max-width: 652px) */
+  /* ID: STY-040 | REF: PANEL.CALENDAR | SELETOR: .painel-calendarios | @media (max-width: 652px) */
   .painel-calendarios {
     width: 100%;
     /* Permite que o painel use a largura disponível */
@@ -772,7 +772,7 @@
 ========================================= */
 
 /* Área central reservada para o conteúdo principal. */
-/* ID: CSS-043 | REF: APP.LAYOUT | SELETOR: .area-conteudo */
+/* ID: STY-041 | REF: APP.LAYOUT | SELETOR: .area-conteudo */
 .area-conteudo {
   grid-column: 1;
   grid-row: 2;
@@ -790,7 +790,7 @@
   Apresenta uma breve orientação ao usuário.
 ========================================= */
 /* Cabeçalho: mantém setas, ano e mês em posições estáveis */
-/* ID: CSS-044 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho */
+/* ID: STY-042 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho */
 .calendario-cabecalho {
   display: grid;
   /* Organiza os elementos em colunas fixas */
@@ -807,7 +807,7 @@
 }
 
 /* Mantém a cápsula do ano com largura fixa */
-/* ID: CSS-045 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho .calendario-ano */
+/* ID: STY-043 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho .calendario-ano */
 .calendario-cabecalho .calendario-ano {
   display: block;
   /* Mantém o ano dentro da coluna reservada */
@@ -823,14 +823,14 @@
 }
 
 /* Mantém cada seta centralizada em sua coluna fixa. */
-/* ID: CSS-046 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho .seta-calendario */
+/* ID: STY-044 | REF: PANEL.CALENDAR | SELETOR: .calendario-cabecalho .seta-calendario */
 .calendario-cabecalho .seta-calendario {
   justify-self: center;
   /* Centraliza a seta na coluna do cabeçalho. */
 }
 
 /* Cápsula verde que exibe o ano */
-/* ID: CSS-047 | REF: PANEL.CALENDAR | SELETOR: .calendario-ano */
+/* ID: STY-045 | REF: PANEL.CALENDAR | SELETOR: .calendario-ano */
 .calendario-ano {
   display: inline-block;
   /* Permite aplicar fundo e espaçamento */
@@ -854,7 +854,7 @@
   BOTÕES DE NAVEGAÇÃO DOS CALENDÁRIOS
   Cria setas discretas, verdes e fáceis de clicar.
 ========================================= */
-/* ID: CSS-048 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario */
+/* ID: STY-046 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario */
 .seta-calendario {
   display: flex;
   /* Centraliza a seta dentro do botão */
@@ -891,7 +891,7 @@
 }
 
 /* Realça a seta quando o usuário passa o mouse */
-/* ID: CSS-049 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:hover */
+/* ID: STY-047 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:hover */
 .seta-calendario:hover {
   background-color: #80ed80;
   /* Verde mais forte no fundo */
@@ -900,7 +900,7 @@
 }
 
 /* Mostra um contorno acessível ao navegar pelo teclado */
-/* ID: CSS-050 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:focus-visible */
+/* ID: STY-048 | REF: PANEL.CALENDAR | SELETOR: .seta-calendario:focus-visible */
 .seta-calendario:focus-visible {
   outline: 2px solid #098c04;
   /* Contorno verde */
@@ -909,7 +909,7 @@
 }
 
 /* Dias anteriores: mantém a caixa verde e deixa apenas o número cinza. */
-/* ID: CSS-051 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.dia-passado */
+/* ID: STY-049 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.dia-passado */
 .calendario-dia.dia-passado {
   color: #777676;
 }
@@ -921,7 +921,7 @@
 /* =========================================
   BOTÕES DO MENU LATERAL
 ========================================= */
-/* ID: CSS-052 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
+/* ID: STY-050 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
 .botao-menu-lateral {
   position: relative;
   isolation: isolate;
@@ -958,7 +958,7 @@
 }
 
 /* Nomes dos botões laterais — alinhamento uniforme */
-/* ID: CSS-053 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > span:not(.icone-menu-lateral) */
+/* ID: STY-051 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > span:not(.icone-menu-lateral) */
 .botao-menu-lateral > span:not(.icone-menu-lateral) {
   white-space: nowrap;
 
@@ -966,7 +966,7 @@
 }
 
 /* SETA VERDE À DIREITA */
-/* ID: CSS-054 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after */
+/* ID: STY-052 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after */
 .botao-menu-lateral::after {
   content: "›";
   display: block;
@@ -982,26 +982,26 @@
 }
 
 /* Ícones em branco durante o hover do menu lateral */
-/* ID: CSS-055 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > .icone-menu-lateral */
+/* ID: STY-053 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > .icone-menu-lateral */
 .botao-menu-lateral:hover > .icone-menu-lateral {
   color: #ffffff;
 }
 
 /* Ícone SVG branco durante o hover do menu lateral */
-/* ID: CSS-056 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > svg */
+/* ID: STY-054 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > svg */
 .botao-menu-lateral:hover > svg {
   color: #ffffff;
 }
 
 /* ACESSIBILIDADE */
-/* ID: CSS-057 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:focus-visible */
+/* ID: STY-055 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:focus-visible */
 .botao-menu-lateral:focus-visible {
   outline: 3px solid #4cbf17;
   outline-offset: 3px;
 }
 
 /* HOVER 3D — MESMO DESIGN DE COMPROVANTES */
-/* ID: CSS-058 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover */
+/* ID: STY-056 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover */
 .botao-menu-lateral:hover {
   position: relative;
   isolation: isolate;
@@ -1068,21 +1068,21 @@
 }
 
 /* REMOVE COMPLETAMENTE O TOBOGÃ DURANTE O HOVER */
-/* ID: CSS-059 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::before */
+/* ID: STY-057 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::before */
 .botao-menu-lateral:hover::before {
   content: none;
   display: none;
 }
 
 /* Mantém ícones e textos acima do reflexo */
-/* ID: CSS-060 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > span */
+/* ID: STY-058 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover > span */
 .botao-menu-lateral:hover > span {
   position: relative;
   z-index: 1;
 }
 
 /* Seta branca durante o hover */
-/* ID: CSS-061 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after */
+/* ID: STY-059 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after */
 .botao-menu-lateral:hover::after {
   position: relative;
   z-index: 1;
@@ -1090,7 +1090,7 @@
 }
 
 /* Organiza os botões do menu lateral e define o espaço entre eles. */
-/* ID: CSS-062 | REF: APP.SIDEBAR | SELETOR: .menu-lateral */
+/* ID: STY-060 | REF: APP.SIDEBAR | SELETOR: .menu-lateral */
 .menu-lateral {
   display: flex;
   flex-direction: column;
@@ -1101,7 +1101,7 @@
 
 /* Ícones do menu lateral */
 
-/* ID: CSS-063 | REF: APP.SIDEBAR | SELETOR: .icone-menu-lateral */
+/* ID: STY-061 | REF: APP.SIDEBAR | SELETOR: .icone-menu-lateral */
 .icone-menu-lateral {
   display: flex;
   flex: 0 0 34px;
@@ -1115,7 +1115,7 @@
   color: #218838;
 }
 
-/* ID: CSS-064 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > svg */
+/* ID: STY-062 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > svg */
 .botao-menu-lateral > svg {
   display: block;
   flex: 0 0 29px;
@@ -1128,7 +1128,7 @@
 }
 
 /* Ajuda — o círculo é desenhado pelo próprio SVG */
-/* ID: CSS-065 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:last-child .icone-menu-lateral */
+/* ID: STY-063 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:last-child .icone-menu-lateral */
 .menu-lateral .botao-menu-lateral:last-child .icone-menu-lateral {
   display: flex;
   align-items: center;
@@ -1142,7 +1142,7 @@
 }
 
 /* Painel esquerdo que agrupa o menu e os futuros elementos inferiores. */
-/* ID: CSS-066 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo */
+/* ID: STY-064 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo */
 .painel-esquerdo {
   display: flex;
   flex-direction: column;
@@ -1167,7 +1167,7 @@
 }
 
 /* Mantém os botões organizados dentro do painel esquerdo. */
-/* ID: CSS-067 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral */
+/* ID: STY-065 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral */
 .painel-esquerdo .menu-lateral {
   width: 100%;
   margin: 0;
@@ -1175,12 +1175,12 @@
 
 /* ANIMAÇÃO DAS BORDAS DE HORÁRIO E DATA */
 
-/* ID: CSS-068 | REF: APP.SIDEBAR | SELETOR: .area-inferior-painel */
+/* ID: STY-066 | REF: APP.SIDEBAR | SELETOR: .area-inferior-painel */
 .area-inferior-painel {
   position: relative;
 }
 
-/* ID: CSS-069 | REF: APP.SIDEBAR | SELETOR: .horario-painel, .data-painel */
+/* ID: STY-067 | REF: APP.SIDEBAR | SELETOR: .horario-painel, .data-painel */
 .horario-painel,
 .data-painel {
   display: flex;
@@ -1196,12 +1196,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ID: CSS-070 | REF: APP.SIDEBAR | SELETOR: .area-inferior-painel .horario-painel */
+/* ID: STY-068 | REF: APP.SIDEBAR | SELETOR: .area-inferior-painel .horario-painel */
 .area-inferior-painel .horario-painel {
   gap: 9px;
 }
 
-/* ID: CSS-071 | REF: APP.SIDEBAR | SELETOR: .notificacao-titulo */
+/* ID: STY-069 | REF: APP.SIDEBAR | SELETOR: .notificacao-titulo */
 .notificacao-titulo {
   align-items: center;
   justify-content: center;
@@ -1210,7 +1210,7 @@
   box-shadow: 0 1px 3px #098c0420;
 }
 
-/* ID: CSS-072 | REF: APP.FOOTER | SELETOR: .rodape */
+/* ID: STY-070 | REF: APP.FOOTER | SELETOR: .rodape */
 .rodape {
   padding: 16px 20px;
   background-color: #ffffff;
@@ -1220,13 +1220,13 @@
   text-align: center;
 }
 
-/* ID: CSS-073 | REF: APP.FOOTER | SELETOR: .rodape-destaque */
+/* ID: STY-071 | REF: APP.FOOTER | SELETOR: .rodape-destaque */
 .rodape-destaque {
   color: #218838;
   font-weight: 700;
 }
 
-/* ID: CSS-074 | REF: APP.FOOTER | SELETOR: .rodape::before */
+/* ID: STY-072 | REF: APP.FOOTER | SELETOR: .rodape::before */
 .rodape::before {
   content: "";
   display: inline-block;
@@ -1239,7 +1239,7 @@
 }
 
 /* ÁREA CENTRAL — Organização vertical dos cards */
-/* ID: CSS-075 | REF: APP.LAYOUT | SELETOR: .grade-cards */
+/* ID: STY-073 | REF: APP.LAYOUT | SELETOR: .grade-cards */
 .grade-cards {
   display: flex;
   flex-direction: column;
@@ -1250,7 +1250,7 @@
 }
 
 /* CARD CENTRAL — Estrutura fixa e compartilhada dos painéis */
-/* ID: CSS-076 | REF: APP.LAYOUT | SELETOR: .card-central */
+/* ID: STY-074 | REF: APP.LAYOUT | SELETOR: .card-central */
 .card-central {
   display: flex;
   flex-direction: column;
@@ -1277,14 +1277,14 @@
 }
 
 /* FINANCEIRO — Estrutura externa e organização do card */
-/* ID: CSS-077 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
+/* ID: STY-075 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
 .card-financeiro {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* ID: CSS-078 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-cabecalho */
+/* ID: STY-076 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-cabecalho */
 .financeiro-cabecalho {
   display: grid;
   grid-template-columns: 188px 106px minmax(0, 1fr) auto;
@@ -1293,7 +1293,7 @@
   transform: translateY(-4px);
 }
 
-/* ID: CSS-079 | REF: PANEL.FINANCIAL | EST-CARD */
+/* ID: STY-077 | REF: PANEL.FINANCIAL | EST-CARD */
 /* SELETORES: .financeiro-mes-card, .estudo-mes-card */
 
 .financeiro-mes-card,
@@ -1322,12 +1322,12 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-080 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-mes-card .financeiro-mes */
+/* ID: STY-078 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-mes-card .financeiro-mes */
 .financeiro-mes-card .financeiro-mes {
   text-transform: capitalize;
 }
 
-/* ID: CSS-081 | REF: APP.BASE | SELETOR: .financeiro-identificacao */
+/* ID: STY-079 | REF: APP.BASE | SELETOR: .financeiro-identificacao */
 .financeiro-identificacao {
   gap: 6px;
   min-width: 0;
@@ -1340,7 +1340,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* CSS-353 | REF: PANEL.COMMITMENT.EVENT.TITLE | ESTRUTURA DO TÍTULO INTEGRAL */
+/* STY-080 | REF: PANEL.COMMITMENT.EVENT.TITLE | ESTRUTURA DO TÍTULO INTEGRAL */
 #painel-compromisso .compromisso-evento-cabecalho > .compromisso-evento-titulo {
   flex: 1;
   min-width: 0;
@@ -1348,14 +1348,14 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-082 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .titulo-card */
+/* ID: STY-081 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .titulo-card */
 .card-financeiro .titulo-card {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 22px;
   font-weight: 700;
 }
 
-/* ID: CSS-083 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-icone */
+/* ID: STY-082 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-icone */
 .financeiro-icone {
   display: flex;
   flex: 0 0 28px;
@@ -1376,7 +1376,7 @@
   /* Brilho interno mais discreto */
 }
 
-/* ID: CSS-084 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
+/* ID: STY-083 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
 .financeiro-renda-rotulo {
   position: absolute;
   top: -8px;
@@ -1386,7 +1386,7 @@
   line-height: 12px;
 }
 
-/* ID: CSS-085 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso */
+/* ID: STY-084 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso */
 .financeiro-progresso {
   display: flex;
   align-items: center;
@@ -1398,7 +1398,7 @@
   min-width: 0;
 }
 
-/* ID: CSS-086 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho */
+/* ID: STY-085 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho */
 .financeiro-progresso-trilho {
   display: block;
   flex: 1;
@@ -1408,7 +1408,7 @@
   background-color: #b3b3b3;
 }
 
-/* ID: CSS-087 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento */
+/* ID: STY-086 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento */
 .financeiro-progresso-preenchimento {
   display: block;
   width: 80%;
@@ -1416,7 +1416,7 @@
   border-radius: inherit;
 }
 
-/* ID: CSS-088 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual */
+/* ID: STY-087 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual */
 .financeiro-progresso-percentual {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 13px;
@@ -1424,7 +1424,7 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-089 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores */
+/* ID: STY-088 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicadores */
 .financeiro-indicadores {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1434,20 +1434,20 @@
   margin-bottom: 5px;
 }
 
-/* ID: CSS-090 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas */
+/* ID: STY-089 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas */
 .financeiro-indicador-pago,
 .financeiro-indicador-prioritaria,
 .financeiro-indicador-atrasadas {
   grid-column: span 4;
 }
 
-/* ID: CSS-091 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .financeiro-indicador-valor-atrasado */
+/* ID: STY-090 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .financeiro-indicador-valor-atrasado */
 .financeiro-indicador-valor-atrasado {
   grid-column: span 3;
   justify-self: stretch;
 }
 
-/* ID: CSS-092 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
+/* ID: STY-091 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
 .financeiro-indicador {
   flex-direction: column;
   min-width: 0;
@@ -1462,7 +1462,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* ID: CSS-093 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-rotulo */
+/* ID: STY-092 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-rotulo */
 .financeiro-indicador-rotulo {
   position: absolute;
   top: -8px;
@@ -1477,24 +1477,24 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-094 | REF: PANEL.FINANCIAL.PAID | SELETOR: .financeiro-indicador-pago .financeiro-indicador-rotulo */
+/* ID: STY-093 | REF: PANEL.FINANCIAL.PAID | SELETOR: .financeiro-indicador-pago .financeiro-indicador-rotulo */
 .financeiro-indicador-pago .financeiro-indicador-rotulo {
   font-size: 11px;
 }
 
-/* ID: CSS-095 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
+/* ID: STY-094 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
 .financeiro-indicador-valor {
   white-space: nowrap;
 }
 
-/* ID: CSS-096 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor strong */
+/* ID: STY-095 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor strong */
 .financeiro-indicador-valor strong {
   flex: 0 0 auto;
 }
 
-/* ID: CSS-097 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
+/* ID: STY-096 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
 
-/* ID: CSS-098 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
+/* ID: STY-097 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
 .financeiro-alfinete-icone {
   display: block;
   flex: 0 0 20px;
@@ -1510,14 +1510,14 @@
   transform: translateY(-50%);
 }
 
-/* ID: CSS-099 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
+/* ID: STY-098 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
 
-/* ID: CSS-100 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone-verde */
+/* ID: STY-099 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone-verde */
 .financeiro-indicador-icone-verde {
   color: #41733f;
 }
 
-/* ID: CSS-101 | REF: PANEL.FINANCIAL.BILLS_DUE */
+/* ID: STY-100 | REF: PANEL.FINANCIAL.BILLS_DUE */
 .financeiro-vencidas {
     position: relative;
     top: -6px;
@@ -1530,7 +1530,7 @@
     margin-top: 4px;
 }
 
-/* ID: CSS-102 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
+/* ID: STY-101 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
 .financeiro-vencidas-titulo {
   position: absolute;
   top: -11px;
@@ -1549,7 +1549,7 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-103 | REF: APP.BASE | SELETOR: .financeiro-lista-vencidas */
+/* ID: STY-102 | REF: APP.BASE | SELETOR: .financeiro-lista-vencidas */
 .financeiro-lista-vencidas {
   display: flex;
   flex-direction: column;
@@ -1564,7 +1564,7 @@
   margin-bottom: 8px;
 }
 
-/* ID: CSS-104 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta */
+/* ID: STY-103 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta */
 .financeiro-conta {
   background-color: #ffffff;
   display: grid;
@@ -1584,7 +1584,7 @@
 
 }
 
-/* ID: CSS-105 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-nome */
+/* ID: STY-104 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-nome */
 .financeiro-conta-nome {
   display: flex;
   align-items: center;
@@ -1593,7 +1593,7 @@
 }
 
 /* ÍCONES DAS CONTAS VENCIDAS */
-/* ID: CSS-106 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
+/* ID: STY-105 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
 .financeiro-conta-icone {
   display: inline-flex;
   flex: 0 0 20px;
@@ -1627,7 +1627,7 @@
   color: inherit;
 }
 
-/* ID: CSS-107 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento */
+/* ID: STY-106 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento */
 .financeiro-conta-vencimento {
   display: inline-flex;
   align-items: center;
@@ -1650,13 +1650,13 @@
   box-sizing: border-box;
 }
 
-/* ID: CSS-108 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento-rotulo */
+/* ID: STY-107 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-vencimento-rotulo */
 .financeiro-conta-vencimento-rotulo {
   flex: 0 0 auto;
   white-space: nowrap;
 }
 
-/* ID: CSS-109 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-data */
+/* ID: STY-108 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-data */
 .financeiro-conta-data {
   display: inline;
   color: inherit;
@@ -1664,7 +1664,7 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-110 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-valor */
+/* ID: STY-109 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-valor */
 .financeiro-conta-valor {
   display: flex;
   align-items: center;
@@ -1683,17 +1683,17 @@
   white-space: nowrap;
 }
 
-/* ID: CSS-111 | REF: APP.BASE | SELETOR: .financeiro-valor-prefixo */
+/* ID: STY-110 | REF: APP.BASE | SELETOR: .financeiro-valor-prefixo */
 .financeiro-valor-prefixo {
   flex: 0 0 18px;
 }
 
-/* ID: CSS-112 | REF: APP.BASE | SELETOR: .financeiro-valor-inteiro */
+/* ID: STY-111 | REF: APP.BASE | SELETOR: .financeiro-valor-inteiro */
 .financeiro-valor-inteiro {
   text-align: left;
 }
 
-/* ID: CSS-113 | REF: COMPONENT.PANEL.TITLE | SELETOR: .titulo-card */
+/* ID: STY-112 | REF: COMPONENT.PANEL.TITLE | SELETOR: .titulo-card */
 .titulo-card {
   margin: 0;
   background: linear-gradient(110deg, #032602, #098c04, #4cbf17);
@@ -1704,9 +1704,9 @@
   font-weight: 700;
 }
 
-/* ID: CSS-114 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
+/* ID: STY-113 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
 
-/* ID: CSS-115 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .icone-comprovantes */
+/* ID: STY-114 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .icone-comprovantes */
 .icone-comprovantes {
   display: block;
   object-fit: contain;
@@ -1714,7 +1714,7 @@
 
 /* PADRONIZAÇÃO DOS 6 ESPAÇOS DO PAINEL FINANCEIRO */
 
-/* ID: CSS-117 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado, .botao-comprovantes */
+/* ID: STY-115 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-pago, .financeiro-indicador-prioritaria, .financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado, .botao-comprovantes */
 .financeiro-indicador-pago,
 .financeiro-indicador-prioritaria,
 .financeiro-indicador-atrasadas,
@@ -1730,28 +1730,28 @@
 /* PADRONIZAÇÃO DAS FONTES E DO ALINHAMENTO */
 
 /* Mantém o alinhamento compartilhado dos demais indicadores. */
-/* ID: CSS-118 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
+/* ID: STY-116 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
 
 /* Títulos dos cartões */
-/* ID: CSS-119 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo, .financeiro-indicador-rotulo */
+/* ID: STY-117 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo, .financeiro-indicador-rotulo */
 
 /* Valores e textos dentro dos cartões */
-/* ID: CSS-120 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
+/* ID: STY-118 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
 .financeiro-indicador-valor {
   gap: 7px;
   padding-left: 4px;
 }
 
 /* Ícones dos cartões */
-/* ID: CSS-121 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
+/* ID: STY-119 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
 .financeiro-indicador-icone {
   flex-shrink: 0;
 }
 
 /* Texto do botão Comprovantes */
-/* ID: CSS-122 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
+/* ID: STY-120 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
 
-/* ID: CSS-123 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .icone-comprovantes */
+/* ID: STY-121 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .icone-comprovantes */
 .icone-comprovantes {
   flex-shrink: 0;
 }
@@ -1759,7 +1759,7 @@
 /* ===== PADRÃO VISUAL DE TODOS OS CARTÕES FINANCEIROS ===== */
 
 /* Alinhamento interno dos demais indicadores. */
-/* ID: CSS-124 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
+/* ID: STY-122 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador */
 .financeiro-indicador {
   position: relative;
   display: flex;
@@ -1770,7 +1770,7 @@
 
 /* Títulos: Renda Mensal, Valor Pago no Mês,
 Conta Prioritária, Contas Atrasadas e Valor Atrasado */
-/* ID: CSS-125 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo, .financeiro-indicador-rotulo */
+/* ID: STY-123 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo, .financeiro-indicador-rotulo */
 .financeiro-renda-rotulo,
 .financeiro-indicador-rotulo {
   position: absolute;
@@ -1791,7 +1791,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 }
 
 /* Valores dos outros cartões */
-/* ID: CSS-126 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
+/* ID: STY-124 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor */
 .financeiro-indicador-valor {
   position: static;
   display: block;
@@ -1801,7 +1801,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
   box-sizing: border-box;
 }
 
-/* ID: CSS-127 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor strong */
+/* ID: STY-125 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor strong */
 .financeiro-indicador-valor strong {
   display: block;
   width: 100%;
@@ -1816,7 +1816,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
   white-space: nowrap;
 }
 
-/* ID: CSS-128 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
+/* ID: STY-126 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-icone */
 .financeiro-indicador-icone {
   position: absolute;
   top: 50%;
@@ -1837,21 +1837,21 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 }
 
 /* Texto do botão Comprovantes */
-/* ID: CSS-129 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
+/* ID: STY-127 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
 .botao-comprovantes {
   justify-content: center;
   gap: 0;
   line-height: 1.1;
 }
 
-/* ID: CSS-130 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
+/* ID: STY-128 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
 .financeiro-renda-rotulo {
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
 }
 
-/* ID: CSS-131 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-valor .financeiro-indicador-icone, .financeiro-indicador-valor .financeiro-alfinete-icone, .botao-comprovantes .icone-comprovantes */
+/* ID: STY-129 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-valor .financeiro-indicador-icone, .financeiro-indicador-valor .financeiro-alfinete-icone, .botao-comprovantes .icone-comprovantes */
 .financeiro-indicador-valor .financeiro-indicador-icone,
 .financeiro-indicador-valor .financeiro-alfinete-icone,
 .botao-comprovantes .icone-comprovantes {
@@ -1862,7 +1862,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 }
 
 /* Cifrões: tamanho uniforme */
-/* ID: CSS-132 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor .financeiro-indicador-icone */
+/* ID: STY-130 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-indicador-valor .financeiro-indicador-icone */
 .financeiro-indicador-valor .financeiro-indicador-icone {
   width: 22px;
   height: 22px;
@@ -1870,14 +1870,14 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 }
 
 /* Alfinete */
-/* ID: CSS-133 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-valor .financeiro-alfinete-icone */
+/* ID: STY-131 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-indicador-valor .financeiro-alfinete-icone */
 .financeiro-indicador-valor .financeiro-alfinete-icone {
   width: 22px;
   height: 22px;
 }
 
 /* Documento de Comprovantes */
-/* ID: CSS-134 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes .icone-comprovantes */
+/* ID: STY-132 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes .icone-comprovantes */
 .botao-comprovantes .icone-comprovantes {
   position: static;
   transform: none;
@@ -1889,7 +1889,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
   object-fit: contain;
 }
 
-/* ID: CSS-135 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-mes */
+/* ID: STY-133 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-mes */
 .financeiro-mes {
   color: #dcebe1;
   text-transform: uppercase;
@@ -1901,7 +1901,7 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 ========================================== */
 
 /* Fundo circular e área clicável */
-/* ID: CSS-136 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir */
+/* ID: STY-134 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir */
 .financeiro-vencidas .financeiro-conta-excluir {
   display: inline-flex;
   align-items: center;
@@ -1922,10 +1922,10 @@ Conta Prioritária, Contas Atrasadas e Valor Atrasado */
 }
 
 /* Efeito ao passar o mouse */
-/* ID: CSS-137 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:hover */
+/* ID: STY-135 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:hover */
 
 /* Controle independente do desenho da lixeira */
-/* ID: CSS-138 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir svg */
+/* ID: STY-136 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir svg */
 .financeiro-vencidas .financeiro-conta-excluir svg {
   display: block;
   width: 15px;
@@ -1934,7 +1934,7 @@ height: 15px;
 }
 
 /* CABEÇALHO DO PAINEL ESTUDO */
-/* ID: CSS-139 | REF: PANEL.STUDY.HEADER | SELETOR: .estudo-cabecalho */
+/* ID: STY-137 | REF: PANEL.STUDY.HEADER | SELETOR: .estudo-cabecalho */
 .estudo-cabecalho {
   display: grid;
 
@@ -1950,7 +1950,7 @@ height: 15px;
   transform: translateY(-4px);
 }
 
-/* ID: CSS-140 | REF: PANEL.STUDY.HEADER.IDENTITY | SELETOR: .estudo-identificacao */
+/* ID: STY-138 | REF: PANEL.STUDY.HEADER.IDENTITY | SELETOR: .estudo-identificacao */
 .estudo-identificacao {
   display: flex;
   align-items: center;
@@ -1959,7 +1959,7 @@ height: 15px;
   white-space: nowrap;
 }
 
-/* ID: CSS-141 | REF: PANEL.STUDY.HEADER.ICON | SELETOR: .estudo-icone */
+/* ID: STY-139 | REF: PANEL.STUDY.HEADER.ICON | SELETOR: .estudo-icone */
 .estudo-icone {
   display: flex;
   flex: 0 0 28px;
@@ -1974,13 +1974,13 @@ height: 15px;
   font-weight: 700;
 }
 
-/* ID: CSS-142 | REF: PANEL.STUDY.HEADER.TITLE | SELETOR: .card-estudo .titulo-card */
+/* ID: STY-140 | REF: PANEL.STUDY.HEADER.TITLE | SELETOR: .card-estudo .titulo-card */
 .card-estudo .titulo-card {
   font-size: 22px;
 }
 
 /* BARRA DE PROGRESSO */
-/* ID: CSS-143 | REF: PANEL.STUDY.HEADER.PROGRESS | SELETOR: .estudo-progresso */
+/* ID: STY-141 | REF: PANEL.STUDY.HEADER.PROGRESS | SELETOR: .estudo-progresso */
 .estudo-progresso {
   display: flex;
   align-items: center;
@@ -1992,7 +1992,7 @@ height: 15px;
   min-width: 0;
 }
 
-/* ID: CSS-144 | REF: PANEL.STUDY.HEADER.PROGRESS.TRACK | SELETOR: .estudo-progresso-trilho */
+/* ID: STY-142 | REF: PANEL.STUDY.HEADER.PROGRESS.TRACK | SELETOR: .estudo-progresso-trilho */
 .estudo-progresso-trilho {
   display: block;
   flex: 1;
@@ -2002,7 +2002,7 @@ height: 15px;
   background-color: #b3b3b3;
 }
 
-/* ID: CSS-145 | REF: PANEL.STUDY.HEADER.PROGRESS.FILL | SELETOR: .estudo-progresso-preenchimento */
+/* ID: STY-143 | REF: PANEL.STUDY.HEADER.PROGRESS.FILL | SELETOR: .estudo-progresso-preenchimento */
 .estudo-progresso-preenchimento {
   display: block;
   width: 65%;
@@ -2011,7 +2011,7 @@ height: 15px;
   background: linear-gradient(110deg, #032602, #098c04, #4cbf17);
 }
 
-/* ID: CSS-146 | REF: PANEL.STUDY.HEADER.PROGRESS.VALUE | SELETOR: .estudo-progresso-percentual */
+/* ID: STY-144 | REF: PANEL.STUDY.HEADER.PROGRESS.VALUE | SELETOR: .estudo-progresso-percentual */
 .estudo-progresso-percentual {
   color: #111111;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -2021,9 +2021,9 @@ height: 15px;
 }
 
 /* ORGANIZAÇÃO DAS TRÊS ÁREAS DO ESTUDO */
-/* ID: CSS-147 | REF: PANEL.STUDY | SELETOR: .estudo-conteudo */
+/* ID: STY-145 | REF: PANEL.STUDY | SELETOR: .estudo-conteudo */
 
-/* ID: CSS-148 | REF: PANEL.STUDY | SELETOR: .estudo-area-esquerda, .estudo-area-direita */
+/* ID: STY-146 | REF: PANEL.STUDY | SELETOR: .estudo-area-esquerda, .estudo-area-direita */
 .estudo-area-esquerda,
 .estudo-area-direita {
   min-width: 0;
@@ -2031,7 +2031,7 @@ height: 15px;
 }
 
 /* BOTÃO PADRÃO DE TODOS OS PAINÉIS */
-/* ID: CSS-149 | REF: COMPONENT.ACTION.DETAILS_BUTTON | SELETOR: .botao-detalhes */
+/* ID: STY-147 | REF: COMPONENT.ACTION.DETAILS_BUTTON | SELETOR: .botao-detalhes */
 .botao-detalhes {
   position: relative;
   display: flex;
@@ -2096,7 +2096,7 @@ height: 15px;
     filter .2s ease;
 }
 
-/* ID: CSS-150 | REF: COMPONENT.ACTION.DETAILS_BUTTON.HOVER | SELETOR: .botao-detalhes:hover */
+/* ID: STY-148 | REF: COMPONENT.ACTION.DETAILS_BUTTON.HOVER | SELETOR: .botao-detalhes:hover */
 .botao-detalhes:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
@@ -2117,7 +2117,7 @@ height: 15px;
     0 2px 4px rgba(0, 50, 20, .12);
 }
 
-/* ID: CSS-151 | REF: COMPONENT.ACTION.DETAILS_BUTTON.ARROW | SELETOR: .botao-detalhes > span */
+/* ID: STY-149 | REF: COMPONENT.ACTION.DETAILS_BUTTON.ARROW | SELETOR: .botao-detalhes > span */
 .botao-detalhes > span {
   position: absolute;
   top: calc(50% - 2px);
@@ -2136,7 +2136,7 @@ height: 15px;
 }
 
 /* ÁREA ESQUERDA DO PAINEL ESTUDO */
-/* ID: CSS-152 | REF: PANEL.STUDY | SELETOR: .estudo-area-esquerda */
+/* ID: STY-150 | REF: PANEL.STUDY | SELETOR: .estudo-area-esquerda */
 .estudo-area-esquerda {
   display: flex;
   flex-direction: column;
@@ -2145,7 +2145,7 @@ height: 15px;
 }
 
 /* QUADRO DOS DIAS DA SEMANA */
-/* ID: CSS-153 | REF: PANEL.STUDY | SELETOR: .estudo-semana */
+/* ID: STY-151 | REF: PANEL.STUDY | SELETOR: .estudo-semana */
 .card-estudo .estudo-semana {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -2174,7 +2174,7 @@ align-self: flex-start;
 }
 
 /* IDENTIFICAÇÃO DOS DIAS */
-/* ID: CSS-154 | REF: PANEL.STUDY | SELETOR: .estudo-semana-dia */
+/* ID: STY-152 | REF: PANEL.STUDY | SELETOR: .estudo-semana-dia */
 .card-estudo .estudo-semana-dia {
   display: flex;
   flex-direction: column;
@@ -2191,7 +2191,7 @@ align-self: flex-start;
 }
 
 /* ESTRUTURA DOS CÍRCULOS */
-/* ID: CSS-155 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo */
+/* ID: STY-153 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo */
 .card-estudo .estudo-dia-circulo {
   display: flex;
   align-items: center;
@@ -2218,7 +2218,7 @@ align-self: flex-start;
 }
 
 /* DIA NEUTRO — GRAFITE METÁLICO */
-/* ID: CSS-156 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.neutro */
+/* ID: STY-154 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.neutro */
 .card-estudo .estudo-dia-circulo.neutro {
   background: linear-gradient(
     145deg,
@@ -2237,7 +2237,7 @@ align-self: flex-start;
 }
 
 /* DIA PENDENTE — ESCARLATE PREMIUM */
-/* ID: CSS-157 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.pendente */
+/* ID: STY-155 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.pendente */
 .card-estudo .estudo-dia-circulo.pendente {
   background: linear-gradient(
     145deg,
@@ -2257,7 +2257,7 @@ align-self: flex-start;
 }
 
 /* DIA CONCLUÍDO — ESMERALDA PREMIUM */
-/* ID: CSS-158 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.concluido */
+/* ID: STY-156 | REF: PANEL.STUDY | SELETOR: .estudo-dia-circulo.concluido */
 .card-estudo .estudo-dia-circulo.concluido {
   background: linear-gradient(
     145deg,
@@ -2277,7 +2277,7 @@ align-self: flex-start;
 }
 
 /* CAMPOS DIAS DE ESTUDO E PENDÊNCIAS */
-/* ID: CSS-159 | REF: PANEL.STUDY | SELETOR: .estudo-campo */
+/* ID: STY-157 | REF: PANEL.STUDY | SELETOR: .estudo-campo */
 .estudo-campo {
   position: relative;
   isolation: isolate;
@@ -2371,7 +2371,7 @@ align-self: flex-start;
   );
 }
 
-/* ID: CSS-160 | REF: PANEL.STUDY | SELETOR: .estudo-campo-rotulo */
+/* ID: STY-158 | REF: PANEL.STUDY | SELETOR: .estudo-campo-rotulo */
 .estudo-campo-rotulo {
   position: absolute;
   top: -8px;
@@ -2389,7 +2389,7 @@ border: none;
   white-space: nowrap;
 }
 
-/* ID: CSS-161 | REF: PANEL.STUDY | SELETOR: .estudo-campo-icone */
+/* ID: STY-159 | REF: PANEL.STUDY | SELETOR: .estudo-campo-icone */
 .estudo-campo-icone {
   display: flex;
   flex: 0 0 28px;
@@ -2402,7 +2402,7 @@ border: none;
   color: #41733f;
 }
 
-/* ID: CSS-162 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto */
+/* ID: STY-160 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto */
 .estudo-campo-texto {
   min-width: 0;
   color: #111111;
@@ -2411,19 +2411,19 @@ border: none;
   white-space: nowrap;
 }
 
-/* ID: CSS-163 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto strong */
+/* ID: STY-161 | REF: PANEL.STUDY | SELETOR: .estudo-campo-texto strong */
 .estudo-campo-texto strong {
   font-weight: 700;
 }
 
-/* ID: CSS-164 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias .estudo-campo-rotulo, .estudo-campo-pendencias .estudo-campo-icone, .estudo-campo-pendencias .estudo-campo-texto */
+/* ID: STY-162 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias .estudo-campo-rotulo, .estudo-campo-pendencias .estudo-campo-icone, .estudo-campo-pendencias .estudo-campo-texto */
 .estudo-campo-pendencias .estudo-campo-rotulo,
 .estudo-campo-pendencias .estudo-campo-icone,
 .estudo-campo-pendencias .estudo-campo-texto {
   color: #e50914;
 }
 
-/* ID: CSS-165 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias */
+/* ID: STY-163 | REF: PANEL.STUDY | SELETOR: .estudo-campo-pendencias */
 .estudo-campo-pendencias {
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
@@ -2431,7 +2431,7 @@ border: none;
 }
 
 /* ORGANIZAÇÃO DA ÁREA CENTRAL DO ESTUDO */
-/* ID: CSS-166 | REF: PANEL.STUDY | SELETOR: .estudo-area-central */
+/* ID: STY-164 | REF: PANEL.STUDY | SELETOR: .estudo-area-central */
 .estudo-area-central {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
@@ -2442,7 +2442,7 @@ border: none;
 }
 
 /* PRIORIDADE — BORDA FINA E BASE DO DESIGNER */
-/* ID: CSS-167 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade */
+/* ID: STY-165 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade */
 .estudo-prioridade {
   position: relative;
   isolation: isolate;
@@ -2465,7 +2465,7 @@ border: none;
   box-sizing: border-box;
 }
 
-/* ID: CSS-168 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade-rotulo */
+/* ID: STY-166 | REF: PANEL.STUDY | SELETOR: .estudo-prioridade-rotulo */
 .estudo-prioridade-rotulo {
   position: absolute;
   top: -8px;
@@ -2482,7 +2482,7 @@ transform: translateX(-50%);
   letter-spacing: 0.50px;
 }
 
-/* ID: CSS-169 | REF: PANEL.STUDY | ALFINETE DE PRIORIDADE */
+/* ID: STY-167 | REF: PANEL.STUDY | ALFINETE DE PRIORIDADE */
 .estudo-prioridade-icone {
   display: block;
 
@@ -2503,7 +2503,7 @@ transform: translateX(-50%);
 }
 
 /* TEXTO DA MATÉRIA PRIORITÁRIA */
-/* ID: CSS-170 | REF: PANEL.STUDY.PRIORITY | SELETOR: .estudo-prioridade-texto */
+/* ID: STY-168 | REF: PANEL.STUDY.PRIORITY | SELETOR: .estudo-prioridade-texto */
 .estudo-prioridade-texto {
   flex: 0 1 auto;
   min-width: 0;
@@ -2518,7 +2518,7 @@ transform: translateX(-50%);
   transform: translateY(3px);
 }
 
-/* ID: CSS-171 | REF: PANEL.STUDY.START_DATE | SELETOR: .estudo-data-inicio */
+/* ID: STY-169 | REF: PANEL.STUDY.START_DATE | SELETOR: .estudo-data-inicio */
 .estudo-area-central .estudo-data-inicio {
   grid-column: 1;
   transform: translateY(25px);
@@ -2583,7 +2583,7 @@ transform: translateX(-50%);
   z-index: 1;
 }
 
-/* ID: CSS-172 | REF: PANEL.STUDY.START_TIME | SELETOR: .estudo-horario-inicio */
+/* ID: STY-170 | REF: PANEL.STUDY.START_TIME | SELETOR: .estudo-horario-inicio */
 .estudo-area-central .estudo-horario-inicio {
   grid-column: 2;
   transform: translateY(25px);
@@ -2646,7 +2646,7 @@ transform: translateX(-50%);
   z-index: 1;
 }
 
-/* ID: CSS-173 | REF: PANEL.STUDY.DAILY_HOURS | SELETOR: .estudo-horas-diarias */
+/* ID: STY-171 | REF: PANEL.STUDY.DAILY_HOURS | SELETOR: .estudo-horas-diarias */
 .estudo-area-central .estudo-horas-diarias {
   grid-column: 1;
   transform: translateY(25px);
@@ -2709,7 +2709,7 @@ transform: translateX(-50%);
   z-index: 1;
 }
 
-/* ID: CSS-174 | REF: PANEL.STUDY | SELETOR: .estudo-botao-metas */
+/* ID: STY-172 | REF: PANEL.STUDY | SELETOR: .estudo-botao-metas */
 .estudo-botao-metas {
   grid-column: 2;
   align-self: center;
@@ -2737,13 +2737,13 @@ justify-content: center;
 gap: 7px;
 }
 
-/* ID: CSS-175 | REF: PANEL.STUDY | SELETOR: .estudo-botao-metas:hover */
+/* ID: STY-173 | REF: PANEL.STUDY | SELETOR: .estudo-botao-metas:hover */
 .estudo-botao-metas:hover {
   filter: brightness(1.08);
 }
 
 /* AJUSTE DAS FONTES PARA CABER NA COLUNA CENTRAL */
-/* ID: CSS-176 | REF: PANEL.STUDY | SELETOR: .estudo-data-inicio .estudo-campo-texto, .estudo-horario-inicio .estudo-campo-texto, .estudo-horas-diarias .estudo-campo-texto */
+/* ID: STY-174 | REF: PANEL.STUDY | SELETOR: .estudo-data-inicio .estudo-campo-texto, .estudo-horario-inicio .estudo-campo-texto, .estudo-horas-diarias .estudo-campo-texto */
 .estudo-data-inicio .estudo-campo-texto,
 .estudo-horario-inicio .estudo-campo-texto,
 .estudo-horas-diarias .estudo-campo-texto {
@@ -2751,7 +2751,7 @@ gap: 7px;
 }
 
 /* MOLDURA DA ÁREA DE ATIVIDADES */
-/* ID: CSS-177 | REF: PANEL.STUDY | SELETOR: .estudo-area-direita */
+/* ID: STY-175 | REF: PANEL.STUDY | SELETOR: .estudo-area-direita */
 .estudo-area-direita {
   display: flex;
   flex-direction: column;
@@ -2768,7 +2768,7 @@ gap: 7px;
 
 }
 
-/* ID: CSS-178 | REF: PANEL.STUDY | SELETOR: .estudo-lista-atividades */
+/* ID: STY-176 | REF: PANEL.STUDY | SELETOR: .estudo-lista-atividades */
 .estudo-lista-atividades {
   display: flex;
   flex-direction: column;
@@ -2786,7 +2786,7 @@ gap: 7px;
 }
 
 /* CARTÕES: PROGRAMAÇÃO, FACULDADE E MATEMÁTICA */
-/* ID: CSS-179 | REF: PANEL.STUDY */
+/* ID: STY-177 | REF: PANEL.STUDY */
 .estudo-atividade-card {
   display: flex;
   flex: 0 0 100px;
@@ -2806,7 +2806,7 @@ gap: 7px;
 }
 
 /* CABEÇALHO DE CADA CARTÃO */
-/* ID: CSS-180 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-cabecalho */
+/* ID: STY-178 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-cabecalho */
 .estudo-atividade-cabecalho {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr) 15px;
@@ -2817,7 +2817,7 @@ gap: 7px;
   margin-bottom: 0px;
 }
 
-/* ID: CSS-181 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-icone */
+/* ID: STY-179 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-icone */
 .estudo-atividade-icone {
   display: flex;
   align-items: center;
@@ -2832,7 +2832,7 @@ gap: 7px;
   transform: translateY(2px);
 }
 
-/* ID: CSS-182 | REF: PANEL.STUDY.ACTIVITY | TÍTULOS DOS CARTÕES */
+/* ID: STY-180 | REF: PANEL.STUDY.ACTIVITY | TÍTULOS DOS CARTÕES */
 .estudo-atividade-cabecalho h3 {
   overflow: hidden;
   margin: 0;
@@ -2846,7 +2846,7 @@ gap: 7px;
   transform: translateY(2px);
 }
 
-/* ID: CSS-183 | REF: PANEL.STUDY | DISTRIBUIÇÃO DAS TRÊS COLUNAS */
+/* ID: STY-181 | REF: PANEL.STUDY | DISTRIBUIÇÃO DAS TRÊS COLUNAS */
 .estudo-conteudo {
   display: grid;
   grid-template-columns:
@@ -2859,7 +2859,7 @@ gap: 7px;
 }
 
 /* GRADE DOS CINCO CAMPOS */
-/* ID: CSS-184 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dados */
+/* ID: STY-182 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dados */
 .estudo-atividade-dados {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2868,7 +2868,7 @@ gap: 7px;
   min-width: 0;
 }
 
-/* ID: CSS-185 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado */
+/* ID: STY-183 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado */
 .estudo-atividade-dado {
   position: relative;
   display: flex;
@@ -2885,7 +2885,7 @@ gap: 7px;
   box-sizing: border-box;
 }
 
-/* ID: CSS-186 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado span */
+/* ID: STY-184 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado span */
 .estudo-atividade-dado span {
   position: absolute;
   top: -5px;
@@ -2901,7 +2901,7 @@ gap: 7px;
   white-space: nowrap;
 }
 
-/* ID: CSS-187 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado strong */
+/* ID: STY-185 | REF: PANEL.STUDY | SELETOR: .estudo-atividade-dado strong */
 .estudo-atividade-dado strong {
   display: block;
   max-width: 100%;
@@ -2917,7 +2917,7 @@ gap: 7px;
   transform: translateY(2px);
 }
 
-/* ID: CSS-188 | REF: PANEL.STUDY.PENDING | ACABAMENTO VERMELHO */
+/* ID: STY-186 | REF: PANEL.STUDY.PENDING | ACABAMENTO VERMELHO */
 
 .card-estudo .estudo-lista-atividades
 .estudo-atividade-card .estudo-atividade-pendencias {
@@ -2942,7 +2942,7 @@ gap: 7px;
 
 /* BARRAS NATIVAS SUBSTITUÍDAS PELOS TRILHOS VERTICAIS INDEPENDENTES. */
 
-/* ID: CSS-189 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
+/* ID: STY-187 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes */
 .botao-comprovantes {
   display: grid;
   grid-template-columns: 26px 1px minmax(0, 1fr) 16px;
@@ -2968,7 +2968,7 @@ gap: 7px;
   position: relative;
 }
 
-/* ID: CSS-190 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR:
+/* ID: STY-188 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR:
 /* DIVISOR VERTICAL — REMOVIDO */
 .botao-comprovantes::before {
   content: none;
@@ -2976,7 +2976,7 @@ gap: 7px;
 }
 
 /* TEXTO CENTRALIZADO — EXCLUI A DECORAÇÃO */
-/* ID: CSS-191 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes > span:not(.comprovantes-reflexo) */
+/* ID: STY-189 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .botao-comprovantes > span:not(.comprovantes-reflexo) */
 .botao-comprovantes > span:not(.comprovantes-reflexo) {
   grid-column: 3;
   grid-row: 1;
@@ -2987,7 +2987,7 @@ gap: 7px;
 }
 
 /* SETA BRANCA À DIREITA */
-/* ID: CSS-192 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: ./* SETA À DIREITA — REMOVIDA */
+/* ID: STY-190 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: ./* SETA À DIREITA — REMOVIDA */
 .botao-comprovantes::after {
   content: none;
   display: none;
@@ -2995,7 +2995,7 @@ gap: 7px;
 
 /* AJUSTE FINAL — REFLEXO 3D SUAVE */
 /* EFEITO 3D — BOTÃO COMPROVANTES */
-/* ID: CSS-193 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes */
+/* ID: STY-191 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes */
 .card-financeiro .botao-comprovantes {
 
   /* Borda verde iluminada */
@@ -3005,7 +3005,7 @@ gap: 7px;
 }
 
 /* EFEITO 3D — BOTÃO METAS */
-/* ID: CSS-194 | REF: PANEL.STUDY | SELETOR: .card-central .estudo-botao-metas */
+/* ID: STY-192 | REF: PANEL.STUDY | SELETOR: .card-central .estudo-botao-metas */
 .card-central .estudo-botao-metas {
   background:
     linear-gradient(
@@ -3060,7 +3060,7 @@ gap: 7px;
   Regras restritas ao card Renda desse Mês.
 ================================================== */
 
-/* ID: CSS-195 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda */
+/* ID: STY-193 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda */
 .card-financeiro .financeiro-renda {
   grid-column: span 4;
   position: relative;
@@ -3076,7 +3076,7 @@ gap: 7px;
 }
 
 /* Área de conteúdo ocupa o card; não centraliza ícone + texto como grupo. */
-/* ID: CSS-196 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda > .financeiro-renda-valor */
+/* ID: STY-194 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda > .financeiro-renda-valor */
 .card-financeiro .financeiro-renda > .financeiro-renda-valor {
   position: static;
   display: flex;
@@ -3099,7 +3099,7 @@ gap: 7px;
 }
 
 /* Camada de referência separada para posicionar ícone e texto. */
-/* ID: CSS-197 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-conteudo */
+/* ID: STY-195 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-conteudo */
 .card-financeiro .financeiro-renda-conteudo {
   position: relative;
   display: block;
@@ -3114,7 +3114,7 @@ gap: 7px;
   transform: none;
 }
 
-/* ID: CSS-198 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-icone */
+/* ID: STY-196 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-icone */
 .card-financeiro .financeiro-renda-icone {
   position: absolute;
   top: 50%;
@@ -3134,7 +3134,7 @@ gap: 7px;
   box-sizing: border-box;
   transform: translateY(-50%);
 }
-/* ID: CSS-199 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-icone svg */
+/* ID: STY-197 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-icone svg */
 .card-financeiro .financeiro-renda-icone svg {
   display: block;
   flex: none;
@@ -3145,7 +3145,7 @@ gap: 7px;
 }
 
 /* Texto centralizado no cartão Renda Mensal */
-/* ID: CSS-200 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-texto */
+/* ID: STY-198 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-texto */
 .card-financeiro .financeiro-renda-texto {
   position: absolute;
   top: calc(50% + 3px);
@@ -3170,7 +3170,7 @@ gap: 7px;
 }
 
 /* DECORAÇÃO VERDE DIAGONAL — RENDA MENSAL */
-/* ID: CSS-201 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda::after */
+/* ID: STY-199 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda::after */
 .card-financeiro .financeiro-renda::after {
   content: "";
   position: absolute;
@@ -3217,13 +3217,13 @@ gap: 7px;
 }
 
 /* Mantém o conteúdo acima da decoração */
-/* ID: CSS-202 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-conteudo */
+/* ID: STY-200 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-conteudo */
 .card-financeiro .financeiro-renda-conteudo {
   z-index: 1;
 }
 
 /* Mantém o rótulo acima da decoração */
-/* ID: CSS-203 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-rotulo */
+/* ID: STY-201 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda-rotulo */
 .card-financeiro .financeiro-renda-rotulo {
   z-index: 2;
 }
@@ -3234,7 +3234,7 @@ gap: 7px;
 ========================================== */
 
 /* CONTA PRIORITÁRIA — DIMENSÕES E BORDA */
-/* ID: CSS-204 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria */
+/* ID: STY-202 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria */
 .card-financeiro .financeiro-indicador-prioritaria {
   position: relative;
   isolation: isolate;
@@ -3252,7 +3252,7 @@ gap: 7px;
 }
 
 /* Designer diagonal: exclusivo deste cartão */
-/* ID: CSS-205 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria::after */
+/* ID: STY-203 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria::after */
 .card-financeiro .financeiro-indicador-prioritaria::after {
   content: "";
   position: absolute;
@@ -3298,7 +3298,7 @@ gap: 7px;
 
 /* Mantém o rótulo acima da decoração */
 /* Título Conta Prioritária — mesmo contorno de Renda Mensal */
-/* ID: CSS-206 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo */
+/* ID: STY-204 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-prioritaria
 .financeiro-indicador-rotulo {
@@ -3322,7 +3322,7 @@ gap: 7px;
 }
 
 /* Mantém o valor e o alfinete acima da decoração */
-/* ID: CSS-207 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-alfinete-icone */
+/* ID: STY-205 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-alfinete-icone */
 .card-financeiro
 .financeiro-indicador-prioritaria
 .financeiro-alfinete-icone {
@@ -3349,7 +3349,7 @@ justify-content: center;
 }
 
 /* Texto da conta prioritária ao lado do alfinete */
-/* ID: CSS-208 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-valor strong */
+/* ID: STY-206 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-valor strong */
 .card-financeiro
 .financeiro-indicador-prioritaria
 .financeiro-indicador-valor strong {
@@ -3367,7 +3367,7 @@ justify-content: center;
   VALOR PAGO NO MÊS — ESTILO DO CARTÃO
 ========================================== */
 /* VALOR PAGO NO MÊS — ALTURA E BORDA PADRONIZADAS */
-/* ID: CSS-209 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago */
+/* ID: STY-207 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago */
 .card-financeiro .financeiro-indicador-pago {
   position: relative;
   isolation: isolate;
@@ -3387,7 +3387,7 @@ justify-content: center;
 
 /* Designer diagonal abaulado à direita */
 /* DESIGNER ABAULADO — VALOR PAGO NO MÊS */
-/* ID: CSS-210 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago::after */
+/* ID: STY-208 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago::after */
 .card-financeiro .financeiro-indicador-pago::after {
   content: "";
   position: absolute;
@@ -3432,7 +3432,7 @@ justify-content: center;
 }
 
 /* Rótulo acima da decoração */
-/* ID: CSS-211 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-rotulo */
+/* ID: STY-209 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-pago
 .financeiro-indicador-rotulo {
@@ -3440,7 +3440,7 @@ justify-content: center;
 }
 
 /* Conteúdo acima do designer */
-/* ID: CSS-212 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor */
+/* ID: STY-210 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor */
 .card-financeiro
 .financeiro-indicador-pago
 .financeiro-indicador-valor {
@@ -3461,7 +3461,7 @@ justify-content: center;
 }
 
 /* Mantém o valor e o ícone acima do designer */
-/* ID: CSS-213 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor, .card-financeiro .financeiro-indicador-pago .financeiro-indicador-icone */
+/* ID: STY-211 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor, .card-financeiro .financeiro-indicador-pago .financeiro-indicador-icone */
 .card-financeiro
 .financeiro-indicador-pago
 .financeiro-indicador-valor,
@@ -3472,7 +3472,7 @@ justify-content: center;
   z-index: 1;
 }
 
-/* ID: CSS-214 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor strong */
+/* ID: STY-212 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor strong */
 .card-financeiro
 .financeiro-indicador-pago
 .financeiro-indicador-valor strong {
@@ -3483,7 +3483,7 @@ justify-content: center;
 }
 
 /* Rótulo acima do designer */
-/* ID: CSS-215 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-rotulo */
+/* ID: STY-213 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-pago-designer
 .financeiro-indicador-rotulo {
@@ -3491,7 +3491,7 @@ justify-content: center;
 }
 
 /* Valor e ícone acima do designer */
-/* ID: CSS-216 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-valor */
+/* ID: STY-214 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-valor */
 .card-financeiro
 .financeiro-pago-designer
 .financeiro-indicador-valor {
@@ -3499,7 +3499,7 @@ justify-content: center;
   z-index: 1;
 }
 
-/* ID: CSS-217 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-icone */
+/* ID: STY-215 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-pago-designer .financeiro-indicador-icone */
 .card-financeiro
 .financeiro-pago-designer
 .financeiro-indicador-icone {
@@ -3507,7 +3507,7 @@ justify-content: center;
 }
 
 /* ÍCONE CALENDÁRIO — PAGO ESSE MÊS */
-/* ID: CSS-218 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .pago-mes-icone */
+/* ID: STY-216 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .pago-mes-icone */
 .card-financeiro
 .financeiro-indicador-pago
 .pago-mes-icone {
@@ -3535,7 +3535,7 @@ justify-content: center;
   transform: translateY(-50%);
 }
 
-/* ID: CSS-219 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .pago-mes-icone svg */
+/* ID: STY-217 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .pago-mes-icone svg */
 .card-financeiro
 .financeiro-indicador-pago
 .pago-mes-icone svg {
@@ -3550,7 +3550,7 @@ justify-content: center;
   CONTAS ATRASADAS — DESIGN EXCLUSIVO
 ========================================== */
 
-/* ID: CSS-220 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer */
+/* ID: STY-218 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer */
 .card-financeiro .financeiro-atrasadas-designer {
   position: relative;
   isolation: isolate;
@@ -3566,7 +3566,7 @@ justify-content: center;
 }
 
 /* Reflexo vermelho abaulado à direita */
-/* ID: CSS-221 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer::after */
+/* ID: STY-219 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer::after */
 .card-financeiro .financeiro-atrasadas-designer::after {
   content: "";
   position: absolute;
@@ -3612,7 +3612,7 @@ justify-content: center;
 }
 
 /* VALOR ATRASADO — TOBOGÃ VERMELHO SUAVIZADO */
-/* ID: CSS-222 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado::after */
+/* ID: STY-220 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado::after */
 .card-financeiro .financeiro-indicador-valor-atrasado::after {
   content: "";
   position: absolute;
@@ -3656,7 +3656,7 @@ justify-content: center;
 }
 
 /* Rótulo branco com contorno vermelho */
-/* ID: CSS-223 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo */
+/* ID: STY-221 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-rotulo {
@@ -3664,14 +3664,14 @@ justify-content: center;
 }
 
 /* Valor acima do reflexo */
-/* ID: CSS-224 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor */
+/* ID: STY-222 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-valor {
   position: static;
 }
 
-/* ID: CSS-225 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor strong */
+/* ID: STY-223 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor strong */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-valor strong {
@@ -3679,10 +3679,10 @@ justify-content: center;
   z-index: 1;
 }
 
-/* ID: CSS-226 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-atrasadas-numero */
+/* ID: STY-224 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-atrasadas-numero */
 
 /* ÍCONE — CONTAS ATRASADAS */
-/* ID: CSS-227 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor .financeiro-alerta-icone */
+/* ID: STY-225 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-valor .financeiro-alerta-icone */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-valor
@@ -3710,7 +3710,7 @@ justify-content: center;
   box-sizing: border-box;
 }
 
-/* ID: CSS-228 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .financeiro-alerta-icone > svg */
+/* ID: STY-226 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .financeiro-alerta-icone > svg */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-valor
@@ -3724,7 +3724,7 @@ justify-content: center;
 }
 
 /* ÍCONE — VALOR ATRASADO */
-/* ID: CSS-229 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone */
+/* ID: STY-227 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-valor-atrasado-icone {
@@ -3751,7 +3751,7 @@ justify-content: center;
 }
 
 /* Tamanho e cor do desenho */
-/* ID: CSS-230 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone > svg */
+/* ID: STY-228 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone > svg */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-valor-atrasado-icone > svg {
@@ -3765,7 +3765,7 @@ justify-content: center;
 }
 
 /* Espessura dos traços — somente Valor Atrasado */
-/* ID: CSS-231 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone svg g */
+/* ID: STY-229 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-valor-atrasado-icone svg g */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-valor-atrasado-icone
@@ -3775,7 +3775,7 @@ svg g {
 
 /* BORDA DEGRADÊ — VALOR ATRASADO */
 /* VALOR ATRASADO — ALTURA E BORDA PADRONIZADAS */
-/* ID: CSS-232 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado */
+/* ID: STY-230 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado */
 .card-financeiro .financeiro-indicador-valor-atrasado {
   height: 38px;
   min-height: 38px;
@@ -3792,7 +3792,7 @@ svg g {
 }
 
 /* Título Valor Atrasado — contorno vermelho */
-/* ID: CSS-233 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
+/* ID: STY-231 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-indicador-rotulo {
@@ -3800,7 +3800,7 @@ svg g {
 }
 
 /* Conteúdo do Valor Atrasado acima da decoração */
-/* ID: CSS-234 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor */
+/* ID: STY-232 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-indicador-valor {
@@ -3808,7 +3808,7 @@ svg g {
 }
 
 /* Mantém o valor monetário acima do reflexo */
-/* ID: CSS-235 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor strong */
+/* ID: STY-233 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor strong */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-indicador-valor strong {
@@ -3818,26 +3818,26 @@ svg g {
 }
 
 /* Mantém o ícone e o texto acima do reflexo */
-/* ID: CSS-236 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes > .icone-comprovantes, .card-financeiro .botao-comprovantes > span:not(.comprovantes-reflexo) */
+/* ID: STY-234 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes > .icone-comprovantes, .card-financeiro .botao-comprovantes > span:not(.comprovantes-reflexo) */
 .card-financeiro .botao-comprovantes > .icone-comprovantes,
 .card-financeiro .botao-comprovantes > span:not(.comprovantes-reflexo) {
   z-index: 1;
 }
 
 /* Mantém o divisor e a seta visíveis */
-/* ID: CSS-237 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes::before, .card-financeiro .botao-comprovantes::after */
+/* ID: STY-235 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes::before, .card-financeiro .botao-comprovantes::after */
 .card-financeiro .botao-comprovantes::before,
 .card-financeiro .botao-comprovantes::after {
   z-index: 1;
 }
 
 /* PESO DO TEXTO DE VENCIMENTO */
-/* ID: CSS-238 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
+/* ID: STY-236 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
 
-/* ID: CSS-239 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
+/* ID: STY-237 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
 
 /* NOMES DAS CONTAS EM NEGRITO */
-/* ID: CSS-240 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome */
+/* ID: STY-238 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome */
 .financeiro-conta .financeiro-conta-nome {
   font-weight: 800;
 }
@@ -3847,7 +3847,7 @@ svg g {
 ========================================= */
 
 /* ESTRUTURA DO NOME: ÍCONE SEM FUNDO ADICIONAL */
-/* ID: CSS-241 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome */
+/* ID: STY-239 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome */
 .financeiro-conta .financeiro-conta-nome {
   display: flex;
   align-items: center;
@@ -3867,7 +3867,7 @@ svg g {
 }
 
 /* FUNDO SOMENTE ATRÁS DO NOME */
-/* ID: CSS-242 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome-texto */
+/* ID: STY-240 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-nome-texto */
 .financeiro-conta .financeiro-conta-nome-texto {
   display: inline-block;
   width: fit-content;
@@ -3888,7 +3888,7 @@ svg g {
 }
 
 /* FUNDO DO VENCIMENTO E DA DATA */
-/* ID: CSS-243 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento */
+/* ID: STY-241 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento */
 .financeiro-conta .financeiro-conta-vencimento {
   display: inline-flex;
   align-items: center;
@@ -3910,7 +3910,7 @@ svg g {
 }
 
 /* SOMENTE "VENCIMENTO:" EM NEGRITO */
-/* ID: CSS-244 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
+/* ID: STY-242 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento-rotulo */
 .financeiro-conta .financeiro-conta-vencimento-rotulo {
   flex: 0 0 auto;
   color: #000000;
@@ -3919,7 +3919,7 @@ svg g {
 }
 
 /* DATA EM PESO NORMAL */
-/* ID: CSS-245 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
+/* ID: STY-243 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-data */
 .financeiro-conta .financeiro-conta-data {
   display: inline;
   padding: 0;
@@ -3934,7 +3934,7 @@ svg g {
 }
 
 /* FUNDO DO VALOR — R$ ALINHADO EM TODAS AS LINHAS */
-/* ID: CSS-246 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor */
+/* ID: STY-244 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor */
 .financeiro-conta .financeiro-conta-valor {
   display: flex;
   align-items: center;
@@ -3964,7 +3964,7 @@ svg g {
    Estrela, calendário e lápis
 ========================================= */
 
-/* ID: CSS-247 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2) > svg, .menu-lateral .botao-menu-lateral:nth-child(3) > .ico... */
+/* ID: STY-245 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2) > svg, .menu-lateral .botao-menu-lateral:nth-child(3) > .ico... */
 .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral,
 .menu-lateral .botao-menu-lateral:nth-child(2) > svg,
 .menu-lateral .botao-menu-lateral:nth-child(3) > .icone-menu-lateral {
@@ -3974,7 +3974,7 @@ svg g {
 }
 
 /* Padroniza o calendário */
-/* ID: CSS-248 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(2) > svg */
+/* ID: STY-246 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(2) > svg */
 .menu-lateral .botao-menu-lateral:nth-child(2) > svg {
   box-sizing: border-box;
   flex: 0 0 34px;
@@ -3985,7 +3985,7 @@ svg g {
 }
 
 /* Remove o quadrado de fundo durante o hover */
-/* ID: CSS-249 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1):hover > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2):hover > svg, .menu-lateral .botao-menu-lateral:nth-chi... */
+/* ID: STY-247 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1):hover > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2):hover > svg, .menu-lateral .botao-menu-lateral:nth-chi... */
 .menu-lateral .botao-menu-lateral:nth-child(1):hover > .icone-menu-lateral,
 .menu-lateral .botao-menu-lateral:nth-child(2):hover > svg,
 .menu-lateral .botao-menu-lateral:nth-child(3):hover > .icone-menu-lateral {
@@ -4055,7 +4055,7 @@ svg g {
 }  */
 
 /* Fundo do ícone de Configuração */
-/* ID: CSS-250 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral */
+/* ID: STY-248 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral */
 .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral {
   background-color: #c8edcf;
   border-radius: 9px;
@@ -4063,13 +4063,13 @@ svg g {
 }
 
 /* Fundo transparente durante o hover */
-/* ID: CSS-251 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(4):hover > .icone-menu-lateral */
+/* ID: STY-249 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(4):hover > .icone-menu-lateral */
 .menu-lateral .botao-menu-lateral:nth-child(4):hover > .icone-menu-lateral {
   background-color: transparent;
 }
 
 /* Fundo do ícone Ajuda */
-/* ID: CSS-252 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral */
+/* ID: STY-250 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral */
 .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral {
   background-color: #c8edcf;
   border-radius: 9px;
@@ -4077,7 +4077,7 @@ svg g {
 }
 
 /* Fundo transparente durante o hover */
-/* ID: CSS-253 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(5):hover > .icone-menu-lateral */
+/* ID: STY-251 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(5):hover > .icone-menu-lateral */
 .menu-lateral .botao-menu-lateral:nth-child(5):hover > .icone-menu-lateral {
   background-color: transparent;
 }
@@ -4086,7 +4086,7 @@ svg g {
    ÍCONES DE HORÁRIO E DATA DO PAINEL
 ========================================= */
 
-/* ID: CSS-254 | REF: APP.SIDEBAR | ORGANIZAÇÃO HORÁRIO E DATA */
+/* ID: STY-252 | REF: APP.SIDEBAR | ORGANIZAÇÃO HORÁRIO E DATA */
 .area-inferior-painel .horario-painel,
 .area-inferior-painel .data-painel {
   display: flex;
@@ -4104,7 +4104,7 @@ svg g {
 }
 
 /* Valores de horário e data — fonte Poppins */
-/* ID: CSS-255 | REF: APP.SIDEBAR | SELETOR: .horario-valor, .data-valor */
+/* ID: STY-253 | REF: APP.SIDEBAR | SELETOR: .horario-valor, .data-valor */
 .horario-valor,
 .data-valor {
   display: inline-block;
@@ -4115,14 +4115,14 @@ svg g {
 }
 
 /* Horário — Poppins SemiBold */
-/* ID: CSS-256 | REF: APP.SIDEBAR | SELETOR: .horario-valor */
+/* ID: STY-254 | REF: APP.SIDEBAR | SELETOR: .horario-valor */
 .horario-valor {
   font-size: 13px;
   font-weight: 600;
 }
 
 /* Data — Poppins Bold */
-/* ID: CSS-257 | REF: APP.SIDEBAR | SELETOR: .data-valor */
+/* ID: STY-255 | REF: APP.SIDEBAR | SELETOR: .data-valor */
 .data-valor {
   display: inline-flex;
   align-items: center;
@@ -4130,7 +4130,7 @@ svg g {
   font-weight: 700;
 }
 
-/* ID: CSS-258 | REF: APP.SIDEBAR | SELETOR: .data-valor .data-separador */
+/* ID: STY-256 | REF: APP.SIDEBAR | SELETOR: .data-valor .data-separador */
 .data-valor .data-separador {
   display: inline-flex;
   flex: 0 0 6px;
@@ -4141,7 +4141,7 @@ svg g {
   margin: 0 1px;
 }
 
-/* ID: CSS-259 | REF: APP.SIDEBAR | SELETOR: .data-valor .data-separador::before */
+/* ID: STY-257 | REF: APP.SIDEBAR | SELETOR: .data-valor .data-separador::before */
 .data-valor .data-separador::before {
   width: 1.5px;
   height: 0.82em;
@@ -4156,7 +4156,7 @@ svg g {
 ========================================= */
 
 /* Cria três colunas: ícone, título e seta */
-/* ID: CSS-260 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
+/* ID: STY-258 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral */
 .botao-menu-lateral {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) 18px;
@@ -4166,7 +4166,7 @@ svg g {
 }
 
 /* Mantém todos os ícones na primeira coluna */
-/* ID: CSS-261 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > .icone-menu-lateral, .botao-menu-lateral > svg */
+/* ID: STY-259 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > .icone-menu-lateral, .botao-menu-lateral > svg */
 .botao-menu-lateral > .icone-menu-lateral,
 .botao-menu-lateral > svg {
   grid-column: 1;
@@ -4175,7 +4175,7 @@ svg g {
 }
 
 /* Fixa todos os títulos na segunda coluna */
-/* ID: CSS-262 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > span:not(.icone-menu-lateral) */
+/* ID: STY-260 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral > span:not(.icone-menu-lateral) */
 .botao-menu-lateral > span:not(.icone-menu-lateral) {
   grid-column: 2;
   flex: none;
@@ -4190,14 +4190,14 @@ svg g {
 }
 
 /* Mantém todas as setas na terceira coluna */
-/* ID: CSS-263 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after */
+/* ID: STY-261 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after */
 .botao-menu-lateral::after {
   grid-column: 3;
   justify-self: end;
   margin-left: 0;
 }
 
-/* ID: CSS-264 | REF: APP.SIDEBAR | SELETOR: .notificacao-titulo */
+/* ID: STY-262 | REF: APP.SIDEBAR | SELETOR: .notificacao-titulo */
 .notificacao-titulo {
   display: block;
   width: fit-content;
@@ -4218,7 +4218,7 @@ svg g {
 }
 
 /* Reorganização do cabeçalho Financeiro */
-/* ID: CSS-265 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-cabecalho */
+/* ID: STY-263 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-cabecalho */
 .card-financeiro .financeiro-cabecalho {
   display: grid;
   grid-template-columns: 188px 106px minmax(0, 1fr) auto;
@@ -4228,7 +4228,7 @@ svg g {
 }
 
 /* Ícone e título Financeiro na mesma linha */
-/* ID: CSS-266 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-identificacao */
+/* ID: STY-264 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-identificacao */
 .card-financeiro .financeiro-identificacao {
   display: flex;
   flex-direction: row;
@@ -4241,7 +4241,7 @@ svg g {
 }
 
 /* Impede a quebra do título */
-/* ID: CSS-267 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-identificacao .titulo-card */
+/* ID: STY-265 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-identificacao .titulo-card */
 .card-financeiro .financeiro-identificacao .titulo-card {
   letter-spacing: 0.3px;
   text-shadow: none;
@@ -4251,7 +4251,7 @@ svg g {
 }
 
 /* Barra ocupa o espaço disponível */
-/* ID: CSS-268 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-progresso */
+/* ID: STY-266 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-progresso */
 .card-financeiro .financeiro-progresso {
   width: 100%;
   max-width: 320px;
@@ -4260,7 +4260,7 @@ svg g {
 }
 
 /* ESPAÇAMENTO ENTRE PROGRESSO E VER DETALHES */
-/* ID: CSS-269 | REF: PANEL.FINANCIAL | EST-CARD */
+/* ID: STY-267 | REF: PANEL.FINANCIAL | EST-CARD */
 
 .card-financeiro .financeiro-cabecalho > .botao-detalhes,
 .card-estudo .estudo-cabecalho > .botao-detalhes {
@@ -4271,7 +4271,7 @@ svg g {
    RESTAURAÇÃO DO BLOCO DE HORÁRIO E DATA
    ========================================= */
 
-/* ID: CSS-270 | REF: APP.SIDEBAR | DISTRIBUIÇÃO PROPORCIONAL DE HORÁRIO E DATA */
+/* ID: STY-268 | REF: APP.SIDEBAR | DISTRIBUIÇÃO PROPORCIONAL DE HORÁRIO E DATA */
 .painel-esquerdo > .area-inferior-painel {
   position: relative;
 
@@ -4305,7 +4305,7 @@ svg g {
    PAINEL PRINCIPAL
 ========================================================= */
 
-/* ID: CSS-271 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
+/* ID: STY-269 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro */
 .card-financeiro {
   background:
     linear-gradient(
@@ -4336,7 +4336,7 @@ svg g {
    CABEÇALHO FINANCEIRO
 ========================================================= */
 
-/* ID: CSS-272 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-icone */
+/* ID: STY-270 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-icone */
 /* FINANCEIRO — ACABAMENTO ESQUIOMÓRFICO METÁLICO */
 
 .financeiro-icone {
@@ -4373,7 +4373,7 @@ svg g {
     0 0 2px rgba(190, 255, 207, .28);
 }
 
-/* ID: CSS-273 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .titulo-card */
+/* ID: STY-271 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .titulo-card */
 .card-financeiro .titulo-card {
   color: #034d29;
   color: var(--neo-green-dark);
@@ -4388,7 +4388,7 @@ svg g {
    BARRA DE PROGRESSO
 ========================================================= */
 
-/* ID: CSS-274 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho */
+/* ID: STY-272 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-trilho */
 .financeiro-progresso-trilho {
   background: linear-gradient(
     180deg,
@@ -4401,7 +4401,7 @@ svg g {
     inset -2px -2px 4px rgba(255,255,255,.9);
 }
 
-/* ID: CSS-275 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento */
+/* ID: STY-273 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-preenchimento */
 .financeiro-progresso-preenchimento {
   background: linear-gradient(
     100deg,
@@ -4415,7 +4415,7 @@ svg g {
     0 0 6px rgba(28,206,92,.28);
 }
 
-/* ID: CSS-276 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual */
+/* ID: STY-274 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-progresso-percentual */
 .financeiro-progresso-percentual {
   color: #034d29;
   color: var(--neo-green-dark);
@@ -4425,7 +4425,7 @@ svg g {
    RENDA MENSAL
 ========================================================= */
 
-/* ID: CSS-277 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda */
+/* ID: STY-275 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .card-financeiro .financeiro-renda */
 .card-financeiro .financeiro-renda {
   background: linear-gradient(
     145deg,
@@ -4442,7 +4442,7 @@ svg g {
     3px 4px 8px rgba(26,94,47,.10);
 }
 
-/* ID: CSS-278 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
+/* ID: STY-276 | REF: PANEL.FINANCIAL.INCOME | SELETOR: .financeiro-renda-rotulo */
 .financeiro-renda-rotulo {
   color: #034d29;
   color: var(--neo-green-dark);
@@ -4456,7 +4456,7 @@ svg g {
    CONTA PRIORITÁRIA
 ========================================================= */
 
-/* ID: CSS-279 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria */
+/* ID: STY-277 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria */
 .card-financeiro .financeiro-indicador-prioritaria {
   background: linear-gradient(
     145deg,
@@ -4476,7 +4476,7 @@ svg g {
     3px 4px 9px rgba(20,91,44,.13);
 }
 
-/* ID: CSS-280 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo */
+/* ID: STY-278 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-prioritaria
 .financeiro-indicador-rotulo {
@@ -4486,7 +4486,7 @@ svg g {
   border-color: #82ce96;
 }
 
-/* ID: CSS-281 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
+/* ID: STY-279 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .financeiro-alfinete-icone */
 .financeiro-alfinete-icone {
   filter:
     brightness(0)
@@ -4504,7 +4504,7 @@ svg g {
    VALOR PAGO NO MÊS
 ========================================================= */
 
-/* ID: CSS-282 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago */
+/* ID: STY-280 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago */
 .card-financeiro .financeiro-indicador-pago {
   background: linear-gradient(
     145deg,
@@ -4524,7 +4524,7 @@ svg g {
     3px 4px 9px rgba(20,91,44,.12);
 }
 
-/* ID: CSS-283 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-rotulo */
+/* ID: STY-281 | REF: PANEL.FINANCIAL.PAID | SELETOR: .card-financeiro .financeiro-indicador-pago .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-pago
 .financeiro-indicador-rotulo {
@@ -4538,7 +4538,7 @@ svg g {
    CONTAS ATRASADAS
 ========================================================= */
 
-/* ID: CSS-284 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer */
+/* ID: STY-282 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer */
 .card-financeiro .financeiro-atrasadas-designer {
   background: linear-gradient(
     145deg,
@@ -4558,7 +4558,7 @@ svg g {
     3px 4px 9px rgba(155,36,36,.12);
 }
 
-/* ID: CSS-285 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo */
+/* ID: STY-283 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-atrasadas-designer
 .financeiro-indicador-rotulo {
@@ -4568,12 +4568,12 @@ svg g {
   border-color: #f0aaaa;
 }
 
-/* ID: CSS-286 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .financeiro-alerta-icone */
+/* ID: STY-284 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .financeiro-alerta-icone */
 .financeiro-alerta-icone {
   box-shadow: none;
 }
 
-/* ID: CSS-287 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-atrasadas-numero */
+/* ID: STY-285 | REF: PANEL.FINANCIAL.OVERDUE | SELETOR: .card-financeiro .financeiro-atrasadas-designer .financeiro-atrasadas-numero */
 .card-financeiro .financeiro-atrasadas-designer .financeiro-atrasadas-numero {
   color: #b91c1c;
   color: var(--neo-red-dark);
@@ -4583,7 +4583,7 @@ svg g {
    VALOR ATRASADO
 ========================================================= */
 
-/* ID: CSS-288 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado */
+/* ID: STY-286 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado */
 .card-financeiro .financeiro-indicador-valor-atrasado {
   background: linear-gradient(
     145deg,
@@ -4603,7 +4603,7 @@ svg g {
     3px 4px 9px rgba(155,36,36,.12);
 }
 
-/* ID: CSS-289 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
+/* ID: STY-287 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-indicador-rotulo {
@@ -4613,7 +4613,7 @@ svg g {
   border-color: #f0aaaa;
 }
 
-/* ID: CSS-290 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor strong */
+/* ID: STY-288 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor strong */
 .card-financeiro
 .financeiro-indicador-valor-atrasado
 .financeiro-indicador-valor strong {
@@ -4621,7 +4621,7 @@ svg g {
   color: var(--neo-red-dark);
 }
 
-/* ID: CSS-291 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .financeiro-valor-atrasado-icone */
+/* ID: STY-289 | REF: PANEL.FINANCIAL.OVERDUE_AMOUNT | SELETOR: .financeiro-valor-atrasado-icone */
 .financeiro-valor-atrasado-icone {
   box-shadow: none;
 }
@@ -4630,7 +4630,7 @@ svg g {
    RÓTULOS DOS INDICADORES
 ========================================================= */
 
-/* ID: CSS-292 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-pago .fina... */
+/* ID: STY-290 | REF: PANEL.FINANCIAL.PRIORITY | SELETOR: .card-financeiro .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo, .card-financeiro .financeiro-indicador-pago .fina... */
 .card-financeiro .financeiro-indicador-rotulo,
 .card-financeiro .financeiro-indicador-prioritaria .financeiro-indicador-rotulo,
 .card-financeiro .financeiro-indicador-pago .financeiro-indicador-rotulo,
@@ -4645,7 +4645,7 @@ svg g {
    BOTÃO COMPROVANTES
 ========================================================= */
 
-/* ID: CSS-293 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes */
+/* ID: STY-291 | REF: PANEL.FINANCIAL.RECEIPTS | SELETOR: .card-financeiro .botao-comprovantes */
 .card-financeiro .botao-comprovantes {
 
   background:
@@ -4713,7 +4713,7 @@ svg g {
    CONTAS VENCIDAS — ÁREA EXTERNA
 ========================================================= */
 
-/* ID: CSS-296 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas */
+/* ID: STY-292 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas */
 .financeiro-vencidas {
   background: linear-gradient(
     145deg,
@@ -4730,7 +4730,7 @@ svg g {
     inset 2px 2px 5px rgba(255,255,255,.95);
 }
 
-/* ID: CSS-297 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
+/* ID: STY-293 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas-titulo */
 .financeiro-vencidas-titulo {
   background: linear-gradient(
     145deg,
@@ -4752,7 +4752,7 @@ svg g {
 
 /* BARRA NATIVA SUBSTITUÍDA PELO TRILHO VERTICAL INDEPENDENTE. */
 
-/* ID: CSS-298 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta */
+/* ID: STY-294 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta */
 .financeiro-conta {
   background: linear-gradient(
     145deg,
@@ -4773,7 +4773,7 @@ svg g {
     box-shadow .2s ease;
 }
 
-/* ID: CSS-299 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta:hover */
+/* ID: STY-295 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta:hover */
 .financeiro-conta:hover {
   background: linear-gradient(
     145deg,
@@ -4790,7 +4790,7 @@ svg g {
    ÍCONES DAS CONTAS VENCIDAS
 ========================================================= */
 
-/* ID: CSS-300 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
+/* ID: STY-296 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta-icone */
 .financeiro-conta-icone {
   background: #ff858c;
   color: #ffffff;
@@ -4801,7 +4801,7 @@ svg g {
    DATA DE VENCIMENTO
 ========================================================= */
 
-/* ID: CSS-301 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento */
+/* ID: STY-297 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-vencimento */
 .financeiro-conta .financeiro-conta-vencimento {
   background: #edf4ef;
   border: 1px solid #dce9df;
@@ -4818,7 +4818,7 @@ svg g {
    VALORES MONETÁRIOS
 ========================================================= */
 
-/* ID: CSS-302 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor */
+/* ID: STY-298 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-conta .financeiro-conta-valor */
 .financeiro-conta .financeiro-conta-valor {
   color: #172d20;
   font-variant-numeric: tabular-nums;
@@ -4828,7 +4828,7 @@ svg g {
    BOTÃO DE EXCLUSÃO
 ========================================================= */
 
-/* ID: CSS-303 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir */
+/* ID: STY-299 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir */
 .financeiro-vencidas .financeiro-conta-excluir {
  background: transparent;
 
@@ -4840,13 +4840,13 @@ svg g {
     background .2s ease;
 }
 
-/* ID: CSS-304 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:hover */
+/* ID: STY-300 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:hover */
 .financeiro-vencidas .financeiro-conta-excluir:hover {
   background: transparent;
   transform: translate(-8px, -2px);
 }
 
-/* ID: CSS-305 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:active */
+/* ID: STY-301 | REF: PANEL.FINANCIAL.BILLS_DUE | SELETOR: .financeiro-vencidas .financeiro-conta-excluir:active */
 .financeiro-vencidas .financeiro-conta-excluir:active {
   transform: translate(8px, 2px);
 
@@ -4857,14 +4857,14 @@ svg g {
    ACESSIBILIDADE
 ========================================================= */
 
-/* ID: CSS-306 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro button:focus-visible */
+/* ID: STY-302 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro button:focus-visible */
 .card-financeiro button:focus-visible {
   outline: 3px solid rgba(31,190,91,.55);
   outline-offset: 3px;
 }
 
 /* REFLEXO VERDE ABAULADO — EFEITO TOBOGÃ */
-/* ID: CSS-307 | REF: PANEL.STUDY.PRIORITY | SELETOR: .estudo-prioridade::after */
+/* ID: STY-303 | REF: PANEL.STUDY.PRIORITY | SELETOR: .estudo-prioridade::after */
 .estudo-prioridade::after {
   content: "";
   position: absolute;
@@ -4906,7 +4906,7 @@ svg g {
     );
 }
 
-/* ID: CSS-308 | REF: PANEL.STUDY.STUDY_DAYS | TOBOGÃ INDIVIDUAL */
+/* ID: STY-304 | REF: PANEL.STUDY.STUDY_DAYS | TOBOGÃ INDIVIDUAL */
 .estudo-area-esquerda > .estudo-campo:not(.estudo-campo-pendencias) {
   position: relative;
   isolation: isolate;
@@ -4968,7 +4968,7 @@ svg g {
   z-index: 1;
 }
 
-/* ID: CSS-309 | REF: PANEL.STUDY.PENDING | ACABAMENTO VERMELHO */
+/* ID: STY-305 | REF: PANEL.STUDY.PENDING | ACABAMENTO VERMELHO */
 .estudo-area-esquerda > .estudo-campo-pendencias {
   position: relative;
   isolation: isolate;
@@ -5056,7 +5056,7 @@ svg g {
   z-index: 1;
 }
 
-/* ID: CSS-310 | REF: PANEL.STUDY.STUDY_DAYS | ALINHAMENTO HORIZONTAL */
+/* ID: STY-306 | REF: PANEL.STUDY.STUDY_DAYS | ALINHAMENTO HORIZONTAL */
 .card-estudo .estudo-area-esquerda > .estudo-campo:not(.estudo-campo-pendencias) {
   justify-content: center;
   gap: 9px;
@@ -5101,7 +5101,7 @@ svg g {
   color: #39d879;
 }
 
-/* ID: CSS-311 | REF: PANEL.STUDY.PENDING | ALINHAMENTO HORIZONTAL */
+/* ID: STY-307 | REF: PANEL.STUDY.PENDING | ALINHAMENTO HORIZONTAL */
 .card-estudo .estudo-area-esquerda > .estudo-campo-pendencias {
   justify-content: center;
   gap: 9px;
@@ -5152,7 +5152,7 @@ svg g {
   font-weight: 700;
 }
 
-/* ID: CSS-312 | REF: PANEL.STUDY.CLOCKS | ALINHAMENTO DOS RELÓGIOS */
+/* ID: STY-308 | REF: PANEL.STUDY.CLOCKS | ALINHAMENTO DOS RELÓGIOS */
 
 .card-estudo .estudo-area-central .estudo-horario-inicio,
 .card-estudo .estudo-area-central .estudo-horas-diarias {
@@ -5191,7 +5191,7 @@ svg g {
 
 /* APROXIMA 09:00h DA BORDA INFERIOR */
 
-/* ID: CSS-313 | REF: PANEL.STUDY.FIELDS | AJUSTE VERTICAL DOS CONTEÚDOS */
+/* ID: STY-309 | REF: PANEL.STUDY.FIELDS | AJUSTE VERTICAL DOS CONTEÚDOS */
 
 /* DIAS DE ESTUDO — ÍCONE E SETE DIAS */
 .card-estudo .estudo-area-esquerda
@@ -5213,7 +5213,7 @@ svg g {
   transform: translateY(3px);
 }
 
-/* ID: CSS-314 | REF: PANEL.STUDY.DATE_TIME | AJUSTE VERTICAL DOS CONTEÚDOS */
+/* ID: STY-310 | REF: PANEL.STUDY.DATE_TIME | AJUSTE VERTICAL DOS CONTEÚDOS */
 
 /* DATA DE INÍCIO */
 .card-estudo .estudo-data-inicio > .estudo-campo-icone,
@@ -5226,7 +5226,7 @@ svg g {
   transform: translateY(3px);
 }
 
-/* ID: CSS-315 | REF: PANEL.STUDY.CLOCKS | POSICIONAMENTO INDEPENDENTE */
+/* ID: STY-311 | REF: PANEL.STUDY.CLOCKS | POSICIONAMENTO INDEPENDENTE */
 
 /* RELÓGIO — A PARTIR DAS */
 .card-estudo .estudo-area-central
@@ -5240,7 +5240,7 @@ svg g {
   transform: translate(-20px, -1px);
 }
 
-/* ID: CSS-316 | REF: PANEL.STUDY.TIME_FIELDS | APROXIMAR VALORES DOS ÍCONES */
+/* ID: STY-312 | REF: PANEL.STUDY.TIME_FIELDS | APROXIMAR VALORES DOS ÍCONES */
 
 /* A PARTIR DAS — HORÁRIO DE INÍCIO */
 .card-estudo .estudo-area-central
@@ -5248,7 +5248,7 @@ svg g {
   transform: translate(-8px, 3px);
 }
 
-/* ID: CSS-317 | REF: PANEL.STUDY.GOALS */
+/* ID: STY-313 | REF: PANEL.STUDY.GOALS */
 /* ACABAMENTO IGUAL AO BOTÃO COMPROVANTES */
 
 /* ESTADO NORMAL */
@@ -5341,7 +5341,7 @@ svg g {
     0 2px 4px rgba(0,50,20,.18);
 }
 
-/* ID: CSS-318 | REF: PANEL.STUDY.READABILITY_OVERRIDES | CENTRALIZAÇÃO E LEGIBILIDADE */
+/* ID: STY-314 | REF: PANEL.STUDY.READABILITY_OVERRIDES | CENTRALIZAÇÃO E LEGIBILIDADE */
 
 /* DIAS DA SEMANA */
 .card-estudo .estudo-semana-dia {
@@ -5401,7 +5401,7 @@ svg g {
   font-weight: 600;
 }
 
-/* ID: CSS-319 | REF: PANEL.STUDY.ACTIVITY | SELETOR: .card-estudo .estudo-atividade-alfinete */
+/* ID: STY-315 | REF: PANEL.STUDY.ACTIVITY | SELETOR: .card-estudo .estudo-atividade-alfinete */
 
 .card-estudo .estudo-atividade-alfinete {
   width: 13px;
@@ -5409,7 +5409,7 @@ svg g {
   object-fit: contain;
 }
 
-/* ID: CSS-320 | REF: PANEL.STUDY.ACTIVITY | ETIQUETAS DOS CAMPOS */
+/* ID: STY-316 | REF: PANEL.STUDY.ACTIVITY | ETIQUETAS DOS CAMPOS */
 
 .card-estudo .estudo-atividade-dados .estudo-atividade-dado > span {
   display: block;
@@ -5438,14 +5438,14 @@ svg g {
   box-sizing: border-box;
 }
 
-/* ID: CSS-321 | REF: PANEL.STUDY | DESLOCAMENTO DA ÁREA CENTRAL */
+/* ID: STY-317 | REF: PANEL.STUDY | DESLOCAMENTO DA ÁREA CENTRAL */
 
 .card-estudo .estudo-area-central {
   position: relative;
   left: 6px;
 }
 
-/* ID: CSS-322 | REF: PANEL.STUDY.ACTIVITY | DIAS DE ESTUDO — 3 CARTÕES */
+/* ID: STY-318 | REF: PANEL.STUDY.ACTIVITY | DIAS DE ESTUDO — 3 CARTÕES */
 
 /* DIAS DE ESTUDO — PROGRAMAÇÃO, FACULDADE E MATEMÁTICA */
 .card-estudo .estudo-lista-atividades
@@ -5465,7 +5465,7 @@ svg g {
   justify-self: end;
 }
 
-/* ID: CSS-323 | REF: PANEL.ROUTINE.LAYOUT | SELETOR: .card-painel-novo | ESTRUTURA PRINCIPAL */
+/* ID: STY-319 | REF: PANEL.ROUTINE.LAYOUT | SELETOR: .card-painel-novo | ESTRUTURA PRINCIPAL */
 
 /* PAINEL EXCLUSIVO */
 .card-painel-novo {
@@ -5530,7 +5530,7 @@ svg g {
    QUATRO COLUNAS INDEPENDENTES
 ===================================== */
 
-/* ID: CSS-324 | REF: PANEL.ROUTINE.LAYOUT | SELETOR: .card-painel-novo .rotina-conteudo | AJUSTE DAS QUATRO COLUNAS */
+/* ID: STY-320 | REF: PANEL.ROUTINE.LAYOUT | SELETOR: .card-painel-novo .rotina-conteudo | AJUSTE DAS QUATRO COLUNAS */
 
 .card-painel-novo .rotina-conteudo {
   display: grid;
@@ -5650,7 +5650,7 @@ svg g {
   overflow-y: auto;
 }
 
-/* ID: CSS-325 | REF: PANEL.ROUTINE.PENDING | SELETOR: #card-rotina-pendente .rotina-lista-pendencias | LISTA E ROLAGEM */
+/* ID: STY-321 | REF: PANEL.ROUTINE.PENDING | SELETOR: #card-rotina-pendente .rotina-lista-pendencias | LISTA E ROLAGEM */
 
 /* LISTA — DISTRIBUIÇÃO PELA ALTURA DISPONÍVEL */
 #card-rotina-pendente .rotina-lista-pendencias {
@@ -5749,7 +5749,7 @@ svg g {
 }
 
 /* BOTÕES MANHÃ, TARDE E NOITE — EFEITO 3D METAS */
-/* ID: CSS-326 | REF: PANEL.ROUTINE.PERIODS.CARD.SIZE | SELETOR: .card-central.card-painel-novo .rotina-periodo-card */
+/* ID: STY-322 | REF: PANEL.ROUTINE.PERIODS.CARD.SIZE | SELETOR: .card-central.card-painel-novo .rotina-periodo-card */
 .card-central.card-painel-novo .rotina-periodo-card {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) 14px;
@@ -5969,13 +5969,13 @@ box-sizing: border-box;
   justify-content: space-between;
 }
 
-/* ID: CSS-327 | REF: PANEL.ROUTINE.TYPOGRAPHY | PADRONIZAÇÃO TIPOGRÁFICA */
+/* ID: STY-323 | REF: PANEL.ROUTINE.TYPOGRAPHY | PADRONIZAÇÃO TIPOGRÁFICA */
 
 .card-painel-novo {
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* ID: CSS-328 | REF: PANEL.ROUTINE.AGENDA.ROW | SELETORES: #card-agenda-ontem .rotina-item-horario, #card-agenda-hoje .rotina-item-horario | LINHAS DE HORÁRIOS */
+/* ID: STY-324 | REF: PANEL.ROUTINE.AGENDA.ROW | SELETORES: STY-324A — #card-agenda-ontem .rotina-item-horario; STY-324B — #card-agenda-hoje .rotina-item-horario| LINHAS DE HORÁRIOS */
 
 #card-agenda-ontem .rotina-item-horario,
 #card-agenda-hoje .rotina-item-horario {
@@ -5996,7 +5996,7 @@ box-sizing: border-box;
   box-sizing: border-box;
 }
 
-/* ID: CSS-329 | REF: PANEL.ROUTINE.AGENDA.TIME_LABEL | SELETOR: .rotina-horario */
+/* ID: STY-325 | REF: PANEL.ROUTINE.AGENDA.TIME_LABEL | SELETOR: .rotina-horario */
 .card-painel-novo .rotina-horario {
   color: #eaf3ec;
   font-size: 12px;
@@ -6004,7 +6004,7 @@ box-sizing: border-box;
   white-space: nowrap;
 }
 
-/* ID: CSS-330 | REF: PANEL.ROUTINE.AGENDA.ACTIVITY_LABEL | SELETOR: .rotina-atividade */
+/* ID: STY-326 | REF: PANEL.ROUTINE.AGENDA.ACTIVITY_LABEL | SELETOR: .rotina-atividade */
 .card-painel-novo .rotina-atividade {
   min-width: 0;
   overflow: hidden;
@@ -6015,7 +6015,7 @@ box-sizing: border-box;
   white-space: nowrap;
 }
 
-/* ID: CSS-331 | REF: PANEL.ROUTINE.AGENDA.STATUS | ESTADOS VISUAIS */
+/* ID: STY-327 | REF: PANEL.ROUTINE.AGENDA.STATUS | ESTADOS VISUAIS */
 
 /* BASE DOS INDICADORES */
 .card-painel-novo .rotina-status {
@@ -6056,12 +6056,12 @@ box-sizing: border-box;
     inset -2px -2px 3px rgba(50,65,55,.35);
 }
 
-/* ID: CSS-332 | REF: PANEL.ROUTINE.AGENDA.ACTIVITY_LABEL | DESLOCAMENTO DOS NOMES */
+/* ID: STY-328 | REF: PANEL.ROUTINE.AGENDA.ACTIVITY_LABEL | DESLOCAMENTO DOS NOMES */
 
 .card-painel-novo .rotina-atividade {
   transform: translateX(25px);
 }
-/* ID: CSS-333 | REF: PANEL.ROUTINE.HEADER.ICON | DIMENSÕES E POSICIONAMENTO */
+/* ID: STY-329 | REF: PANEL.ROUTINE.HEADER.ICON | DIMENSÕES E POSICIONAMENTO */
 
 .card-central.card-painel-novo .rotina-identificacao > .painel-icone-neumo {
   display: inline-flex;
@@ -6077,7 +6077,7 @@ box-sizing: border-box;
   box-sizing: border-box;
 }
 
-/* ID: CSS-334 | REF: PANEL.ROUTINE.HEADER | ALINHAMENTO COM ESTUDO */
+/* ID: STY-330 | REF: PANEL.ROUTINE.HEADER | ALINHAMENTO COM ESTUDO */
 
 .card-central.card-painel-novo .rotina-cabecalho {
   display: grid;
@@ -6101,7 +6101,7 @@ box-sizing: border-box;
   transform: translateX(-2px);
 }
 
-/* ID: CSS-335 | REF: PANEL.ROUTINE.HEADER.ICON.SVG_SIZE | SELETOR: .rotina-identificacao > .painel-icone-neumo svg */
+/* ID: STY-331 | REF: PANEL.ROUTINE.HEADER.ICON.SVG_SIZE | SELETOR: .rotina-identificacao > .painel-icone-neumo svg */
 
 .card-central.card-painel-novo .rotina-identificacao > .painel-icone-neumo svg {
     display: block;
@@ -6114,7 +6114,7 @@ box-sizing: border-box;
         drop-shadow(0 0 2px rgba(190, 255, 207, .24));
 }
 
-/* ID: CSS-336 | REF: PANEL.ROUTINE.HEADER.TITLE | PADRONIZAÇÃO COM ESTUDO */
+/* ID: STY-332 | REF: PANEL.ROUTINE.HEADER.TITLE | PADRONIZAÇÃO COM ESTUDO */
 
 .card-central.card-painel-novo .rotina-identificacao .titulo-card {
   margin: 0;
@@ -6122,7 +6122,7 @@ box-sizing: border-box;
   transform: none;
 }
 
-/* ID: CSS-337 | REF: PANEL.ROUTINE.HEADER.ICON | ACABAMENTO ESQUIOMÓRFICO IGUAL AO ESTUDO */
+/* ID: STY-333 | REF: PANEL.ROUTINE.HEADER.ICON | ACABAMENTO ESQUIOMÓRFICO IGUAL AO ESTUDO */
 
 .card-central.card-painel-novo .rotina-identificacao > .painel-icone-neumo {
     background:
@@ -6154,7 +6154,7 @@ box-sizing: border-box;
     color: #ffffff;
 }
 
-/* ID: CSS-338 | REF: PANEL.ROUTINE.HEADER.PROGRESS | ALINHAMENTO COM ESTUDO */
+/* ID: STY-334 | REF: PANEL.ROUTINE.HEADER.PROGRESS | ALINHAMENTO COM ESTUDO */
 
 .card-central.card-painel-novo .rotina-progresso {
   display: flex;
@@ -6168,7 +6168,7 @@ box-sizing: border-box;
   justify-self: start;
 }
 
-/* ID: CSS-339 | REF: PANEL.ROUTINE.HEADER.PROGRESS.TRACK | SELETOR: .rotina-progresso-trilho */
+/* ID: STY-335 | REF: PANEL.ROUTINE.HEADER.PROGRESS.TRACK | SELETOR: .rotina-progresso-trilho */
 .card-central.card-painel-novo .rotina-progresso-trilho {
   display: block;
   flex: 1;
@@ -6180,7 +6180,7 @@ box-sizing: border-box;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, .42);
 }
 
-/* ID: CSS-340 | REF: PANEL.ROUTINE.HEADER.PROGRESS.FILL | SELETOR: .rotina-progresso-preenchimento */
+/* ID: STY-336 | REF: PANEL.ROUTINE.HEADER.PROGRESS.FILL | SELETOR: .rotina-progresso-preenchimento */
 .card-central.card-painel-novo .rotina-progresso-preenchimento {
   display: block;
   height: 100%;
@@ -6195,7 +6195,7 @@ box-sizing: border-box;
   box-shadow: 0 0 11px rgba(32, 206, 104, .28);
 }
 
-/* ID: CSS-341 | REF: PANEL.ROUTINE.HEADER.PROGRESS.VALUE | SELETOR: .rotina-progresso > strong */
+/* ID: STY-337 | REF: PANEL.ROUTINE.HEADER.PROGRESS.VALUE | SELETOR: .rotina-progresso > strong */
 .card-central.card-painel-novo .rotina-progresso > strong {
   flex: 0 0 auto;
   color: #dce9e0;
@@ -6205,7 +6205,7 @@ box-sizing: border-box;
   white-space: nowrap;
 }
 
-/* ID: CSS-342 | REF: COMPONENT.PANEL.TITLE.SHARED | FINANCEIRO, ESTUDO E ROTINA */
+/* ID: STY-338 | REF: COMPONENT.PANEL.TITLE.SHARED | FINANCEIRO, ESTUDO E ROTINA */
 
 .card-financeiro .financeiro-identificacao .titulo-card,
 .card-estudo .estudo-identificacao .titulo-card,
@@ -6226,7 +6226,7 @@ box-sizing: border-box;
   -webkit-text-fill-color: currentColor;
 }
 
-/* ID: CSS-343 | REF: PANEL.ROUTINE.HEADER | ALINHAMENTO SUPERIOR DOS CONTROLES */
+/* ID: STY-339 | REF: PANEL.ROUTINE.HEADER | ALINHAMENTO SUPERIOR DOS CONTROLES */
 
 .card-central.card-painel-novo .rotina-cabecalho > .estudo-mes-card,
 .card-central.card-painel-novo .rotina-cabecalho > .rotina-progresso,
@@ -6235,7 +6235,7 @@ box-sizing: border-box;
   top: -3px;
 }
 
-/* ID: CSS-344 | REF: PANEL.ROUTINE.WEEKLY.TITLE */
+/* ID: STY-340 | REF: PANEL.ROUTINE.WEEKLY.TITLE */
 
 #card-rotina-semanal {
   position: relative;
@@ -6252,7 +6252,7 @@ box-sizing: border-box;
   border-radius: 3px;
 }
 
-/* ID: CSS-345 | REF: PANEL.ROUTINE.WEEKLY.STATUS | CÍRCULOS REDUZIDOS E COLORIDOS */
+/* ID: STY-341 | REF: PANEL.ROUTINE.WEEKLY.STATUS | CÍRCULOS REDUZIDOS E COLORIDOS */
 
 .card-central.card-painel-novo .rotina-dia-status {
   display: flex;
@@ -6362,7 +6362,7 @@ box-sizing: border-box;
   left: -4px;
 }
 
-/* ID: CSS-353 | REF: PANEL.ROUTINE.PENDING.TYPOGRAPHY */
+/* ID: STY-342 | REF: PANEL.ROUTINE.PENDING.TYPOGRAPHY */
 
 /* AUMENTO DA FONTE — INFORMAÇÕES DAS PENDÊNCIAS */
 #card-rotina-pendente .rotina-pendencia-item > :nth-child(2),
@@ -6371,19 +6371,19 @@ box-sizing: border-box;
   font-size: 11px;
 }
 
-/* ID: CSS-346 | REF: PANEL.ROUTINE.AGENDA.TODAY.POSITION | SELETOR: #card-agenda-hoje */
+/* ID: STY-343 | REF: PANEL.ROUTINE.AGENDA.TODAY.POSITION | SELETOR: #card-agenda-hoje */
 #card-agenda-hoje {
   position: relative;
   left: 12px;
 }
 
-/* ID: CSS-347 | REF: PANEL.ROUTINE.AGENDA.YESTERDAY.POSITION | SELETOR: #card-agenda-ontem */
+/* ID: STY-344 | REF: PANEL.ROUTINE.AGENDA.YESTERDAY.POSITION | SELETOR: #card-agenda-ontem */
 #card-agenda-ontem {
   position: relative;
   left: 32px;
 }
 
-/* ID: CSS-348 | REF: PANEL.ROUTINE.LEFT_CARDS.WIDTH | SELETORES: #card-rotina-semanal, #card-rotina-pendente */
+/* ID: STY-345 | REF: PANEL.ROUTINE.LEFT_CARDS.WIDTH | SELETORES: STY-345A — #card-rotina-semanal; STY-345B — #card-rotina-pendente*/
 #card-rotina-semanal,
 #card-rotina-pendente {
   width: calc(100% + 40px);
@@ -6391,13 +6391,13 @@ box-sizing: border-box;
   box-sizing: border-box;
 }
 
-/* ID: CSS-349 | REF: PANEL.ROUTINE.AGENDA.WIDTH | SELETORES: #card-agenda-ontem, #card-agenda-hoje */
+/* ID: STY-346 | REF: PANEL.ROUTINE.AGENDA.WIDTH | SELETORES: STY-346A — #card-agenda-ontem; STY-346B — #card-agenda-hoje*/
 #card-agenda-ontem,
 #card-agenda-hoje {
   scale: 0.95 1;
 }
 
-/* ID: CSS-350 | REF: PANEL.ROUTINE.CUSTOM.SCROLLBARS | SELETORES: #card-rotina-pendente .rotina-lista-pendencias, #card-agenda-ontem #lista-agenda-ontem, #card-agenda-hoje #lista-agenda-hoje */
+/* ID: STY-347 | REF: PANEL.ROUTINE.CUSTOM.SCROLLBARS | SELETORES: STY-347A — #card-rotina-pendente .rotina-lista-pendencias; STY-347B — #card-agenda-ontem #lista-agenda-ontem; STY-347C — #card-agenda-hoje #lista-agenda-hoje*/
 /* ÁREAS ROLÁVEIS — EIXOS VERTICAL E HORIZONTAL INDEPENDENTES */
 #card-rotina-pendente .rotina-lista-pendencias,
 #card-agenda-ontem #lista-agenda-ontem,
@@ -6424,12 +6424,12 @@ box-sizing: border-box;
   box-sizing: border-box;
 }
 
-/* ID: CSS-351 | REF: COMPONENT.SCROLLBAR.VERTICAL.ANCHOR | ÂNCORA SEM PARTICIPAR DO FLUXO */
+/* ID: STY-348 | REF: COMPONENT.SCROLLBAR.VERTICAL.ANCHOR | ÂNCORA SEM PARTICIPAR DO FLUXO */
 .estudo-area-direita {
   position: relative;
 }
 
-/* ID: CSS-352 | REF: PANEL.REMINDER.UPCOMING | ESTRUTURA VISUAL */
+/* ID: STY-349 | REF: PANEL.REMINDER.UPCOMING | ESTRUTURA VISUAL */
 
 /* CARD EXTERNO — PRÓXIMOS LEMBRETES */
 #painel-lembrete .lembrete-proximos {
@@ -6801,7 +6801,7 @@ box-sizing: border-box;
 }
 
 /* ==========================================================
-   ID: CSS-357 | REF: PANEL.FINANCIAL.TODAY_AGENDA
+   ID: STY-350 | REF: PANEL.FINANCIAL.TODAY_AGENDA
    CÓPIA DO CONTAINER HOJE — ESTRUTURA E RESPONSIVIDADE
    Mantém a agenda original do Compromisso independente.
 ========================================================== */

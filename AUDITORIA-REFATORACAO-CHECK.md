@@ -17,7 +17,7 @@ O pacote também continha lógica de modo desktop dentro de `mobile.js`, dois ca
 4. **Estrutura mobile-first:** o layout estrutural principal passou a uma coluna. O painel Compromisso também passou a uma coluna, e a adaptação para larguras intermediárias foi ajustada para um único calendário.
 5. **Resumo semanal do Compromisso:** removidas referências HTML/CSS remanescentes a `.compromisso-semana` e estilos exclusivos do container que já havia sido removido do HTML.
 6. **Reserva de posição no Compromisso:** mantida exclusivamente em `mobile.css`, com 60px invisíveis na primeira linha do grid mobile, para preservar as posições de Hoje e Pendentes sem manter o container removido.
-7. **Regra do horário:** preservada a alteração existente MOB-109, que desloca somente o valor do horário (`left: -12px`).
+7. **Regra do horário:** preservada a alteração existente MOB-098, que desloca somente o valor do horário (`left: -12px`).
 8. **Limpeza de regras antigas:** removida a reserva de espaço `min-width: 653px` que estava no tema, além da composição intermediária que ainda previa dois calendários.
 
 ## O que foi preservado
@@ -26,7 +26,7 @@ O pacote também continha lógica de modo desktop dentro de `mobile.js`, dois ca
 - O CSS-base e a camada visual que continuam sendo necessários ao mobile.
 - `script.js` e seus controladores de rolagem e pesquisa lateral, que não são código desktop separado.
 - O menu lateral mobile, o formato curto das datas e o efeito de profundidade do carrossel.
-- O ajuste MOB-109 do horário do aviso no painel Compromisso.
+- O ajuste MOB-098 do horário do aviso no painel Compromisso.
 - Os estilos do resumo semanal que pertencem ao painel Lembrete; eles não foram removidos junto com os estilos do Compromisso.
 
 ## Validações executadas
@@ -37,7 +37,7 @@ O pacote também continha lógica de modo desktop dentro de `mobile.js`, dois ca
 - HTML analisado: um calendário presente, nenhum calendário seguinte oculto e nenhum ID duplicado.
 - Referências locais do HTML verificadas: nenhum arquivo local ausente.
 - Busca estática nos seis arquivos principais: nenhuma ocorrência de `desktop`, `calendario-proximo`, `compromisso-semana`, `BREAKPOINT_MOBILE`, `estaNoMobile`, `data-texto-desktop`, `min-width: 653px` ou `max-width: 1350px`.
-- A alteração MOB-109 (`left: -12px`) continua presente.
+- A alteração MOB-098 (`left: -12px`) continua presente.
 
 ## Limitação e teste pendente
 
