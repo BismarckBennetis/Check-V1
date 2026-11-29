@@ -2184,6 +2184,10 @@
             left: 15px;
             top: -6px;
             order: -1;
+
+            height: 240px;
+            min-height: 240px;
+            max-height: 240px;
         }
 
         /* CARD ONTEM */
@@ -2195,8 +2199,12 @@
         /* CARD PENDÊNCIAS */
         #painel-lembrete #card-lembrete-pendencias {
             left: 15px;
-            top: -20px;
+            top: -165px;
             order: 1;
+
+            height: 160px;
+            min-height: 160px;
+            max-height: 160px;
         }
 
         /* CENTRALIZAÇÃO DOS TRÊS TÍTULOS */
@@ -2214,13 +2222,14 @@
 
         #painel-lembrete #lista-lembrete-pendencias-1 {
             transform: translateX(7px);
+            gap: 12px;
         }
 
         /* RESUMO SEMANAL NO TOPO DO LEMBRETE */
         #painel-lembrete .lembrete-compromissos-semana {
             display: flex;
             align-self: center;
-            width: 95%;
+            width: 80%;
             max-width: 100%;
         }
     }
