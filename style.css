@@ -6919,8 +6919,8 @@ box-sizing: border-box;
     box-sizing: border-box;
 
     /* BORDA VERDE EM DEGRADÊ */
-    border: 2px solid transparent;
-    border-radius: 28px;
+    border: 1px solid transparent;
+    border-radius: 12px;
 
     background:
         linear-gradient(var(--ci-bg), var(--ci-bg)) padding-box,
