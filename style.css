@@ -6913,8 +6913,8 @@ box-sizing: border-box;
 
     width: 100%;
     min-width: 0;
-    height: calc(100vh - 160px);
-    min-height: 725px;
+    height: calc(100vh - 400px);
+    min-height: 420px;
 
     box-sizing: border-box;
 
@@ -6923,7 +6923,7 @@ box-sizing: border-box;
     border-radius: 28px;
 
     background:
-        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(var(--ci-bg), var(--ci-bg)) padding-box,
         linear-gradient(
             115deg,
             #087b48 0%,
