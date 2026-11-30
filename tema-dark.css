@@ -2038,7 +2038,7 @@ header.cabecalho .logo-simbolo {
   box-shadow:
     inset 1px 1px 3px rgba(190, 255, 205, .045),
     0 2px 5px rgba(0, 0, 0, .18);
-}-174
+}
 
 /* Regras nativas aposentadas: trilho independente no HTML e JAS-003. */
 
@@ -7912,7 +7912,6 @@ letter-spacing: -0.3px;
     top: -7px;
 
     flex: 0 0 60px;
-    position: relative;
     left: -30px;
 
     width: 85%;
