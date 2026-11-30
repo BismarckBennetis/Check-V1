@@ -2532,6 +2532,8 @@ ESCOPO: SOMENTE MOBILE
     align-self: center;
 
     position: relative;
+    left: 10px;  /* Desloca para a direita */
+    left: 4px; /* Desloca para a esquerda */
     top: -40px;
     }
 
