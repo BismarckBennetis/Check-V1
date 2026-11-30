@@ -4114,3 +4114,95 @@ ESCOPO: SOMENTE MOBILE
 }
 
 } /* Fecha @layer responsive */
+
+/* ==========================================================
+   MOB-113 | APP.BOTTOM_NAVIGATION.VISUAL
+   FUNÇÃO: FILEIRA INFERIOR INDEPENDENTE, SOMENTE ÍCONES
+   EXIBIÇÃO: EXCLUSIVA DA ÁREA MEUS PLANOS
+   ESTADO: ESTÁTICO — SEM AÇÃO OU EFEITO DE CLIQUE
+========================================================== */
+
+@media (max-width: 652px) {
+    /* MOB-113A — MANTER A FILEIRA OCULTA NA PÁGINA PRINCIPAL */
+    .navegacao-inferior {
+        display: none;
+    }
+
+    /* MOB-113B — EXIBIR A FILEIRA SOMENTE EM MEUS PLANOS */
+    body.pagina-meus-planos-ativa .navegacao-inferior {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: calc(9px + env(safe-area-inset-bottom));
+        z-index: 900;
+
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: center;
+        justify-items: center;
+
+        height: 56px;
+        margin: 0;
+        padding: 0;
+
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+
+        pointer-events: none;
+        box-sizing: border-box;
+    }
+
+    .navegacao-inferior-item {
+        position: relative;
+        display: grid;
+        place-items: center;
+
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+
+        color: #e8eee9;
+        background: transparent;
+    }
+
+    .navegacao-inferior-icone {
+        display: block;
+        width: 29px;
+        height: 29px;
+        overflow: visible;
+        color: currentColor;
+    }
+
+    /* Estado inicial ilustrativo: primeiro ícone em verde. */
+    .navegacao-inferior-item--ativo {
+        color: #20e58a;
+    }
+
+    .navegacao-inferior-item--ativo::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 34px;
+        height: 3px;
+        border-radius: 10px;
+        background: #20e58a;
+        box-shadow: 0 0 9px rgba(32, 229, 138, .65);
+        transform: translateX(-50%);
+    }
+
+    /* MOB-113C — RESERVAR ESPAÇO APENAS QUANDO A FILEIRA ESTIVER VISÍVEL */
+    body.pagina-meus-planos-ativa {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom));
+        box-sizing: border-box;
+    }
+}
+
+@media (min-width: 653px) {
+    .navegacao-inferior {
+        display: none;
+    }
+}

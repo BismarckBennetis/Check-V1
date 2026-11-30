@@ -6904,16 +6904,38 @@ box-sizing: border-box;
    FUNÇÃO: ÁREA INTERNA VAZIA DE MEUS PLANOS
 ========================================================== */
 
-/* ÁREA OCULTA POR PADRÃO */
+/* ÁREA VAZIA — MEUS PLANOS */
 .pagina-meus-planos {
     display: none;
+
     grid-column: 1;
     grid-row: 1 / span 2;
+
     width: 100%;
     min-width: 0;
     height: calc(100vh - 160px);
     min-height: 725px;
+
     box-sizing: border-box;
+
+    /* BORDA VERDE EM DEGRADÊ */
+    border: 2px solid transparent;
+    border-radius: 28px;
+
+    background:
+        linear-gradient(transparent, transparent) padding-box,
+        linear-gradient(
+            115deg,
+            #087b48 0%,
+            #19e68b 48%,
+            #08623a 100%
+        ) border-box;
+
+    /* BRILHO EXTERNO E INTERNO */
+    box-shadow:
+        0 0 12px rgba(18, 204, 112, .18),
+        0 0 26px rgba(18, 204, 112, .09),
+        inset 0 0 16px rgba(18, 204, 112, .06);
 }
 
 /* OCULTAR CALENDÁRIO E PAINÉIS */
