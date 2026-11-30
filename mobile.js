@@ -14,34 +14,43 @@
     ========================================================== */
     var botaoMenu = document.querySelector("[data-menu-lateral-toggle]");
     var painelLateral = document.getElementById("painel-esquerdo");
+    var atualizarEstado = null;
 
     if (botaoMenu && painelLateral) {
-        function atualizarEstado(aberto, animarEntrada) {
+
+        atualizarEstado = function (aberto, animarEntrada) {
             var estavaFechado = painelLateral.hidden;
             painelLateral.hidden = !aberto;
 
-            /* JAM-001 — CONTROLAR O ESTADO VISUAL DO FUNDO */
+            /* JAM-001A — CONTROLAR O ESTADO VISUAL DO FUNDO */
             document.body.classList.toggle("menu-lateral-aberto", aberto);
 
             if (aberto && animarEntrada && estavaFechado) {
                 painelLateral.classList.remove("painel-abrindo");
+
                 /* Reinicia a animação a cada abertura. */
                 void painelLateral.offsetWidth;
                 painelLateral.classList.add("painel-abrindo");
+
             } else if (!aberto) {
                 painelLateral.classList.remove("painel-abrindo");
             }
 
-            botaoMenu.setAttribute("aria-expanded", aberto ? "true" : "false");
+            botaoMenu.setAttribute(
+                "aria-expanded",
+                aberto ? "true" : "false"
+            );
+
             botaoMenu.setAttribute(
                 "aria-label",
                 aberto ? "Recolher menu lateral" : "Abrir menu lateral"
             );
-        }
+        };
 
         /* O menu inicia recolhido no Check mobile. */
         atualizarEstado(false, false);
 
+        /* JAM-001 — ABRIR E FECHAR MENU */
         botaoMenu.addEventListener("click", function () {
             atualizarEstado(painelLateral.hidden, true);
         });
@@ -49,7 +58,10 @@
         /* Clique fora recolhe o menu aberto. */
         document.addEventListener("click", function (evento) {
             if (painelLateral.hidden) return;
-            if (painelLateral.contains(evento.target) || botaoMenu.contains(evento.target)) {
+            if (
+                painelLateral.contains(evento.target) ||
+                botaoMenu.contains(evento.target)
+            ) {
                 return;
             }
             atualizarEstado(false, false);
@@ -63,6 +75,48 @@
                 botaoMenu.focus();
             }
         }, false);
+    }
+
+    /* ==========================================================
+       JAM-005 — ABRIR ÁREA INTERNA MEUS PLANOS
+    ========================================================== */
+    var botaoMeusPlanos = document.querySelector(
+        "[data-abrir-meus-planos]"
+    );
+    var paginaMeusPlanos = document.getElementById(
+        "pagina-meus-planos"
+    );
+
+    if (botaoMeusPlanos && paginaMeusPlanos) {
+        botaoMeusPlanos.addEventListener("click", function (evento) {
+            evento.preventDefault();
+
+            /* Ativa a área interna, sem navegar para outro HTML. */
+            document.body.classList.add("pagina-meus-planos-ativa");
+
+            /* Fecha o menu lateral, se ele estiver disponível. */
+            if (typeof atualizarEstado === "function") {
+                atualizarEstado(false, false);
+            }
+        });
+    }
+
+    /* ==========================================================
+       JAM-006 — RETORNAR À PÁGINA INICIAL PELO LOGO
+    ========================================================== */
+    var logoInicio = document.querySelector(
+        "header.cabecalho .logo"
+    );
+
+    if (logoInicio) {
+        logoInicio.addEventListener("click", function (evento) {
+            if (!document.body.classList.contains("pagina-meus-planos-ativa")) {
+                return;
+            }
+
+            evento.preventDefault();
+            document.body.classList.remove("pagina-meus-planos-ativa");
+        });
     }
 
     /* ==========================================================

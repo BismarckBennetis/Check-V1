@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="imagens/fvc/checkin-favicon-pacote/apple-touch-icon.png?v=6">
 
 
-    <title>Check</title>
+    <title>Check.ing</title>
 
     <!-- Fontes Google usadas pelo projeto: Sora, Nunito Sans e Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -292,7 +292,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
           alt="Símbolo do Check em verde esmeralda e grafite"
           class="logo-simbolo"
         />
-        <span class="logo-nome">Check</span>
+        <span class="logo-nome">Check.ing</span>
       </a>
 
       <div class="acoes-cabecalho">
@@ -783,27 +783,33 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
           <div class="menu-lateral-botoes">
 
-            <!-- Botão de rotinas -->
-            <button class="botao-menu-lateral" type="button">
+            <!-- HT-161 | BOTÃO MEUS PLANOS -->
+          <button
+              class="botao-menu-lateral"
+              type="button"
+              data-abrir-meus-planos
+              aria-controls="pagina-meus-planos"
+          >
               <span class="icone-menu-lateral" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="29"
-                  height="29"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M12 2.8L14.85 8.6L21.25 9.53L16.63 14.04L17.72 20.42L12 17.4L6.28 20.42L7.37 14.04L2.75 9.53L9.15 8.6L12 2.8Z"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                  <svg
+                      viewBox="0 0 24 24"
+                      width="29"
+                      height="29"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                  >
+                      <path
+                          d="M12 2.8L14.85 8.6L21.25 9.53L16.63 14.04L17.72 20.42L12 17.4L6.28 20.42L7.37 14.04L2.75 9.53L9.15 8.6L12 2.8Z"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                      />
+                  </svg>
               </span>
+
               <span>Meus Planos</span>
-            </button>
+          </button>
 
             <!-- ID: HT-014 | REF: COMPONENT.ICON.CALENDAR.CONFIRMATION | CRIAR PLANO -->
             <button class="botao-menu-lateral" type="button">
@@ -6639,6 +6645,13 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
       </aside>
 
       <!-- Área lateral esquerda reservada para os calendários -->
+
+            <!-- ID: HT-161 | REF: APP.MY_PLANS | ÁREA INTERNA MEUS PLANOS -->
+      <section
+          id="pagina-meus-planos"
+          class="pagina-meus-planos"
+          aria-label="Meus Planos"
+      ></section>
 
     </main>
 

@@ -948,6 +948,7 @@
   padding: 1px 10px;
   box-sizing: border-box;
 
+  text-decoration: none;
   border: 2px solid transparent;
   border-radius: 12px;
 
@@ -6897,5 +6898,38 @@ box-sizing: border-box;
     min-height: 224px;
   }
 }
+
+/* ==========================================================
+   STY-352 | APP.MY_PLANS
+   FUNÇÃO: ÁREA INTERNA VAZIA DE MEUS PLANOS
+========================================================== */
+
+/* ÁREA OCULTA POR PADRÃO */
+.pagina-meus-planos {
+    display: none;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    min-width: 0;
+    height: calc(100vh - 160px);
+    min-height: 725px;
+    box-sizing: border-box;
 }
 
+/* OCULTAR CALENDÁRIO E PAINÉIS */
+body.pagina-meus-planos-ativa .conteudo-principal > .area-conteudo,
+body.pagina-meus-planos-ativa .conteudo-principal > .painel-calendarios {
+    display: none;
+}
+
+/* MOSTRAR MEUS PLANOS */
+body.pagina-meus-planos-ativa .conteudo-principal > .pagina-meus-planos {
+    display: block;
+}
+
+/* OCULTAR RODAPÉ NESSA ÁREA */
+body.pagina-meus-planos-ativa .rodape {
+    display: none;
+}
+
+}

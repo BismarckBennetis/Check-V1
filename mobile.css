@@ -4073,6 +4073,40 @@ ESCOPO: SOMENTE MOBILE
         left: calc(100% + 70px);
     }
 
+    /* ==========================================================
+   MOB-112 — ÁREA INTERNA MEUS PLANOS
+   FUNÇÃO: OCULTAR CONTEÚDO INICIAL E PRESERVAR O LAYOUT
+========================================================== */
+
+@media (max-width: 652px) {
+
+    /* OCULTAR CALENDÁRIO E PAINÉIS */
+    body.pagina-meus-planos-ativa
+    .conteudo-principal > .area-conteudo,
+
+    body.pagina-meus-planos-ativa
+    .conteudo-principal > .painel-calendarios {
+        display: none;
+    }
+
+    /* EXIBIR A ÁREA VAZIA */
+    body.pagina-meus-planos-ativa
+    .conteudo-principal > .pagina-meus-planos {
+        display: block;
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: 100%;
+        min-height: 725px;
+        box-sizing: border-box;
+    }
+
+    /* OCULTAR RODAPÉ NESSA ÁREA */
+    body.pagina-meus-planos-ativa .rodape {
+        display: none;
+    }
+
+}
+
 }
 
 }
