@@ -6917,6 +6917,7 @@ box-sizing: border-box;
     min-height: 500px;
 
     box-sizing: border-box;
+    translate: 0 -12px;
 
     /* BORDA VERDE EM DEGRADÊ */
     border: 1px solid transparent;
