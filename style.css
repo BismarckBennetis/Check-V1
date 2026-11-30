@@ -6939,6 +6939,69 @@ box-sizing: border-box;
         inset 0 0 16px rgba(18, 204, 112, .06);
 }
 
+/* ATALHOS INFERIORES — MEUS PLANOS */
+
+.meus-planos-atalhos {
+    display: none;
+}
+
+body.pagina-meus-planos-ativa .meus-planos-atalhos {
+    display: grid;
+    grid-column: 1;
+    grid-row: 3;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    align-items: center;
+    justify-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 6px;
+    padding: 0 4px;
+
+    box-sizing: border-box;
+}
+
+/* BOTÃO SEM FUNDO */
+.meus-planos-atalho {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    margin: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+
+    color: var(--ci-green-bright);
+}
+
+/* ÍCONE FINANCEIRO */
+.meus-planos-atalho-icone {
+    display: block;
+
+    width: 30px;
+    height: 30px;
+
+    color: inherit;
+}
+
+/* AUMENTAR ÍCONE ESTUDO */
+.meus-planos-atalhos > .meus-planos-atalho[aria-label="Estudo"]
+.meus-planos-atalho-icone {
+    width: 34px;
+    height: 34px;
+}
+
 /* OCULTAR CALENDÁRIO E PAINÉIS */
 body.pagina-meus-planos-ativa .conteudo-principal > .area-conteudo,
 body.pagina-meus-planos-ativa .conteudo-principal > .painel-calendarios {
