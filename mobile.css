@@ -4096,7 +4096,7 @@ ESCOPO: SOMENTE MOBILE
         grid-column: 1;
         grid-row: 1 / span 2;
         width: 100%;
-        min-height: 725px;
+        min-height: 90px;
         box-sizing: border-box;
     }
 

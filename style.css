@@ -6913,8 +6913,8 @@ box-sizing: border-box;
 
     width: 100%;
     min-width: 0;
-    height: calc(100vh - 400px);
-    min-height: 420px;
+    height: 500px;
+    min-height: 500px;
 
     box-sizing: border-box;
 
