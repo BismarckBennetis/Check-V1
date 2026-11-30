@@ -552,10 +552,78 @@
             z-index: 100;
         }
 
+        /* ==========================================================
+   MOB-110 — CAMADA DE DESTAQUE DO MENU LATERAL
+   FUNÇÃO: ESCURECER O FUNDO QUANDO O MENU ESTIVER ABERTO
+   ESCOPO: SOMENTE MOBILE
+========================================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(0, 0, 0, .55);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: auto;
+
+    transition:
+        opacity 220ms ease,
+        visibility 0s linear 220ms;
+    }
+
+    /* ATIVAR CAMADA QUANDO O MENU ESTIVER ABERTO */
+    body.menu-lateral-aberto::before {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    /* MANTER O MENU ACIMA DA CAMADA ESCURA */
+    body.menu-lateral-aberto
+    .conteudo-principal > #painel-esquerdo {
+        z-index: 1001;
+    }
+
+    /* RESPEITAR REDUÇÃO DE MOVIMENTO */
+    @media (prefers-reduced-motion: reduce) {
+        body::before {
+            transition: none;
+        }
+    }
+
         /* 3º — Conteúdo permanece no fluxo normal */
         .conteudo-principal > .area-conteudo {
             grid-column: 1;
             grid-row: 2;
+        }
+
+        /* MOB-111 — PRESERVAR DESTAQUE DO BOTÃO MENU */
+
+        body.menu-lateral-aberto .menu-principal {
+            position: relative;
+            z-index: 1002;
+        }
+
+        /* ESCURECER OS OUTROS BOTÕES DA NAVEGAÇÃO */
+        body.menu-lateral-aberto .menu-principal::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, .55);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* BOTÃO MENU PERMANECE NÍTIDO */
+        body.menu-lateral-aberto
+        .menu-principal > .botao-menu[data-menu-lateral-toggle] {
+            position: relative;
+            z-index: 2;
         }
 
         /* ==========================================================

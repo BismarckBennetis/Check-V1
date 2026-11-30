@@ -20,6 +20,9 @@
             var estavaFechado = painelLateral.hidden;
             painelLateral.hidden = !aberto;
 
+            /* JAM-001 — CONTROLAR O ESTADO VISUAL DO FUNDO */
+            document.body.classList.toggle("menu-lateral-aberto", aberto);
+
             if (aberto && animarEntrada && estavaFechado) {
                 painelLateral.classList.remove("painel-abrindo");
                 /* Reinicia a animação a cada abertura. */
