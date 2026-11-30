@@ -48,10 +48,50 @@
   })();
   </script>
 
+      <!-- RESTAURAR MEUS PLANOS ANTES DA PRIMEIRA RENDERIZAÇÃO -->
+    <script>
+    (function () {
+        try {
+            if (
+                window.matchMedia("(max-width: 652px)").matches &&
+                localStorage.getItem("check-pagina-ativa") === "meus-planos"
+            ) {
+                document.documentElement.classList.add(
+                    "check-restaurar-meus-planos"
+                );
+            }
+        } catch (erro) {
+            console.warn("Falha ao restaurar Meus Planos.", erro);
+        }
+    })();
+    </script>
+
     <!-- Arquivo CSS -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="tema-dark.css">
     <link rel="stylesheet" href="mobile.css">
+
+    <style>
+@media (max-width: 652px) {
+
+    /* Impedir que os painéis iniciais apareçam no carregamento */
+    html.check-restaurar-meus-planos
+    .conteudo-principal > .area-conteudo,
+
+    html.check-restaurar-meus-planos
+    .conteudo-principal > .painel-calendarios {
+        display: none;
+    }
+
+    /* Mostrar imediatamente a moldura de Meus Planos */
+    html.check-restaurar-meus-planos
+    .conteudo-principal > .pagina-meus-planos {
+        display: block;
+    }
+
+}
+</style>
+
   </head>
 
   <body>

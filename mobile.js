@@ -78,23 +78,48 @@
     }
 
     /* ==========================================================
-       JAM-005 — ABRIR ÁREA INTERNA MEUS PLANOS
-    ========================================================== */
-    var botaoMeusPlanos = document.querySelector(
-        "[data-abrir-meus-planos]"
-    );
-    var paginaMeusPlanos = document.getElementById(
-        "pagina-meus-planos"
-    );
+   JAM-005 — ABRIR E RESTAURAR MEUS PLANOS
+========================================================== */
 
+var CHAVE_PAGINA_ATIVA = "check-pagina-ativa";
+
+var botaoMeusPlanos = document.querySelector(
+    "[data-abrir-meus-planos]"
+);
+
+var paginaMeusPlanos = document.getElementById(
+    "pagina-meus-planos"
+);
+
+/* RESTAURAR A ÚLTIMA PÁGINA AO RECARREGAR */
+if (paginaMeusPlanos) {
+    try {
+        if (
+            window.localStorage.getItem(CHAVE_PAGINA_ATIVA) === "meus-planos"
+        ) {
+            document.body.classList.add("pagina-meus-planos-ativa");
+        }
+    } catch (erro) {
+        console.warn("Não foi possível restaurar a página ativa.", erro);
+    }
+}
+
+    /* ABRIR MEUS PLANOS */
     if (botaoMeusPlanos && paginaMeusPlanos) {
         botaoMeusPlanos.addEventListener("click", function (evento) {
             evento.preventDefault();
 
-            /* Ativa a área interna, sem navegar para outro HTML. */
             document.body.classList.add("pagina-meus-planos-ativa");
 
-            /* Fecha o menu lateral, se ele estiver disponível. */
+            try {
+                window.localStorage.setItem(
+                    CHAVE_PAGINA_ATIVA,
+                    "meus-planos"
+                );
+            } catch (erro) {
+                console.warn("Não foi possível salvar a página ativa.", erro);
+            }
+
             if (typeof atualizarEstado === "function") {
                 atualizarEstado(false, false);
             }
@@ -102,22 +127,40 @@
     }
 
     /* ==========================================================
-       JAM-006 — RETORNAR À PÁGINA INICIAL PELO LOGO
-    ========================================================== */
-    var logoInicio = document.querySelector(
-        "header.cabecalho .logo"
-    );
+   JAM-006 — RETORNAR À PÁGINA INICIAL PELO LOGO OU NOME
+========================================================== */
 
-    if (logoInicio) {
-        logoInicio.addEventListener("click", function (evento) {
-            if (!document.body.classList.contains("pagina-meus-planos-ativa")) {
-                return;
-            }
+var logoInicio = document.querySelector(
+    "header.cabecalho a.logo"
+);
 
-            evento.preventDefault();
-            document.body.classList.remove("pagina-meus-planos-ativa");
-        });
-    }
+if (logoInicio) {
+    logoInicio.addEventListener("click", function (evento) {
+        evento.preventDefault();
+
+        // Ativar a página inicial
+        document.body.classList.remove(
+            "pagina-meus-planos-ativa"
+        );
+
+        // Remover estado antecipado de restauração
+        document.documentElement.classList.remove(
+            "check-restaurar-meus-planos"
+        );
+
+        // Limpar a página salva no navegador
+        try {
+            localStorage.removeItem("check-pagina-ativa");
+        } catch (erro) {
+            console.warn("Não foi possível limpar a página salva.", erro);
+        }
+
+        // Fechar menu lateral, se estiver aberto
+        if (typeof atualizarEstado === "function") {
+            atualizarEstado(false, false);
+        }
+    });
+}
 
     /* ==========================================================
        JAM-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
