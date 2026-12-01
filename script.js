@@ -1381,7 +1381,9 @@ function limitarValor(valor, minimo, maximo) {
         var titulo = elemento("h2", "", configuracao.titulo);
         titulo.id = "check-titulo-" + configuracao.id;
         cabecalho.appendChild(titulo);
-        cabecalho.appendChild(elemento("p", "", configuracao.descricao));
+        if (configuracao.id !== "financeiro") {
+            cabecalho.appendChild(elemento("p", "", configuracao.descricao));
+        }
         raiz.appendChild(cabecalho);
 
         var manager = {
