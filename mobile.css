@@ -6212,3 +6212,51 @@ ESCOPO: SOMENTE MOBILE
     }
 }
 
+/* Financeiro: remover seta nativa do seletor */
+.card-financeiro .check-finance-month-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 120px;
+    min-width: 120px;
+    flex: 0 0 120px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    padding-left: 10px;
+    padding-right: 25px;
+}
+
+/* Financeiro: ajustar caixa externa do seletor de mês */
+@media (max-width: 652px) {
+    .card-financeiro .financeiro-mes-card {
+        width: 120px;
+        min-width: 120px;
+        max-width: 120px;
+        box-sizing: border-box;
+    }
+
+    .card-financeiro .financeiro-mes-card .check-finance-month-select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        margin: 0;
+        padding: 0 2px;
+        box-sizing: border-box;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+    }
+}
+
+/* Evitar que a coluna do cabeçalho comprima o seletor */
+@media (min-width: 376px) and (max-width: 400px) {
+    .card-financeiro .financeiro-cabecalho {
+        grid-template-columns: 128px 120px auto;
+    }
+}

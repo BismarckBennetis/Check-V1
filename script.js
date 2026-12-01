@@ -1211,35 +1211,50 @@ function limitarValor(valor, minimo, maximo) {
         }
     }
 
-    function criarMesSelect(classe, label) {
-        var seletor = elemento("select", classe);
-        seletor.setAttribute("aria-label", label);
-        var agora = new Date();
-        for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
-            var data = new Date(
-                agora.getFullYear(),
-                agora.getMonth() + deslocamento,
-                1,
-                12
-            );
-            var valor = dataISO(data).slice(0, 7);
-            var mes = data.toLocaleDateString("pt-BR", { month: "short" })
-                .replace(/\.$/, "");
-            var opcao = elemento(
-                "option",
-                "",
-                mes + "/" + String(data.getFullYear()).slice(-2)
-            );
-            opcao.value = valor;
-            opcao.title = data.toLocaleDateString("pt-BR", {
-                month: "long",
-                year: "numeric"
-            });
-            seletor.appendChild(opcao);
+    function criarMesSelect(classe, label, formato) {
+    var seletor = elemento("select", classe);
+    seletor.setAttribute("aria-label", label);
+
+    var agora = new Date();
+
+    for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
+        var data = new Date(
+            agora.getFullYear(),
+            agora.getMonth() + deslocamento,
+            1,
+            12
+        );
+
+        var valor = dataISO(data).slice(0, 7);
+
+        var mes = data.toLocaleDateString("pt-BR", {
+            month: formato === "mes-completo" ? "long" : "short"
+        }).replace(/\.$/, "");
+
+        if (formato === "mes-completo") {
+            mes = mes.charAt(0).toLocaleUpperCase("pt-BR") + mes.slice(1);
         }
-        seletor.value = periodoFinanceiro;
-        return seletor;
+
+        var texto = formato === "mes-completo"
+            ? mes
+            : mes + "/" + String(data.getFullYear()).slice(-2);
+
+        var opcao = elemento("option", "", texto);
+
+        opcao.value = valor;
+
+        opcao.title = data.toLocaleDateString("pt-BR", {
+            month: "long",
+            year: "numeric"
+        });
+
+        seletor.appendChild(opcao);
     }
+
+    seletor.value = periodoFinanceiro;
+
+    return seletor;
+}
 
     function criarCampo(descritor) {
         if (descritor.type === "weekdays") {
@@ -2140,8 +2155,10 @@ function limitarValor(valor, minimo, maximo) {
         var container = seletorMesInicio;
         var seletor = criarMesSelect(
             "check-month-select check-finance-month-select",
-            "Selecionar mês financeiro"
+            "Selecionar mês financeiro",
+            "mes-completo"
         );
+
         limpar(container);
         container.appendChild(seletor);
         seletorMesInicio = seletor;
