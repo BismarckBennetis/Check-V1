@@ -6747,31 +6747,50 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
         PAINEL LEMBRETE
     </div>
 
-    <!-- LINHA DINÂMICA DOS MEUS PLANOS -->
+  <!-- LINHA DINÂMICA DOS MEUS PLANOS -->
 <svg
     class="meus-planos-contorno-dinamico"
-    viewBox="0 0 1000 76"
+    viewBox="0 0 1000 565"
     preserveAspectRatio="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     focusable="false"
 >
 
-<path
-    class="meus-planos-contorno-preenchimento"
-    d=""
-    style="fill: var(--ci-bg); stroke: none;"
-/>
+    <!-- DEGRADÊ ÚNICO DO CONTORNO -->
+    <defs>
+        <linearGradient
+            id="meus-planos-gradiente-contorno"
+            gradientUnits="userSpaceOnUse"
+            x1="0"
+            y1="0"
+            x2="1000"
+            y2="565"
+        >
+            <stop offset="0%" stop-color="#087b48"/>
+            <stop offset="48%" stop-color="#19e68b"/>
+            <stop offset="100%" stop-color="#08623a"/>
+        </linearGradient>
+    </defs>
 
+    <!-- PREENCHIMENTO INTERNO -->
+    <path
+        class="meus-planos-contorno-preenchimento"
+        d=""
+        style="fill: var(--ci-bg); stroke: none;"
+    />
+
+    <!-- CONTORNO DINÂMICO -->
     <path
         class="meus-planos-contorno-linha"
         d="
-    M 0 0
-    C 48 0, 48 34, 115 34
-    C 182 34, 182 0, 230 0
-    H 1000
-    "
+            M 0 0
+            C 48 0, 48 34, 115 34
+            C 182 34, 182 0, 230 0
+            H 1000
+        "
     />
+
 </svg>
 
 </section>

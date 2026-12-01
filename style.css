@@ -6922,33 +6922,27 @@ box-sizing: border-box;
     position: relative;
     overflow: visible;
 
-    /* BORDA VERDE EM DEGRADÊ */
-    border: 1px solid transparent;
-    border-radius: 12px;
+    /* CONTORNO DESENHADO INTEGRALMENTE PELO SVG */
+border: 0;
+border-radius: 12px;
 
-    /* RETIRAR A BORDA INFERIOR ORIGINAL */
-    border-bottom-width: 0;
-
-    background:
-        linear-gradient(var(--ci-bg), var(--ci-bg)) padding-box,
-        linear-gradient(
-            115deg,
-            #087b48 0%,
-            #19e68b 48%,
-            #08623a 100%
-        ) border-box;
+/* PRESERVAR O FUNDO INTERNO DO PAINEL */
+background: var(--ci-bg);
 
     /* BRILHO EXTERNO E INTERNO */
     box-shadow: none}
 
 /* LINHA DINÂMICA — CONTORNO INFERIOR */
+/* SVG — CONTORNO COMPLETO DOS MEUS PLANOS */
 .meus-planos-contorno-dinamico {
     position: absolute;
+
     left: -1px;
-    bottom: -64px;
+    top: -1px;
+    bottom: auto;
 
     width: calc(100% + 2px);
-    height: 76px;
+    height: calc(100% + 65px);
 
     display: block;
     overflow: visible;
@@ -6958,7 +6952,7 @@ box-sizing: border-box;
 
 .meus-planos-contorno-linha {
     fill: none;
-    stroke: #19e68b;
+    stroke: url(#meus-planos-gradiente-contorno);
     stroke-width: 1;
     stroke-linecap: butt;
     stroke-linejoin: round;

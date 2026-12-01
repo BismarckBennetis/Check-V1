@@ -282,33 +282,85 @@ if (logoInicio) {
 var quadroAnimacaoCurva = null;
 var DURACAO_CURVA = 50;
 
-/* ATUALIZAR A LINHA E SEU PREENCHIMENTO. */
-function aplicarCaminho(caminho, inicio, fim, altura) {
+/* APLICAR O CONTORNO E O PREENCHIMENTO. */
 
-    linha.setAttribute("d", caminho);
+function montarAreaPreenchimento(caminho, inicio, fim, altura) {
 
-    var caminhoPreenchimento = [
+    return [
         caminho,
         "L", arredondar(fim), arredondar(altura),
         "L", arredondar(inicio), arredondar(altura),
         "Z"
     ].join(" ");
-
-    preenchimento.setAttribute("d", caminhoPreenchimento);
 }
 
-/* INTERPOLAR O TRAÇADO ENTRE A POSIÇÃO ATUAL E A NOVA. */
-function animarCaminho(caminhoDestino, inicio, fim, altura) {
+function aplicarCaminho(caminho, areaOuInicio, fim, altura) {
 
-    var padraoNumerico = /-?\d+(?:\.\d+)?/g;
+    linha.setAttribute("d", caminho);
 
-    var caminhoAtual = linha.getAttribute("d");
+    var area = typeof areaOuInicio === "string"
+        ? areaOuInicio
+        : montarAreaPreenchimento(
+            caminho,
+            areaOuInicio,
+            fim,
+            altura
+        );
 
-    var numerosOrigem = caminhoAtual
-        ? caminhoAtual.match(padraoNumerico)
+    preenchimento.setAttribute("d", area);
+}
+
+/* INTERPOLAR OS PONTOS DE UM CAMINHO SVG. */
+function interpolarCaminho(origem, destino, progresso) {
+
+    var regex = /-?\d+(?:\.\d+)?/g;
+
+    var numerosOrigem = origem
+        ? origem.match(regex)
         : null;
 
-    var numerosDestino = caminhoDestino.match(padraoNumerico);
+    var numerosDestino = destino.match(regex);
+
+    if (
+        !numerosOrigem ||
+        !numerosDestino ||
+        numerosOrigem.length !== numerosDestino.length
+    ) {
+        return destino;
+    }
+
+    var indice = 0;
+
+    return destino.replace(regex, function (numeroDestino) {
+
+        var valorOrigem = Number(numerosOrigem[indice]);
+        var valorDestino = Number(numeroDestino);
+
+        indice++;
+
+        return String(
+            arredondar(
+                valorOrigem +
+                (valorDestino - valorOrigem) * progresso
+            )
+        );
+    });
+}
+
+/* ANIMAR CONTORNO E PREENCHIMENTO JUNTOS. */
+function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
+
+    var areaDestino = typeof areaOuInicio === "string"
+        ? areaOuInicio
+        : montarAreaPreenchimento(
+            caminhoDestino,
+            areaOuInicio,
+            fim,
+            altura
+        );
+
+    var caminhoAtual = linha.getAttribute("d");
+    var areaAtual = preenchimento.getAttribute("d");
 
     if (quadroAnimacaoCurva !== null) {
         window.cancelAnimationFrame(quadroAnimacaoCurva);
@@ -318,18 +370,33 @@ function animarCaminho(caminhoDestino, inicio, fim, altura) {
     var movimentoReduzido = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* PRIMEIRO DESENHO OU MOVIMENTO REDUZIDO: SEM ANIMAÇÃO. */
+    var numerosLinhaAtual = caminhoAtual
+        ? caminhoAtual.match(/-?\d+(?:\.\d+)?/g)
+        : null;
+
+    var numerosLinhaDestino =
+        caminhoDestino.match(/-?\d+(?:\.\d+)?/g);
+
+    var numerosAreaAtual = areaAtual
+        ? areaAtual.match(/-?\d+(?:\.\d+)?/g)
+        : null;
+
+    var numerosAreaDestino =
+        areaDestino.match(/-?\d+(?:\.\d+)?/g);
+
     if (
         movimentoReduzido ||
-        !numerosOrigem ||
-        !numerosDestino ||
-        numerosOrigem.length !== numerosDestino.length
+        !numerosLinhaAtual ||
+        !numerosAreaAtual ||
+        !numerosLinhaDestino ||
+        !numerosAreaDestino ||
+        numerosLinhaAtual.length !== numerosLinhaDestino.length ||
+        numerosAreaAtual.length !== numerosAreaDestino.length
     ) {
-        aplicarCaminho(caminhoDestino, inicio, fim, altura);
+        aplicarCaminho(caminhoDestino, areaDestino);
         return;
     }
 
-    var valoresOrigem = numerosOrigem.map(Number);
     var tempoInicial = null;
 
     function executarAnimacao(agora) {
@@ -343,35 +410,25 @@ function animarCaminho(caminhoDestino, inicio, fim, altura) {
             1
         );
 
-        /* MOVIMENTO SUAVE DE ENTRADA E SAÍDA. */
         var suavizacao = progresso < 0.5
             ? 4 * progresso * progresso * progresso
             : 1 - Math.pow(-2 * progresso + 2, 3) / 2;
 
-        var indiceNumero = 0;
+        var linhaInterpolada = interpolarCaminho(
+            caminhoAtual,
+            caminhoDestino,
+            suavizacao
+        );
 
-        var caminhoInterpolado = caminhoDestino.replace(
-            padraoNumerico,
-            function (numeroDestino) {
-
-                var origem = valoresOrigem[indiceNumero];
-                var destino = Number(numeroDestino);
-
-                indiceNumero++;
-
-                return String(
-                    arredondar(
-                        origem + (destino - origem) * suavizacao
-                    )
-                );
-            }
+        var areaInterpolada = interpolarCaminho(
+            areaAtual,
+            areaDestino,
+            suavizacao
         );
 
         aplicarCaminho(
-            caminhoInterpolado,
-            inicio,
-            fim,
-            altura
+            linhaInterpolada,
+            areaInterpolada
         );
 
         if (progresso < 1) {
@@ -422,6 +479,25 @@ function animarCaminho(caminhoDestino, inicio, fim, altura) {
         var yBase = (
             retMoldura.bottom - retSVG.top
         ) * escalaY;
+
+        /* ==================================================
+        LIMITES DO CONTORNO COMPLETO DA MOLDURA
+        ================================================== */
+
+        var xMolduraEsquerda = (
+            retMoldura.left - retSVG.left
+        ) * escalaX;
+
+        var xMolduraDireita = (
+            retMoldura.right - retSVG.left
+        ) * escalaX;
+
+        var yMolduraTopo = (
+            retMoldura.top - retSVG.top
+        ) * escalaY;
+
+        var raioX = raio * escalaX;
+        var raioY = raio * escalaY;
 
         /* ==================================================
         RECUO AUTOMÁTICO DOS ATALHOS
@@ -616,12 +692,111 @@ var caminho = [
 
 ].join(" ");
 
-/* ANIMAR A CURVA E O PREENCHIMENTO. */
+/* ==================================================
+   CONTORNO COMPLETO — UM ÚNICO TRAÇADO SVG
+================================================== */
+
+/* CURVA INFERIOR QUE ABRAÇA O BOTÃO SELECIONADO. */
+var caminhoInferior = [
+
+    "M", arredondar(inicio), arredondar(yBase),
+
+    "L", arredondar(esquerda), arredondar(yBase),
+
+    /* DESCIDA. */
+    "C",
+    arredondar(esquerda + larguraEsquerda * 0.5),
+    arredondar(yBase),
+
+    arredondar(centro - larguraEsquerda * 0.6),
+    arredondar(profundidade),
+
+    arredondar(centro),
+    arredondar(profundidade),
+
+    /* SUBIDA. */
+    "C",
+    arredondar(centro + larguraDireita * 0.6),
+    arredondar(profundidade),
+
+    arredondar(direita - larguraDireita * 0.5),
+    arredondar(yBase),
+
+    arredondar(direita),
+    arredondar(yBase),
+
+    "L", arredondar(fim), arredondar(yBase)
+
+].join(" ");
+
+
+/* CONTORNAR TODA A MOLDURA. */
+var caminho = [
+
+    caminhoInferior,
+
+    /* CANTO INFERIOR DIREITO. */
+    "Q",
+    arredondar(xMolduraDireita),
+    arredondar(yBase),
+    arredondar(xMolduraDireita),
+    arredondar(yBase - raioY),
+
+    /* LATERAL DIREITA. */
+    "L",
+    arredondar(xMolduraDireita),
+    arredondar(yMolduraTopo + raioY),
+
+    /* CANTO SUPERIOR DIREITO. */
+    "Q",
+    arredondar(xMolduraDireita),
+    arredondar(yMolduraTopo),
+    arredondar(xMolduraDireita - raioX),
+    arredondar(yMolduraTopo),
+
+    /* BORDA SUPERIOR. */
+    "L",
+    arredondar(xMolduraEsquerda + raioX),
+    arredondar(yMolduraTopo),
+
+    /* CANTO SUPERIOR ESQUERDO. */
+    "Q",
+    arredondar(xMolduraEsquerda),
+    arredondar(yMolduraTopo),
+    arredondar(xMolduraEsquerda),
+    arredondar(yMolduraTopo + raioY),
+
+    /* LATERAL ESQUERDA. */
+    "L",
+    arredondar(xMolduraEsquerda),
+    arredondar(yBase - raioY),
+
+    /* CANTO INFERIOR ESQUERDO. */
+    "Q",
+    arredondar(xMolduraEsquerda),
+    arredondar(yBase),
+    arredondar(inicio),
+    arredondar(yBase)
+
+].join(" ");
+
+
+/* PREENCHIMENTO DA ÁREA INFERIOR. */
+var caminhoPreenchimento = [
+
+    caminhoInferior,
+
+    "L", arredondar(fim), arredondar(viewBox.height),
+    "L", arredondar(inicio), arredondar(viewBox.height),
+    "Z"
+
+].join(" ");
+
+
+/* ANIMAR O CONTORNO E O PREENCHIMENTO. */
 animarCaminho(
     caminho,
-    inicio,
-    fim,
-    viewBox.height
+    caminhoPreenchimento
 );
 
         botaoSelecionado = botao;
