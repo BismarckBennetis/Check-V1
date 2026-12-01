@@ -6923,18 +6923,18 @@ box-sizing: border-box;
     overflow: visible;
 
     /* CONTORNO DESENHADO INTEGRALMENTE PELO SVG */
-border: 0;
-border-radius: 12px;
+    border: 0;
+    border-radius: 8px;
 
-/* PRESERVAR O FUNDO INTERNO DO PAINEL */
-background: var(--ci-bg);
+    /* PRESERVAR O FUNDO INTERNO DO PAINEL */
+    background: var(--ci-bg);
 
-    /* BRILHO EXTERNO E INTERNO */
-    box-shadow: none}
+        /* BRILHO EXTERNO E INTERNO */
+        box-shadow: none}
 
-/* LINHA DINÂMICA — CONTORNO INFERIOR */
-/* SVG — CONTORNO COMPLETO DOS MEUS PLANOS */
-.meus-planos-contorno-dinamico {
+    /* LINHA DINÂMICA — CONTORNO INFERIOR */
+    /* SVG — CONTORNO COMPLETO DOS MEUS PLANOS */
+    .meus-planos-contorno-dinamico {
     position: absolute;
 
     left: -1px;

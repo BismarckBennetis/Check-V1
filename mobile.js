@@ -463,7 +463,7 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
 
         var raio = parseFloat(
             estilo.borderBottomLeftRadius
-        ) || 12;
+        ) || 8;
 
         /* PONTO DE SAÍDA DA LATERAL ESQUERDA */
         var inicio = (
