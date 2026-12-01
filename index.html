@@ -28,8 +28,6 @@
   <script>
   (function () {
       try {
-          if (!window.matchMedia("(max-width: 652px)").matches) return;
-
           var salvo = sessionStorage.getItem("check_mobile_painel_ativo");
           var indice = Number(salvo);
 
@@ -53,7 +51,6 @@
     (function () {
         try {
             if (
-                window.matchMedia("(max-width: 652px)").matches &&
                 localStorage.getItem("check-pagina-ativa") === "meus-planos"
             ) {
                 document.documentElement.classList.add(
@@ -72,8 +69,6 @@
     <link rel="stylesheet" href="mobile.css">
 
     <style>
-@media (max-width: 652px) {
-
     /* Impedir que os painéis iniciais apareçam no carregamento */
     html.check-restaurar-meus-planos
     .conteudo-principal > .area-conteudo,
@@ -88,8 +83,6 @@
     .conteudo-principal > .pagina-meus-planos {
         display: block;
     }
-
-}
 </style>
 
   </head>

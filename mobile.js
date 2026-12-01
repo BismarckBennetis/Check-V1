@@ -311,7 +311,9 @@ if (logoInicio) {
         return;
     }
 
-    var botaoSelecionado = botoes[0];
+    var botaoSelecionado = botoes.find(function (b) {
+        return b.getAttribute("aria-pressed") === "true";
+    }) || botoes[0];
 
     function arredondar(valor) {
         return Number(valor.toFixed(2));
@@ -322,7 +324,7 @@ if (logoInicio) {
 ================================================== */
 
 var quadroAnimacaoCurva = null;
-var DURACAO_CURVA = 50;
+var DURACAO_CURVA = 250;
 
 /* APLICAR O CONTORNO E O PREENCHIMENTO. */
 
