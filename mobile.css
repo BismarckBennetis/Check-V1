@@ -25,14 +25,14 @@
 
         /* ==========================================================
         GRUPO RESPONSIVO — DISPOSITIVOS MÓVEIS
-    BREAKPOINT: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
 
         /* ==========================================================
         GRUPO MOB-001 A MOB-014 — ESTRUTURA PRINCIPAL MOBILE
-    BREAKPOINT: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
         /* ======================================================
         ID: MOB-001
         REF: APP.HEADER
@@ -316,9 +316,9 @@
 
     /* ==========================================================
     GRUPO MOB-015 A MOB-036 — NAVEGAÇÃO, MENU, CALENDÁRIO E CABEÇALHOS
-    BREAKPOINT PRINCIPAL: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
 
         /* ==========================================================
         ID: MOB-015
@@ -736,9 +736,9 @@ body::before {
 
     /* ==========================================================
     GRUPO RESPONSIVO — PAINÉIS E AJUSTES ESPECÍFICOS MOBILE
-    BREAKPOINT PRINCIPAL: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
         /* ==========================================================
         ID: MOB-038
         REF: PANEL.FINANCIAL.INDICATORS.TRANSFORM
@@ -2245,7 +2245,7 @@ body::before {
     MOBILE — AJUSTES CONSOLIDADOS DO PAINEL LEMBRETE
     Mantém posições, alinhamentos, ordem e deslocamentos atuais.
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
 
         /* CARD HOJE */
         #painel-lembrete #card-lembrete-hoje {
@@ -2308,7 +2308,7 @@ body::before {
         ========================================================== */
 
     /* MOBILE — ESTRUTURA, ALTURA E APARÊNCIA DOS QUATRO CAMPOS */
-    @media (max-width: 652px) {
+    @media all {
 
         /* MOB-083 — GRADE DOS QUATRO CAMPOS */
         #lista-financeiro-hoje .compromisso-evento-dados {
@@ -2374,7 +2374,7 @@ body::before {
     /* MOB-086 — REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
     SOMENTE MOBILE */
 
-    @media (max-width: 652px) {
+    @media all {
 
     /* LIBERAR OS ELEMENTOS INTERNOS PARA A GRADE */
     .card-estudo .estudo-area-esquerda {
@@ -2423,7 +2423,7 @@ FUNÇÃO: DESLOCAR SOMENTE O ÍCONE DE CALENDÁRIO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-icone {
         position: relative;
@@ -2438,7 +2438,7 @@ FUNÇÃO: SUBIR AS DUAS SETAS DO CABEÇALHO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta {
         top: calc(50% - 2px);
@@ -2452,7 +2452,7 @@ FUNÇÃO: DESLOCAR AS SETAS PARA DENTRO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta-anterior {
@@ -2474,13 +2474,13 @@ FUNÇÃO: DESLOCAR O TÍTULO HOJE PARA A ESQUERDA
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho > h3 {
         translate: -6px 0;
     }
 }
 
-@media (max-width: 652px) {
+@media all {
     #card-rotina-pendente #lista-pendencias-rotina,
     #card-agenda-ontem #lista-agenda-ontem,
     #card-agenda-hoje #lista-agenda-hoje {
@@ -2495,7 +2495,7 @@ FUNÇÃO: ORGANIZAÇÃO DO CAMPO PRIORIDADE E POSIÇÃO DOS PAINÉIS
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* LIBERAR ELEMENTOS INTERNOS PARA A GRADE MOBILE */
 
@@ -2768,7 +2768,7 @@ CHECK — COMPENSAÇÃO DA LARGURA DO CAMPO
 CHECK — COMPROMISSO — TRÊS CATEGORIAS HORIZONTAIS
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #painel-compromisso .compromisso-categorias {
         display: grid;
@@ -2808,7 +2808,7 @@ FUNÇÃO: DESLOCAR HOJE E PENDENTES PARA BAIXO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* CONTÊINER HOJE */
     #painel-compromisso #agenda-compromissos-hoje.compromisso-agenda {
@@ -2830,7 +2830,7 @@ ESCOPO: SOMENTE MOBILE
        ESCOPO: SOMENTE MOBILE — LISTAS HOJE/ONTEM
     ========================================================== */
 
-    @media (max-width: 652px) {
+    @media all {
 
         #painel-compromisso #lista-compromissos-ontem
         .compromisso-evento .compromisso-evento-dados,
@@ -2848,7 +2848,7 @@ ESCOPO: SOMENTE MOBILE
 
         /* MOB-094 — ALINHAR VALOR DO LOCAL À DIREITA */
 
-        @media (max-width: 652px) {
+        @media all {
 
             #painel-compromisso #lista-compromissos-hoje
             > .compromisso-evento:nth-of-type(3)
@@ -2952,7 +2952,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE — PENDENTES
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* MANTÉM O VIEWPORT DA LISTA COM A ALTURA ORIGINAL */
     #painel-compromisso .compromisso-pendencias-viewport {
@@ -3170,7 +3170,7 @@ ESCOPO: SOMENTE MOBILE
         display: none;
     }
 
-    @media (max-width: 652px) {
+    @media all {
         #painel-compromisso .compromisso-evento-dados
         > .compromisso-evento-aviso {
             display: grid;
@@ -3327,7 +3327,7 @@ ESCOPO: SOMENTE MOBILE
 
     /* MOB-RESTORE — OCULTAR CARROSSEL DURANTE RESTAURAÇÃO */
 
-    @media (max-width: 652px) {
+    @media all {
 
     html.check-restaurando-painel .grade-cards {
         visibility: hidden;
@@ -3342,7 +3342,7 @@ FUNÇÃO: POSICIONAR COMPROVANTES E NOVA DESPESA LADO A LADO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* ÁREA DE AÇÕES FINANCEIRAS */
     .card-financeiro .financeiro-acoes {
@@ -3476,7 +3476,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     .card-estudo .estudo-botao-adicionar {
         display: flex;
@@ -3619,7 +3619,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #card-agenda-hoje .rotina-agenda-cabecalho
     > .rotina-botao-adicionar {
@@ -3739,7 +3739,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #painel-compromisso .compromisso-prioridade-adicionar {
 
@@ -3890,7 +3890,7 @@ ESCOPO: SOMENTE MOBILE
     display: none;
 }
 
-@media (max-width: 652px) {
+@media all {
 
     /* LINHA DO RESUMO + BOTÃO */
     #painel-lembrete .lembrete-semanal-linha {
@@ -4032,7 +4032,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* BASE DAS DUAS SETAS */
     #painel-lembrete #card-lembrete-hoje
@@ -4078,7 +4078,7 @@ ESCOPO: SOMENTE MOBILE
    FUNÇÃO: OCULTAR CONTEÚDO INICIAL E PRESERVAR O LAYOUT
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* OCULTAR CALENDÁRIO E PAINÉIS */
     body.pagina-meus-planos-ativa
@@ -4114,6 +4114,29 @@ ESCOPO: SOMENTE MOBILE
 }
 
 } /* Fecha o bloco responsivo anterior */
+
+
+    /* ==========================================================
+       MOB-113 — CANVAS MOBILE CENTRALIZADO EM TELAS LARGAS
+       FUNÇÃO: preservar o mesmo layout mobile em qualquer viewport,
+       limitando a área do aplicativo a 652px e centralizando-a.
+       ESCOPO: somente apresentação do app mobile em telas largas.
+    ========================================================== */
+    @media (min-width: 653px) {
+        html {
+            min-height: 100%;
+            background: var(--ci-bg, #050806);
+        }
+
+        body {
+            width: 100%;
+            max-width: 652px;
+            min-height: 100vh;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
 } /* Fecha @layer responsive */
 
 
