@@ -2103,33 +2103,28 @@ function limitarValor(valor, minimo, maximo) {
     }
 
     var dashboardFinanceiro = document.querySelector(".card-financeiro");
-    var listaVencidas = dashboardFinanceiro &&
-        dashboardFinanceiro.querySelector("#lista-financeiro-vencidas");
-    var listaDia = dashboardFinanceiro &&
-        dashboardFinanceiro.querySelector("#lista-financeiro-hoje");
-    var iconeContaModelo = listaVencidas &&
-        listaVencidas.querySelector(".financeiro-conta-icone svg");
-    var seletorMesInicio = dashboardFinanceiro &&
-        dashboardFinanceiro.querySelector(".financeiro-mes-card");
-    var statusFinanceiroInicio = dashboardFinanceiro &&
-        elemento("p", "check-dashboard-status");
-    var calendarioDiaInput = null;
-    var headerDia = dashboardFinanceiro &&
-        dashboardFinanceiro.querySelector(".compromisso-agenda-cabecalho");
-    var estadoFinanceiroGeral = dashboardFinanceiro &&
-        criarEstadoVazioMobile({
-            icon: "wallet",
-            title: "Nenhuma conta cadastrada",
-            description: "Cadastre suas receitas, despesas e contas para acompanhar seu financeiro.",
-            actionLabel: "Cadastrar Conta",
-            onAction: function () {
-                abrirPaginaMeusPlanos("financeiro", {
-                    abrirFormulario: true,
-                    tipo: "conta",
-                    data: dataFinanceiroHoje
-                });
-            }
-        });
+
+var listaVencidas = dashboardFinanceiro &&
+    dashboardFinanceiro.querySelector("#lista-financeiro-vencidas");
+
+var listaDia = dashboardFinanceiro &&
+    dashboardFinanceiro.querySelector("#lista-financeiro-hoje");
+
+var iconeContaModelo = listaVencidas &&
+    listaVencidas.querySelector(".financeiro-conta-icone svg");
+
+var seletorMesInicio = dashboardFinanceiro &&
+    dashboardFinanceiro.querySelector(".financeiro-mes-card");
+
+var statusFinanceiroInicio = dashboardFinanceiro &&
+    elemento("p", "check-dashboard-status");
+
+var calendarioDiaInput = null;
+
+var headerDia = dashboardFinanceiro &&
+    dashboardFinanceiro.querySelector(".compromisso-agenda-cabecalho");
+
+var estadoFinanceiroGeral = null;
     if (dashboardFinanceiro && estadoFinanceiroGeral) {
         estadoFinanceiroGeral.classList.add("check-mobile-finance-featured");
         var cabecalhoFinanceiro = dashboardFinanceiro.querySelector(
@@ -2187,20 +2182,6 @@ function limitarValor(valor, minimo, maximo) {
             seguinte.addEventListener("click", function () {
                 mudarDiaFinanceiro(1);
             });
-        }
-        var titulo = headerDia.querySelector("h3");
-        if (titulo) {
-            var seletor = elemento("input", "check-finance-date-picker");
-            seletor.type = "date";
-            seletor.value = dataFinanceiroHoje;
-            seletor.setAttribute("aria-label", "Selecionar data das despesas");
-            seletor.addEventListener("change", function () {
-                if (!seletor.value) return;
-                dataFinanceiroHoje = seletor.value;
-                renderizarListaDiaFinanceiro();
-            });
-            headerDia.appendChild(seletor);
-            calendarioDiaInput = seletor;
         }
     }
 
