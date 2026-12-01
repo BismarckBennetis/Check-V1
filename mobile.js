@@ -257,6 +257,10 @@ if (logoInicio) {
     ".meus-planos-contorno-preenchimento"
     );
 
+    var interno = moldura.querySelector(
+        ".meus-planos-contorno-interno"
+    );
+
     var botoes = Array.from(
         document.querySelectorAll(".meus-planos-atalho")
         
@@ -297,6 +301,11 @@ function montarAreaPreenchimento(caminho, inicio, fim, altura) {
 function aplicarCaminho(caminho, areaOuInicio, fim, altura) {
 
     linha.setAttribute("d", caminho);
+
+    /* NEUMORFISMO INTERNO: MESMO CONTORNO, FECHADO */
+    if (interno) {
+        interno.setAttribute("d", caminho + " Z");
+    }
 
     var area = typeof areaOuInicio === "string"
         ? areaOuInicio
@@ -458,6 +467,28 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
 
         var escalaX = viewBox.width / retSVG.width;
         var escalaY = viewBox.height / retSVG.height;
+
+        /* CONVERTER O EFEITO NEUMÓRFICO (PX REAIS) PARA O VIEWBOX,
+           COMPENSANDO A DEFORMAÇÃO DO preserveAspectRatio="none" */
+        var filtroNeu = svg.querySelector("#meus-planos-neumorfismo-interno");
+
+        if (filtroNeu) {
+            var raioNeu = parseFloat(filtroNeu.getAttribute("data-neu-raio")) || 5;
+            var distNeu = parseFloat(filtroNeu.getAttribute("data-neu-deslocamento")) || 4;
+
+            filtroNeu.querySelectorAll("[data-neu-blur]").forEach(function (el) {
+                el.setAttribute(
+                    "stdDeviation",
+                    arredondar(raioNeu * escalaX) + " " + arredondar(raioNeu * escalaY)
+                );
+            });
+
+            filtroNeu.querySelectorAll("[data-neu-off]").forEach(function (el) {
+                var sinal = Number(el.getAttribute("data-neu-off"));
+                el.setAttribute("dx", arredondar(sinal * distNeu * escalaX));
+                el.setAttribute("dy", arredondar(sinal * distNeu * escalaY));
+            });
+        }
 
         var estilo = getComputedStyle(moldura);
 
