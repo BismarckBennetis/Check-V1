@@ -5395,11 +5395,6 @@ ESCOPO: SOMENTE MOBILE
         min-width: 0;
     }
 
-    .check-mobile-finance-featured {
-        order: 1;
-        min-height: 218px;
-    }
-
     .financeiro-indicadores {
         order: 2;
         display: grid;
@@ -6233,7 +6228,10 @@ ESCOPO: SOMENTE MOBILE
         min-width: 90px;
         max-width: 90px;
         box-sizing: border-box;
+        position: relative;
+        left: 45px;
     }
+}
 
     .card-financeiro .financeiro-mes-card .check-finance-month-select {
         appearance: none;
