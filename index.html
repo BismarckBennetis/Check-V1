@@ -6692,11 +6692,82 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
             <!-- ID: HT-161 | REF: APP.MY_PLANS | ÁREA INTERNA MEUS PLANOS -->
       <!-- ÁREA INTERNA MEUS PLANOS -->
+<!-- ID: HT-161 | REF: APP.MY_PLANS | ÁREA INTERNA MEUS PLANOS -->
 <section
     id="pagina-meus-planos"
     class="pagina-meus-planos"
     aria-label="Meus Planos"
-></section>
+>
+    <!-- PAINEL FINANCEIRO — VISÍVEL INICIALMENTE -->
+    <div
+        id="painel-financeiro"
+        class="meus-planos-painel"
+        data-painel="financeiro"
+    >
+        PAINEL FINANCEIRO
+    </div>
+
+    <!-- PAINEL ESTUDO -->
+    <div
+        id="painel-estudo"
+        class="meus-planos-painel"
+        data-painel="estudo"
+        hidden
+    >
+        PAINEL ESTUDO
+    </div>
+
+    <!-- PAINEL ROTINA -->
+    <div
+        id="painel-rotina"
+        class="meus-planos-painel"
+        data-painel="rotina"
+        hidden
+    >
+        PAINEL ROTINA
+    </div>
+
+    <!-- PAINEL COMPROMISSO -->
+    <div
+        id="painel-compromisso"
+        class="meus-planos-painel"
+        data-painel="compromisso"
+        hidden
+    >
+        PAINEL COMPROMISSO
+    </div>
+
+    <!-- PAINEL LEMBRETE -->
+    <div
+        id="painel-lembrete"
+        class="meus-planos-painel"
+        data-painel="lembrete"
+        hidden
+    >
+        PAINEL LEMBRETE
+    </div>
+
+    <!-- LINHA DINÂMICA DOS MEUS PLANOS -->
+<svg
+    class="meus-planos-contorno-dinamico"
+    viewBox="0 0 1000 76"
+    preserveAspectRatio="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    focusable="false"
+>
+    <path
+        class="meus-planos-contorno-linha"
+        d="
+    M 0 0
+    C 48 0, 48 34, 115 34
+    C 182 34, 182 0, 230 0
+    H 1000
+    "
+    />
+</svg>
+
+</section>
 
 <!-- ATALHOS INFERIORES DE MEUS PLANOS -->
 <nav

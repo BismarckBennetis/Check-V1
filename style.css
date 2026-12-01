@@ -6919,9 +6919,15 @@ box-sizing: border-box;
     box-sizing: border-box;
     translate: 0 -12px;
 
+    position: relative;
+    overflow: visible;
+
     /* BORDA VERDE EM DEGRADÊ */
     border: 1px solid transparent;
     border-radius: 12px;
+
+    /* RETIRAR A BORDA INFERIOR ORIGINAL */
+    border-bottom-width: 0;
 
     background:
         linear-gradient(var(--ci-bg), var(--ci-bg)) padding-box,
@@ -6939,6 +6945,38 @@ box-sizing: border-box;
         inset 0 0 16px rgba(18, 204, 112, .06);
 }
 
+/* LINHA DINÂMICA — CONTORNO INFERIOR */
+.meus-planos-contorno-dinamico {
+    position: absolute;
+    left: -1px;
+    bottom: -64px;
+
+    width: calc(100% + 2px);
+    height: 76px;
+
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.meus-planos-contorno-linha {
+    fill: none;
+    stroke: #19e68b;
+    stroke-width: 1;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+
+    filter: none;
+}
+
+/* MANTER OS ÍCONES ACIMA DA LINHA */
+body.pagina-meus-planos-ativa .meus-planos-atalhos {
+    position: relative;
+    z-index: 2;
+}
+
 /* ATALHOS INFERIORES — MEUS PLANOS */
 
 .meus-planos-atalhos {
@@ -6951,6 +6989,7 @@ body.pagina-meus-planos-ativa .meus-planos-atalhos {
     grid-row: 3;
 
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    transform: translateY(-35px);
 
     align-items: center;
     justify-items: center;

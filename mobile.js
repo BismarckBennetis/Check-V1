@@ -162,6 +162,403 @@ if (logoInicio) {
     });
 }
 
+/* ==========================================================
+   JAM-007 — ALTERNAR PAINÉIS DE MEUS PLANOS
+========================================================== */
+
+(function () {
+
+    var botoesAtalhosMeusPlanos = document.querySelectorAll(
+        ".meus-planos-atalho"
+    );
+
+    var paineisMeusPlanos = document.querySelectorAll(
+        ".meus-planos-painel"
+    );
+
+    var mapaPainelMeusPlanos = {
+        "Financeiro": "financeiro",
+        "Estudo": "estudo",
+        "Rotina": "rotina",
+        "Compromisso": "compromisso",
+        "Lembrete": "lembrete"
+    };
+
+    /* MOSTRAR O PAINEL SELECIONADO */
+    function exibirPainelMeusPlanos(nomePainel) {
+
+        paineisMeusPlanos.forEach(function (painel) {
+
+            painel.hidden =
+                painel.getAttribute("data-painel") !== nomePainel;
+
+        });
+
+        botoesAtalhosMeusPlanos.forEach(function (botao) {
+
+            var nomeBotao = botao.getAttribute("aria-label");
+
+            var painelBotao = mapaPainelMeusPlanos[nomeBotao];
+
+            botao.setAttribute(
+                "aria-pressed",
+                painelBotao === nomePainel ? "true" : "false"
+            );
+
+        });
+    }
+
+    /* CONECTAR OS CINCO BOTÕES */
+    botoesAtalhosMeusPlanos.forEach(function (botao) {
+
+        botao.addEventListener("click", function () {
+
+            var nomeBotao = botao.getAttribute("aria-label");
+
+            var nomePainel = mapaPainelMeusPlanos[nomeBotao];
+
+            if (nomePainel) {
+                exibirPainelMeusPlanos(nomePainel);
+            }
+
+        });
+
+    });
+
+    /* PAINEL INICIAL */
+    if (paineisMeusPlanos.length > 0) {
+        exibirPainelMeusPlanos("financeiro");
+    }
+
+})();
+
+
+
+/* ==========================================================
+   JAM-008 — CURVA CONTÍNUA DOS MEUS PLANOS
+   FUNÇÃO: ELIMINAR TRECHOS HORIZONTAIS E SEGUIR O TRAÇADO
+========================================================== */
+
+(function () {
+
+    var moldura = document.getElementById("pagina-meus-planos");
+
+    if (!moldura) return;
+
+    var svg = moldura.querySelector(
+        ".meus-planos-contorno-dinamico"
+    );
+
+    var linha = moldura.querySelector(
+        ".meus-planos-contorno-linha"
+    );
+
+    var botoes = Array.from(
+        document.querySelectorAll(".meus-planos-atalho")
+        
+    );
+
+    var barraAtalhos = document.querySelector(".meus-planos-atalhos");
+
+    if (!svg || !linha || !barraAtalhos || botoes.length !== 5) {
+        console.warn("JAM-008: elementos não encontrados.");
+        return;
+    }
+
+    var botaoSelecionado = botoes[0];
+
+    function arredondar(valor) {
+        return Number(valor.toFixed(2));
+    }
+
+    /* ======================================================
+       CALCULAR O POSICIONAMENTO DA CURVA
+    ====================================================== */
+
+    function atualizarCurva(botao) {
+
+        var retSVG = svg.getBoundingClientRect();
+        var retMoldura = moldura.getBoundingClientRect();
+
+        if (!retSVG.width || !retSVG.height) return;
+
+        var viewBox = svg.viewBox.baseVal;
+
+        var escalaX = viewBox.width / retSVG.width;
+        var escalaY = viewBox.height / retSVG.height;
+
+        var estilo = getComputedStyle(moldura);
+
+        var raio = parseFloat(
+            estilo.borderBottomLeftRadius
+        ) || 12;
+
+        /* PONTO DE SAÍDA DA LATERAL ESQUERDA */
+        var inicio = (
+            retMoldura.left + raio - retSVG.left
+        ) * escalaX;
+
+        /* PONTO DE CHEGADA À LATERAL DIREITA */
+        var fim = (
+            retMoldura.right - raio - retSVG.left
+        ) * escalaX;
+
+        /* ALTURA REAL DO ENCONTRO COM OS CANTOS */
+        var yBase = (
+            retMoldura.bottom - retSVG.top
+        ) * escalaY;
+
+        /* ==================================================
+        RECUO AUTOMÁTICO DOS ATALHOS
+        OBJETIVO: MANTER A MESMA LARGURA NOS CINCO BOTÕES
+        ================================================== */
+
+        var retAtalhos = barraAtalhos.getBoundingClientRect();
+
+        if (!retAtalhos.width) return;
+
+        var inicioTela = retSVG.left + inicio / escalaX;
+        var fimTela = retSVG.left + fim / escalaX;
+
+        var larguraBotaoBase =
+            botoes[0].getBoundingClientRect().width || 44;
+
+        var recuoMinimo = 4;
+
+        var recuoMaximo = Math.max(
+            recuoMinimo,
+            (retAtalhos.width - botoes.length * larguraBotaoBase) / 2
+        );
+
+        var recuoInferior = recuoMinimo;
+        var recuoSuperior = recuoMaximo;
+
+        /* ENCONTRAR O RECUO NECESSÁRIO PARA UNIFORMIZAR A CURVA. */
+        for (var tentativaRecuo = 0; tentativaRecuo < 24; tentativaRecuo++) {
+
+            var recuoTeste = (recuoInferior + recuoSuperior) / 2;
+
+            var larguraColunaTeste = (
+                retAtalhos.width - 2 * recuoTeste
+            ) / botoes.length;
+
+            var meiaLarguraTeste = Math.min(
+                90,
+                larguraColunaTeste * 0.90
+            );
+
+            var centroPrimeiroTeste =
+                retAtalhos.left + recuoTeste + larguraColunaTeste / 2;
+
+            var centroUltimoTeste =
+                retAtalhos.right - recuoTeste - larguraColunaTeste / 2;
+
+            var espacoEsquerdoTeste =
+                centroPrimeiroTeste - inicioTela - 2;
+
+            var espacoDireitoTeste =
+                fimTela - centroUltimoTeste - 2;
+
+            if (
+                espacoEsquerdoTeste >= meiaLarguraTeste &&
+                espacoDireitoTeste >= meiaLarguraTeste
+            ) {
+                recuoSuperior = recuoTeste;
+            } else {
+                recuoInferior = recuoTeste;
+            }
+        }
+
+        var recuoFinal = Math.ceil(recuoSuperior * 100) / 100;
+
+        var paddingAtual = parseFloat(
+            getComputedStyle(barraAtalhos).paddingLeft
+        ) || 0;
+
+        if (Math.abs(paddingAtual - recuoFinal) > 0.1) {
+            barraAtalhos.style.paddingLeft = recuoFinal + "px";
+            barraAtalhos.style.paddingRight = recuoFinal + "px";
+        }
+
+        /* CENTRO DO BOTÃO SELECIONADO */
+        var retBotao = botao.getBoundingClientRect();
+
+        var centro = (
+            retBotao.left +
+            retBotao.width / 2 -
+            retSVG.left
+        ) * escalaX;
+
+        var indice = botoes.indexOf(botao);
+
+        if (indice < 0) return;
+
+        centro = Math.max(
+            inicio + 2,
+            Math.min(fim - 2, centro)
+        );
+
+        /* ==================================================
+           PROFUNDIDADE DA CURVA
+        ================================================== */
+
+        var profundidade = (
+            retBotao.bottom + 5 - retSVG.top
+        ) * escalaY;
+
+        profundidade = Math.max(
+            yBase + 8,
+            Math.min(viewBox.height - 2, profundidade)
+        );
+
+       
+/* ==================================================
+   NOTCH LOCALIZADO — BASEADO NO CÓDIGO DO CLAUDE
+================================================== */
+
+/* DISTÂNCIA ENTRE O BOTÃO ATIVO E OS VIZINHOS. */
+function obterCentroBotao(item) {
+    var ret = item.getBoundingClientRect();
+
+    return (
+        ret.left + ret.width / 2 - retSVG.left
+    ) * escalaX;
+}
+
+var distanciaAnterior = indice > 0
+    ? (centro - obterCentroBotao(botoes[indice - 1]))
+    : Infinity;
+
+var distanciaProxima = indice < botoes.length - 1
+    ? (obterCentroBotao(botoes[indice + 1]) - centro)
+    : Infinity;
+
+var distanciaVizinho = Math.min(
+    distanciaAnterior,
+    distanciaProxima
+);
+/* LARGURA DO RECORTE EM TORNO DO BOTÃO. */
+var margem = 2 * escalaX;
+
+var espacoEsquerdo = Math.max(
+    0,
+    centro - inicio - margem
+);
+
+var espacoDireito = Math.max(
+    0,
+    fim - centro - margem
+);
+
+var meiaLargura = Math.min(
+    90 * escalaX,
+    distanciaVizinho * 0.90,
+    espacoEsquerdo,
+    espacoDireito
+);
+
+/* LIMITES SIMÉTRICOS DA CURVA. */
+var esquerda = centro - meiaLargura;
+var direita = centro + meiaLargura;
+
+var larguraEsquerda = meiaLargura;
+var larguraDireita = meiaLargura;
+
+if (meiaLargura < 1) return;
+
+/* CONTROLES DA CURVA DE DESCIDA E SUBIDA. */
+var caminho = [
+
+    "M", arredondar(inicio), arredondar(yBase),
+
+    /* TRECHO RETO ANTES DO RECORTE. */
+    "L", arredondar(esquerda), arredondar(yBase),
+
+    /* DESCIDA. */
+    "C",
+    arredondar(esquerda + larguraEsquerda * 0.5),
+    arredondar(yBase),
+
+    arredondar(centro - larguraEsquerda * 0.6),
+    arredondar(profundidade),
+
+    arredondar(centro),
+    arredondar(profundidade),
+
+    /* SUBIDA. */
+    "C",
+    arredondar(centro + larguraDireita * 0.6),
+    arredondar(profundidade),
+
+    arredondar(direita - larguraDireita * 0.5),
+    arredondar(yBase),
+
+    arredondar(direita),
+    arredondar(yBase),
+
+    /* CONTINUAÇÃO DA BORDA. */
+    "L", arredondar(fim), arredondar(yBase)
+
+].join(" ");
+
+
+        linha.setAttribute("d", caminho);
+
+        botaoSelecionado = botao;
+    }
+
+    /* ======================================================
+       ATUALIZAR POSIÇÃO APÓS O CLIQUE
+    ====================================================== */
+
+    function agendarAtualizacao(botao) {
+
+        window.requestAnimationFrame(function () {
+            atualizarCurva(botao);
+        });
+
+    }
+
+    /* CONECTAR OS CINCO BOTÕES */
+    botoes.forEach(function (botao) {
+
+        botao.addEventListener("click", function () {
+            agendarAtualizacao(botao);
+        });
+
+    });
+
+    /* ATUALIZAR AO ABRIR MEUS PLANOS */
+    var botaoAbrir = document.querySelector(
+        "[data-abrir-meus-planos]"
+    );
+
+    if (botaoAbrir) {
+
+        botaoAbrir.addEventListener("click", function () {
+            agendarAtualizacao(botaoSelecionado);
+        });
+
+    }
+
+    /* ATUALIZAR AO REDIMENSIONAR A TELA */
+    window.addEventListener("resize", function () {
+        agendarAtualizacao(botaoSelecionado);
+    });
+
+    window.addEventListener("orientationchange", function () {
+        agendarAtualizacao(botaoSelecionado);
+    });
+
+    /* RESTAURAR POSIÇÃO INICIAL */
+    if (document.body.classList.contains("pagina-meus-planos-ativa")) {
+        agendarAtualizacao(botaoSelecionado);
+    }
+
+})();
+
+
+
     /* ==========================================================
        JAM-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
     ========================================================== */
