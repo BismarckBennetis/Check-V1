@@ -6229,9 +6229,9 @@ ESCOPO: SOMENTE MOBILE
 /* Financeiro: ajustar caixa externa do seletor de mês */
 @media (max-width: 652px) {
     .card-financeiro .financeiro-mes-card {
-        width: 120px;
-        min-width: 120px;
-        max-width: 120px;
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
         box-sizing: border-box;
     }
 
@@ -6258,5 +6258,19 @@ ESCOPO: SOMENTE MOBILE
 @media (min-width: 376px) and (max-width: 400px) {
     .card-financeiro .financeiro-cabecalho {
         grid-template-columns: 128px 120px auto;
+    }
+}
+
+@media (max-width: 652px) {
+    .card-financeiro .financeiro-cabecalho > .botao-detalhes {
+        width: 80px;
+        min-width: 80px;
+        max-width: 80px;
+        box-sizing: border-box;
+        justify-self: end;
+        padding-left: 7px;
+        padding-right: 19px;
+        position: relative;
+        left: 4px;
     }
 }
