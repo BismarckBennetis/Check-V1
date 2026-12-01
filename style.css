@@ -6939,11 +6939,7 @@ box-sizing: border-box;
         ) border-box;
 
     /* BRILHO EXTERNO E INTERNO */
-    box-shadow:
-        0 0 12px rgba(18, 204, 112, .18),
-        0 0 26px rgba(18, 204, 112, .09),
-        inset 0 0 16px rgba(18, 204, 112, .06);
-}
+    box-shadow: none}
 
 /* LINHA DINÂMICA — CONTORNO INFERIOR */
 .meus-planos-contorno-dinamico {

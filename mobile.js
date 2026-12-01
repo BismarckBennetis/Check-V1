@@ -253,6 +253,10 @@ if (logoInicio) {
         ".meus-planos-contorno-linha"
     );
 
+    var preenchimento = moldura.querySelector(
+    ".meus-planos-contorno-preenchimento"
+    );
+
     var botoes = Array.from(
         document.querySelectorAll(".meus-planos-atalho")
         
@@ -260,7 +264,7 @@ if (logoInicio) {
 
     var barraAtalhos = document.querySelector(".meus-planos-atalhos");
 
-    if (!svg || !linha || !barraAtalhos || botoes.length !== 5) {
+    if (!svg || !linha || !preenchimento  || !barraAtalhos || botoes.length !== 5) {
         console.warn("JAM-008: elementos não encontrados.");
         return;
     }
@@ -270,6 +274,117 @@ if (logoInicio) {
     function arredondar(valor) {
         return Number(valor.toFixed(2));
     }
+
+    /* ==================================================
+   ANIMAÇÃO SUAVE DA CURVA — BOTÕES FIXOS
+================================================== */
+
+var quadroAnimacaoCurva = null;
+var DURACAO_CURVA = 50;
+
+/* ATUALIZAR A LINHA E SEU PREENCHIMENTO. */
+function aplicarCaminho(caminho, inicio, fim, altura) {
+
+    linha.setAttribute("d", caminho);
+
+    var caminhoPreenchimento = [
+        caminho,
+        "L", arredondar(fim), arredondar(altura),
+        "L", arredondar(inicio), arredondar(altura),
+        "Z"
+    ].join(" ");
+
+    preenchimento.setAttribute("d", caminhoPreenchimento);
+}
+
+/* INTERPOLAR O TRAÇADO ENTRE A POSIÇÃO ATUAL E A NOVA. */
+function animarCaminho(caminhoDestino, inicio, fim, altura) {
+
+    var padraoNumerico = /-?\d+(?:\.\d+)?/g;
+
+    var caminhoAtual = linha.getAttribute("d");
+
+    var numerosOrigem = caminhoAtual
+        ? caminhoAtual.match(padraoNumerico)
+        : null;
+
+    var numerosDestino = caminhoDestino.match(padraoNumerico);
+
+    if (quadroAnimacaoCurva !== null) {
+        window.cancelAnimationFrame(quadroAnimacaoCurva);
+        quadroAnimacaoCurva = null;
+    }
+
+    var movimentoReduzido = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* PRIMEIRO DESENHO OU MOVIMENTO REDUZIDO: SEM ANIMAÇÃO. */
+    if (
+        movimentoReduzido ||
+        !numerosOrigem ||
+        !numerosDestino ||
+        numerosOrigem.length !== numerosDestino.length
+    ) {
+        aplicarCaminho(caminhoDestino, inicio, fim, altura);
+        return;
+    }
+
+    var valoresOrigem = numerosOrigem.map(Number);
+    var tempoInicial = null;
+
+    function executarAnimacao(agora) {
+
+        if (tempoInicial === null) {
+            tempoInicial = agora;
+        }
+
+        var progresso = Math.min(
+            (agora - tempoInicial) / DURACAO_CURVA,
+            1
+        );
+
+        /* MOVIMENTO SUAVE DE ENTRADA E SAÍDA. */
+        var suavizacao = progresso < 0.5
+            ? 4 * progresso * progresso * progresso
+            : 1 - Math.pow(-2 * progresso + 2, 3) / 2;
+
+        var indiceNumero = 0;
+
+        var caminhoInterpolado = caminhoDestino.replace(
+            padraoNumerico,
+            function (numeroDestino) {
+
+                var origem = valoresOrigem[indiceNumero];
+                var destino = Number(numeroDestino);
+
+                indiceNumero++;
+
+                return String(
+                    arredondar(
+                        origem + (destino - origem) * suavizacao
+                    )
+                );
+            }
+        );
+
+        aplicarCaminho(
+            caminhoInterpolado,
+            inicio,
+            fim,
+            altura
+        );
+
+        if (progresso < 1) {
+            quadroAnimacaoCurva =
+                window.requestAnimationFrame(executarAnimacao);
+        } else {
+            quadroAnimacaoCurva = null;
+        }
+    }
+
+    quadroAnimacaoCurva =
+        window.requestAnimationFrame(executarAnimacao);
+}
 
     /* ======================================================
        CALCULAR O POSICIONAMENTO DA CURVA
@@ -501,8 +616,13 @@ var caminho = [
 
 ].join(" ");
 
-
-        linha.setAttribute("d", caminho);
+/* ANIMAR A CURVA E O PREENCHIMENTO. */
+animarCaminho(
+    caminho,
+    inicio,
+    fim,
+    viewBox.height
+);
 
         botaoSelecionado = botao;
     }
