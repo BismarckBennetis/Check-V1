@@ -6944,11 +6944,13 @@ box-sizing: border-box;
 /* LINHA DINÂMICA — CONTORNO INFERIOR */
 .meus-planos-contorno-dinamico {
     position: absolute;
+
     left: -1px;
-    bottom: -64px;
+    top: -1px;
+    bottom: auto;
 
     width: calc(100% + 2px);
-    height: 76px;
+    height: calc(100% + 65px);
 
     display: block;
     overflow: visible;
@@ -6958,7 +6960,7 @@ box-sizing: border-box;
 
 .meus-planos-contorno-linha {
     fill: none;
-    stroke: #19e68b;
+    stroke: url(#meus-planos-gradiente-contorno);
     stroke-width: 1;
     stroke-linecap: butt;
     stroke-linejoin: round;
