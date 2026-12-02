@@ -6922,27 +6922,19 @@ box-sizing: border-box;
     position: relative;
     overflow: visible;
 
-    /* BORDA VERDE EM DEGRADÊ */
-    border: 1px solid transparent;
-    border-radius: 12px;
+    /* CONTORNO DESENHADO INTEGRALMENTE PELO SVG */
+    border: 0;
+    border-radius: 8px;
 
-    /* RETIRAR A BORDA INFERIOR ORIGINAL */
-    border-bottom-width: 0;
+    /* PRESERVAR O FUNDO INTERNO DO PAINEL */
+    background: var(--ci-bg);
 
-    background:
-        linear-gradient(var(--ci-bg), var(--ci-bg)) padding-box,
-        linear-gradient(
-            115deg,
-            #087b48 0%,
-            #19e68b 48%,
-            #08623a 100%
-        ) border-box;
+    /* NEUMORFISMO INTERNO — PAINEL MEUS PLANOS */
+    box-shadow: none;
+    }
 
-    /* BRILHO EXTERNO E INTERNO */
-    box-shadow: none}
-
-/* LINHA DINÂMICA — CONTORNO INFERIOR */
-.meus-planos-contorno-dinamico {
+    /* SVG — CONTORNO COMPLETO DOS MEUS PLANOS */
+    .meus-planos-contorno-dinamico {
     position: absolute;
 
     left: -1px;
@@ -6958,15 +6950,28 @@ box-sizing: border-box;
     z-index: 2;
 }
 
+/* NEUMORFISMO INTERNO — SOMBRA INSET QUE SEGUE O CONTORNO */
+.meus-planos-contorno-interno {
+    fill: var(--ci-neu-fundo, #09110c);
+    stroke: none;
+    filter: url(#meus-planos-neumorfismo-interno);
+}
+
+/* CONTEÚDO DOS PAINÉIS SEMPRE ACIMA DO EFEITO */
+.meus-planos-painel {
+    position: relative;
+    z-index: 3;
+}
+
 .meus-planos-contorno-linha {
     fill: none;
     stroke: url(#meus-planos-gradiente-contorno);
     stroke-width: 1;
-    stroke-linecap: butt;
+    stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
 
-    filter: none;
+    filter: url(#meus-planos-neumorfismo);
 }
 
 /* MANTER OS ÍCONES ACIMA DA LINHA */
@@ -7056,3 +7061,4 @@ body.pagina-meus-planos-ativa .rodape {
 }
 
 }
+

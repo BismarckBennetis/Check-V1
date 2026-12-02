@@ -184,8 +184,35 @@ if (logoInicio) {
         "Lembrete": "lembrete"
     };
 
+    var CHAVE_PAINEL_MEUS_PLANOS = "check-meus-planos-painel-ativo";
+    var painelInicialMeusPlanos = "financeiro";
+    var paineisValidosMeusPlanos = [
+        "financeiro",
+        "estudo",
+        "rotina",
+        "compromisso",
+        "lembrete"
+    ];
+
+    /* RESTAURAR A ÚLTIMA ABA INTERNA SELECIONADA */
+    try {
+        var painelSalvoMeusPlanos = window.localStorage.getItem(
+            CHAVE_PAINEL_MEUS_PLANOS
+        );
+
+        if (paineisValidosMeusPlanos.indexOf(painelSalvoMeusPlanos) !== -1) {
+            painelInicialMeusPlanos = painelSalvoMeusPlanos;
+        }
+    } catch (erro) {
+        console.warn("Não foi possível restaurar a aba de Meus Planos.", erro);
+    }
+
     /* MOSTRAR O PAINEL SELECIONADO */
-    function exibirPainelMeusPlanos(nomePainel) {
+    function exibirPainelMeusPlanos(nomePainel, salvarSelecao) {
+
+        if (paineisValidosMeusPlanos.indexOf(nomePainel) === -1) {
+            return;
+        }
 
         paineisMeusPlanos.forEach(function (painel) {
 
@@ -206,6 +233,17 @@ if (logoInicio) {
             );
 
         });
+
+        if (salvarSelecao) {
+            try {
+                window.localStorage.setItem(
+                    CHAVE_PAINEL_MEUS_PLANOS,
+                    nomePainel
+                );
+            } catch (erro) {
+                console.warn("Não foi possível salvar a aba de Meus Planos.", erro);
+            }
+        }
     }
 
     /* CONECTAR OS CINCO BOTÕES */
@@ -218,16 +256,16 @@ if (logoInicio) {
             var nomePainel = mapaPainelMeusPlanos[nomeBotao];
 
             if (nomePainel) {
-                exibirPainelMeusPlanos(nomePainel);
+                exibirPainelMeusPlanos(nomePainel, true);
             }
 
         });
 
     });
 
-    /* PAINEL INICIAL */
+    /* PAINEL INICIAL: RESTAURA A ÚLTIMA SELEÇÃO OU USA FINANCEIRO */
     if (paineisMeusPlanos.length > 0) {
-        exibirPainelMeusPlanos("financeiro");
+        exibirPainelMeusPlanos(painelInicialMeusPlanos, false);
     }
 
 })();
@@ -257,6 +295,10 @@ if (logoInicio) {
     ".meus-planos-contorno-preenchimento"
     );
 
+    var interno = moldura.querySelector(
+        ".meus-planos-contorno-interno"
+    );
+
     var botoes = Array.from(
         document.querySelectorAll(".meus-planos-atalho")
         
@@ -269,7 +311,9 @@ if (logoInicio) {
         return;
     }
 
-    var botaoSelecionado = botoes[0];
+    var botaoSelecionado = botoes.find(function (b) {
+        return b.getAttribute("aria-pressed") === "true";
+    }) || botoes[0];
 
     function arredondar(valor) {
         return Number(valor.toFixed(2));
@@ -280,7 +324,7 @@ if (logoInicio) {
 ================================================== */
 
 var quadroAnimacaoCurva = null;
-var DURACAO_CURVA = 50;
+var DURACAO_CURVA = 250;
 
 /* APLICAR O CONTORNO E O PREENCHIMENTO. */
 
@@ -298,6 +342,11 @@ function aplicarCaminho(caminho, areaOuInicio, fim, altura) {
 
     linha.setAttribute("d", caminho);
 
+    /* NEUMORFISMO INTERNO: MESMO CONTORNO, FECHADO */
+    if (interno) {
+        interno.setAttribute("d", caminho + " Z");
+    }
+
     var area = typeof areaOuInicio === "string"
         ? areaOuInicio
         : montarAreaPreenchimento(
@@ -306,7 +355,6 @@ function aplicarCaminho(caminho, areaOuInicio, fim, altura) {
             fim,
             altura
         );
-
     preenchimento.setAttribute("d", area);
 }
 
@@ -459,11 +507,33 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
         var escalaX = viewBox.width / retSVG.width;
         var escalaY = viewBox.height / retSVG.height;
 
+        /* CONVERTER O EFEITO NEUMÓRFICO (PX REAIS) PARA O VIEWBOX,
+           COMPENSANDO A DEFORMAÇÃO DO preserveAspectRatio="none" */
+        var filtroNeu = svg.querySelector("#meus-planos-neumorfismo-interno");
+
+        if (filtroNeu) {
+            var raioNeu = parseFloat(filtroNeu.getAttribute("data-neu-raio")) || 5;
+            var distNeu = parseFloat(filtroNeu.getAttribute("data-neu-deslocamento")) || 4;
+
+            filtroNeu.querySelectorAll("[data-neu-blur]").forEach(function (el) {
+                el.setAttribute(
+                    "stdDeviation",
+                    arredondar(raioNeu * escalaX) + " " + arredondar(raioNeu * escalaY)
+                );
+            });
+
+            filtroNeu.querySelectorAll("[data-neu-off]").forEach(function (el) {
+                var sinal = Number(el.getAttribute("data-neu-off"));
+                el.setAttribute("dx", arredondar(sinal * distNeu * escalaX));
+                el.setAttribute("dy", arredondar(sinal * distNeu * escalaY));
+            });
+        }
+
         var estilo = getComputedStyle(moldura);
 
         var raio = parseFloat(
             estilo.borderBottomLeftRadius
-        ) || 12;
+        ) || 8;
 
         /* PONTO DE SAÍDA DA LATERAL ESQUERDA */
         var inicio = (

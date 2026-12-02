@@ -25,14 +25,14 @@
 
         /* ==========================================================
         GRUPO RESPONSIVO — DISPOSITIVOS MÓVEIS
-    BREAKPOINT: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
 
         /* ==========================================================
         GRUPO MOB-001 A MOB-014 — ESTRUTURA PRINCIPAL MOBILE
-    BREAKPOINT: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
         /* ======================================================
         ID: MOB-001
         REF: APP.HEADER
@@ -316,9 +316,9 @@
 
     /* ==========================================================
     GRUPO MOB-015 A MOB-036 — NAVEGAÇÃO, MENU, CALENDÁRIO E CABEÇALHOS
-    BREAKPOINT PRINCIPAL: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
 
         /* ==========================================================
         ID: MOB-015
@@ -736,9 +736,9 @@ body::before {
 
     /* ==========================================================
     GRUPO RESPONSIVO — PAINÉIS E AJUSTES ESPECÍFICOS MOBILE
-    BREAKPOINT PRINCIPAL: 652px
+    ESCOPO: APP MOBILE EM TODAS AS TELAS
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
         /* ==========================================================
         ID: MOB-038
         REF: PANEL.FINANCIAL.INDICATORS.TRANSFORM
@@ -2245,7 +2245,7 @@ body::before {
     MOBILE — AJUSTES CONSOLIDADOS DO PAINEL LEMBRETE
     Mantém posições, alinhamentos, ordem e deslocamentos atuais.
     ========================================================== */
-    @media (max-width: 652px) {
+    @media all {
 
         /* CARD HOJE */
         #painel-lembrete #card-lembrete-hoje {
@@ -2308,7 +2308,7 @@ body::before {
         ========================================================== */
 
     /* MOBILE — ESTRUTURA, ALTURA E APARÊNCIA DOS QUATRO CAMPOS */
-    @media (max-width: 652px) {
+    @media all {
 
         /* MOB-083 — GRADE DOS QUATRO CAMPOS */
         #lista-financeiro-hoje .compromisso-evento-dados {
@@ -2374,7 +2374,7 @@ body::before {
     /* MOB-086 — REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
     SOMENTE MOBILE */
 
-    @media (max-width: 652px) {
+    @media all {
 
     /* LIBERAR OS ELEMENTOS INTERNOS PARA A GRADE */
     .card-estudo .estudo-area-esquerda {
@@ -2423,7 +2423,7 @@ FUNÇÃO: DESLOCAR SOMENTE O ÍCONE DE CALENDÁRIO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-icone {
         position: relative;
@@ -2438,7 +2438,7 @@ FUNÇÃO: SUBIR AS DUAS SETAS DO CABEÇALHO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta {
         top: calc(50% - 2px);
@@ -2452,7 +2452,7 @@ FUNÇÃO: DESLOCAR AS SETAS PARA DENTRO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #card-agenda-hoje > .rotina-agenda-cabecalho
     > .rotina-agenda-seta-anterior {
@@ -2474,13 +2474,13 @@ FUNÇÃO: DESLOCAR O TÍTULO HOJE PARA A ESQUERDA
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
     #card-agenda-hoje > .rotina-agenda-cabecalho > h3 {
         translate: -6px 0;
     }
 }
 
-@media (max-width: 652px) {
+@media all {
     #card-rotina-pendente #lista-pendencias-rotina,
     #card-agenda-ontem #lista-agenda-ontem,
     #card-agenda-hoje #lista-agenda-hoje {
@@ -2495,7 +2495,7 @@ FUNÇÃO: ORGANIZAÇÃO DO CAMPO PRIORIDADE E POSIÇÃO DOS PAINÉIS
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* LIBERAR ELEMENTOS INTERNOS PARA A GRADE MOBILE */
 
@@ -2768,7 +2768,7 @@ CHECK — COMPENSAÇÃO DA LARGURA DO CAMPO
 CHECK — COMPROMISSO — TRÊS CATEGORIAS HORIZONTAIS
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #painel-compromisso .compromisso-categorias {
         display: grid;
@@ -2808,7 +2808,7 @@ FUNÇÃO: DESLOCAR HOJE E PENDENTES PARA BAIXO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* CONTÊINER HOJE */
     #painel-compromisso #agenda-compromissos-hoje.compromisso-agenda {
@@ -2830,7 +2830,7 @@ ESCOPO: SOMENTE MOBILE
        ESCOPO: SOMENTE MOBILE — LISTAS HOJE/ONTEM
     ========================================================== */
 
-    @media (max-width: 652px) {
+    @media all {
 
         #painel-compromisso #lista-compromissos-ontem
         .compromisso-evento .compromisso-evento-dados,
@@ -2848,7 +2848,7 @@ ESCOPO: SOMENTE MOBILE
 
         /* MOB-094 — ALINHAR VALOR DO LOCAL À DIREITA */
 
-        @media (max-width: 652px) {
+        @media all {
 
             #painel-compromisso #lista-compromissos-hoje
             > .compromisso-evento:nth-of-type(3)
@@ -2952,7 +2952,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE — PENDENTES
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* MANTÉM O VIEWPORT DA LISTA COM A ALTURA ORIGINAL */
     #painel-compromisso .compromisso-pendencias-viewport {
@@ -3170,7 +3170,7 @@ ESCOPO: SOMENTE MOBILE
         display: none;
     }
 
-    @media (max-width: 652px) {
+    @media all {
         #painel-compromisso .compromisso-evento-dados
         > .compromisso-evento-aviso {
             display: grid;
@@ -3327,7 +3327,7 @@ ESCOPO: SOMENTE MOBILE
 
     /* MOB-RESTORE — OCULTAR CARROSSEL DURANTE RESTAURAÇÃO */
 
-    @media (max-width: 652px) {
+    @media all {
 
     html.check-restaurando-painel .grade-cards {
         visibility: hidden;
@@ -3342,7 +3342,7 @@ FUNÇÃO: POSICIONAR COMPROVANTES E NOVA DESPESA LADO A LADO
 ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* ÁREA DE AÇÕES FINANCEIRAS */
     .card-financeiro .financeiro-acoes {
@@ -3476,7 +3476,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     .card-estudo .estudo-botao-adicionar {
         display: flex;
@@ -3619,7 +3619,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #card-agenda-hoje .rotina-agenda-cabecalho
     > .rotina-botao-adicionar {
@@ -3739,7 +3739,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     #painel-compromisso .compromisso-prioridade-adicionar {
 
@@ -3890,7 +3890,7 @@ ESCOPO: SOMENTE MOBILE
     display: none;
 }
 
-@media (max-width: 652px) {
+@media all {
 
     /* LINHA DO RESUMO + BOTÃO */
     #painel-lembrete .lembrete-semanal-linha {
@@ -4032,7 +4032,7 @@ ESCOPO: SOMENTE MOBILE
    ESCOPO: SOMENTE MOBILE
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* BASE DAS DUAS SETAS */
     #painel-lembrete #card-lembrete-hoje
@@ -4078,7 +4078,7 @@ ESCOPO: SOMENTE MOBILE
    FUNÇÃO: OCULTAR CONTEÚDO INICIAL E PRESERVAR O LAYOUT
 ========================================================== */
 
-@media (max-width: 652px) {
+@media all {
 
     /* OCULTAR CALENDÁRIO E PAINÉIS */
     body.pagina-meus-planos-ativa
@@ -4114,6 +4114,2174 @@ ESCOPO: SOMENTE MOBILE
 }
 
 } /* Fecha o bloco responsivo anterior */
+
+
+    /* ==========================================================
+       MOB-113 — CANVAS MOBILE CENTRALIZADO EM TELAS LARGAS
+       FUNÇÃO: preservar o mesmo layout mobile em qualquer viewport,
+       limitando a área do aplicativo a 652px e centralizando-a.
+       ESCOPO: somente apresentação do app mobile em telas largas.
+    ========================================================== */
+    @media (min-width: 653px) {
+        html {
+            min-height: 100%;
+            background: var(--ci-bg, #050806);
+        }
+
+        body {
+            width: 100%;
+            max-width: 652px;
+            min-height: 100vh;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
+    /* FASE 3 — formulários e registros dos painéis, mantendo o tema existente. */
+    .check-module-panel {
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+        max-height: 470px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 14px 12px 18px;
+        box-sizing: border-box;
+        color: var(--ci-text, #edf5ef);
+    }
+
+    .check-module-header h2,
+    .check-module-header p {
+        margin: 0;
+    }
+
+    .check-module-header h2 {
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 19px;
+    }
+
+    .check-module-header p,
+    .check-record-meta,
+    .check-record-description,
+    .check-module-empty,
+    .check-module-feedback {
+        color: var(--ci-muted, #9aada0);
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .check-module-toolbar,
+    .check-module-form-actions,
+    .check-record-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .check-module-toolbar {
+        justify-content: space-between;
+    }
+
+    .check-module-panel button,
+    .check-module-panel select,
+    .check-module-panel input,
+    .check-module-panel textarea {
+        font: inherit;
+    }
+
+    .check-module-panel button {
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--ci-border-green, rgba(46, 196, 105, .45));
+        border-radius: 10px;
+        background: var(--ci-surface-2, #101a14);
+        box-shadow:
+            -3px -3px 7px rgba(210, 255, 225, .06),
+            3px 3px 7px rgba(0, 0, 0, .35),
+            inset 1px 1px 2px rgba(255, 255, 255, .025);
+        color: var(--ci-text, #edf5ef);
+        cursor: pointer;
+    }
+
+    .check-module-panel button:hover,
+    .check-module-panel button[aria-pressed="true"] {
+        color: var(--ci-green-bright, #41ed86);
+    }
+
+    .check-module-panel button:focus-visible,
+    .check-module-panel select:focus-visible,
+    .check-module-panel input:focus-visible,
+    .check-module-panel textarea:focus-visible,
+    .check-module-field-weekdays input:focus-visible + span {
+        outline: 2px solid var(--ci-green-bright, #41ed86);
+        outline-offset: 2px;
+    }
+
+    .check-module-month {
+        min-height: 44px;
+        max-width: 170px;
+    }
+
+    .check-module-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .check-module-metric,
+    .check-module-progress,
+    .check-record,
+    .check-module-form {
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid var(--ci-border, rgba(100, 145, 116, .22));
+        border-radius: 12px;
+        background: var(--ci-surface, #0b120e);
+        box-shadow:
+            -3px -3px 8px rgba(210, 255, 225, .045),
+            4px 4px 9px rgba(0, 0, 0, .3),
+            inset 2px 2px 5px rgba(0, 0, 0, .26);
+    }
+
+    .check-module-metric {
+        display: grid;
+        gap: 4px;
+    }
+
+    .check-module-metric > span {
+        color: var(--ci-muted, #9aada0);
+        font-size: 12px;
+    }
+
+    .check-module-metric > strong {
+        overflow-wrap: anywhere;
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 16px;
+    }
+
+    .check-module-progress {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .check-module-progress-track {
+        display: block;
+        height: 8px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, .55);
+    }
+
+    .check-module-progress-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--ci-green, #20ce68);
+        transition: width 250ms ease;
+    }
+
+    .check-module-progress > strong {
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 12px;
+    }
+
+    .check-module-form {
+        display: grid;
+        gap: 10px;
+    }
+
+    .check-module-form h3,
+    .check-record h3 {
+        margin: 0;
+        font-size: 16px;
+    }
+
+    .check-module-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .check-module-field {
+        display: grid;
+        align-content: start;
+        gap: 5px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .check-module-field-label,
+    .check-module-field > span:first-child,
+    .check-module-field-weekdays legend {
+        color: var(--ci-muted, #9aada0);
+        font-size: 12px;
+    }
+
+    .check-module-panel input:not([type="checkbox"]),
+    .check-module-panel select,
+    .check-module-panel textarea {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 9px 10px;
+        border: 1px solid var(--ci-border, rgba(100, 145, 116, .22));
+        border-radius: 8px;
+        background: var(--ci-bg-soft, #080d0a);
+        color: var(--ci-text, #edf5ef);
+    }
+
+    .check-module-panel textarea {
+        min-height: 72px;
+        resize: vertical;
+    }
+
+    .check-module-field-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: var(--ci-surface-2, #101a14);
+    }
+
+    .check-module-field-checkbox input,
+    .check-module-field-weekdays input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--ci-green, #20ce68);
+    }
+
+    .check-module-field-weekdays {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .check-module-field-weekdays legend {
+        margin-bottom: 6px;
+    }
+
+    .check-module-weekday {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        min-height: 44px;
+        padding: 4px 2px;
+        border-radius: 8px;
+        background: var(--ci-surface-2, #101a14);
+        font-size: 11px;
+    }
+
+    .check-module-form-actions {
+        grid-column: 1 / -1;
+    }
+
+    .check-module-save {
+        border-color: var(--ci-green, #20ce68) !important;
+        color: var(--ci-green-bright, #41ed86) !important;
+    }
+
+    .check-module-list {
+        display: grid;
+        gap: 9px;
+    }
+
+    .check-record-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px 10px;
+    }
+
+    .check-record-header h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .check-record-state,
+    .check-record-priority {
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 12px;
+    }
+
+    .check-record-meta,
+    .check-record-description {
+        margin: 7px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .check-record-amount {
+        display: block;
+        margin-top: 6px;
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 18px;
+    }
+
+    .check-record-actions {
+        margin-top: 9px;
+    }
+
+    .check-record-actions button {
+        flex: 1 1 auto;
+    }
+
+    .check-record-delete {
+        border-color: rgba(255, 105, 115, .45) !important;
+    }
+
+    .check-module-receipt-current,
+    .check-home-feedback {
+        color: var(--ci-muted, #9aada0);
+        overflow-wrap: anywhere;
+    }
+
+    .check-module-feedback.erro,
+    .check-home-feedback {
+        color: var(--ci-red, #ff6973);
+    }
+
+    .check-module-feedback.sucesso {
+        color: var(--ci-green-bright, #41ed86);
+    }
+
+    .check-home-empty,
+    .check-module-empty {
+        margin: 8px 0;
+        text-align: center;
+    }
+
+    .check-finance-month-select {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+    }
+
+    .check-home-month-select {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+    }
+
+    .check-routine-date-picker {
+        box-sizing: border-box;
+        width: min(132px, 42vw);
+        min-width: 44px;
+        min-height: 44px;
+        padding: 4px;
+        border: 1px solid var(--ci-border, rgba(100, 145, 116, .22));
+        border-radius: 8px;
+        background: var(--ci-surface, #0b120e);
+        color: var(--ci-text, #edf5ef);
+        font: inherit;
+    }
+
+    .rotina-periodo-card[aria-pressed="true"] {
+        outline: 2px solid var(--ci-green-bright, #41ed86);
+        outline-offset: 2px;
+    }
+
+    #card-rotina-semanal .rotina-dia[role="button"] {
+        cursor: pointer;
+    }
+
+    #card-rotina-semanal .rotina-dia[role="button"]:focus-visible {
+        outline: 2px solid var(--ci-green-bright, #41ed86);
+        outline-offset: 2px;
+    }
+
+    .rotina-status.check-routine-overdue {
+        color: var(--ci-red, #ff6973);
+        border-color: var(--ci-red, #ff6973);
+    }
+
+    #painel-compromisso .compromisso-calendario-icone {
+        position: relative;
+    }
+
+    #painel-compromisso .check-commitment-date-picker {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    #painel-lembrete .lembrete-mes-card {
+        position: relative;
+    }
+
+    #painel-lembrete .check-reminder-date-picker {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: 44px;
+        opacity: 0;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    #painel-lembrete .check-reminder-day-arrow {
+        position: absolute;
+        top: 2px;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    #painel-lembrete .check-reminder-day-previous {
+        left: 2px;
+    }
+
+    #painel-lembrete .check-reminder-day-next {
+        right: 2px;
+    }
+
+    #painel-lembrete .lembrete-categoria[aria-pressed="true"] {
+        outline: 1px solid var(--ci-green-bright, #41ed86);
+        outline-offset: -2px;
+    }
+
+    #painel-lembrete .lembrete-categoria:focus-visible,
+    #painel-lembrete .check-reminder-day-arrow:focus-visible {
+        outline: 2px solid var(--ci-green-bright, #41ed86);
+        outline-offset: 2px;
+    }
+
+    @media (max-width: 420px) {
+        .check-module-panel {
+            padding-inline: 8px;
+        }
+
+        .check-module-fields {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .check-module-field-weekdays {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+        }
+    }
+
 } /* Fecha @layer responsive */
 
+/* ==========================================================
+   AJUSTES PONTUAIS PARA TELAS COMPACTAS
+   ESCOPO: 320 px até 360 px
+   FUNÇÃO: preservar a distribuição sem alterar o visual geral
+========================================================== */
+@media (max-width: 360px) {
+    body .conteudo-principal {
+        padding-inline: 6px;
+    }
 
+    /* Cabeçalho Financeiro: redistribuir título, mês e detalhes. */
+    .card-financeiro .financeiro-cabecalho {
+        grid-template-columns: 128px 72px auto;
+        column-gap: 4px;
+    }
+
+    .card-financeiro .financeiro-identificacao {
+        gap: 4px;
+    }
+
+    .card-financeiro .financeiro-identificacao .titulo-card {
+        font-size: 18px;
+    }
+
+    .card-financeiro .financeiro-mes-card {
+        width: 72px;
+        font-size: 12px;
+    }
+
+    .card-financeiro .financeiro-cabecalho > .botao-detalhes {
+        padding-inline: 6px;
+        font-size: 9px;
+    }
+
+    /* Menu: remover largura e padding extras em 320 px. */
+    body .menu-principal {
+        grid-template-columns:
+            minmax(0, 1.06fr)
+            minmax(0, 1.25fr)
+            minmax(0, 0.99fr);
+        gap: 6px;
+        padding-inline: 6px;
+    }
+
+    body .menu-principal > .botao-menu {
+        padding-inline: 2px;
+        gap: 6px;
+        min-height: 44px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(-n+3) {
+        grid-column: auto;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(4) {
+        grid-column: 1;
+        width: 100%;
+        max-width: 100%;
+        min-height: 44px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5) {
+        grid-column: 2;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(6) {
+        grid-column: 3;
+    }
+
+    body .menu-principal > .botao-menu .botao-texto {
+        font-size: 11px;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle]
+    .botao-texto {
+        font-size: 15px;
+    }
+
+    /* Compromisso: preservar uma linha e afastar do limite lateral. */
+    body .menu-principal > .botao-menu:nth-child(5) {
+        padding-inline: 2px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5) .botao-texto {
+        font-size: 11px;
+    }
+
+    #painel-compromisso .compromisso-identificacao {
+        transform: none;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    #painel-compromisso .compromisso-identificacao h2 {
+        margin: 0;
+        white-space: nowrap;
+        font-size: 18px;
+    }
+
+    #painel-compromisso .compromisso-categorias {
+        width: 100%;
+        max-width: 100%;
+        gap: 4px;
+    }
+}
+
+@media (min-width: 361px) and (max-width: 412px) {
+    body .menu-principal {
+        grid-template-columns:
+            minmax(0, 1.06fr)
+            minmax(0, 1.25fr)
+            minmax(0, 0.99fr);
+        gap: 6px;
+        padding-inline: 6px;
+    }
+
+    body .menu-principal > .botao-menu {
+        grid-column: auto;
+        min-height: 44px;
+        padding-inline: 2px;
+        gap: 6px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(4) {
+        grid-column: 1;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5) {
+        grid-column: 2;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(6) {
+        grid-column: 3;
+    }
+
+}
+
+@media (min-width: 361px) and (max-width: 400px) {
+    .card-financeiro .financeiro-cabecalho {
+        grid-template-columns: 128px 78px auto;
+        column-gap: 4px;
+    }
+
+    .card-financeiro .financeiro-identificacao {
+        gap: 4px;
+    }
+
+    .card-financeiro .financeiro-identificacao .titulo-card {
+        font-size: 18px;
+    }
+
+    .card-financeiro .financeiro-mes-card {
+        width: 78px;
+        font-size: 12px;
+    }
+
+    .card-financeiro .financeiro-cabecalho > .botao-detalhes {
+        padding-inline: 6px;
+        font-size: 9px;
+    }
+}
+
+/* ==========================================================
+   FASE 2 — ÁREAS DE TOQUE E LEGIBILIDADE MOBILE
+   Mantém os desenhos e ícones em suas dimensões atuais.
+========================================================== */
+@media (max-width: 999px) {
+    .menu-principal > .botao-menu {
+        position: relative;
+        min-height: 44px;
+    }
+
+    .menu-principal > .botao-menu::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        content: "";
+        transform: translate(-50%, -50%);
+        background: transparent;
+        touch-action: manipulation;
+    }
+
+    .seta-calendario {
+        position: relative;
+        width: 28px;
+        min-width: 28px;
+        height: 28px;
+        min-height: 28px;
+    }
+
+    .seta-calendario::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        content: "";
+        transform: translate(-50%, -50%);
+        background: transparent;
+        touch-action: manipulation;
+    }
+
+    .financeiro-vencidas .financeiro-conta-excluir {
+        position: relative;
+    }
+
+    .financeiro-vencidas .financeiro-conta-excluir::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        content: "";
+        transform: translate(-50%, -50%);
+        background: transparent;
+        touch-action: manipulation;
+    }
+
+    .card-financeiro .botao-nova-despesa {
+        position: relative;
+    }
+
+    .card-financeiro .botao-nova-despesa::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 52px;
+        height: 52px;
+        content: "";
+        transform: translate(-50%, -50%);
+        background: transparent;
+        touch-action: manipulation;
+    }
+
+    .estudo-botao-metas,
+    .card-estudo .estudo-botao-adicionar,
+    #painel-compromisso .compromisso-prioridade-adicionar,
+    #painel-lembrete .lembrete-semanal-adicionar {
+        position: relative;
+    }
+
+    .estudo-botao-metas::before,
+    .card-estudo .estudo-botao-adicionar::before,
+    #card-agenda-hoje .rotina-botao-adicionar::before,
+    #painel-compromisso .compromisso-prioridade-adicionar::before,
+    #painel-lembrete .lembrete-semanal-adicionar::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 62px;
+        height: 62px;
+        content: "";
+        transform: translate(-50%, -50%);
+        background: transparent;
+        touch-action: manipulation;
+    }
+
+    .estudo-botao-metas::before {
+        height: 50px;
+    }
+
+    #painel-lembrete .lembrete-semanal-adicionar::before {
+        top: 40%;
+        width: 52px;
+        height: 52px;
+        transform: translate(-54%, -50%);
+    }
+
+    #painel-compromisso .compromisso-prioridade-adicionar::before {
+        width: 52px;
+        height: 52px;
+    }
+
+    .ci-scrollbar-vertical::before,
+    .rotina-barra-horizontal::before {
+        position: absolute;
+        z-index: 1;
+        content: "";
+        background: transparent;
+        touch-action: none;
+    }
+
+    .rotina-barra-horizontal {
+        position: relative;
+        z-index: 6;
+    }
+
+    .ci-scrollbar-vertical::before {
+        inset: -12px -17px;
+    }
+
+    .rotina-barra-horizontal::before {
+        inset: -24px -12px;
+        z-index: 5;
+    }
+
+    .estudo-botao-metas::before,
+    .card-estudo .estudo-botao-adicionar::before,
+    #card-agenda-hoje .rotina-botao-adicionar::before,
+    #painel-compromisso .compromisso-prioridade-adicionar::before,
+    #painel-lembrete .lembrete-semanal-adicionar::before,
+    .menu-principal > .botao-menu::before,
+    .seta-calendario::before,
+    .card-financeiro .botao-nova-despesa::before,
+    .financeiro-vencidas .financeiro-conta-excluir::before {
+        z-index: 5;
+    }
+
+    /* Dados-chave: valores, datas e títulos dos painéis. */
+    .financeiro-vencidas-titulo {
+        font-size: 12px;
+        line-height: 16px;
+    }
+
+    .financeiro-conta .financeiro-conta-data {
+        font-size: 10px;
+    }
+
+    .financeiro-conta .financeiro-conta-vencimento {
+        font-size: 9px;
+    }
+
+    .financeiro-conta .financeiro-conta-valor {
+        font-size: 11px;
+    }
+
+    .estudo-campo-rotulo {
+        font-size: 12px;
+    }
+
+    #painel-compromisso .compromisso-evento-dados
+    > .compromisso-evento-dado > strong {
+        font-size: 10px;
+    }
+
+    #painel-lembrete .lembrete-proximo-data {
+        font-size: 11px;
+    }
+
+    .card-financeiro > .financeiro-agenda-hoje-wrap
+    .compromisso-evento-dado > strong {
+        font-size: 11px;
+    }
+}
+
+@media (min-width: 653px) and (max-width: 999px) {
+    #painel-lembrete .lembrete-semanal-adicionar::before {
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-52%, -50%);
+    }
+}
+
+@media (max-width: 999px) {
+    body .menu-principal > .botao-menu {
+        gap: 8px;
+        align-items: center;
+        justify-content: flex-start;
+        padding-inline: 12px;
+    }
+
+    body .menu-principal > .botao-menu .botao-icone {
+        box-sizing: border-box;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+    }
+
+    body .menu-principal > .botao-menu .botao-texto {
+        min-width: 0;
+        font-size: clamp(12px, calc(3.3vw + 1px), 14px);
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 44px;
+        align-self: stretch;
+        justify-self: stretch;
+        padding-inline: 12px;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .botao-icone {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .botao-texto {
+        font-size: 19px;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .seta-menu-direcao {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 14px;
+        height: 14px;
+        flex-basis: 14px;
+        transform: none;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(6) > .botao-icone,
+    body .menu-principal > .botao-menu:nth-child(6) > .botao-texto {
+        left: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    body .menu-principal {
+        grid-template-columns:
+            minmax(0, 1.10fr)
+            minmax(0, 1.32fr)
+            minmax(0, 1.04fr);
+    }
+
+    body .menu-principal > .botao-menu {
+        gap: 2px;
+        padding-inline: 4px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5),
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] {
+        padding-inline: 4px;
+    }
+
+    body .menu-principal > .botao-menu .botao-texto {
+        letter-spacing: -.2px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5) .botao-texto {
+        font-size: clamp(12px, calc(3.3vw + 1px), 14px);
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] {
+        gap: 1px;
+    }
+
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .botao-texto {
+        font-size: 16px;
+        letter-spacing: 0;
+    }
+}
+
+@media (min-width: 361px) and (max-width: 412px) {
+    body .menu-principal {
+        grid-template-columns:
+            minmax(0, 1.10fr)
+            minmax(0, 1.32fr)
+            minmax(0, 1.04fr);
+    }
+
+    body .menu-principal > .botao-menu {
+        gap: 4px;
+        padding-inline: 5px;
+    }
+
+    body .menu-principal > .botao-menu:nth-child(5),
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] {
+        padding-inline: 5px;
+    }
+}
+
+@media (min-width: 413px) and (max-width: 999px) {
+    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .botao-texto {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 999px) {
+    #calendario-atual .calendario-dia {
+        position: relative;
+        cursor: pointer;
+    }
+
+    #calendario-atual .calendario-dia.tem-plano::after,
+    #calendario-atual .calendario-dia.tem-pendencia::after {
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #41ed86;
+        content: "";
+    }
+
+    #calendario-atual .calendario-dia.tem-pendencia::after {
+        background: #f06b6b;
+    }
+
+    #calendario-atual .calendario-dia.dia-selecionado {
+        outline: 2px solid #41ed86;
+        outline-offset: 1px;
+    }
+
+    .check-calendario-status {
+        display: grid;
+        gap: 5px;
+        max-height: 150px;
+        margin-top: 8px;
+        padding: 8px;
+        overflow: auto;
+        border: 1px solid rgba(65, 237, 134, .24);
+        border-radius: 8px;
+        background: rgba(8, 15, 10, .92);
+        box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .45),
+            inset -1px -1px 3px rgba(55, 100, 67, .12);
+        color: #dce9df;
+        font-size: 12px;
+    }
+
+    .check-calendario-status:empty {
+        display: none;
+    }
+
+    .check-calendario-status p,
+    .check-calendario-status ul {
+        margin: 0;
+    }
+
+    .check-calendario-registros {
+        display: grid;
+        gap: 3px;
+        padding-left: 16px;
+    }
+
+    .check-calendario-registros li {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 8px;
+    }
+
+    .check-calendario-pendente,
+    .check-calendario-erro {
+        color: #ff8585;
+    }
+
+    .check-calendario-acao {
+        justify-self: start;
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 1px solid rgba(65, 237, 134, .3);
+        border-radius: 9px;
+        background: linear-gradient(145deg, #123d25, #0b2114);
+        color: #e7f8ec;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .check-calendario-ano-input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        outline: 1px solid rgba(231, 248, 236, .6);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+    }
+}
+
+@media (min-width: 1000px) {
+    .check-mobile-empty-state,
+    .check-mobile-reminder-progress {
+        display: none !important;
+    }
+}
+
+@media (max-width: 999px) {
+    .conteudo-principal > .area-conteudo,
+    .area-conteudo {
+        height: auto !important;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .grade-cards {
+        height: auto !important;
+        min-height: 0;
+        max-height: none;
+        align-items: stretch;
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-bottom: 24px;
+    }
+
+    .area-conteudo > .grade-cards > .card-financeiro,
+    .area-conteudo > .grade-cards > .card-estudo,
+    .area-conteudo > .grade-cards > #painel-rotina,
+    .area-conteudo > .grade-cards > #painel-compromisso,
+    .area-conteudo > .grade-cards > #painel-lembrete {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        overflow: visible;
+        align-self: stretch;
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .check-mobile-empty-state {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 9px;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 202px;
+        margin: 0;
+        padding: 24px 16px;
+        overflow: hidden;
+        border: 1px solid rgba(61, 226, 122, .52);
+        border-radius: 22px;
+        background:
+            radial-gradient(ellipse at 86% 104%, rgba(12, 118, 49, .24), transparent 48%),
+            linear-gradient(145deg, rgba(5, 23, 13, .96), rgba(4, 17, 10, .94));
+        box-shadow:
+            inset 1px 1px 4px rgba(109, 255, 157, .08),
+            inset -2px -2px 6px rgba(0, 0, 0, .34),
+            0 0 12px rgba(28, 202, 91, .08);
+        color: #f0fff4;
+        text-align: center;
+        list-style: none;
+    }
+
+    .check-mobile-empty-state[hidden] {
+        display: none !important;
+    }
+
+    .check-mobile-empty-state::before {
+        position: absolute;
+        z-index: -1;
+        right: -14%;
+        bottom: -34%;
+        width: 60%;
+        height: 66%;
+        border-radius: 55% 0 0;
+        background: linear-gradient(135deg, rgba(20, 183, 77, .24), rgba(6, 74, 31, .06));
+        content: "";
+        transform: rotate(-20deg);
+    }
+
+    .check-mobile-empty-icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        color: #8bd6a2;
+    }
+
+    .check-mobile-empty-icon svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .check-mobile-empty-title {
+        max-width: 100%;
+        margin: 0;
+        color: #f4fff7;
+        font-size: clamp(18px, 5vw, 22px);
+        font-weight: 700;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .check-mobile-empty-description {
+        max-width: 36ch;
+        margin: 0;
+        color: rgba(235, 244, 238, .78);
+        font-size: clamp(14px, 3.9vw, 16px);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .check-mobile-empty-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 44px;
+        min-height: 48px;
+        max-width: 100%;
+        margin-top: 4px;
+        padding: 8px 18px;
+        border: 1px solid rgba(101, 236, 145, .72);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(7, 94, 41, .96), rgba(4, 48, 23, .98));
+        box-shadow:
+            inset 1px 1px 4px rgba(157, 255, 184, .18),
+            0 2px 8px rgba(0, 0, 0, .36);
+        color: #f4fff7;
+        font: inherit;
+        font-size: clamp(15px, 4vw, 18px);
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .check-mobile-empty-action:focus-visible {
+        outline: 2px solid #a8f3bc;
+        outline-offset: 3px;
+    }
+
+    .check-mobile-empty-action-icon {
+        flex: 0 0 auto;
+        font-size: 30px;
+        font-weight: 400;
+        line-height: .8;
+    }
+
+    .check-mobile-empty-action-label {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .check-mobile-empty-fallback {
+        display: none !important;
+    }
+
+    .check-mobile-empty-state--warning {
+        border-color: rgba(242, 81, 93, .66);
+        background:
+            radial-gradient(ellipse at 84% 100%, rgba(130, 30, 34, .18), transparent 52%),
+            linear-gradient(145deg, rgba(24, 17, 16, .97), rgba(15, 13, 13, .96));
+    }
+
+    .check-mobile-empty-state--warning .check-mobile-empty-icon {
+        color: #f1767b;
+    }
+
+    .area-conteudo > .grade-cards > .card-financeiro,
+    .area-conteudo > .grade-cards > .card-estudo,
+    .area-conteudo > .grade-cards > #painel-rotina,
+    .area-conteudo > .grade-cards > #painel-compromisso,
+    .area-conteudo > .grade-cards > #painel-lembrete {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .area-conteudo > .grade-cards > .card-financeiro [role="scrollbar"],
+    .area-conteudo > .grade-cards > .card-estudo [role="scrollbar"],
+    .area-conteudo > .grade-cards > #painel-rotina [role="scrollbar"],
+    .area-conteudo > .grade-cards > #painel-compromisso [role="scrollbar"],
+    .area-conteudo > .grade-cards > #painel-lembrete [role="scrollbar"] {
+        display: none !important;
+    }
+
+    .financeiro-cabecalho,
+    .estudo-cabecalho,
+    .rotina-cabecalho,
+    .compromisso-cabecalho,
+    .lembrete-cabecalho {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    .financeiro-cabecalho {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .financeiro-identificacao,
+    .estudo-identificacao,
+    .rotina-identificacao,
+    .compromisso-identificacao,
+    .lembrete-identificacao {
+        min-width: 0;
+    }
+
+    .financeiro-indicadores {
+        order: 2;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        transform: none;
+    }
+
+    .financeiro-indicadores > * {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        transform: none;
+    }
+
+    .financeiro-renda {
+        grid-column: auto;
+    }
+
+    #container-agenda-financeiro-hoje {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    #agenda-financeiro-hoje,
+    .financeiro-agenda-hoje-wrap .compromisso-agenda {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .financeiro-agenda-hoje-wrap .compromisso-agenda-viewport,
+    #lista-financeiro-hoje {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .financeiro-vencidas {
+        order: 4;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        transform: none;
+    }
+
+    .financeiro-vencidas-viewport,
+    #lista-financeiro-vencidas {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .card-estudo {
+        gap: 16px;
+    }
+
+    .estudo-conteudo {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .estudo-area-esquerda {
+        display: contents;
+    }
+
+    .estudo-semana {
+        order: 0;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        transform: none;
+    }
+
+    .check-study-featured-empty {
+        order: 1;
+        min-height: 218px;
+    }
+
+    .estudo-area-central {
+        order: 2;
+        position: relative;
+        inset: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        transform: none;
+    }
+
+    .estudo-area-central > * {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        transform: none;
+    }
+
+    .estudo-campo {
+        order: 3;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        transform: none;
+    }
+
+    .estudo-campo-pendencias {
+        order: 4;
+    }
+
+    .estudo-area-direita {
+        order: 5;
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .estudo-atividades-viewport,
+    #lista-estudo-atividades {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+    }
+
+    .rotina-conteudo {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+    }
+
+    .rotina-coluna-semanal {
+        display: contents;
+    }
+
+    .rotina-card-semanal {
+        order: 0;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        transform: none;
+    }
+
+    .rotina-coluna-periodos {
+        order: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        transform: none;
+    }
+
+    .rotina-periodo-card {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        transform: none;
+    }
+
+    .rotina-agenda-hoje {
+        order: 2;
+    }
+
+    .rotina-agenda-ontem {
+        order: 3;
+    }
+
+    .rotina-card-pendencias {
+        order: 4;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        transform: none;
+    }
+
+    .rotina-card-agenda,
+    .rotina-lista-horarios,
+    .rotina-lista-pendencias,
+    #lista-agenda-hoje,
+    #lista-agenda-ontem,
+    #lista-pendencias-rotina {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+    }
+
+    .compromisso-conteudo {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .compromisso-coluna-lateral {
+        display: contents;
+    }
+
+    .compromisso-prioridade-slot {
+        order: 0;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    .compromisso-prioridade {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 174px;
+        margin: 0;
+        transform: none;
+    }
+
+    .compromisso-prioridade.check-has-empty-priority > :not(.check-mobile-priority-empty) {
+        display: none !important;
+    }
+
+    .compromisso-prioridade-adicionar {
+        order: 1;
+        justify-self: center;
+        align-self: center;
+        width: 52px;
+        height: 52px;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0 auto;
+    }
+
+    #agenda-compromissos-hoje {
+        order: 2;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        transform: none;
+    }
+
+    #agenda-compromissos-ontem {
+        display: none !important;
+    }
+
+    .compromisso-pendencias {
+        order: 3;
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .compromisso-agenda-viewport,
+    .compromisso-pendencias-viewport,
+    .compromisso-lista-eventos,
+    .compromisso-lista-pendentes,
+    #lista-compromissos-hoje,
+    #lista-compromissos-pendentes {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+    }
+
+    .lembrete-semanal-linha {
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    .lembrete-compromissos-semana {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    .lembrete-semanal-adicionar {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+    }
+
+    .lembrete-resumo-grade {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .lembrete-resumo-card {
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .lembrete-resumo-hoje {
+        order: 1;
+    }
+
+    .lembrete-resumo-pendencias {
+        order: 2;
+    }
+
+    .lembrete-resumo-ontem {
+        order: 3;
+    }
+
+    .lembrete-lista-tarefas,
+    #lista-lembrete-pendencias-1,
+    #lista-lembrete-ontem-1,
+    #lista-lembrete-hoje-1 {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+    }
+
+    .lembrete-proximos {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        transform: none;
+    }
+
+    .lembrete-proximos-lista,
+    #lista-proximos-lembretes {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+    }
+
+    .check-mobile-reminder-progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 12px;
+        border: 1px solid rgba(61, 226, 122, .2);
+        border-radius: 14px;
+        background: rgba(4, 19, 10, .78);
+        box-shadow: inset 1px 1px 4px rgba(0, 0, 0, .42);
+    }
+
+    .check-mobile-reminder-progress-track {
+        display: block;
+        flex: 1 1 auto;
+        height: 12px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(175, 198, 180, .2);
+    }
+
+    .check-mobile-reminder-progress-fill {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #178f47, #43e67b);
+        transition: width 250ms ease;
+    }
+
+    .check-mobile-reminder-progress-value {
+        flex: 0 0 auto;
+        min-width: 34px;
+        color: #f0fff4;
+        font-size: 17px;
+        text-align: right;
+    }
+
+    .financeiro-vencidas-viewport,
+    #lista-financeiro-vencidas,
+    .financeiro-agenda-hoje-wrap .compromisso-agenda-viewport,
+    #lista-financeiro-hoje,
+    .estudo-atividades-viewport,
+    #lista-estudo-atividades,
+    .rotina-lista-horarios,
+    .rotina-lista-pendencias,
+    #lista-agenda-hoje,
+    #lista-agenda-ontem,
+    #lista-pendencias-rotina,
+    .compromisso-agenda-viewport,
+    .compromisso-pendencias-viewport,
+    .compromisso-lista-eventos,
+    .compromisso-lista-pendentes,
+    #lista-compromissos-hoje,
+    #lista-compromissos-pendentes,
+    .lembrete-lista-tarefas,
+    #lista-lembrete-pendencias-1,
+    #lista-lembrete-ontem-1,
+    #lista-lembrete-hoje-1,
+    .lembrete-proximos-lista,
+    #lista-proximos-lembretes {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        grid-template-rows: auto !important;
+        grid-auto-rows: auto !important;
+        align-content: start;
+    }
+
+    #painel-rotina .rotina-card-agenda .rotina-agenda-cabecalho {
+        position: relative !important;
+        inset: auto !important;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    #painel-rotina #card-rotina-pendente {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    #painel-compromisso #agenda-compromissos-hoje .compromisso-agenda-cabecalho {
+        position: relative !important;
+        inset: auto !important;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+
+    #painel-compromisso .compromisso-identificacao,
+    #painel-compromisso .compromisso-categorias {
+        transform: none;
+    }
+
+    #painel-compromisso .compromisso-categoria {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 3px;
+        padding-inline: 3px;
+    }
+
+    #painel-compromisso .compromisso-categoria-icone {
+        width: 18px;
+        min-width: 18px;
+        height: 18px;
+        font-size: 18px;
+    }
+
+    #painel-compromisso .compromisso-categoria strong {
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    #painel-lembrete .lembrete-cabecalho {
+        grid-template-columns: minmax(0, 1fr) 138px auto;
+    }
+
+    #painel-lembrete .lembrete-mes-card {
+        width: 138px;
+        max-width: 138px;
+    }
+
+    @media (max-width: 375px) {
+        .card-financeiro .financeiro-cabecalho,
+        .card-estudo .estudo-cabecalho,
+        #painel-rotina .rotina-cabecalho {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            grid-template-rows: auto auto auto !important;
+            grid-template-areas:
+                "ident details"
+                "month month"
+                "progress progress";
+            gap: 6px 8px;
+        }
+
+        .card-financeiro .financeiro-identificacao,
+        .card-estudo .estudo-identificacao,
+        #painel-rotina .rotina-identificacao {
+            grid-area: ident;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .card-financeiro .financeiro-mes-card,
+        .card-estudo .estudo-mes-card,
+        #painel-rotina .estudo-mes-card,
+        #painel-rotina .rotina-mes-card {
+            grid-area: month;
+            justify-self: start;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .card-financeiro .financeiro-progresso,
+        .card-estudo .estudo-progresso,
+        #painel-rotina .rotina-progresso {
+            grid-area: progress;
+            position: relative;
+            inset: auto;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            margin: 0;
+            transform: none;
+        }
+
+        .card-financeiro .financeiro-cabecalho > .botao-detalhes,
+        .card-estudo .estudo-cabecalho > .botao-detalhes,
+        #painel-rotina .rotina-cabecalho > .botao-detalhes {
+            grid-area: details;
+            position: relative;
+            inset: auto;
+            justify-self: end;
+            align-self: center;
+            width: auto;
+            min-width: 64px;
+            min-height: 44px;
+            margin: 0;
+            transform: none;
+        }
+
+        #painel-compromisso > .compromisso-cabecalho {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            grid-template-rows: auto auto !important;
+            grid-template-areas:
+                "ident details"
+                "categories categories";
+            gap: 8px;
+            top: 0;
+        }
+
+        #painel-compromisso .compromisso-identificacao {
+            grid-area: ident;
+            width: auto;
+            max-width: 100%;
+            transform: none;
+        }
+
+        #painel-compromisso .compromisso-categorias {
+            grid-area: categories;
+            width: 100%;
+            max-width: 100%;
+            gap: 5px;
+            margin: 0;
+        }
+
+        #painel-compromisso .compromisso-cabecalho > .botao-detalhes {
+            grid-area: details;
+            position: relative;
+            inset: auto;
+            justify-self: end;
+            align-self: center;
+            width: 80px;
+            min-width: 64px;
+            max-width: 80px;
+            min-height: 44px;
+            margin: 0;
+            gap: 3px;
+            padding: 4px 5px;
+        }
+
+        #painel-lembrete .lembrete-categoria {
+            grid-template-columns: 18px minmax(0, 1fr);
+            gap: 3px;
+            padding-inline: 3px;
+        }
+
+        #painel-lembrete .lembrete-categoria-icone {
+            width: 18px;
+            min-width: 18px;
+            height: 18px;
+        }
+
+        #painel-lembrete .lembrete-categoria strong {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        #agenda-financeiro-hoje .compromisso-agenda-cabecalho {
+            display: grid !important;
+            grid-template-columns: 32px minmax(0, 1fr) 32px !important;
+            grid-template-rows: 44px 32px !important;
+            grid-template-areas:
+                "previous title next"
+                "date date date";
+            gap: 4px;
+            width: 100%;
+            min-height: 80px;
+            height: auto !important;
+            padding: 0 4px;
+        }
+
+        #agenda-financeiro-hoje .compromisso-agenda-seta:first-child {
+            grid-area: previous;
+        }
+
+        #agenda-financeiro-hoje .compromisso-agenda-seta:last-of-type {
+            grid-area: next;
+        }
+
+        #agenda-financeiro-hoje .compromisso-agenda-seta {
+            position: relative !important;
+            inset: auto !important;
+            justify-self: center;
+            align-self: center;
+        }
+
+        #agenda-financeiro-hoje .compromisso-calendario-icone {
+            display: none !important;
+        }
+
+        #agenda-financeiro-hoje .compromisso-agenda-cabecalho h3 {
+            grid-area: title;
+            min-width: 0;
+            margin: 0;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        #agenda-financeiro-hoje .check-finance-date-picker {
+            grid-area: date;
+            justify-self: center;
+            width: 125px;
+            max-width: 100%;
+            min-height: 28px;
+        }
+    }
+
+    @media (max-width: 420px) {
+        #painel-lembrete .lembrete-cabecalho {
+            grid-template-columns: minmax(0, 1fr) 80px !important;
+            grid-template-rows: auto auto auto !important;
+            grid-template-areas:
+                "ident details"
+                "month month"
+                "categories categories";
+            gap: 8px;
+        }
+
+        #painel-lembrete .lembrete-identificacao {
+            grid-area: ident;
+            width: auto;
+            max-width: 100%;
+        }
+
+        #painel-lembrete .lembrete-mes-card {
+            grid-area: month;
+            justify-self: start;
+            width: 140px;
+            max-width: 100%;
+        }
+
+        #painel-lembrete .lembrete-categorias {
+            grid-area: categories;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+        }
+
+        #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
+            grid-area: details;
+            position: relative;
+            inset: auto;
+            justify-self: end;
+            align-self: center;
+            width: 80px;
+            min-width: 64px;
+            max-width: 80px;
+            min-height: 44px;
+            margin: 0;
+            gap: 3px;
+            padding: 4px 5px;
+        }
+    }
+}
+
+/* Financeiro: remover seta nativa do seletor */
+.card-financeiro .check-finance-month-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 120px;
+    min-width: 120px;
+    flex: 0 0 120px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    padding-left: 10px;
+    padding-right: 25px;
+}
+
+/* Financeiro: ajustar caixa externa do seletor de mês */
+@media (max-width: 652px) {
+    .card-financeiro .financeiro-mes-card {
+        width: 90px;
+        min-width: 90px;
+        max-width: 90px;
+        box-sizing: border-box;
+        position: relative;
+        left: 45px;
+    }
+}
+
+    .card-financeiro .financeiro-mes-card .check-finance-month-select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        margin: 0;
+        padding: 0 2px;
+        box-sizing: border-box;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+    }
+}
+
+/* Evitar que a coluna do cabeçalho comprima o seletor */
+@media (min-width: 376px) and (max-width: 400px) {
+    .card-financeiro .financeiro-cabecalho {
+        grid-template-columns: 128px 120px auto;
+    }
+}
+
+@media (max-width: 652px) {
+    .card-financeiro .financeiro-cabecalho > .botao-detalhes {
+        width: 80px;
+        min-width: 80px;
+        max-width: 80px;
+        box-sizing: border-box;
+        justify-self: end;
+        padding-left: 7px;
+        padding-right: 19px;
+        position: relative;
+        left: 4px;
+    }
+}
+
+@media (max-width: 652px) {
+    .card-financeiro > .financeiro-agenda-hoje-wrap
+    #agenda-financeiro-hoje .check-finance-day-arrow {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        border-radius: 0;
+    }
+}

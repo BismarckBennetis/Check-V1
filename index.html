@@ -28,8 +28,6 @@
   <script>
   (function () {
       try {
-          if (!window.matchMedia("(max-width: 652px)").matches) return;
-
           var salvo = sessionStorage.getItem("check_mobile_painel_ativo");
           var indice = Number(salvo);
 
@@ -53,7 +51,6 @@
     (function () {
         try {
             if (
-                window.matchMedia("(max-width: 652px)").matches &&
                 localStorage.getItem("check-pagina-ativa") === "meus-planos"
             ) {
                 document.documentElement.classList.add(
@@ -72,8 +69,6 @@
     <link rel="stylesheet" href="mobile.css">
 
     <style>
-@media (max-width: 652px) {
-
     /* Impedir que os painéis iniciais apareçam no carregamento */
     html.check-restaurar-meus-planos
     .conteudo-principal > .area-conteudo,
@@ -88,8 +83,6 @@
     .conteudo-principal > .pagina-meus-planos {
         display: block;
     }
-
-}
 </style>
 
   </head>
@@ -6719,7 +6712,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
     <!-- PAINEL ROTINA -->
     <div
-        id="painel-rotina"
+        id="planos-rotina"
         class="meus-planos-painel"
         data-painel="rotina"
         hidden
@@ -6729,7 +6722,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
     <!-- PAINEL COMPROMISSO -->
     <div
-        id="painel-compromisso"
+        id="planos-compromisso"
         class="meus-planos-painel"
         data-painel="compromisso"
         hidden
@@ -6739,7 +6732,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
     <!-- PAINEL LEMBRETE -->
     <div
-        id="painel-lembrete"
+        id="planos-lembrete"
         class="meus-planos-painel"
         data-painel="lembrete"
         hidden
@@ -6771,16 +6764,103 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
             <stop offset="48%" stop-color="#19e68b"/>
             <stop offset="100%" stop-color="#08623a"/>
         </linearGradient>
+
+        <filter
+            id="meus-planos-neumorfismo"
+            x="-15%"
+            y="-15%"
+            width="130%"
+            height="130%"
+            color-interpolation-filters="sRGB"
+        >
+            <feGaussianBlur
+                in="SourceAlpha"
+                stdDeviation="1.4"
+                result="desfoque"
+            />
+            <feOffset
+                in="desfoque"
+                dx="-1.5"
+                dy="-1.5"
+                result="luzDeslocada"
+            />
+            <feFlood
+                flood-color="#caffd9"
+                flood-opacity="0.85"
+                result="corLuz"
+            />
+            <feComposite
+                in="corLuz"
+                in2="luzDeslocada"
+                operator="in"
+                result="luz"
+            />
+            <feOffset
+                in="desfoque"
+                dx="1.8"
+                dy="1.8"
+                result="sombraDeslocada"
+            />
+            <feFlood
+                flood-color="#000000"
+                flood-opacity="1"
+                result="corSombra"
+            />
+            <feComposite
+                in="corSombra"
+                in2="sombraDeslocada"
+                operator="in"
+                result="sombra"
+            />
+            <feMerge>
+                <feMergeNode in="sombra"/>
+                <feMergeNode in="luz"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- O raio e o deslocamento são convertidos para o viewBox em JAM-008. -->
+        <filter
+            id="meus-planos-neumorfismo-interno"
+            filterUnits="userSpaceOnUse"
+            x="-300" y="-200" width="1600" height="1000"
+            color-interpolation-filters="sRGB"
+            data-neu-raio="8"
+            data-neu-deslocamento="6"
+        >
+            <feComponentTransfer in="SourceAlpha" result="neuInverso">
+                <feFuncA type="table" tableValues="1 0"/>
+            </feComponentTransfer>
+            <feGaussianBlur in="neuInverso" stdDeviation="5 5" result="neuBlurEscuro" data-neu-blur/>
+            <feOffset in="neuBlurEscuro" dx="4" dy="4" result="neuOffEscuro" data-neu-off="1"/>
+            <feFlood flood-color="#000000" flood-opacity="0.95" result="neuCorEscuro"/>
+            <feComposite in="neuCorEscuro" in2="neuOffEscuro" operator="in" result="neuEscuroBruto"/>
+            <feComposite in="neuEscuroBruto" in2="SourceAlpha" operator="in" result="neuEscuro"/>
+            <feGaussianBlur in="neuInverso" stdDeviation="5 5" result="neuBlurClaro" data-neu-blur/>
+            <feOffset in="neuBlurClaro" dx="-4" dy="-4" result="neuOffClaro" data-neu-off="-1"/>
+            <feFlood flood-color="#4dffa8" flood-opacity="0.34" result="neuCorClaro"/>
+            <feComposite in="neuCorClaro" in2="neuOffClaro" operator="in" result="neuClaroBruto"/>
+            <feComposite in="neuClaroBruto" in2="SourceAlpha" operator="in" result="neuClaro"/>
+            <feMerge>
+                <feMergeNode in="SourceGraphic"/>
+                <feMergeNode in="neuClaro"/>
+                <feMergeNode in="neuEscuro"/>
+            </feMerge>
+        </filter>
     </defs>
 
-    <!-- PREENCHIMENTO INTERNO -->
+<path
+    class="meus-planos-contorno-preenchimento"
+    d=""
+    style="fill: var(--ci-bg); stroke: none;"
+/>
+
+    <!-- NEUMORFISMO INTERNO DO PAINEL -->
     <path
-        class="meus-planos-contorno-preenchimento"
+        class="meus-planos-contorno-interno"
         d=""
-        style="fill: var(--ci-bg); stroke: none;"
     />
 
-    <!-- CONTORNO DINÂMICO -->
     <path
         class="meus-planos-contorno-linha"
         d="
