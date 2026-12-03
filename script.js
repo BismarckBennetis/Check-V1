@@ -3061,7 +3061,7 @@ var estadoFinanceiroGeral = null;
                 })
             },
             { name: "concluida", label: "Atividade concluída", type: "checkbox" },
-            { name: "prioritaria", label: "Marca como prioridade?", type: "checkbox" }
+            { name: "prioritaria", label: "Marcar como prioridade?", type: "checkbox" }
         ],
         defaults: function () {
             return {
