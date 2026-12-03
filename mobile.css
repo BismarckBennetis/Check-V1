@@ -4659,6 +4659,7 @@ ESCOPO: SOMENTE MOBILE
         grid-template-columns: minmax(0, 2.3fr) minmax(0, .85fr);
         gap: 12px;
         width: 100%;
+        transform: translateY(8px);
     }
 
     .financeiro-layout-novo__field {
@@ -4712,6 +4713,7 @@ ESCOPO: SOMENTE MOBILE
         gap: 12px;
         width: 100%;
         margin-top: 20px;
+        transform: translateY(18px);
     }
 
     .financeiro-layout-novo__field--tipo,
@@ -4729,8 +4731,8 @@ ESCOPO: SOMENTE MOBILE
         -webkit-appearance: none;
 
         width: 100%;
-        height: 35px;
-        min-height: 35px;
+        height: 40px;
+        min-height: 40px;
         box-sizing: border-box;
         padding: 0 32px 0 12px;
 
@@ -4776,7 +4778,7 @@ ESCOPO: SOMENTE MOBILE
         align-items: center;
 
         width: 100%;
-        height: 35px;
+        height: 40px;
         min-width: 0;
         box-sizing: border-box;
         padding: 0 10px;
@@ -6777,13 +6779,12 @@ ESCOPO: SOMENTE MOBILE
         display: block;
         width: 100%;
         min-height: 65px;
-        height: 65px;
+        height: 85px;
         box-sizing: border-box;
         padding: 12px 14px;
 
         border: 1px solid rgba(4, 53, 30, 0.55);
         border-radius: 14px;
-        transform: translateY(-30px);
 
         background: linear-gradient(
             145deg,
@@ -6806,7 +6807,7 @@ ESCOPO: SOMENTE MOBILE
 
     .financeiro-layout-novo__field--descricao
     .financeiro-layout-novo__label {
-        transform: translateY(-28px);
+        transform: translateY(-0px);
     }
 }
 
@@ -6823,7 +6824,6 @@ ESCOPO: SOMENTE MOBILE
         margin-top: 18px;
 
         cursor: pointer;
-        transform: translateY(-35px);
     }
 
     .check-module-panel
@@ -6862,5 +6862,67 @@ ESCOPO: SOMENTE MOBILE
         font-size: 15px;
         font-weight: 600;
         line-height: 1.2;
+    }
+}
+
+/* FINANCEIRO — BOTÃO SALVAR */
+
+@media (max-width: 652px) {
+
+    .check-module-panel .financeiro-layout-novo__save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 50%;
+    margin: 18px auto 0;
+    height: 36px;
+    min-height: 36px;
+
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    border: none;
+    border-top-color: #91f3b9;
+    border-bottom-color: #064326;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        180deg,
+        #0c6838 0%,
+        #16894f 45%,
+        #07542f 100%
+    );
+
+    color: #f3fff6;
+
+    box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.35),
+        inset 0 -3px 5px rgba(0,35,16,.42),
+        0 3px 0 #063c25,
+        0 6px 10px rgba(0,0,0,.35);
+
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+
+    opacity: 1;
+    cursor: default;
+}
+
+    .financeiro-layout-novo__save:disabled {
+        opacity: 1;
+    }
+
+    .financeiro-layout-novo__save svg {
+        display: block;
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+    }
+
+    .financeiro-layout-novo__save-label {
+        line-height: 1;
     }
 }

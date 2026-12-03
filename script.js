@@ -1764,6 +1764,60 @@ function limitarValor(valor, minimo, maximo) {
 
     manager.financeiroBody.appendChild(prioridadeVisual);
 
+    // BOTÃO SALVAR — PRÉVIA VISUAL
+    var botaoSalvarVisual = elemento(
+        "button",
+        "financeiro-layout-novo__save"
+    );
+
+    botaoSalvarVisual.type = "button";
+    botaoSalvarVisual.disabled = true;
+    botaoSalvarVisual.setAttribute(
+        "aria-label",
+        "Salvar registro financeiro — prévia visual"
+    );
+
+    // ÍCONE DE SALVAR
+    var iconeSalvarVisual = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "svg"
+    );
+
+    iconeSalvarVisual.setAttribute("viewBox", "0 0 24 24");
+    iconeSalvarVisual.setAttribute("width", "24");
+    iconeSalvarVisual.setAttribute("height", "24");
+    iconeSalvarVisual.setAttribute("fill", "none");
+    iconeSalvarVisual.setAttribute("stroke", "currentColor");
+    iconeSalvarVisual.setAttribute("stroke-width", "1.8");
+    iconeSalvarVisual.setAttribute("stroke-linecap", "round");
+    iconeSalvarVisual.setAttribute("stroke-linejoin", "round");
+    iconeSalvarVisual.setAttribute("aria-hidden", "true");
+
+    var caminhoSalvarVisual = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "path"
+    );
+
+    caminhoSalvarVisual.setAttribute(
+        "d",
+        "M4 3h13l4 4v14H3V3h1zm3 0v6h10V3M7 21v-8h10v8"
+    );
+
+    iconeSalvarVisual.appendChild(caminhoSalvarVisual);
+
+    // TEXTO
+    var textoSalvarVisual = elemento(
+        "span",
+        "financeiro-layout-novo__save-label",
+        "Salvar"
+    );
+
+    // MONTAGEM
+    botaoSalvarVisual.appendChild(iconeSalvarVisual);
+    botaoSalvarVisual.appendChild(textoSalvarVisual);
+
+    manager.financeiroBody.appendChild(botaoSalvarVisual);
+
     raiz.appendChild(manager.financeiroLayout);
     }
 
