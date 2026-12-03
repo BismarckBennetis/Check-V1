@@ -1,0 +1,179 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (relativePath) => fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
+
+function localReferences(html) {
+    const references = [];
+    const attributePattern = /\b(?:src|href)\s*=\s*(["'])(.*?)\1/gs;
+
+    for (const match of html.matchAll(attributePattern)) {
+        const raw = match[2].trim();
+        if (!raw || raw.startsWith('#') || /^(?:https?:|data:|mailto:|tel:|javascript:)/i.test(raw)) {
+            continue;
+        }
+
+        const withoutQuery = raw.split(/[?#]/, 1)[0];
+        if (!withoutQuery) continue;
+        references.push(decodeURIComponent(withoutQuery));
+    }
+
+    return references;
+}
+
+function scanCssBraces(css) {
+    let depth = 0;
+    let line = 1;
+    let state = 'code';
+    let quote = '';
+    const unmatchedClosings = [];
+    const unclosedOpenings = [];
+
+    for (let i = 0; i < css.length; i += 1) {
+        const current = css[i];
+        const next = css[i + 1] || '';
+        if (current === '\n') line += 1;
+
+        if (state === 'comment') {
+            if (current === '*' && next === '/') {
+                state = 'code';
+                i += 1;
+            }
+            continue;
+        }
+
+        if (state === 'string') {
+            if (current === '\\') {
+                i += 1;
+            } else if (current === quote) {
+                state = 'code';
+            }
+            continue;
+        }
+
+        if (current === '/' && next === '*') {
+            state = 'comment';
+            i += 1;
+        } else if (current === '"' || current === "'") {
+            state = 'string';
+            quote = current;
+        } else if (current === '{') {
+            depth += 1;
+            unclosedOpenings.push(line);
+        } else if (current === '}') {
+            depth -= 1;
+            if (depth < 0) {
+                unmatchedClosings.push(line);
+                depth = 0;
+            } else {
+                unclosedOpenings.pop();
+            }
+        }
+    }
+
+    return { unmatchedClosings, unclosedOpenings, depth };
+}
+
+test('todos os arquivos locais referenciados por index.html existem', () => {
+    const html = read('index.html');
+    const missing = localReferences(html).filter((reference) => {
+        const resolved = path.resolve(ROOT, reference);
+        return !resolved.startsWith(`${ROOT}${path.sep}`) || !fs.existsSync(resolved);
+    });
+    assert.deepEqual(missing, []);
+});
+
+test('os cinco painéis principais existem no HTML mobile', () => {
+    const html = read('index.html');
+    const required = [
+        /class="[^"]*\bcard-financeiro\b[^"]*"/,
+        /class="[^"]*\bcard-estudo\b[^"]*"/,
+        /id="painel-rotina"/,
+        /id="painel-compromisso"/,
+        /id="painel-lembrete"/
+    ];
+
+    for (const selector of required) {
+        assert.match(html, selector);
+    }
+});
+
+test('IDs HTML não estão duplicados', () => {
+    const html = read('index.html');
+    const ids = [...html.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gs)].map((match) => match[2]);
+    const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+    assert.deepEqual([...new Set(duplicates)], []);
+});
+
+test('HTML carrega as três folhas de estilo e os dois scripts ativos', () => {
+    const html = read('index.html');
+    for (const file of ['style.css', 'tema-dark.css', 'mobile.css', 'script.js', 'mobile.js']) {
+        assert.ok(html.includes(`"${file}"`) || html.includes(`'${file}'`), `${file} não está referenciado`);
+    }
+});
+
+test('os cinco painéis compartilham altura mobile de 720px sem !important', () => {
+    const css = read('mobile.css');
+    const marker = css.indexOf('MOB-045 — ALTURA COMPARTILHADA DOS CINCO PAINÉIS');
+    assert.notEqual(marker, -1, 'regra efetiva MOB-045 não encontrada');
+    const trecho = css.slice(marker);
+    const rule = trecho.match(/\.area-conteudo\s*>\s*\.grade-cards\s*>\s*\.card-financeiro\s*,[\s\S]*?#painel-lembrete\s*\{([^}]*)\}/);
+    assert.ok(rule, 'regra compartilhada dos cinco painéis não encontrada');
+    assert.match(rule[1], /height:\s*720px\s*;/);
+    assert.match(rule[1], /min-height:\s*720px\s*;/);
+    assert.match(rule[1], /max-height:\s*720px\s*;/);
+    assert.match(rule[1], /flex:\s*0\s+0\s+100%\s*;/);
+    assert.doesNotMatch(rule[1], /!important/);
+    assert.doesNotMatch(css, /\.card-financeiro\s*\{[^}]*flex:\s*0\s+0\s+720px/s);
+});
+
+test('as três folhas CSS têm blocos de chaves balanceados', () => {
+    for (const file of ['style.css', 'tema-dark.css', 'mobile.css']) {
+        const result = scanCssBraces(read(file));
+        assert.deepEqual(result.unmatchedClosings, [], `${file}: chaves de fechamento sem abertura`);
+        assert.deepEqual(result.unclosedOpenings, [], `${file}: blocos não fechados`);
+        assert.equal(result.depth, 0, `${file}: profundidade CSS diferente de zero`);
+    }
+});
+
+test('os JavaScripts ativos passam na verificação de sintaxe do Node', () => {
+    for (const file of ['script.js', 'mobile.js']) {
+        const result = spawnSync(process.execPath, ['--check', file], {
+            cwd: ROOT,
+            encoding: 'utf8'
+        });
+        assert.equal(result.status, 0, `${file}: ${result.stderr || result.stdout}`);
+    }
+});
+
+test('a inicialização preserva a ordem de dependência dos scripts', () => {
+    const html = read('index.html');
+    const scriptCore = html.lastIndexOf('src="script.js"');
+    const scriptMobile = html.lastIndexOf('src="mobile.js"');
+    assert.notEqual(scriptCore, -1, 'script.js não encontrado no HTML');
+    assert.notEqual(scriptMobile, -1, 'mobile.js não encontrado no HTML');
+    assert.ok(scriptCore < scriptMobile, 'mobile.js deve carregar depois de script.js');
+});
+
+test('os cinco controladores dependem da camada compartilhada e reagem ao evento de dados', () => {
+    const js = read('script.js');
+    const controladores = [
+        'configurarModuloFinanceiro',
+        'configurarModuloEstudo',
+        'configurarModuloRotina',
+        'configurarModuloCompromisso',
+        'configurarModuloLembrete'
+    ];
+    const posicoes = controladores.map((nome) => js.indexOf(`function ${nome}`));
+    assert.ok(posicoes.every((posicao) => posicao >= 0), 'um controlador de módulo não foi encontrado');
+    assert.deepEqual(posicoes, [...posicoes].sort((a, b) => a - b), 'a ordem dos controladores foi alterada');
+    for (const nome of controladores) {
+        assert.ok(js.includes(`function ${nome}`), `${nome} não foi encontrado`);
+    }
+    assert.ok((js.match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
+        'os controladores deixaram de observar o evento compartilhado');
+});

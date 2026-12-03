@@ -1,0 +1,11 @@
+{
+  "name": "check-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aplicativo Check — interface mobile de organização pessoal.",
+  "scripts": {
+    "check:syntax": "node --check script.js && node --check mobile.js",
+    "test": "node --test tests/*.test.cjs",
+    "check": "npm run check:syntax && npm test"
+  }
+}

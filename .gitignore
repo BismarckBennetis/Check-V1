@@ -1,0 +1,15 @@
+# Dependências e saídas de build (o Check é servido como aplicação estática)
+node_modules/
+dist/
+build/
+coverage/
+
+# Arquivos temporários do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.swp

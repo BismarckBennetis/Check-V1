@@ -2082,6 +2082,36 @@ function limitarValor(valor, minimo, maximo) {
         return artigo;
     }
 
+    function criarDespesaVaziaDoDia(indice) {
+        var artigo = elemento("article", "compromisso-evento financeiro-despesa-vazia");
+        artigo.setAttribute("aria-hidden", "true");
+        artigo.dataset.slot = String(indice);
+
+        var cabecalho = elemento("header", "compromisso-evento-cabecalho");
+        if (iconeDespesaHojeModelo) {
+            cabecalho.appendChild(iconeDespesaHojeModelo.cloneNode(true));
+        }
+        var alfinete = elemento("span", "compromisso-fixar");
+        alfinete.setAttribute("aria-hidden", "true");
+        if (iconeFixarHojeModelo) {
+            alfinete.appendChild(iconeFixarHojeModelo.cloneNode(true));
+        }
+        cabecalho.appendChild(alfinete);
+        artigo.appendChild(cabecalho);
+
+        var dados = elemento("div", "compromisso-evento-dados");
+        ["Despesa", "Vencimento", "Modo de Pagamento", "Valor"].forEach(function (rotulo) {
+            var campo = elemento("div", "compromisso-evento-dado campo-extra-mobile");
+            campo.appendChild(elemento("span", "", rotulo));
+            var valor = elemento("strong", "", "\u00a0");
+            valor.setAttribute("aria-hidden", "true");
+            campo.appendChild(valor);
+            dados.appendChild(campo);
+        });
+        artigo.appendChild(dados);
+        return artigo;
+    }
+
     function nomeDiaFinanceiro(chave) {
         var partes = chave.split("-");
         var selecionada = new Date(
@@ -2111,6 +2141,12 @@ var listaVencidas = dashboardFinanceiro &&
 
 var listaDia = dashboardFinanceiro &&
     dashboardFinanceiro.querySelector("#lista-financeiro-hoje");
+
+// Os ícones são capturados do HTML original antes da primeira renderização limpar a lista.
+var iconeDespesaHojeModelo = listaDia &&
+    listaDia.querySelector(".compromisso-evento-cabecalho > svg");
+var iconeFixarHojeModelo = listaDia &&
+    listaDia.querySelector(".compromisso-fixar > svg");
 
 var iconeContaModelo = listaVencidas &&
     listaVencidas.querySelector(".financeiro-conta-icone svg");
@@ -2226,30 +2262,17 @@ var estadoFinanceiroGeral = null;
         doDia.forEach(function (registro) {
             listaDia.appendChild(criarDespesaDoDia(registro));
         });
-        var temDespesaCadastrada = registros.some(function (registro) {
-            return registro.tipo !== "receita";
-        });
+
+        // Mantém três posições visuais reservadas; registros reais ocupam os primeiros cartões.
+        for (var indiceVazio = doDia.length; indiceVazio < 3; indiceVazio += 1) {
+            listaDia.appendChild(criarDespesaVaziaDoDia(indiceVazio + 1));
+        }
+
+        // A lista não fica vazia no DOM: os cartões-modelo substituem o aviso genérico.
         criarEstadoVazio(
             listaDia,
             "Nenhuma despesa cadastrada para " +
-                formatarData(dataFinanceiroHoje) + ".",
-            {
-                icon: "receipt",
-                title: temDespesaCadastrada
-                    ? "Nenhuma despesa para este dia"
-                    : "Nenhuma despesa encontrada",
-                description: temDespesaCadastrada
-                    ? "As despesas desta data aparecerão aqui."
-                    : "Cadastre uma despesa para começar o controle do mês.",
-                actionLabel: "Adicionar Despesa",
-                onAction: function () {
-                    abrirPaginaMeusPlanos("financeiro", {
-                        abrirFormulario: true,
-                        tipo: "despesa",
-                        data: dataFinanceiroHoje
-                    });
-                }
-            }
+                formatarData(dataFinanceiroHoje) + "."
         );
     }
 

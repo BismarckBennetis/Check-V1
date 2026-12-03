@@ -949,11 +949,11 @@ body::before {
         }
 
         /* ==========================================================
-        ID: MOB-045
+        MOB-045
         REF: APP.LAYOUT.MOBILE.PANEL.HEIGHT.STANDARDIZATION
-        FUNÇÃO: MANTER 725px DE ALTURA E USAR 100% DA LARGURA POR PAINEL
-        ESCOPO: SOMENTE MOBILE
-            ========================================================== */
+        FUNÇÃO: PADRONIZAR A LARGURA E O SNAP DOS CINCO PAINÉIS
+        ESCOPO: SOMENTE A INTERFACE MOBILE
+        ========================================================== */
 
         .area-conteudo > .grade-cards > .card-financeiro,
         .area-conteudo > .grade-cards > .card-estudo,
@@ -963,10 +963,6 @@ body::before {
             flex: 0 0 100%;
             width: 100%;
             min-width: 0;
-
-            height: 725px;
-            min-height: 725px;
-            max-height: 725px;
 
             box-sizing: border-box;
             scroll-snap-align: start;
@@ -5196,18 +5192,22 @@ ESCOPO: SOMENTE MOBILE
         padding-bottom: 24px;
     }
 
+    /* MOB-045 — ALTURA COMPARTILHADA DOS CINCO PAINÉIS.
+       Esta regra fica fora de @layer para prevalecer sobre a base visual
+       e substitui a antiga altura automática com !important. */
     .area-conteudo > .grade-cards > .card-financeiro,
     .area-conteudo > .grade-cards > .card-estudo,
     .area-conteudo > .grade-cards > #painel-rotina,
     .area-conteudo > .grade-cards > #painel-compromisso,
     .area-conteudo > .grade-cards > #painel-lembrete {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        width: 100% !important;
-        min-width: 100% !important;
-        max-width: 100% !important;
-        flex: 0 0 100% !important;
+        height: 720px;
+        min-height: 720px;
+        max-height: 720px;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
         overflow: visible;
         align-self: stretch;
         padding: 14px;
@@ -5358,7 +5358,7 @@ ESCOPO: SOMENTE MOBILE
         align-items: stretch;
     }
 
-    .area-conteudo > .grade-cards > .card-financeiro [role="scrollbar"],
+    .area-conteudo > .grade-cards > .card-financeiro [role="scrollbar"]:not(#barra-vertical-financeiro-hoje),
     .area-conteudo > .grade-cards > .card-estudo [role="scrollbar"],
     .area-conteudo > .grade-cards > #painel-rotina [role="scrollbar"],
     .area-conteudo > .grade-cards > #painel-compromisso [role="scrollbar"],
@@ -5736,7 +5736,7 @@ ESCOPO: SOMENTE MOBILE
 
     .compromisso-agenda-viewport,
     .compromisso-pendencias-viewport,
-    .compromisso-lista-eventos,
+    .compromisso-lista-eventos:not(#lista-financeiro-hoje),
     .compromisso-lista-pendentes,
     #lista-compromissos-hoje,
     #lista-compromissos-pendentes {
@@ -5899,7 +5899,6 @@ ESCOPO: SOMENTE MOBILE
     .financeiro-vencidas-viewport,
     #lista-financeiro-vencidas,
     .financeiro-agenda-hoje-wrap .compromisso-agenda-viewport,
-    #lista-financeiro-hoje,
     .estudo-atividades-viewport,
     #lista-estudo-atividades,
     .rotina-lista-horarios,
@@ -6250,7 +6249,6 @@ ESCOPO: SOMENTE MOBILE
         font: inherit;
         text-align: center;
     }
-}
 
 /* Evitar que a coluna do cabeçalho comprima o seletor */
 @media (min-width: 376px) and (max-width: 400px) {
@@ -6283,5 +6281,110 @@ ESCOPO: SOMENTE MOBILE
         box-shadow: none;
         padding: 0;
         border-radius: 0;
+    }
+}
+
+/* FINANCEIRO — REMOVER APENAS A MOLDURA INTERNA
+   E O EFEITO VERDE DO ESTADO VAZIO */
+
+@media (max-width: 999px) {
+    #lista-financeiro-vencidas > .check-mobile-empty-state--warning {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    #lista-financeiro-vencidas
+    > .check-mobile-empty-state--warning::before {
+        display: none;
+        content: none;
+    }
+}
+
+/* ==========================================================
+   FINANCEIRO — TRÊS CARTÕES-MODELO E ROLAGEM VERTICAL
+   Escopo: somente a agenda DESPESAS — HOJE no mobile.
+   Os cartões vazios ocupam vagas visuais; não são registros salvos.
+========================================================== */
+@media (max-width: 999px) {
+    #container-agenda-financeiro-hoje {
+        position: relative;
+        height: 238px;
+        min-height: 238px;
+        max-height: 238px;
+        overflow: visible;
+    }
+
+    #container-agenda-financeiro-hoje > #agenda-financeiro-hoje {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+        overflow: hidden;
+    }
+
+    #container-agenda-financeiro-hoje
+    > #agenda-financeiro-hoje > .compromisso-agenda-cabecalho {
+        flex: 0 0 28px;
+    }
+
+    #container-agenda-financeiro-hoje #lista-financeiro-hoje {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    #container-agenda-financeiro-hoje #lista-financeiro-hoje::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    #barra-vertical-financeiro-hoje {
+        display: block;
+        width: 10px;
+    }
+
+    #container-agenda-financeiro-hoje
+    #lista-financeiro-hoje > .financeiro-despesa-vazia {
+        flex: 0 0 100px;
+        height: 100px;
+        min-height: 100px;
+        box-sizing: border-box;
+        border: 1px solid rgba(47, 186, 97, .34);
+        border-radius: 10px;
+        background: linear-gradient(145deg, rgba(5, 24, 13, .96), rgba(4, 14, 9, .98));
+        box-shadow:
+            inset 1px 1px 4px rgba(109, 255, 157, .055),
+            inset -2px -2px 6px rgba(0, 0, 0, .34),
+            0 2px 7px rgba(0, 0, 0, .28);
+        cursor: default;
+    }
+
+    #container-agenda-financeiro-hoje
+    #lista-financeiro-hoje > .financeiro-despesa-vazia:hover {
+        background: linear-gradient(145deg, rgba(5, 24, 13, .96), rgba(4, 14, 9, .98));
+        box-shadow:
+            inset 1px 1px 4px rgba(109, 255, 157, .055),
+            inset -2px -2px 6px rgba(0, 0, 0, .34),
+            0 2px 7px rgba(0, 0, 0, .28);
+    }
+
+    #container-agenda-financeiro-hoje
+    #lista-financeiro-hoje > .financeiro-despesa-vazia
+    .compromisso-evento-cabecalho {
+        justify-content: space-between;
+        min-height: 26px;
     }
 }
