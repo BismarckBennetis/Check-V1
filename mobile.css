@@ -4619,6 +4619,95 @@ ESCOPO: SOMENTE MOBILE
             0 8px 24px rgba(0, 0, 0, 0.34),
             inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
+
+    /* FINANCEIRO — SEGUNDA BORDA INTERNA */
+
+@media (max-width: 652px) {
+
+    .financeiro-layout-novo__body {
+        display: block;
+
+        width: calc(100% + 16px);
+        margin-left: -8px;
+        min-width: 0;
+        min-height: 330px;
+
+        box-sizing: border-box;
+        padding: 16px;
+
+        border: 1px solid rgba(130, 145, 137, 0.34);
+        border-radius: 14px;
+
+        background: linear-gradient(
+            145deg,
+            #1b2220,
+            #121816
+        );
+
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.04),
+            0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+}
+
+/* FINANCEIRO — PRIMEIRA LINHA DE CAMPOS */
+
+@media (max-width: 652px) {
+
+    .financeiro-layout-novo__row-principal {
+        display: grid;
+        grid-template-columns: minmax(0, 2.3fr) minmax(0, .85fr);
+        gap: 12px;
+        width: 100%;
+    }
+
+    .financeiro-layout-novo__field {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        gap: 7px;
+    }
+
+    .financeiro-layout-novo__label {
+        color: #edf5ef;
+        font-family: "Nunito Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .financeiro-layout-novo__field--despesa .financeiro-layout-novo__label,
+    .financeiro-layout-novo__field--valor .financeiro-layout-novo__label {
+        transform: translateY(-10px);
+    }
+
+    .check-module-panel .financeiro-layout-novo__field input {
+        width: 100%;
+        height: 40px;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 0 12px;
+        transform: translateY(-14px);
+
+        border: 1px solid rgb(3, 46, 26);
+        border-radius: 12px;
+
+        background: linear-gradient(
+            145deg,
+            #252c29,
+            #1b2220
+        );
+
+        color: #edf5ef;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 15px;
+    }
+
+    .financeiro-layout-novo__field input::placeholder {
+        color: #929b96;
+        opacity: 1;
+    }
+}
+
 }
 
 /* FINANCEIRO — NOVO LAYOUT — CABEÇALHO */
@@ -4631,7 +4720,7 @@ ESCOPO: SOMENTE MOBILE
         justify-content: space-between;
         gap: 6px;
         width: 100%;
-        margin-bottom: 28px;
+        margin-bottom: 8px;
     }
 
     .financeiro-layout-novo__title {

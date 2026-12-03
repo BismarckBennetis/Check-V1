@@ -1566,6 +1566,73 @@ function limitarValor(valor, minimo, maximo) {
 
     manager.financeiroLayout.appendChild(cabecalhoFinanceiro);
 
+    // ÁREA INTERNA DO FORMULÁRIO
+    manager.financeiroBody = elemento(
+        "div",
+        "financeiro-layout-novo__body"
+    );
+
+    manager.financeiroBody.setAttribute(
+        "aria-label",
+        "Campos do formulário financeiro"
+    );
+
+    manager.financeiroLayout.appendChild(
+        manager.financeiroBody
+    );
+
+    // PRIMEIRA LINHA — DESPESA E VALOR
+    var linhaPrincipalFinanceiro = elemento(
+        "div",
+        "financeiro-layout-novo__row-principal"
+    );
+
+    // CAMPO DESPESA
+    var campoDespesaVisual = elemento(
+        "div",
+        "financeiro-layout-novo__field financeiro-layout-novo__field--despesa"
+    );
+
+    var labelDespesaVisual = elemento(
+        "label",
+        "financeiro-layout-novo__label",
+        "Despesa"
+    );
+
+    var inputDespesaVisual = document.createElement("input");
+    inputDespesaVisual.type = "text";
+    inputDespesaVisual.placeholder = "Nome da despesa";
+    inputDespesaVisual.readOnly = true;
+
+    campoDespesaVisual.appendChild(labelDespesaVisual);
+    campoDespesaVisual.appendChild(inputDespesaVisual);
+
+    // CAMPO VALOR
+    var campoValorVisual = elemento(
+        "div",
+        "financeiro-layout-novo__field financeiro-layout-novo__field--valor"
+    );
+
+    var labelValorVisual = elemento(
+        "label",
+        "financeiro-layout-novo__label",
+        "Valor"
+    );
+
+    var inputValorVisual = document.createElement("input");
+    inputValorVisual.type = "text";
+    inputValorVisual.placeholder = "R$ 0,00";
+    inputValorVisual.readOnly = true;
+
+    campoValorVisual.appendChild(labelValorVisual);
+    campoValorVisual.appendChild(inputValorVisual);
+
+    // MONTAGEM DA LINHA
+    linhaPrincipalFinanceiro.appendChild(campoDespesaVisual);
+    linhaPrincipalFinanceiro.appendChild(campoValorVisual);
+
+    manager.financeiroBody.appendChild(linhaPrincipalFinanceiro);
+
     raiz.appendChild(manager.financeiroLayout);
     }
 
