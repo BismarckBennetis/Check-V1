@@ -1633,6 +1633,137 @@ function limitarValor(valor, minimo, maximo) {
 
     manager.financeiroBody.appendChild(linhaPrincipalFinanceiro);
 
+    // SEGUNDA LINHA — TIPO DE LANÇAMENTO E VENCIMENTO
+    var linhaTipoData = elemento(
+        "div",
+        "financeiro-layout-novo__row-tipo-data"
+    );
+
+    // CAMPO TIPO DE LANÇAMENTO
+    var campoTipo = elemento(
+        "div",
+        "financeiro-layout-novo__field financeiro-layout-novo__field--tipo"
+    );
+
+    var labelTipo = elemento(
+        "label",
+        "financeiro-layout-novo__label",
+        "Tipo de lançamento"
+    );
+
+    var seletorTipo = document.createElement("select");
+    seletorTipo.id = "financeiro-tipo-lancamento-visual";
+    seletorTipo.className = "financeiro-layout-novo__select";
+
+    [
+        { value: "avista", label: "À vista (único)" },
+        { value: "mensal", label: "Mensal (fixo)" },
+        { value: "parcelado", label: "Parcelado" }
+    ].forEach(function (opcao) {
+        var option = document.createElement("option");
+        option.value = opcao.value;
+        option.textContent = opcao.label;
+        seletorTipo.appendChild(option);
+    });
+
+    seletorTipo.value = "mensal";
+    labelTipo.htmlFor = seletorTipo.id;
+
+    campoTipo.appendChild(labelTipo);
+    campoTipo.appendChild(seletorTipo);
+
+    // CAMPO VENCIMENTO
+    var campoVencimento = elemento(
+        "div",
+        "financeiro-layout-novo__field financeiro-layout-novo__field--vencimento"
+    );
+
+    var labelVencimento = elemento(
+        "label",
+        "financeiro-layout-novo__label",
+        "Vencimento"
+    );
+
+    var dataWrap = elemento(
+        "div",
+        "financeiro-layout-novo__date-wrap"
+    );
+
+    var inputVencimento = document.createElement("input");
+    inputVencimento.type = "text";
+    inputVencimento.id = "financeiro-vencimento-visual";
+    inputVencimento.className = "financeiro-layout-novo__date";
+    inputVencimento.placeholder = "dd/mm/aaaa";
+    inputVencimento.readOnly = true;
+
+    var iconeCalendario = elemento(
+        "span",
+        "financeiro-layout-novo__calendar-icon"
+    );
+
+    iconeCalendario.setAttribute("aria-hidden", "true");
+
+    labelVencimento.htmlFor = inputVencimento.id;
+
+    dataWrap.appendChild(inputVencimento);
+    dataWrap.appendChild(iconeCalendario);
+
+    campoVencimento.appendChild(labelVencimento);
+    campoVencimento.appendChild(dataWrap);
+
+    // MONTAGEM
+    linhaTipoData.appendChild(campoTipo);
+    linhaTipoData.appendChild(campoVencimento);
+
+    manager.financeiroBody.appendChild(linhaTipoData);
+
+    // CAMPO DESCRIÇÃO
+    var campoDescricao = elemento(
+        "div",
+        "financeiro-layout-novo__field financeiro-layout-novo__field--descricao"
+    );
+
+    var labelDescricao = elemento(
+        "label",
+        "financeiro-layout-novo__label",
+        "Descrição"
+    );
+
+    var textareaDescricao = document.createElement("textarea");
+
+    textareaDescricao.id = "financeiro-descricao-visual";
+    textareaDescricao.className = "financeiro-layout-novo__textarea";
+    textareaDescricao.placeholder = "Adicione um comentário...";
+    textareaDescricao.readOnly = true;
+
+    labelDescricao.htmlFor = textareaDescricao.id;
+
+    campoDescricao.appendChild(labelDescricao);
+    campoDescricao.appendChild(textareaDescricao);
+
+    manager.financeiroBody.appendChild(campoDescricao);
+
+    // CAMPO DE PRIORIDADE
+    var prioridadeVisual = elemento(
+        "label",
+        "financeiro-layout-novo__priority"
+    );
+
+    var checkboxPrioridade = document.createElement("input");
+    checkboxPrioridade.type = "checkbox";
+    checkboxPrioridade.id = "financeiro-prioridade-visual";
+
+    var textoPrioridade = elemento(
+        "span",
+        "financeiro-layout-novo__priority-label",
+        "Marca como prioridade?"
+    );
+
+    prioridadeVisual.appendChild(checkboxPrioridade);
+    prioridadeVisual.appendChild(textoPrioridade);
+
+    manager.financeiroBody.appendChild(prioridadeVisual);
+
     raiz.appendChild(manager.financeiroLayout);
     }
 
@@ -2876,7 +3007,7 @@ var estadoFinanceiroGeral = null;
                 })
             },
             { name: "concluida", label: "Atividade concluída", type: "checkbox" },
-            { name: "prioritaria", label: "Marcar como prioritária", type: "checkbox" }
+            { name: "prioritaria", label: "Marca como prioridade?", type: "checkbox" }
         ],
         defaults: function () {
             return {
