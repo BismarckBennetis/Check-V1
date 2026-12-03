@@ -5908,7 +5908,7 @@ ESCOPO: SOMENTE MOBILE
     #lista-pendencias-rotina,
     .compromisso-agenda-viewport,
     .compromisso-pendencias-viewport,
-    .compromisso-lista-eventos,
+    .compromisso-lista-eventos:not(#lista-financeiro-hoje),
     .compromisso-lista-pendentes,
     #lista-compromissos-hoje,
     #lista-compromissos-pendentes,
