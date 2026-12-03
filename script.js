@@ -1492,9 +1492,83 @@ function limitarValor(valor, minimo, maximo) {
         acoesFormulario.appendChild(manager.submitButton);
         acoesFormulario.appendChild(cancelar);
         manager.form.appendChild(acoesFormulario);
-        raiz.appendChild(manager.form);
         raiz.appendChild(manager.list);
         raiz.appendChild(manager.empty);
+
+        // NOVO LAYOUT FINANCEIRO — ESTRUTURA VISUAL
+        if (configuracao.id === "financeiro") {
+    manager.financeiroLayout = elemento(
+        "section",
+        "financeiro-layout-novo"
+    );
+
+    manager.financeiroLayout.setAttribute(
+        "aria-label",
+        "Novo formulário financeiro"
+    );
+
+    // CABEÇALHO
+    var cabecalhoFinanceiro = elemento(
+        "header",
+        "financeiro-layout-novo__header"
+    );
+
+    var tituloLayoutFinanceiro = elemento(
+        "h2",
+        "financeiro-layout-novo__title",
+        "Financeiro"
+    );
+
+    // AÇÕES DO CABEÇALHO
+    var acoesLayoutFinanceiro = elemento(
+        "div",
+        "financeiro-layout-novo__actions"
+    );
+
+    // SELETOR VISUAL DE MÊS
+    var mesLayoutFinanceiro = elemento(
+        "div",
+        "financeiro-layout-novo__month"
+    );
+
+    var rotuloMesFinanceiro = elemento(
+        "span",
+        "financeiro-layout-novo__month-label"
+    );
+
+    var dataMesLayoutFinanceiro = new Date();
+
+    var nomeMesLayoutFinanceiro =
+        dataMesLayoutFinanceiro.toLocaleDateString(
+            "pt-BR",
+            { month: "long" }
+        );
+
+    rotuloMesFinanceiro.textContent =
+        nomeMesLayoutFinanceiro.charAt(0).toUpperCase() +
+        nomeMesLayoutFinanceiro.slice(1);
+
+    var setaMesFinanceiro = elemento(
+        "span",
+        "financeiro-layout-novo__month-chevron"
+    );
+
+    setaMesFinanceiro.setAttribute("aria-hidden", "true");
+
+    mesLayoutFinanceiro.appendChild(rotuloMesFinanceiro);
+    mesLayoutFinanceiro.appendChild(setaMesFinanceiro);
+
+    // MONTAGEM
+    acoesLayoutFinanceiro.appendChild(mesLayoutFinanceiro);
+
+    cabecalhoFinanceiro.appendChild(tituloLayoutFinanceiro);
+    cabecalhoFinanceiro.appendChild(acoesLayoutFinanceiro);
+
+    manager.financeiroLayout.appendChild(cabecalhoFinanceiro);
+
+    raiz.appendChild(manager.financeiroLayout);
+    }
+
         raiz.appendChild(manager.status);
         painel.appendChild(raiz);
 

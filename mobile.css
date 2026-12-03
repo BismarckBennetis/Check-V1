@@ -4592,6 +4592,119 @@ ESCOPO: SOMENTE MOBILE
         }
     }
 
+    /* FINANCEIRO — NOVO FORMULÁRIO — BORDA EXTERNA */
+
+@media (max-width: 652px) {
+    .meus-planos-painel[data-painel="financeiro"]
+    .financeiro-layout-novo {
+
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 360px;
+
+        box-sizing: border-box;
+        padding: 20px 16px;
+
+        border: 1px solid rgba(125, 145, 137, 0.32);
+        border-radius: 14px;
+
+        background: linear-gradient(
+            145deg,
+            #171d1b 0%,
+            #101513 100%
+        );
+
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.34),
+            inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+}
+
+/* FINANCEIRO — NOVO LAYOUT — CABEÇALHO */
+
+@media (max-width: 652px) {
+
+    .financeiro-layout-novo__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        margin-bottom: 28px;
+    }
+
+    .financeiro-layout-novo__title {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        transform: translate(-8px, -14px);
+
+        color: #f1f5f2;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    .financeiro-layout-novo__actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    /* SELETOR DE MÊS */
+
+    .financeiro-layout-novo__month {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+
+        min-width: 96px;
+        height: 20px;
+        min-height: 20px;
+        padding: 0 10px;
+
+        box-sizing: border-box;
+        border: 1px solid rgba(2, 43, 20, 0.38);
+        border-radius: 10px;
+        transform: translate(8px, -12px);
+
+        background: linear-gradient(
+            145deg,
+            #18412e4f,
+            #123823
+        );
+
+        box-shadow:
+            inset 0 1px 2px rgba(255,255,255,.08),
+            0 4px 10px rgba(0,0,0,.25);
+
+        color: #edf5ef;
+    }
+
+    .financeiro-layout-novo__month-label {
+        font-family: "Segoe UI", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .financeiro-layout-novo__month-chevron {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+
+        border-right: 2px solid #edf5ef;
+        border-bottom: 2px solid #edf5ef;
+
+        transform: rotate(45deg) translateY(-2px);
+    }
+}
+
 } /* Fecha @layer responsive */
 
 /* ==========================================================
@@ -6388,3 +6501,4 @@ ESCOPO: SOMENTE MOBILE
         min-height: 26px;
     }
 }
+
