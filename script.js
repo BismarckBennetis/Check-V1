@@ -682,16 +682,41 @@ function limitarValor(valor, minimo, maximo) {
         };
 
         if (modulo === "financeiro") {
-            if (["receita", "despesa", "conta"].indexOf(registro.tipo) === -1) {
+            var tipoRegistro = registro.tipo || "despesa";
+
+            if (["receita", "despesa", "conta"].indexOf(tipoRegistro) === -1) {
                 erroDeValidacao("Selecione uma categoria financeira válida.");
             }
+
             if (!Number.isSafeInteger(registro.valorCentavos) || registro.valorCentavos < 0) {
                 erroDeValidacao("Informe um valor monetário válido.");
             }
-            resultado.tipo = registro.tipo;
+
+            resultado.tipo = tipoRegistro;
+
+            var tiposLancamentoPermitidos = [
+                "avista",
+                "mensal",
+                "parcelado"
+            ];
+
+            var tipoLancamento = registro.tipoLancamento || "";
+
+            if (
+                tipoLancamento !== "" &&
+                tiposLancamentoPermitidos.indexOf(tipoLancamento) === -1
+            ) {
+                erroDeValidacao("Selecione um tipo de lançamento válido.");
+            }
+
+            resultado.tipoLancamento = tipoLancamento;
+
             resultado.valorCentavos = registro.valorCentavos;
             resultado.data = dataValida(registro.data, "registro financeiro", true);
-            resultado.pago = booleanoValido(registro.pago, "pagamento");
+            resultado.pago = booleanoValido(
+                typeof registro.pago === "undefined" ? false : registro.pago,
+                "pagamento"
+            );
             resultado.prioritaria = booleanoValido(registro.prioritaria, "prioridade");
             resultado.comprovante = validarRecibo(registro.comprovante);
             resultado.receitaExtra = registro.receitaExtra === true;
@@ -1400,50 +1425,65 @@ function limitarValor(valor, minimo, maximo) {
         }
         raiz.appendChild(cabecalho);
 
-        var manager = {
-            config: configuracao,
-            panel: painel,
-            root: raiz,
-            onlyReceipts: false,
-            filter: periodoFinanceiro,
-            editingId: null,
-            status: elemento("p", "check-module-feedback"),
-            summary: elemento("section", "check-module-summary"),
-            list: elemento("div", "check-module-list"),
-            empty: elemento("p", "check-module-empty", configuracao.emptyText),
-            form: elemento("form", "check-module-form"),
-            filterSelect: null,
-            formTitle: elemento("h3", "", "Novo registro"),
-            submitButton: null
-        };
-        manager.status.setAttribute("role", "status");
-        manager.status.setAttribute("aria-live", "polite");
-        manager.summary.setAttribute("aria-label", "Resumo " + configuracao.titulo);
-        manager.list.setAttribute("aria-label", "Registros de " + configuracao.titulo);
-        manager.empty.setAttribute("role", "status");
-        manager.empty.hidden = true;
-        manager.status.textContent = "";
+       var manager = {
+    config: configuracao,
+    panel: painel,
+    root: raiz,
+    onlyReceipts: false,
+    filter: periodoFinanceiro,
+    editingId: null,
+    financeiroEditingId: null,
+    status: elemento("p", "check-module-feedback"),
+    summary: elemento("section", "check-module-summary"),
+    list: elemento("div", "check-module-list"),
+    empty: elemento("p", "check-module-empty", configuracao.emptyText),
+    form: elemento("form", "check-module-form"),
+    filterSelect: null,
+    formTitle: elemento("h3", "", "Novo registro"),
+    submitButton: null
+};
 
-        // BOTÃO NOVO — CABEÇALHO FINANCEIRO
-        if (configuracao.id === "financeiro") {
-            manager.botaoNovoFinanceiro = criarBotao(
-                "+ Novo",
-                "check-module-add",
-                function () {
-                    manager.onlyReceipts = false;
-                    manager.openForm(null, configuracao.defaults());
-                }
-            );
+manager.status.setAttribute("role", "status");
+manager.status.setAttribute("aria-live", "polite");
+manager.summary.setAttribute("aria-label", "Resumo " + configuracao.titulo);
+manager.list.setAttribute("aria-label", "Registros de " + configuracao.titulo);
+manager.empty.setAttribute("role", "status");
+manager.empty.hidden = true;
+manager.status.textContent = "";
 
-            manager.botaoNovoFinanceiro.setAttribute(
-                "aria-label",
-                "Adicionar novo registro financeiro"
-            );
+// BOTÃO NOVO — CABEÇALHO FINANCEIRO
+if (configuracao.id === "financeiro") {
+    manager.botaoNovoFinanceiro = criarBotao(
+        "+ Novo",
+        "check-module-add",
+        function () {
+            manager.onlyReceipts = false;
+            manager.financeiroEditingId = null;
 
-            cabecalho.appendChild(manager.botaoNovoFinanceiro);
+            inputDespesaVisual.value = "";
+            inputValorVisual.value = "";
+            seletorTipo.value = "mensal";
+            inputVencimento.value = "";
+            textareaDescricao.value = "";
+            checkboxPrioridade.checked = false;
+
+            atribuirStatus(manager, "", "");
+
+            manager.financeiroNovoDialog.showModal();
+
+            inputDespesaVisual.focus({ preventScroll: true });
         }
+    );
 
-        // NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
+    manager.botaoNovoFinanceiro.setAttribute(
+        "aria-label",
+        "Adicionar novo registro financeiro"
+    );
+
+    cabecalho.appendChild(manager.botaoNovoFinanceiro);
+}
+
+// NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
 if (configuracao.id === "financeiro") {
 
     // BARRA DE PROGRESSO — VISUAL DO PAINEL ESTUDO
@@ -1503,11 +1543,11 @@ if (configuracao.id === "financeiro") {
     );
 
     var rotulosCamposFinanceiros = [
-    "Receita Mensal",
+    "Saldo Mensal",
     "Total Despesa",
     "Valor Pago",
     "Valor Pendente"
-];
+    ];
 
     [1, 2, 3, 4].forEach(function (numero) {
 
@@ -1855,10 +1895,20 @@ if (configuracao.id === "financeiro") {
 
         // NOVO LAYOUT FINANCEIRO — ESTRUTURA VISUAL
         if (configuracao.id === "financeiro") {
-    manager.financeiroLayout = elemento(
-        "section",
-        "financeiro-layout-novo"
-    );
+    manager.financeiroNovoDialog = elemento(
+    "dialog",
+    "financeiro-novo-dialog"
+);
+
+manager.financeiroNovoDialog.setAttribute(
+    "aria-label",
+    "Cadastro de despesa"
+);
+
+manager.financeiroLayout = elemento(
+    "section",
+    "financeiro-layout-novo"
+);
 
     manager.financeiroLayout.setAttribute(
         "aria-label",
@@ -1977,8 +2027,14 @@ if (configuracao.id === "financeiro") {
 
     var inputDespesaVisual = document.createElement("input");
     inputDespesaVisual.type = "text";
+    inputDespesaVisual.id = "financeiro-despesa-visual";
+    inputDespesaVisual.name = "titulo";
+    inputDespesaVisual.dataset.field = "titulo";
     inputDespesaVisual.placeholder = "Nome da despesa";
-    inputDespesaVisual.readOnly = true;
+    inputDespesaVisual.maxLength = 160;
+    inputDespesaVisual.required = true;
+
+    labelDespesaVisual.htmlFor = inputDespesaVisual.id;
 
     campoDespesaVisual.appendChild(labelDespesaVisual);
     campoDespesaVisual.appendChild(inputDespesaVisual);
@@ -1997,8 +2053,14 @@ if (configuracao.id === "financeiro") {
 
     var inputValorVisual = document.createElement("input");
     inputValorVisual.type = "text";
+    inputValorVisual.id = "financeiro-valor-visual";
+    inputValorVisual.name = "valor";
+    inputValorVisual.dataset.field = "valor";
     inputValorVisual.placeholder = "R$ 0,00";
-    inputValorVisual.readOnly = true;
+    inputValorVisual.inputMode = "decimal";
+    inputValorVisual.required = true;
+
+    labelValorVisual.htmlFor = inputValorVisual.id;
 
     campoValorVisual.appendChild(labelValorVisual);
     campoValorVisual.appendChild(inputValorVisual);
@@ -2028,6 +2090,9 @@ if (configuracao.id === "financeiro") {
     );
 
     var seletorTipo = document.createElement("select");
+    seletorTipo.name = "tipoLancamento";
+    seletorTipo.dataset.field = "tipoLancamento";
+    seletorTipo.required = true;
     seletorTipo.id = "financeiro-tipo-lancamento-visual";
     seletorTipo.className = "financeiro-layout-novo__select";
 
@@ -2066,11 +2131,12 @@ if (configuracao.id === "financeiro") {
     );
 
     var inputVencimento = document.createElement("input");
-    inputVencimento.type = "text";
+    inputVencimento.type = "date";
     inputVencimento.id = "financeiro-vencimento-visual";
+    inputVencimento.name = "data";
+    inputVencimento.dataset.field = "data";
     inputVencimento.className = "financeiro-layout-novo__date";
-    inputVencimento.placeholder = "dd/mm/aaaa";
-    inputVencimento.readOnly = true;
+    inputVencimento.required = true;
 
     var iconeCalendario = elemento(
         "span",
@@ -2082,7 +2148,6 @@ if (configuracao.id === "financeiro") {
     labelVencimento.htmlFor = inputVencimento.id;
 
     dataWrap.appendChild(inputVencimento);
-    dataWrap.appendChild(iconeCalendario);
 
     campoVencimento.appendChild(labelVencimento);
     campoVencimento.appendChild(dataWrap);
@@ -2110,7 +2175,9 @@ if (configuracao.id === "financeiro") {
     textareaDescricao.id = "financeiro-descricao-visual";
     textareaDescricao.className = "financeiro-layout-novo__textarea";
     textareaDescricao.placeholder = "Adicione um comentário...";
-    textareaDescricao.readOnly = true;
+    textareaDescricao.name = "descricao";
+    textareaDescricao.dataset.field = "descricao";
+    textareaDescricao.maxLength = 2000;
 
     labelDescricao.htmlFor = textareaDescricao.id;
 
@@ -2127,6 +2194,8 @@ if (configuracao.id === "financeiro") {
 
     var checkboxPrioridade = document.createElement("input");
     checkboxPrioridade.type = "checkbox";
+    checkboxPrioridade.name = "prioritaria";
+    checkboxPrioridade.dataset.field = "prioritaria";
     checkboxPrioridade.id = "financeiro-prioridade-visual";
 
     var textoPrioridade = elemento(
@@ -2147,11 +2216,111 @@ if (configuracao.id === "financeiro") {
     );
 
     botaoSalvarVisual.type = "button";
-    botaoSalvarVisual.disabled = true;
-    botaoSalvarVisual.setAttribute(
-        "aria-label",
-        "Salvar registro financeiro — prévia visual"
+botaoSalvarVisual.disabled = false;
+
+botaoSalvarVisual.setAttribute(
+    "aria-label",
+    "Salvar registro financeiro"
+);
+
+// EVENTO DE SALVAMENTO
+botaoSalvarVisual.addEventListener("click", function () {
+
+    var camposObrigatorios = [
+        inputDespesaVisual,
+        inputValorVisual,
+        seletorTipo,
+        inputVencimento
+    ];
+
+    for (var i = 0; i < camposObrigatorios.length; i++) {
+        if (!camposObrigatorios[i].reportValidity()) {
+            return;
+        }
+    }
+
+    try {
+
+        var dados = {
+            tipo: "despesa",
+            titulo: inputDespesaVisual.value.trim(),
+            descricao: textareaDescricao.value.trim(),
+            valorCentavos: converterMoeda(inputValorVisual.value),
+            data: inputVencimento.value,
+            tipoLancamento: seletorTipo.value,
+            prioritaria: checkboxPrioridade.checked
+        };
+
+        var registrosAtuais = escopo.CheckData.listar("financeiro");
+
+var idEdicao = manager.financeiroEditingId;
+
+var registroEmEdicao = idEdicao
+    ? registrosAtuais.find(function (registro) {
+        return registro.id === idEdicao;
+    })
+    : null;
+
+if (idEdicao && !registroEmEdicao) {
+    throw new Error("Este registro não existe mais.");
+}
+
+var duplicado = registrosAtuais.some(function (registro) {
+    return registro.id !== idEdicao &&
+        registro.tipo === dados.tipo &&
+        registro.tipoLancamento === dados.tipoLancamento &&
+        registro.data === dados.data &&
+        registro.valorCentavos === dados.valorCentavos &&
+        registro.titulo.toLocaleLowerCase("pt-BR") ===
+            dados.titulo.toLocaleLowerCase("pt-BR");
+});
+
+if (duplicado) {
+    if (!escopo.confirm(
+        "Já existe um lançamento com os mesmos dados. Deseja cadastrá-lo mesmo assim?"
+    )) {
+        return;
+    }
+}
+
+if (idEdicao) {
+
+    escopo.CheckData.atualizar(
+        "financeiro",
+        idEdicao,
+        dados
     );
+
+} else {
+
+    escopo.CheckData.adicionar(
+        "financeiro",
+        dados
+    );
+
+}
+
+manager.financeiroEditingId = null;
+
+manager.financeiroNovoDialog.close();
+
+        // LIMPAR CAMPOS APÓS SALVAR
+        inputDespesaVisual.value = "";
+        inputValorVisual.value = "";
+        seletorTipo.value = "mensal";
+        inputVencimento.value = "";
+        textareaDescricao.value = "";
+        checkboxPrioridade.checked = false;
+
+        atribuirStatus(manager, "Registro salvo.", "sucesso");
+
+    } catch (erro) {
+
+        atribuirStatus(manager, erro.message, "erro");
+
+    }
+
+    });
 
     // ÍCONE DE SALVAR
     var iconeSalvarVisual = document.createElementNS(
@@ -2188,13 +2357,57 @@ if (configuracao.id === "financeiro") {
         "Salvar"
     );
 
-    // MONTAGEM
-    botaoSalvarVisual.appendChild(iconeSalvarVisual);
-    botaoSalvarVisual.appendChild(textoSalvarVisual);
+    // AÇÕES DO FORMULÁRIO
+var acoesFinanceiro = elemento(
+    "div",
+    "financeiro-layout-novo__footer-actions"
+);
 
-    manager.financeiroBody.appendChild(botaoSalvarVisual);
+// BOTÃO SALVAR
+botaoSalvarVisual.appendChild(iconeSalvarVisual);
+botaoSalvarVisual.appendChild(textoSalvarVisual);
+acoesFinanceiro.appendChild(botaoSalvarVisual);
 
-    raiz.appendChild(manager.financeiroLayout);
+// BOTÃO CANCELAR
+var botaoCancelarVisual = elemento(
+    "button",
+    "financeiro-layout-novo__cancel",
+    "Cancelar"
+);
+
+botaoCancelarVisual.type = "button";
+
+botaoCancelarVisual.setAttribute(
+    "aria-label",
+    "Cancelar preenchimento do formulário financeiro"
+);
+
+botaoCancelarVisual.addEventListener("click", function () {
+
+    manager.financeiroEditingId = null;
+
+    inputDespesaVisual.value = "";
+    inputValorVisual.value = "";
+    seletorTipo.value = "mensal";
+    inputVencimento.value = "";
+    textareaDescricao.value = "";
+    checkboxPrioridade.checked = false;
+
+    atribuirStatus(manager, "", "");
+
+    manager.financeiroNovoDialog.close();
+
+});
+
+acoesFinanceiro.appendChild(botaoCancelarVisual);
+
+manager.financeiroBody.appendChild(acoesFinanceiro);
+
+    manager.financeiroNovoDialog.appendChild(
+    manager.financeiroLayout
+);
+
+    raiz.appendChild(manager.financeiroNovoDialog);
     }
 
         raiz.appendChild(manager.status);
@@ -2433,9 +2646,46 @@ manager.editingId = null;
                     .find(function (item) { return item.id === id; });
                 if (!registro) throw new Error("O registro não existe mais.");
                 var acao = botao.dataset.checkAction;
-                if (acao === "editar") {
+                
+if (acao === "editar") {
+    if (
+        configuracao.id === "financeiro" &&
+        registro.tipo === "despesa"
+    ) {
+        manager.financeiroEditingId = registro.id;
+
+        inputDespesaVisual.value = registro.titulo || "";
+
+        inputValorVisual.value =
+            typeof registro.valorCentavos === "number"
+                ? (registro.valorCentavos / 100)
+                    .toFixed(2)
+                    .replace(".", ",")
+                : "";
+
+        seletorTipo.value = [
+            "avista",
+            "mensal",
+            "parcelado"
+        ].indexOf(registro.tipoLancamento) !== -1
+            ? registro.tipoLancamento
+            : "mensal";
+
+        inputVencimento.value = registro.data || "";
+        textareaDescricao.value = registro.descricao || "";
+        checkboxPrioridade.checked = Boolean(registro.prioritaria);
+
+        atribuirStatus(manager, "Despesa carregada para edição.", "sucesso");
+
+        manager.financeiroNovoDialog.showModal();
+
+            inputDespesaVisual.focus({ preventScroll: true });
+
+                } else {
                     manager.openForm(registro);
-                } else if (acao === "excluir") {
+                }
+
+            } else if (acao === "excluir") {
                     if (!escopo.confirm("Deseja excluir este registro?")) return;
                     escopo.CheckData.remover(configuracao.id, id);
                     atribuirStatus(manager, "Registro excluído.", "sucesso");

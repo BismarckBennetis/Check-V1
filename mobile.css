@@ -4146,6 +4146,10 @@ ESCOPO: SOMENTE MOBILE
         color: var(--ci-text, #edf5ef);
     }
 
+    .meus-planos-painel[data-painel="financeiro"] > .check-module-panel {
+    overscroll-behavior-y: auto;
+    }
+
     .check-module-header h2,
     .check-module-header p {
         margin: 0;
@@ -6931,51 +6935,95 @@ ESCOPO: SOMENTE MOBILE
     }
 }
 
-/* FINANCEIRO — BOTÃO SALVAR */
+/* FINANCEIRO — AÇÕES DO FORMULÁRIO */
 
 @media (max-width: 652px) {
 
+    .financeiro-layout-novo__footer-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        margin-top: 18px;
+    }
+
     .check-module-panel .financeiro-layout-novo__save {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
 
-    width: 50%;
-    margin: 18px auto 0;
-    height: 36px;
-    min-height: 36px;
+        width: 50%;
+        flex: 0 1 50%;
+        margin: 0;
+        height: 36px;
+        min-height: 36px;
 
-    padding: 0 16px;
-    box-sizing: border-box;
+        padding: 0 16px;
+        box-sizing: border-box;
 
-    border: none;
-    border-top-color: #91f3b9;
-    border-bottom-color: #064326;
-    border-radius: 16px;
+        border: none;
+        border-top-color: #91f3b9;
+        border-bottom-color: #064326;
+        border-radius: 12px;
 
-    background: linear-gradient(
-        180deg,
-        #0c6838 0%,
-        #16894f 45%,
-        #07542f 100%
-    );
+        background: linear-gradient(
+            180deg,
+            #0c6838 0%,
+            #16894f 45%,
+            #07542f 100%
+        );
 
-    color: #f3fff6;
+        color: #f3fff6;
 
-    box-shadow:
-        inset 0 2px 3px rgba(255,255,255,.35),
-        inset 0 -3px 5px rgba(0,35,16,.42),
-        0 3px 0 #063c25,
-        0 6px 10px rgba(0,0,0,.35);
+        box-shadow:
+            inset 0 2px 3px rgba(255,255,255,.35),
+            inset 0 -3px 5px rgba(0,35,16,.42),
+            0 3px 0 #063c25,
+            0 6px 10px rgba(0,0,0,.35);
 
-    font-family: "Nunito Sans", sans-serif;
-    font-size: 22px;
-    font-weight: 800;
+        font-family: "Nunito Sans", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
 
-    opacity: 1;
-    cursor: default;
-}
+        opacity: 1;
+        cursor: default;
+    }
+
+    .check-module-panel .financeiro-layout-novo__cancel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 35%;
+        flex: 0 1 35%;
+        min-height: 36px;
+        height: 36px;
+        margin: 0;
+        padding: 0 10px;
+        box-sizing: border-box;
+
+        border: 1px solid rgba(157, 174, 164, .48);
+        border-radius: 16px;
+        background: linear-gradient(145deg, #303936, #202724);
+        color: #e2ebe5;
+
+        box-shadow:
+            inset 0 1px 2px rgba(255,255,255,.08),
+            0 3px 7px rgba(0,0,0,.28);
+
+        font-family: "Nunito Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    .check-module-panel .financeiro-layout-novo__cancel:hover {
+        color: #ffffff;
+        border-color: rgba(190, 205, 196, .7);
+    }
 
     .financeiro-layout-novo__save:disabled {
         opacity: 1;
