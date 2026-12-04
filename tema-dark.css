@@ -236,10 +236,9 @@ text-shadow:
   color: #dce9e0;
 }
 
-/* ID: DARK-014 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after, .icone-menu-lateral, .botao-menu-lateral > svg */
+/* ID: DARK-014 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral::after, .icone-menu-lateral */
 .botao-menu-lateral::after,
-.icone-menu-lateral,
-.botao-menu-lateral > svg {
+.icone-menu-lateral {
   color: #49d77e;
 }
 
@@ -251,10 +250,9 @@ text-shadow:
   box-shadow: 0 7px 16px rgba(0, 0, 0, .35), 0 0 17px rgba(32, 206, 104, .12);
 }
 
-/* ID: DARK-016 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after, .botao-menu-lateral:hover > .icone-menu-lateral, .botao-menu-lateral:hover > svg */
+/* ID: DARK-016 | REF: APP.SIDEBAR | SELETOR: .botao-menu-lateral:hover::after, .botao-menu-lateral:hover > .icone-menu-lateral */
 .botao-menu-lateral:hover::after,
-.botao-menu-lateral:hover > .icone-menu-lateral,
-.botao-menu-lateral:hover > svg {
+.botao-menu-lateral:hover > .icone-menu-lateral {
   color: #ffffff;
 }
 
@@ -263,22 +261,20 @@ text-shadow:
   background: radial-gradient(ellipse at 22% 50%, rgba(84, 255, 142, .11), transparent 66%);
 }
 
-/* FUNDOS TRANSPARENTES DOS CINCO ÍCONES */
-/* ID: DARK-018 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(2) > svg, .menu-lateral .botao-menu-lateral:nth-child(3) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral */
+/* FUNDOS TRANSPARENTES DOS QUATRO ÍCONES */
+/* ID: DARK-018 | REF: APP.SIDEBAR */
 
 .menu-lateral .botao-menu-lateral:nth-child(1) > .icone-menu-lateral,
-.menu-lateral .botao-menu-lateral:nth-child(2) > svg,
+.menu-lateral .botao-menu-lateral:nth-child(2) > .icone-menu-lateral,
 .menu-lateral .botao-menu-lateral:nth-child(3) > .icone-menu-lateral,
-.menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral,
-.menu-lateral .botao-menu-lateral:nth-child(5) > .icone-menu-lateral {
+.menu-lateral .botao-menu-lateral:nth-child(4) > .icone-menu-lateral {
     background: transparent;
     border: none;
 }
 
 /* REMOVE O FUNDO SOMENTE DO ÍCONE DO BOTÃO EM HOVER */
-/* ID: DARK-019 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .menu-lateral .botao-menu-lateral:hover > svg */
-.menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral,
-.menu-lateral .botao-menu-lateral:hover > svg {
+/* ID: DARK-019 | REF: APP.SIDEBAR | SELETOR: .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral */
+.menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral {
     background-color: transparent;
 }
 
@@ -1640,22 +1636,11 @@ header.cabecalho .logo-simbolo {
     margin: 0;
 }
 
-/* ID: DARK-138 | REF: APP.SIDEBAR | ÁREA AZUL | CALENDÁRIO DIRETO */
-.painel-esquerdo .menu-lateral .botao-menu-lateral:nth-child(2) > svg {
-    display: block;
-    box-sizing: border-box;
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
-    padding: 2px;
-    margin: 0;
-}
-
 /* CORREÇÃO — FUNDO DO ÍCONE NO HOVER */
 
-/* ID: DARK-139 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral, .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > svg */
-.painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral,
-.painel-esquerdo .menu-lateral .botao-menu-lateral:hover > svg {
+/* ID: DARK-139 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral:hover > .icone-menu-lateral */
+.painel-esquerdo .menu-lateral
+.botao-menu-lateral:hover > .icone-menu-lateral {
     background: transparent;
     border-color: transparent;
 }
