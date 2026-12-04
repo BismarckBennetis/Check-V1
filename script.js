@@ -1410,6 +1410,94 @@ function limitarValor(valor, minimo, maximo) {
         manager.empty.hidden = true;
         manager.status.textContent = "";
 
+        // NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
+if (configuracao.id === "financeiro") {
+
+    manager.camposFinanceiros = {};
+
+    manager.blocoCamposFinanceiros = elemento(
+        "section",
+        "financeiro-campos-personalizados"
+    );
+
+    manager.blocoCamposFinanceiros.setAttribute(
+        "aria-label",
+        "Campos financeiros adicionais"
+    );
+
+    var rotulosCamposFinanceiros = [
+    "Receita Mensal",
+    "Total Despesa",
+    "Valor Pago",
+    "Valor Pendente"
+];
+
+    [1, 2, 3, 4].forEach(function (numero) {
+
+        var identificador = "campo-" + numero;
+
+        var campo = elemento(
+            "div",
+            "financeiro-campo-personalizado financeiro-campo-personalizado--" + numero
+        );
+
+        campo.dataset.campoFinanceiro = identificador;
+
+        var rotulo = elemento(
+            "span",
+            "financeiro-campo-personalizado__label",
+            rotulosCamposFinanceiros[numero - 1]
+        );
+
+        var valor = elemento(
+            "strong",
+            "financeiro-campo-personalizado__value",
+            "R$ 0,00"
+        );
+
+        campo.appendChild(rotulo);
+
+        if (numero === 1) {
+            var linhaValor = elemento(
+                "div",
+                "financeiro-campo-personalizado__linha-valor"
+            );
+
+            var botaoEditarReceita = criarBotao(
+                "✎",
+                "financeiro-campo-personalizado__edit"
+            );
+
+            botaoEditarReceita.setAttribute(
+                "aria-label",
+                "Adicionar receita extra"
+            );
+
+            botaoEditarReceita.title = "Adicionar receita extra";
+
+            linhaValor.appendChild(valor);
+            linhaValor.appendChild(botaoEditarReceita);
+            campo.appendChild(linhaValor);
+
+            manager.botaoEditarReceitaMensal = botaoEditarReceita;
+
+        } else {
+            campo.appendChild(valor);
+        }
+
+        manager.blocoCamposFinanceiros.appendChild(campo);
+
+        manager.camposFinanceiros[identificador] = {
+            elemento: campo,
+            rotulo: rotulo,
+            valor: valor
+        };
+
+    });
+
+    raiz.appendChild(manager.blocoCamposFinanceiros);
+    }
+
         var barra = elemento("div", "check-module-toolbar");
         if (configuracao.filtroMensal) {
             manager.filterSelect = criarMesSelect(
