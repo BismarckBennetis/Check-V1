@@ -4156,6 +4156,36 @@ ESCOPO: SOMENTE MOBILE
         font-size: 19px;
     }
 
+    .check-module-panel[aria-labelledby="check-titulo-financeiro"] > .check-module-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    /* TÍTULO FINANCEIRO — MESMA IDENTIDADE DO TÍTULO DO FORMULÁRIO */
+    .check-module-panel[aria-labelledby="check-titulo-financeiro"]
+    > .check-module-header .financeiro-titulo-principal {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        transform: none;
+        color: #f1f5f2;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    /* BOTÃO NOVO — REUTILIZA O PADRÃO DOS BOTÕES DO PAINEL */
+    .check-module-panel[aria-labelledby="check-titulo-financeiro"]
+    > .check-module-header > .check-module-add {
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 8px 14px;
+    }
+
     .check-module-header p,
     .check-record-meta,
     .check-record-description,

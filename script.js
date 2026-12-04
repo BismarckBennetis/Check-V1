@@ -1379,9 +1379,22 @@ function limitarValor(valor, minimo, maximo) {
         var raiz = elemento("section", "check-module-panel");
         raiz.setAttribute("aria-labelledby", "check-titulo-" + configuracao.id);
         var cabecalho = elemento("header", "check-module-header");
-        var titulo = elemento("h2", "", configuracao.titulo);
-        titulo.id = "check-titulo-" + configuracao.id;
-        cabecalho.appendChild(titulo);
+
+        if (configuracao.id === "financeiro") {
+            var tituloFinanceiroCabecalho = elemento(
+                "h2",
+                "financeiro-titulo-principal",
+                "Financeiro"
+            );
+
+            tituloFinanceiroCabecalho.id = "check-titulo-financeiro";
+            cabecalho.appendChild(tituloFinanceiroCabecalho);
+
+        } else {
+            var titulo = elemento("h2", "", configuracao.titulo);
+            titulo.id = "check-titulo-" + configuracao.id;
+            cabecalho.appendChild(titulo);
+        }
         if (configuracao.id !== "financeiro") {
             cabecalho.appendChild(elemento("p", "", configuracao.descricao));
         }
@@ -1411,8 +1424,71 @@ function limitarValor(valor, minimo, maximo) {
         manager.empty.hidden = true;
         manager.status.textContent = "";
 
+        // BOTÃO NOVO — CABEÇALHO FINANCEIRO
+        if (configuracao.id === "financeiro") {
+            manager.botaoNovoFinanceiro = criarBotao(
+                "+ Novo",
+                "check-module-add",
+                function () {
+                    manager.onlyReceipts = false;
+                    manager.openForm(null, configuracao.defaults());
+                }
+            );
+
+            manager.botaoNovoFinanceiro.setAttribute(
+                "aria-label",
+                "Adicionar novo registro financeiro"
+            );
+
+            cabecalho.appendChild(manager.botaoNovoFinanceiro);
+        }
+
         // NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
 if (configuracao.id === "financeiro") {
+
+    // BARRA DE PROGRESSO — VISUAL DO PAINEL ESTUDO
+    manager.progressoFinanceiro = elemento(
+        "div",
+        "estudo-progresso"
+    );
+
+    manager.progressoFinanceiro.setAttribute("role", "progressbar");
+    manager.progressoFinanceiro.setAttribute("aria-label", "Progresso financeiro");
+    manager.progressoFinanceiro.setAttribute("aria-valuemin", "0");
+    manager.progressoFinanceiro.setAttribute("aria-valuemax", "100");
+    manager.progressoFinanceiro.setAttribute("aria-valuenow", "0");
+
+    var trilhoProgressoFinanceiro = elemento(
+        "span",
+        "estudo-progresso-trilho"
+    );
+
+    manager.preenchimentoProgressoFinanceiro = elemento(
+        "span",
+        "estudo-progresso-preenchimento"
+    );
+
+    manager.percentualProgressoFinanceiro = elemento(
+        "strong",
+        "estudo-progresso-percentual",
+        "0%"
+    );
+
+    manager.preenchimentoProgressoFinanceiro.style.width = "0%";
+
+    trilhoProgressoFinanceiro.appendChild(
+        manager.preenchimentoProgressoFinanceiro
+    );
+
+    manager.progressoFinanceiro.appendChild(
+        trilhoProgressoFinanceiro
+    );
+
+    manager.progressoFinanceiro.appendChild(
+        manager.percentualProgressoFinanceiro
+    );
+
+    raiz.appendChild(manager.progressoFinanceiro);
 
     manager.camposFinanceiros = {};
 
@@ -1715,15 +1791,17 @@ if (configuracao.id === "financeiro") {
             manager.receiptsButton.setAttribute("aria-pressed", "false");
             barra.appendChild(manager.receiptsButton);
         }
-        var adicionar = criarBotao(
-            "+ Adicionar",
-            "check-module-add",
-            function () {
-                manager.onlyReceipts = false;
-                manager.openForm(null, configuracao.defaults());
-            }
-        );
-        barra.appendChild(adicionar);
+        if (configuracao.id !== "financeiro") {
+            var adicionar = criarBotao(
+                "+ Adicionar",
+                "check-module-add",
+                function () {
+                    manager.onlyReceipts = false;
+                    manager.openForm(null, configuracao.defaults());
+                }
+            );
+            barra.appendChild(adicionar);
+        }
         raiz.appendChild(manager.summary);
         raiz.appendChild(barra);
 
@@ -2462,23 +2540,32 @@ if (camposPersonalizados) {
         }
     });
 }
-        var progresso = elemento("div", "check-module-progress");
-        progresso.setAttribute("role", "progressbar");
-        progresso.setAttribute("aria-label", "Contas pagas no mês");
-        progresso.setAttribute("aria-valuemin", "0");
-        progresso.setAttribute("aria-valuemax", "100");
-        progresso.setAttribute("aria-valuenow", String(resumo.progresso));
-        progresso.appendChild(elemento("span", "check-module-progress-track"));
-        progresso.querySelector(".check-module-progress-track")
-            .appendChild(elemento("span", "check-module-progress-fill"));
-        progresso.querySelector(".check-module-progress-fill").style.width =
-            resumo.progresso + "%";
-        progresso.appendChild(elemento(
-            "strong",
-            "",
-            "Contas pagas: " + resumo.progresso + "%"
-        ));
-        container.appendChild(progresso);
+        var barraFinanceira = container.parentElement.querySelector(
+    ".estudo-progresso"
+);
+
+if (barraFinanceira) {
+    barraFinanceira.setAttribute(
+        "aria-valuenow",
+        String(resumo.progresso)
+    );
+
+    var preenchimento = barraFinanceira.querySelector(
+        ".estudo-progresso-preenchimento"
+    );
+
+    var percentual = barraFinanceira.querySelector(
+        ".estudo-progresso-percentual"
+    );
+
+    if (preenchimento) {
+        preenchimento.style.width = resumo.progresso + "%";
+    }
+
+    if (percentual) {
+        percentual.textContent = resumo.progresso + "%";
+    }
+    }
         if (resumo.atrasadas.length) {
             container.appendChild(elemento(
                 "p",
