@@ -1525,7 +1525,7 @@ function limitarValor(valor, minimo, maximo) {
         "financeiro-layout-novo__actions"
     );
 
-    // SELETOR VISUAL DE MÊS
+        // SELETOR FUNCIONAL DE MÊS — REAPROVEITA O FILTRO EXISTENTE
     var mesLayoutFinanceiro = elemento(
         "div",
         "financeiro-layout-novo__month"
@@ -1536,7 +1536,14 @@ function limitarValor(valor, minimo, maximo) {
         "financeiro-layout-novo__month-label"
     );
 
-    var dataMesLayoutFinanceiro = new Date();
+    var partesMesLayoutFinanceiro = periodoFinanceiro.split("-");
+
+    var dataMesLayoutFinanceiro = new Date(
+        Number(partesMesLayoutFinanceiro[0]),
+        Number(partesMesLayoutFinanceiro[1]) - 1,
+        1,
+        12
+    );
 
     var nomeMesLayoutFinanceiro =
         dataMesLayoutFinanceiro.toLocaleDateString(
@@ -1545,8 +1552,10 @@ function limitarValor(valor, minimo, maximo) {
         );
 
     rotuloMesFinanceiro.textContent =
-        nomeMesLayoutFinanceiro.charAt(0).toUpperCase() +
+        nomeMesLayoutFinanceiro.charAt(0).toLocaleUpperCase("pt-BR") +
         nomeMesLayoutFinanceiro.slice(1);
+
+    manager.financeiroMonthLabel = rotuloMesFinanceiro;
 
     var setaMesFinanceiro = elemento(
         "span",
@@ -1555,10 +1564,19 @@ function limitarValor(valor, minimo, maximo) {
 
     setaMesFinanceiro.setAttribute("aria-hidden", "true");
 
+    manager.filterSelect.classList.add(
+        "financeiro-layout-novo__month-select"
+    );
+
+    manager.filterSelect.setAttribute(
+        "aria-label",
+        "Selecionar mês do Financeiro"
+    );
+
     mesLayoutFinanceiro.appendChild(rotuloMesFinanceiro);
     mesLayoutFinanceiro.appendChild(setaMesFinanceiro);
+    mesLayoutFinanceiro.appendChild(manager.filterSelect);
 
-    // MONTAGEM
     acoesLayoutFinanceiro.appendChild(mesLayoutFinanceiro);
 
     cabecalhoFinanceiro.appendChild(tituloLayoutFinanceiro);
@@ -2502,16 +2520,41 @@ var estadoFinanceiroGeral = null;
         }
     }
 
-    function sincronizarMesFinanceiro() {
+        function sincronizarMesFinanceiro() {
         if (seletorMesInicio && seletorMesInicio.tagName === "SELECT") {
             seletorMesInicio.value = periodoFinanceiro;
         }
-        if (financeiro.filterSelect) financeiro.filterSelect.value = periodoFinanceiro;
+
+        if (financeiro.filterSelect) {
+            financeiro.filterSelect.value = periodoFinanceiro;
+        }
+
+        if (financeiro.financeiroMonthLabel) {
+            var partes = periodoFinanceiro.split("-");
+
+            var data = new Date(
+                Number(partes[0]),
+                Number(partes[1]) - 1,
+                1,
+                12
+            );
+
+            var nomeMes = data.toLocaleDateString(
+                "pt-BR",
+                { month: "long" }
+            );
+
+            financeiro.financeiroMonthLabel.textContent =
+                nomeMes.charAt(0).toLocaleUpperCase("pt-BR") +
+                nomeMes.slice(1);
+        }
     }
 
     function instalarMesInicio() {
         if (!seletorMesInicio) return;
+
         var container = seletorMesInicio;
+
         var seletor = criarMesSelect(
             "check-month-select check-finance-month-select",
             "Selecionar mês financeiro",
@@ -2521,9 +2564,11 @@ var estadoFinanceiroGeral = null;
         limpar(container);
         container.appendChild(seletor);
         seletorMesInicio = seletor;
+
         seletor.addEventListener("change", function () {
             periodoFinanceiro = seletor.value;
             financeiro.filter = periodoFinanceiro;
+
             sincronizarMesFinanceiro();
             financeiro.render();
             renderizarFinanceiroInicio();
@@ -2532,17 +2577,31 @@ var estadoFinanceiroGeral = null;
 
     function instalarNavegacaoDia() {
         if (!headerDia || !listaDia) return;
+
         var setas = headerDia.querySelectorAll(".compromisso-agenda-seta");
+
         if (setas.length >= 2) {
-            var anterior = criarBotao("‹", "compromisso-agenda-seta check-finance-day-arrow");
+            var anterior = criarBotao(
+                "‹",
+                "compromisso-agenda-seta check-finance-day-arrow"
+            );
+
             anterior.setAttribute("aria-label", "Dia anterior");
-            var seguinte = criarBotao("›", "compromisso-agenda-seta check-finance-day-arrow");
+
+            var seguinte = criarBotao(
+                "›",
+                "compromisso-agenda-seta check-finance-day-arrow"
+            );
+
             seguinte.setAttribute("aria-label", "Próximo dia");
+
             setas[0].replaceWith(anterior);
             setas[1].replaceWith(seguinte);
+
             anterior.addEventListener("click", function () {
                 mudarDiaFinanceiro(-1);
             });
+
             seguinte.addEventListener("click", function () {
                 mudarDiaFinanceiro(1);
             });
