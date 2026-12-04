@@ -2395,6 +2395,7 @@ manager.editingId = null;
         var saidas = mes.filter(function (item) { return item.tipo !== "receita"; });
         var receitas = mes.filter(function (item) { return item.tipo === "receita"; });
         var pagas = saidas.filter(function (item) { return item.pago; });
+        var pendentes = saidas.filter(function (item) { return !item.pago; });
         var atrasadas = saidas.filter(function (item) {
             return !item.pago && item.data < hoje;
         });
@@ -2413,6 +2414,7 @@ manager.editingId = null;
             rendaDisponivel: somar(receitas.filter(function (item) { return item.pago; })),
             despesas: somar(saidas),
             pagas: somar(pagas),
+            pendentes: somar(pendentes),
             saldo: somar(receitas) - somar(saidas),
             atrasadas: atrasadas,
             valorAtrasado: somar(atrasadas),
@@ -2438,10 +2440,28 @@ manager.editingId = null;
             return;
         }
         var resumo = calcularResumoFinanceiro(registros, periodo);
-        container.appendChild(criarMetrica("Receitas", formatarMoeda(resumo.receitas)));
-        container.appendChild(criarMetrica("Despesas", formatarMoeda(resumo.despesas)));
-        container.appendChild(criarMetrica("Pagas", formatarMoeda(resumo.pagas)));
-        container.appendChild(criarMetrica("Saldo", formatarMoeda(resumo.saldo)));
+        var camposPersonalizados = container.parentElement.querySelector(
+    ".financeiro-campos-personalizados"
+);
+
+if (camposPersonalizados) {
+    var valoresPersonalizados = [
+        ["campo-1", resumo.saldo],
+        ["campo-2", resumo.despesas],
+        ["campo-3", resumo.pagas],
+        ["campo-4", resumo.pendentes]
+    ];
+
+    valoresPersonalizados.forEach(function (item) {
+        var campoValor = camposPersonalizados.querySelector(
+            '[data-campo-financeiro="' + item[0] + '"] .financeiro-campo-personalizado__value'
+        );
+
+        if (campoValor) {
+            campoValor.textContent = formatarMoeda(item[1]);
+        }
+    });
+}
         var progresso = elemento("div", "check-module-progress");
         progresso.setAttribute("role", "progressbar");
         progresso.setAttribute("aria-label", "Contas pagas no mês");
