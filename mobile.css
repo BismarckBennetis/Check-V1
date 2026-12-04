@@ -528,7 +528,7 @@
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
-            /* MOB-031 — Referência de posicionamento do painel */
+            /* ID: MOB-031 | Referência de posicionamento do painel */
         .conteudo-principal {
             position: relative;
         }
@@ -601,7 +601,7 @@ body::before {
             grid-row: 2;
         }
 
-        /* MOB-111 — PRESERVAR DESTAQUE DO BOTÃO MENU */
+        /* ID: MOB-111 | PRESERVAR DESTAQUE DO BOTÃO MENU */
 
         body.menu-lateral-aberto .menu-principal {
             position: relative;
@@ -690,6 +690,15 @@ body::before {
             margin-left: 0;
             font-size: 10px;
             padding: 4px 19px 4px 8px;
+        }
+
+        /* ALTURA DO BOTÃO VER DETALHES — FINANCEIRO */
+
+        @media (min-width: 376px) and (max-width: 652px) {
+            .card-financeiro .financeiro-cabecalho > .botao-detalhes {
+                height: 22px;
+                min-height: 22px;
+            }
         }
 
         .card-financeiro .financeiro-progresso {
@@ -1884,31 +1893,31 @@ body::before {
             translate: 0 0;
         }
 
-        /* MOB-068 — DESLOCAR HORÁRIO E TAREFA PARA A DIREITA */
+        /* ID: MOB-068 | DESLOCAR HORÁRIO E TAREFA PARA A DIREITA */
         #card-agenda-hoje #lista-agenda-hoje .rotina-horario,
         #card-agenda-hoje #lista-agenda-hoje .rotina-atividade {
             transform: translateX(10px);
         }
 
-        /* MOB-069 — DESLOCAR SOMENTE O TEXTO DAS TAREFAS */
+        /* ID: MOB-069 | DESLOCAR SOMENTE O TEXTO DAS TAREFAS */
         #card-agenda-hoje #lista-agenda-hoje
         .rotina-item-horario > .rotina-atividade {
             padding-left: 18px;
         }
 
-        /* MOB-070 — AUMENTAR FONTE DOS NOMES DAS TAREFAS */
+        /* ID: MOB-070 | AUMENTAR FONTE DOS NOMES DAS TAREFAS */
         #card-agenda-hoje #lista-agenda-hoje
         .rotina-item-horario > .rotina-atividade {
             font-size: 13px;
         }
 
-        /* MOB-071 — AUMENTAR MARCADORES DA LISTA HOJE */
+        /* ID: MOB-071 | AUMENTAR MARCADORES DA LISTA HOJE */
         #card-agenda-hoje #lista-agenda-hoje .rotina-status {
             transform: scale(1.25);
             transform-origin: center;
         }
 
-        /* MOB-072 — DESLOCAR NOMES DAS TAREFAS DE ONTEM */
+        /* ID: MOB-072 | DESLOCAR NOMES DAS TAREFAS DE ONTEM */
         #card-agenda-ontem #lista-agenda-ontem
         .rotina-item-horario > .rotina-atividade {
             padding-left: 18px;
@@ -1920,20 +1929,20 @@ body::before {
             transform: translateX(10px);
         }
 
-        /* MOB-073 — AUMENTAR MARCADORES DE ONTEM */
+        /* ID: MOB-073 | AUMENTAR MARCADORES DE ONTEM */
         #card-agenda-ontem #lista-agenda-ontem
         .rotina-item-horario > .rotina-status {
             transform: scale(1.25);
             transform-origin: center;
         }
 
-        /* MOB-074 — DESLOCAR BARRA DIVISÓRIA E TEXTO */
+        /* ID: MOB-074 | DESLOCAR BARRA DIVISÓRIA E TEXTO */
         #card-agenda-hoje #lista-agenda-hoje .rotina-item-horario > .rotina-atividade,
         #card-agenda-ontem #lista-agenda-ontem .rotina-item-horario > .rotina-atividade {
             transform: translateX(10px);
         }
 
-        /* MOB-075 — DESLOCAR CONTEÚDO SEM MOVER O ÍCONE */
+        /* ID: MOB-075 | DESLOCAR CONTEÚDO SEM MOVER O ÍCONE */
         #card-rotina-pendente
         #lista-pendencias-rotina
         > .rotina-pendencia-item
@@ -1949,7 +1958,7 @@ body::before {
             transform: translateX(-2px);
         }
 
-        /* MOB-076 — ESPAÇAMENTO INTERNO DO DIA DA SEMANA */
+        /* ID: MOB-076 | ESPAÇAMENTO INTERNO DO DIA DA SEMANA */
 
         #card-rotina-pendente
         #lista-pendencias-rotina
@@ -1958,7 +1967,7 @@ body::before {
             text-indent: 8px;
         }
 
-        /* MOB-077 — AUMENTAR FONTE DAS PENDÊNCIAS */
+        /* ID: MOB-077 | AUMENTAR FONTE DAS PENDÊNCIAS */
         #card-rotina-pendente #lista-pendencias-rotina
         > .rotina-pendencia-item
         > .rotina-pendencia-horario,
@@ -2086,7 +2095,7 @@ body::before {
             order: 2;
         }
 
-        /* MOB-079 — DESLOCAR CABEÇALHO E CATEGORIAS JUNTOS */
+        /* ID: MOB-079 | DESLOCAR CABEÇALHO E CATEGORIAS JUNTOS */
         #painel-compromisso > .compromisso-cabecalho {
             top: -18px;
         }
@@ -2102,7 +2111,7 @@ body::before {
             transform: translateX(-10px);
         }
 
-        /* MOB-081 — DESLOCAR SOMENTE O RÓTULO PENDENTES */
+        /* ID: MOB-081 | DESLOCAR SOMENTE O RÓTULO PENDENTES */
         #painel-compromisso .compromisso-pendencias
         > .compromisso-pendencias-rotulo {
             top: -20px;
@@ -2306,7 +2315,7 @@ body::before {
     /* MOBILE — ESTRUTURA, ALTURA E APARÊNCIA DOS QUATRO CAMPOS */
     @media all {
 
-        /* MOB-083 — GRADE DOS QUATRO CAMPOS */
+        /* ID: MOB-083 | GRADE DOS QUATRO CAMPOS */
         #lista-financeiro-hoje .compromisso-evento-dados {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             grid-template-areas:
@@ -2351,14 +2360,14 @@ body::before {
             display: flex;
         }
 
-        /* MOB-084 — ALTURA DOS ITENS DE DESPESA */
+        /* ID: MOB-084 | ALTURA DOS ITENS DE DESPESA */
         .card-financeiro > .financeiro-agenda-hoje-wrap
         #lista-financeiro-hoje > .compromisso-evento {
             min-height: 100px;
             height: auto;
         }
 
-        /* MOB-085 — REMOVER BORDAS E SUBIR SOMENTE OS CAMPOS */
+        /* ID: MOB-085 | REMOVER BORDAS E SUBIR SOMENTE OS CAMPOS */
         .card-financeiro > .financeiro-agenda-hoje-wrap
         #lista-financeiro-hoje .compromisso-evento-dado {
             border: none;
@@ -2367,7 +2376,7 @@ body::before {
         }
     }
 
-    /* MOB-086 — REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
+    /* ID: MOB-086 | REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
     SOMENTE MOBILE */
 
     @media all {
@@ -2518,7 +2527,7 @@ ESCOPO: SOMENTE MOBILE
         box-sizing: border-box;
     }
 
-    /* MOB-101 | REF: PANEL.COMMITMENT.PRIORITY.ADD.POSITION */
+    /* ID: MOB-101 | REF: PANEL.COMMITMENT.PRIORITY.ADD.POSITION */
 
     #painel-compromisso .compromisso-prioridade-adicionar {
     grid-column: 1;
@@ -2528,7 +2537,6 @@ ESCOPO: SOMENTE MOBILE
     align-self: center;
 
     position: relative;
-    left: 10px;  /* Desloca para a direita */
     left: 4px; /* Desloca para a esquerda */
     top: -40px;
     }
@@ -2842,7 +2850,7 @@ ESCOPO: SOMENTE MOBILE
             align-items: stretch;
         }
 
-        /* MOB-094 — ALINHAR VALOR DO LOCAL À DIREITA */
+        /* ID: MOB-094 | ALINHAR VALOR DO LOCAL À DIREITA */
 
         @media all {
 
@@ -3105,7 +3113,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
 
-    /* MOB-095A — TEXTO LAVAR A MOTO (HT-118) */
+    /* ID: MOB-095A | TEXTO LAVAR A MOTO (HT-118) */
     #painel-compromisso #lista-compromissos-pendentes
     > .compromisso-pendencia-item:first-child
     > .compromisso-evento-dados
@@ -3116,7 +3124,7 @@ ESCOPO: SOMENTE MOBILE
         transform: none;
     }
 
-    /* MOB-095B — TEXTO JOGO DA SELEÇÃO (HT-120) */
+    /* ID: MOB-095B | TEXTO JOGO DA SELEÇÃO (HT-120) */
     #painel-compromisso #lista-compromissos-pendentes
     > .compromisso-pendencia-item:nth-of-type(2)
     > .compromisso-evento-dados
@@ -3160,7 +3168,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 
-    /* MOB-096 | REF: PANEL.COMMITMENT.REMINDER_FIELD
+    /* ID: MOB-096 | REF: PANEL.COMMITMENT.REMINDER_FIELD
        CAMPO DE AVISO COM DOIS RÓTULOS FLUTUANTES — SEM ÍCONES */
     .compromisso-evento-aviso {
         display: none;
@@ -3283,7 +3291,7 @@ ESCOPO: SOMENTE MOBILE
             text-overflow: ellipsis;
         }
 
-        /* MOB-098 — DESLOCAR SOMENTE O HORÁRIO DO AVISO */
+        /* ID: MOB-098 | DESLOCAR SOMENTE O HORÁRIO DO AVISO */
         #painel-compromisso .compromisso-evento-aviso
         .compromisso-aviso-campo:last-child > strong {
             left: -12px;
@@ -3321,7 +3329,7 @@ ESCOPO: SOMENTE MOBILE
         }
     }
 
-    /* MOB-RESTORE — OCULTAR CARROSSEL DURANTE RESTAURAÇÃO */
+    /* ID: MOB-RESTORE | OCULTAR CARROSSEL DURANTE RESTAURAÇÃO */
 
     @media all {
 
@@ -3435,14 +3443,14 @@ ESCOPO: SOMENTE MOBILE
             filter .2s ease;
     }
 
-    /* MOB-099A — CENTRALIZAÇÃO DO SINAL */
+    /* ID: MOB-099A | CENTRALIZAÇÃO DO SINAL */
     .card-financeiro .botao-nova-despesa > span {
         display: block;
         line-height: 1;
         transform: translateY(-1px);
     }
 
-    /* MOB-099B — HOVER: MESMO BRILHO DO COMPROVANTES */
+    /* ID: MOB-099B | HOVER: MESMO BRILHO DO COMPROVANTES */
     .card-financeiro .botao-nova-despesa:hover {
         filter: brightness(1.07);
 
@@ -3453,12 +3461,12 @@ ESCOPO: SOMENTE MOBILE
             0 0 12px rgba(43,219,103,.28);
     }
 
-    /* MOB-099C — PRESSÃO */
+    /* ID: MOB-099C | PRESSÃO */
     .card-financeiro .botao-nova-despesa:active {
         transform: scale(.95);
     }
 
-    /* MOB-099D — ACESSIBILIDADE */
+    /* ID: MOB-099D | ACESSIBILIDADE */
     .card-financeiro .botao-nova-despesa:focus-visible {
         outline: 2px solid var(--ci-green-bright);
         outline-offset: 3px;
@@ -3576,7 +3584,7 @@ ESCOPO: SOMENTE MOBILE
             outline-offset: 3px;
         }
 
-        /* MOB-107 | REF: PANEL.STUDY.PLANNING.POSITION */
+        /* ID: MOB-107 | REF: PANEL.STUDY.PLANNING.POSITION */
     .card-estudo .estudo-area-central
     > .estudo-botao-metas {
 
@@ -3596,7 +3604,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
 
-    /* MOB-108 | REF: PANEL.STUDY.NEW_PLANNING.POSITION */
+    /* ID: MOB-108 | REF: PANEL.STUDY.NEW_PLANNING.POSITION */
     .card-estudo .estudo-area-central
     > .estudo-botao-adicionar {
 
@@ -4412,9 +4420,10 @@ ESCOPO: SOMENTE MOBILE
         grid-column: 1 / -1;
     }
 
-    .check-module-save {
-        border-color: var(--ci-green, #20ce68) !important;
-        color: var(--ci-green-bright, #41ed86) !important;
+    /* Especificidade maior que a regra genérica .check-module-panel button. */
+    .check-module-panel button.check-module-save {
+        border-color: var(--ci-green, #20ce68);
+        color: var(--ci-green-bright, #41ed86);
     }
 
     .check-module-list {
@@ -4461,8 +4470,9 @@ ESCOPO: SOMENTE MOBILE
         flex: 1 1 auto;
     }
 
-    .check-record-delete {
-        border-color: rgba(255, 105, 115, .45) !important;
+    /* Preserva a borda de exclusão sobre o estilo genérico dos botões. */
+    .check-module-panel button.check-record-delete {
+        border-color: rgba(255, 105, 115, .45);
     }
 
     .check-module-receipt-current,
@@ -5025,6 +5035,10 @@ ESCOPO: SOMENTE MOBILE
 }
 
 } /* Fecha @layer responsive */
+
+/* ID: MOB-114 | CASCATA FINAL RESPONSIVA
+   As regras abaixo ficam fora de @layer para prevalecer sobre a base e o tema.
+   Priorize ordem e especificidade; não acrescente !important sem conflito comprovado. */
 
 /* ==========================================================
    AJUSTES PONTUAIS PARA TELAS COMPACTAS
@@ -5593,21 +5607,21 @@ ESCOPO: SOMENTE MOBILE
 @media (min-width: 1000px) {
     .check-mobile-empty-state,
     .check-mobile-reminder-progress {
-        display: none !important;
+        display: none;
     }
 }
 
 @media (max-width: 999px) {
     .conteudo-principal > .area-conteudo,
     .area-conteudo {
-        height: auto !important;
+        height: auto;
         min-height: 0;
         max-height: none;
         overflow: visible;
     }
 
     .grade-cards {
-        height: auto !important;
+        height: auto;
         min-height: 0;
         max-height: none;
         align-items: stretch;
@@ -5616,9 +5630,9 @@ ESCOPO: SOMENTE MOBILE
         padding-bottom: 24px;
     }
 
-    /* MOB-045 — ALTURA COMPARTILHADA DOS CINCO PAINÉIS.
-       Esta regra fica fora de @layer para prevalecer sobre a base visual
-       e substitui a antiga altura automática com !important. */
+    /* ID: MOB-045 | ALTURA COMPARTILHADA DOS CINCO PAINÉIS.
+       A regra fica fora de @layer para prevalecer sobre a base visual,
+       sem depender de !important. */
     .area-conteudo > .grade-cards > .card-financeiro,
     .area-conteudo > .grade-cards > .card-estudo,
     .area-conteudo > .grade-cards > #painel-rotina,
@@ -5667,7 +5681,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
     .check-mobile-empty-state[hidden] {
-        display: none !important;
+        display: none;
     }
 
     .check-mobile-empty-state::before {
@@ -5759,7 +5773,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
     .check-mobile-empty-fallback {
-        display: none !important;
+        display: none;
     }
 
     .check-mobile-empty-state--warning {
@@ -5787,7 +5801,7 @@ ESCOPO: SOMENTE MOBILE
     .area-conteudo > .grade-cards > #painel-rotina [role="scrollbar"],
     .area-conteudo > .grade-cards > #painel-compromisso [role="scrollbar"],
     .area-conteudo > .grade-cards > #painel-lembrete [role="scrollbar"] {
-        display: none !important;
+        display: none;
     }
 
     .financeiro-cabecalho,
@@ -6113,7 +6127,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
     .compromisso-prioridade.check-has-empty-priority > :not(.check-mobile-priority-empty) {
-        display: none !important;
+        display: none;
     }
 
     .compromisso-prioridade-adicionar {
@@ -6140,7 +6154,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
     #agenda-compromissos-ontem {
-        display: none !important;
+        display: none;
     }
 
     .compromisso-pendencias {
@@ -6342,18 +6356,18 @@ ESCOPO: SOMENTE MOBILE
     #lista-lembrete-hoje-1,
     .lembrete-proximos-lista,
     #lista-proximos-lembretes {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
-        grid-template-rows: auto !important;
-        grid-auto-rows: auto !important;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+        grid-template-rows: auto;
+        grid-auto-rows: auto;
         align-content: start;
     }
 
     #painel-rotina .rotina-card-agenda .rotina-agenda-cabecalho {
-        position: relative !important;
-        inset: auto !important;
+        position: relative;
+        inset: auto;
         display: flex;
         width: 100%;
         min-width: 0;
@@ -6364,15 +6378,15 @@ ESCOPO: SOMENTE MOBILE
     }
 
     #painel-rotina #card-rotina-pendente {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow: visible !important;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
     }
 
     #painel-compromisso #agenda-compromissos-hoje .compromisso-agenda-cabecalho {
-        position: relative !important;
-        inset: auto !important;
+        position: relative;
+        inset: auto;
         display: flex;
         width: 100%;
         min-width: 0;
@@ -6418,9 +6432,9 @@ ESCOPO: SOMENTE MOBILE
         .card-financeiro .financeiro-cabecalho,
         .card-estudo .estudo-cabecalho,
         #painel-rotina .rotina-cabecalho {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) auto !important;
-            grid-template-rows: auto auto auto !important;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-rows: auto auto auto;
             grid-template-areas:
                 "ident details"
                 "month month"
@@ -6475,9 +6489,9 @@ ESCOPO: SOMENTE MOBILE
         }
 
         #painel-compromisso > .compromisso-cabecalho {
-            display: grid !important;
-            grid-template-columns: minmax(0, 1fr) auto !important;
-            grid-template-rows: auto auto !important;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            grid-template-rows: auto auto;
             grid-template-areas:
                 "ident details"
                 "categories categories";
@@ -6533,16 +6547,16 @@ ESCOPO: SOMENTE MOBILE
         }
 
         #agenda-financeiro-hoje .compromisso-agenda-cabecalho {
-            display: grid !important;
-            grid-template-columns: 32px minmax(0, 1fr) 32px !important;
-            grid-template-rows: 44px 32px !important;
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr) 32px;
+            grid-template-rows: 44px 32px;
             grid-template-areas:
                 "previous title next"
                 "date date date";
             gap: 4px;
             width: 100%;
             min-height: 80px;
-            height: auto !important;
+            height: auto;
             padding: 0 4px;
         }
 
@@ -6555,14 +6569,14 @@ ESCOPO: SOMENTE MOBILE
         }
 
         #agenda-financeiro-hoje .compromisso-agenda-seta {
-            position: relative !important;
-            inset: auto !important;
+            position: relative;
+            inset: auto;
             justify-self: center;
             align-self: center;
         }
 
         #agenda-financeiro-hoje .compromisso-calendario-icone {
-            display: none !important;
+            display: none;
         }
 
         #agenda-financeiro-hoje .compromisso-agenda-cabecalho h3 {
@@ -6584,8 +6598,8 @@ ESCOPO: SOMENTE MOBILE
 
     @media (max-width: 420px) {
         #painel-lembrete .lembrete-cabecalho {
-            grid-template-columns: minmax(0, 1fr) 80px !important;
-            grid-template-rows: auto auto auto !important;
+            grid-template-columns: minmax(0, 1fr) 80px;
+            grid-template-rows: auto auto auto;
             grid-template-areas:
                 "ident details"
                 "month month"
@@ -6652,7 +6666,7 @@ ESCOPO: SOMENTE MOBILE
         max-width: 90px;
         box-sizing: border-box;
         position: relative;
-        left: 45px;
+        left: 30px;
     }
 }
 

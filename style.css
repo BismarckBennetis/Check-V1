@@ -1284,7 +1284,7 @@
 /* ID: STY-076 | REF: PANEL.FINANCIAL | SELETOR: .financeiro-cabecalho */
 .financeiro-cabecalho {
   display: grid;
-  grid-template-columns: 188px 106px minmax(0, 1fr) auto;
+  grid-template-columns: 188px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   transform: translateY(-4px);
@@ -1337,7 +1337,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* STY-080 | REF: PANEL.COMMITMENT.EVENT.TITLE | ESTRUTURA DO TÍTULO INTEGRAL */
+/* ID: STY-080 | REF: PANEL.COMMITMENT.EVENT.TITLE | ESTRUTURA DO TÍTULO INTEGRAL */
 #painel-compromisso .compromisso-evento-cabecalho > .compromisso-evento-titulo {
   flex: 1;
   min-width: 0;
@@ -2080,7 +2080,7 @@ height: 15px;
     inset -2px -2px 4px rgba(0, 35, 15, .35);
   color: #ffffff;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -4205,7 +4205,7 @@ svg g {
 /* ID: STY-263 | REF: PANEL.FINANCIAL | SELETOR: .card-financeiro .financeiro-cabecalho */
 .card-financeiro .financeiro-cabecalho {
   display: grid;
-  grid-template-columns: 188px 106px minmax(0, 1fr) auto;
+  grid-template-columns: 188px minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 8px;
   row-gap: 0;
@@ -4250,6 +4250,7 @@ svg g {
 .card-estudo .estudo-cabecalho > .botao-detalhes {
   margin-left: 16px;
 }
+
 
 /* =========================================
    RESTAURAÇÃO DO BLOCO DE HORÁRIO E DATA
@@ -6496,10 +6497,6 @@ box-sizing: border-box;
     display: none;
 }
 
-#painel-lembrete .lembrete-proximos-lista::-webkit-scrollbar {
-    display: none;
-}
-
 /* LINHA INDIVIDUAL */
 #painel-lembrete .lembrete-proximos-item {
     display: grid;
@@ -7031,3 +7028,15 @@ body.pagina-meus-planos-ativa .rodape {
 
 }
 
+/* ==========================================================
+   ALINHAMENTO DO ÍCONE E TÍTULO — FINANCEIRO E ESTUDO
+   PADRÃO DE POSICIONAMENTO: PAINEL ESTUDO
+========================================================== */
+
+/* ALINHAMENTO VERTICAL DO TÍTULO FINANCEIRO */
+
+.card-financeiro .financeiro-identificacao > .titulo-card {
+    position: relative;
+    top: 14px;
+     left: 10px;
+}

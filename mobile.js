@@ -10,7 +10,7 @@
     "use strict";
 
     /* ==========================================================
-       JAM-001 | MENU LATERAL MOBILE
+       ID: JAM-001 | MENU LATERAL MOBILE
     ========================================================== */
     var botaoMenu = document.querySelector("[data-menu-lateral-toggle]");
     var painelLateral = document.getElementById("painel-esquerdo");
@@ -22,7 +22,7 @@
             var estavaFechado = painelLateral.hidden;
             painelLateral.hidden = !aberto;
 
-            /* JAM-001A — CONTROLAR O ESTADO VISUAL DO FUNDO */
+            /* ID: JAM-001A | CONTROLAR O ESTADO VISUAL DO FUNDO */
             document.body.classList.toggle("menu-lateral-aberto", aberto);
 
             if (aberto && animarEntrada && estavaFechado) {
@@ -50,7 +50,7 @@
         /* O menu inicia recolhido no Check mobile. */
         atualizarEstado(false, false);
 
-        /* JAM-001 — ABRIR E FECHAR MENU */
+        /* ID: JAM-009 | ABRIR E FECHAR MENU */
         botaoMenu.addEventListener("click", function () {
             atualizarEstado(painelLateral.hidden, true);
         });
@@ -78,7 +78,7 @@
     }
 
     /* ==========================================================
-   JAM-005 — ABRIR E RESTAURAR MEUS PLANOS
+   ID: JAM-005 | ABRIR E RESTAURAR MEUS PLANOS
 ========================================================== */
 
 var CHAVE_PAGINA_ATIVA = "check-pagina-ativa";
@@ -127,7 +127,7 @@ if (paginaMeusPlanos) {
     }
 
     /* ==========================================================
-   JAM-006 — RETORNAR À PÁGINA INICIAL PELO LOGO OU NOME
+   ID: JAM-006 | RETORNAR À PÁGINA INICIAL PELO LOGO OU NOME
 ========================================================== */
 
 var logoInicio = document.querySelector(
@@ -163,7 +163,7 @@ if (logoInicio) {
 }
 
 /* ==========================================================
-   JAM-007 — ALTERNAR PAINÉIS DE MEUS PLANOS
+   ID: JAM-007 | ALTERNAR PAINÉIS DE MEUS PLANOS
 ========================================================== */
 
 (function () {
@@ -273,7 +273,7 @@ if (logoInicio) {
 
 
 /* ==========================================================
-   JAM-008 — CURVA CONTÍNUA DOS MEUS PLANOS
+   ID: JAM-008 | CURVA CONTÍNUA DOS MEUS PLANOS
    FUNÇÃO: ELIMINAR TRECHOS HORIZONTAIS E SEGUIR O TRAÇADO
 ========================================================== */
 
@@ -925,7 +925,7 @@ animarCaminho(
 
 
     /* ==========================================================
-       JAM-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
+       ID: JAM-002 | FORMATO CURTO DAS DATAS DE VENCIMENTO
     ========================================================== */
     function atualizarFormatoDatasVencimento() {
         var datas = document.querySelectorAll(".financeiro-conta-data[datetime]");
@@ -945,7 +945,7 @@ animarCaminho(
     atualizarFormatoDatasVencimento();
 
     /* ==========================================================
-       JAM-003 | EFEITO DE PROFUNDIDADE DO CARROSSEL MOBILE
+       ID: JAM-003 | EFEITO DE PROFUNDIDADE DO CARROSSEL MOBILE
     ========================================================== */
     function configurarEfeitoProfundidadeCarrossel() {
         var faixaCarrossel = document.querySelector(".grade-cards");
@@ -1023,7 +1023,7 @@ animarCaminho(
     configurarEfeitoProfundidadeCarrossel();
 
     /* ==========================================================
-       JAM-004 | RESTAURAR PAINEL ATIVO APÓS ATUALIZAÇÃO
+       ID: JAM-004 | RESTAURAR PAINEL ATIVO APÓS ATUALIZAÇÃO
        REF: APP.MOBILE.CAROUSEL.STATE.RESTORE
 
        FUNÇÃO:

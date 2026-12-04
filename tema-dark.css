@@ -4719,7 +4719,7 @@ left: -15px;
     justify-self: end;
 }
 
-/* DARK-212A | AVISO — DATA E HORÁRIO NA MESMA LINHA */
+/* ID: DARK-212A | AVISO — DATA E HORÁRIO NA MESMA LINHA */
 
 #painel-lembrete .lembrete-tarefa-aviso .lembrete-aviso-valores {
     display: flex;
@@ -6167,7 +6167,7 @@ left: -15px;
     isolation: isolate;
 }
 
-/* DARK-219A | CONTROLE INDEPENDENTE DAS EXTREMIDADES */
+/* ID: DARK-219A | CONTROLE INDEPENDENTE DAS EXTREMIDADES */
 
 #card-agenda-hoje > .rotina-agenda-cabecalho {
     --fundo-recuo-esquerdo: 42px;
@@ -6599,7 +6599,7 @@ left: -15px;
 
 /* AJUSTE FINAL — SEPARAÇÃO DOS CABEÇALHOS ONTEM E HOJE */
 
-/* DARK-226 | PROTEÇÃO DA SOMBRA SUPERIOR — ONTEM E HOJE */
+/* ID: DARK-226 | PROTEÇÃO DA SOMBRA SUPERIOR — ONTEM E HOJE */
 
 #painel-compromisso #lista-compromissos-ontem,
 #painel-compromisso #lista-compromissos-hoje {

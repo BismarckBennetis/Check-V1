@@ -1055,6 +1055,49 @@ function limitarValor(valor, minimo, maximo) {
             String(data.getDate()).padStart(2, "0");
     }
 
+    /* ID: JAS-005 | HELPERS COMPARTILHADOS DE DATA
+       Unifica os cálculos usados por Rotina, Compromisso e Lembrete. */
+    function dataMaisDias(valor, quantidade) {
+        var partes = valor.split("-");
+        var data = new Date(
+            Number(partes[0]),
+            Number(partes[1]) - 1,
+            Number(partes[2]) + quantidade,
+            12
+        );
+        return dataISO(data);
+    }
+
+    function dataInicioSemana(valor) {
+        var partes = valor.split("-");
+        var data = new Date(
+            Number(partes[0]),
+            Number(partes[1]) - 1,
+            Number(partes[2]),
+            12
+        );
+        return dataMaisDias(valor, -data.getDay());
+    }
+
+    function obterFaixaVisualizacao(dataExibida, visualizacao) {
+        if (visualizacao === "hoje") {
+            return { inicio: dataExibida, fim: dataExibida };
+        }
+        if (visualizacao === "semanal") {
+            var inicio = dataInicioSemana(dataExibida);
+            return { inicio: inicio, fim: dataMaisDias(inicio, 6) };
+        }
+        var partes = dataExibida.split("-");
+        var ano = Number(partes[0]);
+        var mes = Number(partes[1]) - 1;
+        var ultimoDia = new Date(ano, mes + 1, 0, 12).getDate();
+        return {
+            inicio: ano + "-" + String(mes + 1).padStart(2, "0") + "-01",
+            fim: ano + "-" + String(mes + 1).padStart(2, "0") + "-" +
+                String(ultimoDia).padStart(2, "0")
+        };
+    }
+
     function formatarData(valor) {
         if (!valor) return "Sem data";
         var partes = valor.split("-");
@@ -2754,6 +2797,8 @@ if (acao === "editar") {
         };
     }
 
+    /* ID: JAS-006 | COMPONENTE COMPARTILHADO DE MÉTRICA
+       O terceiro argumento permanece opcional para estados do Financeiro. */
     function criarMetrica(rotulo, valor, classe) {
         var bloco = elemento("div", "check-module-metric" + (classe ? " " + classe : ""));
         bloco.appendChild(elemento("span", "", rotulo));
@@ -3544,6 +3589,10 @@ var estadoFinanceiroGeral = null;
     app.modulos = modulos;
     app.criarPainel = criarPainel;
     app.criarBotao = criarBotao;
+    app.criarMetrica = criarMetrica;
+    app.dataMaisDias = dataMaisDias;
+    app.dataInicioSemana = dataInicioSemana;
+    app.obterFaixaVisualizacao = obterFaixaVisualizacao;
     app.elemento = elemento;
     app.limpar = limpar;
     app.formatarData = formatarData;
@@ -3662,6 +3711,7 @@ var estadoFinanceiroGeral = null;
     var app = escopo.CheckApp;
     var elemento = app.elemento;
     var criarBotao = app.criarBotao;
+    var criarMetrica = app.criarMetrica;
     var dias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
     var hoje = app.dataISO(new Date());
 
@@ -3694,13 +3744,6 @@ var estadoFinanceiroGeral = null;
             var data = registro.dataPrazo || registro.dataInicio;
             return !data || data.slice(0, 7) === periodo;
         });
-    }
-
-    function criarMetrica(rotulo, valor) {
-        var metrica = elemento("div", "check-module-metric");
-        metrica.appendChild(elemento("span", "", rotulo));
-        metrica.appendChild(elemento("strong", "", valor));
-        return metrica;
     }
 
     function renderizarResumo(container, registros, periodo, erro) {
@@ -4180,6 +4223,8 @@ var estadoFinanceiroGeral = null;
     var app = escopo.CheckApp;
     var elemento = app.elemento;
     var criarBotao = app.criarBotao;
+    var criarMetrica = app.criarMetrica;
+    var dataMaisDias = app.dataMaisDias;
     var hoje = app.dataISO(new Date());
     var dataExibida = hoje;
     var periodoSelecionado = "";
@@ -4212,13 +4257,6 @@ var estadoFinanceiroGeral = null;
         return registros.filter(function (registro) {
             return registro.data.slice(0, 7) === periodo;
         });
-    }
-
-    function criarMetrica(rotulo, valor) {
-        var metrica = elemento("div", "check-module-metric");
-        metrica.appendChild(elemento("span", "", rotulo));
-        metrica.appendChild(elemento("strong", "", valor));
-        return metrica;
     }
 
     function renderizarResumo(container, registros, periodo, erro) {
@@ -4411,12 +4449,6 @@ var estadoFinanceiroGeral = null;
             Number(partes[2]),
             12
         );
-    }
-
-    function dataMaisDias(valor, quantidade) {
-        var data = isoParaData(valor);
-        data.setDate(data.getDate() + quantidade);
-        return app.dataISO(data);
     }
 
     function alterarDataExibida(data) {
@@ -4812,6 +4844,8 @@ var estadoFinanceiroGeral = null;
     var app = escopo.CheckApp;
     var elemento = app.elemento;
     var criarBotao = app.criarBotao;
+    var criarMetrica = app.criarMetrica;
+    var dataMaisDias = app.dataMaisDias;
     var hoje = app.dataISO(new Date());
     var dataExibida = hoje;
     var visualizacaoCompromisso = "hoje";
@@ -4823,57 +4857,16 @@ var estadoFinanceiroGeral = null;
                 registro.horario < new Date().toTimeString().slice(0, 5));
     }
 
-    function dataMaisDias(valor, quantidade) {
-        var partes = valor.split("-");
-        var data = new Date(
-            Number(partes[0]),
-            Number(partes[1]) - 1,
-            Number(partes[2]) + quantidade,
-            12
-        );
-        return app.dataISO(data);
-    }
-
-    function dataInicioSemana(valor) {
-        var partes = valor.split("-");
-        var data = new Date(
-            Number(partes[0]),
-            Number(partes[1]) - 1,
-            Number(partes[2]),
-            12
-        );
-        return dataMaisDias(valor, -data.getDay());
-    }
-
     function faixaVisualizacao() {
-        if (visualizacaoCompromisso === "hoje") {
-            return { inicio: dataExibida, fim: dataExibida };
-        }
-        if (visualizacaoCompromisso === "semanal") {
-            var inicio = dataInicioSemana(dataExibida);
-            return { inicio: inicio, fim: dataMaisDias(inicio, 6) };
-        }
-        var partes = dataExibida.split("-");
-        var ano = Number(partes[0]);
-        var mes = Number(partes[1]) - 1;
-        var ultimoDia = new Date(ano, mes + 1, 0, 12).getDate();
-        return {
-            inicio: ano + "-" + String(mes + 1).padStart(2, "0") + "-01",
-            fim: ano + "-" + String(mes + 1).padStart(2, "0") + "-" +
-                String(ultimoDia).padStart(2, "0")
-        };
+        return app.obterFaixaVisualizacao(
+            dataExibida,
+            visualizacaoCompromisso
+        );
     }
 
     function status(registro) {
         if (registro.concluido) return "Concluído";
         return passou(registro) ? "Passado" : "Próximo";
-    }
-
-    function criarMetrica(rotulo, valor) {
-        var metrica = elemento("div", "check-module-metric");
-        metrica.appendChild(elemento("span", "", rotulo));
-        metrica.appendChild(elemento("strong", "", valor));
-        return metrica;
     }
 
     function renderizarResumo(container, registros, periodo, erro) {
@@ -5341,6 +5334,9 @@ var estadoFinanceiroGeral = null;
     var app = escopo.CheckApp;
     var elemento = app.elemento;
     var criarBotao = app.criarBotao;
+    var criarMetrica = app.criarMetrica;
+    var dataMaisDias = app.dataMaisDias;
+    var dataInicioSemana = app.dataInicioSemana;
     var hoje = app.dataISO(new Date());
     var dataExibida = hoje;
     var visualizacaoLembrete = "hoje";
@@ -5385,47 +5381,11 @@ var estadoFinanceiroGeral = null;
         }
     }
 
-    function dataMaisDias(valor, quantidade) {
-        var partes = valor.split("-");
-        return app.dataISO(new Date(
-            Number(partes[0]),
-            Number(partes[1]) - 1,
-            Number(partes[2]) + quantidade,
-            12
-        ));
-    }
-
-    function dataInicioSemana(valor) {
-        var partes = valor.split("-");
-        var data = new Date(
-            Number(partes[0]),
-            Number(partes[1]) - 1,
-            Number(partes[2]),
-            12
-        );
-        return dataMaisDias(valor, -data.getDay());
-    }
-
     function faixaVisualizacao() {
-        if (visualizacaoLembrete === "hoje") {
-            return { inicio: dataExibida, fim: dataExibida };
-        }
-        if (visualizacaoLembrete === "semanal") {
-            var inicioSemana = dataInicioSemana(dataExibida);
-            return {
-                inicio: inicioSemana,
-                fim: dataMaisDias(inicioSemana, 6)
-            };
-        }
-        var partes = dataExibida.split("-");
-        var ano = Number(partes[0]);
-        var mes = Number(partes[1]) - 1;
-        var ultimoDia = new Date(ano, mes + 1, 0, 12).getDate();
-        return {
-            inicio: ano + "-" + String(mes + 1).padStart(2, "0") + "-01",
-            fim: ano + "-" + String(mes + 1).padStart(2, "0") + "-" +
-                String(ultimoDia).padStart(2, "0")
-        };
+        return app.obterFaixaVisualizacao(
+            dataExibida,
+            visualizacaoLembrete
+        );
     }
 
     function estaVencido(registro) {
@@ -5437,13 +5397,6 @@ var estadoFinanceiroGeral = null;
     function estadoLembrete(registro) {
         if (registro.concluido) return "Concluído";
         return estaVencido(registro) ? "Atrasado" : "Pendente";
-    }
-
-    function criarMetrica(rotulo, valor) {
-        var metrica = elemento("div", "check-module-metric");
-        metrica.appendChild(elemento("span", "", rotulo));
-        metrica.appendChild(elemento("strong", "", valor));
-        return metrica;
     }
 
     function renderizarResumo(container, registros, periodo, erro) {
