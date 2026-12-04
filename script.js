@@ -694,6 +694,7 @@ function limitarValor(valor, minimo, maximo) {
             resultado.pago = booleanoValido(registro.pago, "pagamento");
             resultado.prioritaria = booleanoValido(registro.prioritaria, "prioridade");
             resultado.comprovante = validarRecibo(registro.comprovante);
+            resultado.receitaExtra = registro.receitaExtra === true;
         } else if (modulo === "estudo") {
             if (["assunto", "atividade"].indexOf(registro.tipo) === -1) {
                 erroDeValidacao("Selecione assunto ou atividade de estudo.");
@@ -1462,11 +1463,43 @@ if (configuracao.id === "financeiro") {
                 "div",
                 "financeiro-campo-personalizado__linha-valor"
             );
+        var botaoEditarReceita = criarBotao(
+            "",
+            "financeiro-campo-personalizado__edit"
+        );
 
-            var botaoEditarReceita = criarBotao(
-                "✎",
-                "financeiro-campo-personalizado__edit"
+        var svgEditarReceita = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
+        );
+
+        svgEditarReceita.setAttribute("viewBox", "0 0 36 36");
+        svgEditarReceita.setAttribute("width", "24");
+        svgEditarReceita.setAttribute("height", "24");
+        svgEditarReceita.setAttribute("fill", "none");
+        svgEditarReceita.setAttribute("aria-hidden", "true");
+        svgEditarReceita.setAttribute("focusable", "false");
+
+        [
+            "M5 30.8 L8.1 22.8 L21.8 9.1 L24.1 6.8 Q26.4 4.5 28.7 6.8 L29.6 7.7 Q31.9 10 29.6 12.3 L27.4 14.5 L13.5 28.2 L5 30.8Z",
+            "M8.1 22.8L13.5 28.2",
+            "M21.8 9.1L27.4 14.5"
+        ].forEach(function (caminho) {
+            var path = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "path"
             );
+
+            path.setAttribute("d", caminho);
+            path.setAttribute("stroke", "currentColor");
+            path.setAttribute("stroke-width", "2");
+            path.setAttribute("stroke-linecap", "round");
+            path.setAttribute("stroke-linejoin", "round");
+
+            svgEditarReceita.appendChild(path);
+        });
+
+        botaoEditarReceita.appendChild(svgEditarReceita);
 
             botaoEditarReceita.setAttribute(
                 "aria-label",
@@ -1480,6 +1513,154 @@ if (configuracao.id === "financeiro") {
             campo.appendChild(linhaValor);
 
             manager.botaoEditarReceitaMensal = botaoEditarReceita;
+
+            botaoEditarReceita.addEventListener("click", function () {
+
+    if (!manager.financeiroReceitaEscolhaDialog) {
+
+        var dialog = elemento(
+            "dialog",
+            "financeiro-receita-dialog"
+        );
+
+        var conteudo = elemento(
+            "section",
+            "check-module-form financeiro-receita-escolha"
+        );
+
+        var titulo = elemento(
+            "h3",
+            "",
+            "Receita Mensal"
+        );
+
+        var mensagem = elemento(
+            "p",
+            "",
+            "O que deseja fazer?"
+        );
+
+        mensagem.setAttribute("role", "status");
+
+        var lista = elemento(
+            "div",
+            "financeiro-receita-escolha-lista"
+        );
+
+        var acoes = elemento(
+            "div",
+            "check-module-form-actions"
+        );
+
+        // OPÇÃO EDITAR
+        var botaoEditar = criarBotao(
+            "Editar",
+            "check-module-add",
+            function () {
+
+                limpar(lista);
+
+                try {
+                    var receitasExtras = escopo.CheckData
+                        .listar("financeiro")
+                        .filter(function (registro) {
+                            return registro.tipo === "receita" &&
+                                registro.receitaExtra === true &&
+                                registro.data.slice(0, 7) === manager.filter;
+                        });
+
+                    if (!receitasExtras.length) {
+                        mensagem.textContent =
+                            "Nenhuma receita extra cadastrada neste mês.";
+
+                        return;
+                    }
+
+                    mensagem.textContent =
+                        "Selecione a receita que deseja corrigir:";
+
+                    receitasExtras.sort(function (a, b) {
+                        return b.data.localeCompare(a.data);
+                    });
+
+                    receitasExtras.forEach(function (registro) {
+
+                        var item = criarBotao(
+                            registro.titulo + " — " +
+                            formatarMoeda(registro.valorCentavos),
+                            "check-module-add",
+                            function () {
+                                dialog.close();
+
+                                manager.openForm(registro, {
+                                    receitaExtra: true
+                                });
+                            }
+                        );
+
+                        lista.appendChild(item);
+
+                    });
+
+                } catch (erro) {
+                    mensagem.textContent = erro.message;
+                }
+            }
+        );
+
+        // OPÇÃO ACRESCENTAR
+        var botaoAcrescentar = criarBotao(
+            "Acrescentar",
+            "check-module-save",
+            function () {
+
+                dialog.close();
+
+                manager.openForm(null, {
+                    tipo: "receita",
+                    data: manager.filter + "-01",
+                    pago: true,
+                    prioritaria: false,
+                    receitaExtra: true
+                });
+            }
+        );
+
+        // CANCELAR
+        var botaoCancelar = criarBotao(
+            "Cancelar",
+            "check-module-cancel",
+            function () {
+                dialog.close();
+            }
+        );
+
+        acoes.appendChild(botaoEditar);
+        acoes.appendChild(botaoAcrescentar);
+        acoes.appendChild(botaoCancelar);
+
+        conteudo.appendChild(titulo);
+        conteudo.appendChild(mensagem);
+        conteudo.appendChild(lista);
+        conteudo.appendChild(acoes);
+
+        dialog.appendChild(conteudo);
+        raiz.appendChild(dialog);
+
+        manager.financeiroReceitaEscolhaDialog = dialog;
+        manager.financeiroReceitaEscolhaMensagem = mensagem;
+        manager.financeiroReceitaEscolhaLista = lista;
+    }
+
+    // PREPARA A JANELA PARA A PRÓXIMA ABERTURA
+    manager.financeiroReceitaEscolhaMensagem.textContent =
+        "O que deseja fazer?";
+
+    limpar(manager.financeiroReceitaEscolhaLista);
+
+    manager.financeiroReceitaEscolhaDialog.showModal();
+
+});
 
         } else {
             campo.appendChild(valor);
@@ -1580,6 +1761,17 @@ if (configuracao.id === "financeiro") {
         acoesFormulario.appendChild(manager.submitButton);
         acoesFormulario.appendChild(cancelar);
         manager.form.appendChild(acoesFormulario);
+
+        if (configuracao.id === "financeiro") {
+            manager.financeiroReceitaDialog = elemento(
+                "dialog",
+                "financeiro-receita-dialog"
+            );
+
+            manager.financeiroReceitaDialog.appendChild(manager.form);
+            raiz.appendChild(manager.financeiroReceitaDialog);
+        }
+
         raiz.appendChild(manager.list);
         raiz.appendChild(manager.empty);
 
@@ -1971,8 +2163,16 @@ if (configuracao.id === "financeiro") {
 
         manager.closeForm = function () {
             manager.form.reset();
-            manager.form.hidden = true;
-            manager.editingId = null;
+manager.form.hidden = true;
+
+if (
+    manager.financeiroReceitaDialog &&
+    manager.financeiroReceitaDialog.open
+) {
+    manager.financeiroReceitaDialog.close();
+}
+
+manager.editingId = null;
             if (manager.removeReceiptField) {
                 manager.removeReceiptField.hidden = true;
             }
@@ -1986,11 +2186,19 @@ if (configuracao.id === "financeiro") {
         manager.openForm = function (registro, opcoes) {
             opcoes = opcoes || {};
             manager.onlyReceipts = false;
+            var receitaExtra = configuracao.id === "financeiro" && (
+            opcoes.receitaExtra === true ||
+            (registro && registro.receitaExtra === true)
+            );
+
+            manager.form.dataset.receitaExtra = receitaExtra ? "true" : "false";
+
             manager.form.reset();
             manager.editingId = registro ? registro.id : null;
             manager.formTitle.textContent = registro
-                ? "Editar registro"
-                : "Novo registro";
+            ? "Editar registro"
+            : (receitaExtra ? "Adicionar receita extra" : "Novo registro");
+                 
             manager.submitButton.textContent = registro ? "Salvar alterações" : "Salvar";
             var defaults = registro || Object.assign(
                 {},
@@ -1998,6 +2206,48 @@ if (configuracao.id === "financeiro") {
                 opcoes
             );
             configuracao.fillForm(manager.form, defaults);
+
+            var campoTipo = manager.form.querySelector('[data-field="tipo"]');
+            var campoTitulo = manager.form.querySelector('[data-field="titulo"]');
+            var campoDescricao = manager.form.querySelector('[data-field="descricao"]');
+            var campoData = manager.form.querySelector('[data-field="data"]');
+            var campoPago = manager.form.querySelector('[data-field="pago"]');
+            var campoPrioridade = manager.form.querySelector('[data-field="prioritaria"]');
+            var campoComprovante = manager.form.querySelector('[data-field="arquivoComprovante"]');
+
+            // Oculta os campos desnecessários na receita extra.
+            if (campoTipo) campoTipo.hidden = receitaExtra;
+            manager.form.elements.tipo.disabled = receitaExtra;
+
+            if (campoDescricao) campoDescricao.hidden = receitaExtra;
+            if (campoPrioridade) campoPrioridade.hidden = receitaExtra;
+            if (campoComprovante) campoComprovante.hidden = receitaExtra;
+            if (campoPago) campoPago.hidden = receitaExtra;
+
+            // Receita extra já é considerada recebida.
+            if (receitaExtra) {
+                manager.form.elements.pago.checked = true;
+            }
+
+            // Ajusta o rótulo da descrição.
+            var rotuloTitulo = campoTitulo &&
+                campoTitulo.querySelector(".check-module-field-label");
+
+            if (rotuloTitulo) {
+                rotuloTitulo.textContent = receitaExtra
+                    ? "Descrição da receita"
+                    : "Título";
+            }
+
+            // Ajusta o rótulo da data.
+            var rotuloData = campoData &&
+                campoData.querySelector(".check-module-field-label");
+
+            if (rotuloData) {
+                rotuloData.textContent = receitaExtra
+                    ? "Data"
+                    : "Data ou vencimento";
+            }
 
             if (configuracao.id === "financeiro") {
                 var tipo = manager.form.elements.tipo.value;
@@ -2017,6 +2267,12 @@ if (configuracao.id === "financeiro") {
                 configuracao.updateForm(manager.form, registro);
             }
             manager.form.hidden = false;
+            if (
+                manager.financeiroReceitaDialog &&
+                !manager.financeiroReceitaDialog.open
+            ) {
+                manager.financeiroReceitaDialog.showModal();
+            }
             atribuirStatus(manager, "", "");
             manager.form.scrollIntoView({ block: "nearest", behavior: "smooth" });
             var primeiroCampo = manager.form.querySelector(
@@ -2365,6 +2621,7 @@ if (configuracao.id === "financeiro") {
             if (arquivo) comprovante = await lerArquivoComprovante(arquivo);
             return {
                 tipo: form.elements.tipo.value,
+                receitaExtra: form.dataset.receitaExtra === "true",
                 titulo: form.elements.titulo.value,
                 descricao: form.elements.descricao.value,
                 valorCentavos: valorCentavos,

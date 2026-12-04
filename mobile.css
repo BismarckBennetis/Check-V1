@@ -7033,3 +7033,38 @@ ESCOPO: SOMENTE MOBILE
     }
 
 }
+
+/* FINANCEIRO — BOTÃO DE EDIÇÃO DA RECEITA */
+@media (max-width: 652px) {
+
+    .check-module-panel button.financeiro-campo-personalizado__edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 28px;
+        height: 32px;
+        min-width: 28px;
+        min-height: 32px;
+
+        padding: 0;
+
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+
+        color: var(--ci-green-bright, #41ed86);
+        font-size: 19px;
+        line-height: 1;
+
+        flex: 0 0 auto;
+    }
+
+    .check-module-panel button.financeiro-campo-personalizado__edit:hover {
+        background: transparent;
+        box-shadow: none;
+        color: #41ed86;
+    }
+
+}
