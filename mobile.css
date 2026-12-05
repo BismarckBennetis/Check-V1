@@ -7299,3 +7299,57 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
         text-align: center;
     }
 }
+
+/* FINANCEIRO — BOTÃO SELETOR DE DATA */
+
+.card-financeiro > .financeiro-agenda-hoje-wrap
+.compromisso-agenda-cabecalho h3
+.check-finance-day-label {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: inline;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    color: #23dc78;
+    font: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: inherit;
+
+    cursor: pointer;
+}
+
+/* DESTAQUE DE ACESSIBILIDADE AO NAVEGAR PELO TECLADO */
+.card-financeiro > .financeiro-agenda-hoje-wrap
+.compromisso-agenda-cabecalho h3
+.check-finance-day-label:focus-visible {
+    outline: 1px solid #23dc78;
+    outline-offset: 3px;
+}
+
+/* CAMPO DE DATA — INVISÍVEL, MAS FUNCIONAL */
+.card-financeiro > .financeiro-agenda-hoje-wrap
+.compromisso-agenda-cabecalho
+.check-finance-day-picker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+}

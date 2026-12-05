@@ -3484,37 +3484,111 @@ var estadoFinanceiroGeral = null;
     }
 
     function instalarNavegacaoDia() {
-        if (!headerDia || !listaDia) return;
+    if (!headerDia || !listaDia) return;
 
-        var setas = headerDia.querySelectorAll(".compromisso-agenda-seta");
+    // TRANSFORMAR O NOME DO DIA EM BOTÃO
+    var tituloOriginal = headerDia.querySelector("h3 strong");
 
-        if (setas.length >= 2) {
-            var anterior = criarBotao(
-                "‹",
-                "compromisso-agenda-seta check-finance-day-arrow"
-            );
+    if (
+        tituloOriginal &&
+        !headerDia.querySelector(".check-finance-day-label")
+    ) {
+        calendarioDiaInput = elemento(
+            "input",
+            "check-finance-day-picker"
+        );
 
-            anterior.setAttribute("aria-label", "Dia anterior");
+        calendarioDiaInput.type = "date";
+        calendarioDiaInput.id = "financeiro-seletor-data-dia";
+        calendarioDiaInput.setAttribute(
+            "aria-label",
+            "Selecionar data das despesas"
+        );
+        calendarioDiaInput.value = dataFinanceiroHoje;
 
-            var seguinte = criarBotao(
-                "›",
-                "compromisso-agenda-seta check-finance-day-arrow"
-            );
+        var botaoDia = criarBotao(
+            nomeDiaFinanceiro(dataFinanceiroHoje),
+            "check-finance-day-label",
+            null
+        );
 
-            seguinte.setAttribute("aria-label", "Próximo dia");
+        botaoDia.setAttribute(
+            "aria-label",
+            "Selecionar data: " + formatarData(dataFinanceiroHoje)
+        );
+        botaoDia.setAttribute("aria-haspopup", "dialog");
 
-            setas[0].replaceWith(anterior);
-            setas[1].replaceWith(seguinte);
+        botaoDia.addEventListener("click", function () {
+            try {
+                if (typeof calendarioDiaInput.showPicker === "function") {
+                    calendarioDiaInput.showPicker();
+                } else {
+                    calendarioDiaInput.focus();
+                    calendarioDiaInput.click();
+                }
+            } catch (erro) {
+                calendarioDiaInput.focus();
+                calendarioDiaInput.click();
+            }
+        });
 
-            anterior.addEventListener("click", function () {
-                mudarDiaFinanceiro(-1);
-            });
+        calendarioDiaInput.addEventListener("change", function () {
+            if (!calendarioDiaInput.value) return;
 
-            seguinte.addEventListener("click", function () {
-                mudarDiaFinanceiro(1);
-            });
-        }
+            dataFinanceiroHoje = calendarioDiaInput.value;
+            renderizarListaDiaFinanceiro();
+        });
+
+        var destaqueDia = elemento("strong");
+        destaqueDia.appendChild(botaoDia);
+        tituloOriginal.replaceWith(destaqueDia);
+
+        var setasOriginais = headerDia.querySelectorAll(
+    ".compromisso-agenda-seta"
+    );
+
+    if (setasOriginais.length >= 2) {
+        headerDia.insertBefore(
+            calendarioDiaInput,
+            setasOriginais[1]
+        );
+    } else {
+        headerDia.appendChild(calendarioDiaInput);
     }
+    }
+
+    // PRESERVAR AS SETAS DE NAVEGAÇÃO
+    var setas = headerDia.querySelectorAll(
+        ".compromisso-agenda-seta"
+    );
+
+    if (setas.length >= 2) {
+        var anterior = criarBotao(
+            "‹",
+            "compromisso-agenda-seta check-finance-day-arrow"
+        );
+
+        anterior.setAttribute("aria-label", "Dia anterior");
+
+        var seguinte = criarBotao(
+            "›",
+            "compromisso-agenda-seta check-finance-day-arrow"
+        );
+
+        seguinte.setAttribute("aria-label", "Próximo dia");
+
+        setas[0].replaceWith(anterior);
+        setas[1].replaceWith(seguinte);
+
+        anterior.addEventListener("click", function () {
+            mudarDiaFinanceiro(-1);
+        });
+
+        seguinte.addEventListener("click", function () {
+            mudarDiaFinanceiro(1);
+        });
+    }
+}
 
     function mudarDiaFinanceiro(diferenca) {
         var partes = dataFinanceiroHoje.split("-");
@@ -3531,8 +3605,18 @@ var estadoFinanceiroGeral = null;
 
     function renderizarListaDiaFinanceiro() {
         if (!listaDia || !headerDia) return;
-        var titulo = headerDia.querySelector("h3 strong");
-        if (titulo) titulo.textContent = nomeDiaFinanceiro(dataFinanceiroHoje);
+        var botaoDia = headerDia.querySelector(
+    ".check-finance-day-label"
+);
+
+if (botaoDia) {
+    botaoDia.textContent = nomeDiaFinanceiro(dataFinanceiroHoje);
+
+    botaoDia.setAttribute(
+        "aria-label",
+        "Selecionar data: " + formatarData(dataFinanceiroHoje)
+    );
+}
         if (calendarioDiaInput) calendarioDiaInput.value = dataFinanceiroHoje;
 
         var registros;
