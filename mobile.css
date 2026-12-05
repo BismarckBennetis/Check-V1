@@ -7219,3 +7219,73 @@ ESCOPO: SOMENTE MOBILE
         display: block;
     }
 }
+
+/* FINANCEIRO — JANELA DO NOVO CADASTRO */
+
+@media (max-width: 652px) {
+
+    .financeiro-novo-dialog.check-module-panel {
+        display: block;
+
+        width: calc(100vw - 24px);
+        max-width: 420px;
+
+        max-height: calc(100dvh - 24px);
+        margin: auto;
+
+        padding: 0;
+        gap: 0;
+
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        border: 0;
+        border-radius: 14px;
+
+        background: transparent;
+        color: #edf5ef;
+    }
+
+    .financeiro-novo-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.72);
+    }
+
+}
+
+/* FINANCEIRO — OCULTAR DIÁLOGO QUANDO ESTIVER FECHADO */
+
+dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
+    display: none;
+}
+
+/* FINANCEIRO — SELETOR MENSAL NO CABEÇALHO DE MEUS PLANOS */
+
+@media (max-width: 652px) {
+    .meus-planos-painel[data-painel="financeiro"]
+    .check-module-header > .check-module-month {
+        display: block;
+        flex: 0 0 96px;
+
+        width: 96px;
+        min-width: 96px;
+        max-width: 96px;
+
+        height: 40px;
+        min-height: 40px;
+
+        margin: 0;
+        padding: 6px 8px;
+
+        box-sizing: border-box;
+
+        border: 1px solid rgba(46, 196, 105, .45);
+        border-radius: 10px;
+
+        background: #101a14;
+        color: #edf5ef;
+
+        font-size: 12px;
+        text-align: center;
+    }
+}

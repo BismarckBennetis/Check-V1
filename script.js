@@ -1842,7 +1842,34 @@ function limitarValor(valor, minimo, maximo) {
                     configuracao.onFilterChange(manager);
                 }
             });
-            barra.appendChild(manager.filterSelect);
+            if (configuracao.id === "financeiro") {
+
+    // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
+    manager.financeiroHeaderMonthSelect = criarMesSelect(
+        "check-module-month check-finance-header-month",
+        "Consultar registros por mês"
+    );
+
+    manager.financeiroHeaderMonthSelect.addEventListener(
+        "change",
+        function () {
+            manager.filter = manager.financeiroHeaderMonthSelect.value;
+            periodoFinanceiro = manager.filter;
+
+            sincronizarMesFinanceiro();
+            manager.render();
+            renderizarFinanceiroInicio();
+        }
+    );
+
+    cabecalho.insertBefore(
+        manager.financeiroHeaderMonthSelect,
+        manager.botaoNovoFinanceiro
+    );
+
+} else {
+    barra.appendChild(manager.filterSelect);
+}
         }
         if (configuracao.id === "financeiro") {
             manager.receiptsButton = criarBotao(
@@ -2775,41 +2802,69 @@ if (acao === "editar") {
     }
 
     function calcularResumoFinanceiro(registros, periodo) {
-        var hoje = dataISO(new Date());
-        var mes = registrosDoMes(registros, periodo);
-        var saidas = mes.filter(function (item) { return item.tipo !== "receita"; });
-        var receitas = mes.filter(function (item) { return item.tipo === "receita"; });
-        var pagas = saidas.filter(function (item) { return item.pago; });
-        var pendentes = saidas.filter(function (item) { return !item.pago; });
-        var atrasadas = saidas.filter(function (item) {
-            return !item.pago && item.data < hoje;
-        });
-        var prioridade = saidas.filter(function (item) {
-            return item.prioritaria;
-        }).sort(function (a, b) {
-            return a.data.localeCompare(b.data);
-        })[0] || null;
-        function somar(itens) {
-            return itens.reduce(function (total, item) {
-                return total + item.valorCentavos;
-            }, 0);
-        }
-        return {
-            receitas: somar(receitas),
-            rendaDisponivel: somar(receitas.filter(function (item) { return item.pago; })),
-            despesas: somar(saidas),
-            pagas: somar(pagas),
-            pendentes: somar(pendentes),
-            saldo: somar(receitas) - somar(saidas),
-            atrasadas: atrasadas,
-            valorAtrasado: somar(atrasadas),
-            saidas: saidas,
-            prioridade: prioridade,
-            progresso: saidas.length
-                ? Math.round((pagas.length / saidas.length) * 100)
-                : 0
-        };
+    var hoje = dataISO(new Date());
+
+    // Registros do mês selecionado
+    var mes = registrosDoMes(registros, periodo);
+
+    // Despesas do mês selecionado
+    var saidas = mes.filter(function (item) {
+        return item.tipo !== "receita";
+    });
+
+    // Todas as despesas, independentemente do mês
+    var saidasTodas = registros.filter(function (item) {
+        return item.tipo !== "receita";
+    });
+
+    var receitas = mes.filter(function (item) {
+        return item.tipo === "receita";
+    });
+
+    var pagas = saidas.filter(function (item) {
+        return item.pago;
+    });
+
+    var pendentes = saidas.filter(function (item) {
+        return !item.pago;
+    });
+
+    // Contas vencidas de todos os meses
+    var atrasadas = saidasTodas.filter(function (item) {
+        return !item.pago && item.data < hoje;
+    });
+
+    var prioridade = saidas.filter(function (item) {
+        return item.prioritaria;
+    }).sort(function (a, b) {
+        return a.data.localeCompare(b.data);
+    })[0] || null;
+
+    function somar(itens) {
+        return itens.reduce(function (total, item) {
+            return total + item.valorCentavos;
+        }, 0);
     }
+
+    return {
+        receitas: somar(receitas),
+        rendaDisponivel: somar(receitas.filter(function (item) {
+            return item.pago;
+        })),
+        despesas: somar(saidas),
+        pagas: somar(pagas),
+        pendentes: somar(pendentes),
+        saldo: somar(receitas) - somar(saidas),
+        atrasadas: atrasadas,
+        totalSaidas: saidasTodas.length,
+        valorAtrasado: somar(atrasadas),
+        saidas: saidas,
+        prioridade: prioridade,
+        progresso: saidas.length
+            ? Math.round((pagas.length / saidas.length) * 100)
+            : 0
+    };
+}
 
     /* ID: JAS-006 | COMPONENTE COMPARTILHADO DE MÉTRICA
        O terceiro argumento permanece opcional para estados do Financeiro. */
@@ -2880,7 +2935,7 @@ if (barraFinanceira) {
                 "p",
                 "check-module-overdue",
                 resumo.atrasadas.length + " conta(s) atrasada(s) em " +
-                    resumo.saidas.length + " — " + formatarMoeda(resumo.valorAtrasado)
+                    resumo.totalSaidas + " — " + formatarMoeda(resumo.valorAtrasado)
             ));
         }
     }
@@ -3531,15 +3586,15 @@ var estadoFinanceiroGeral = null;
                 spanAtrasadas.textContent = String(resumo.atrasadas.length);
                 var textoTotal = spanAtrasadas.nextSibling;
                 if (textoTotal && textoTotal.nodeType === 3) {
-                    textoTotal.nodeValue = " de " + resumo.saidas.length;
+                    textoTotal.nodeValue = " de " + resumo.totalSaidas;
                 } else {
                     atrasadasAlvo.appendChild(
-                        document.createTextNode(" de " + resumo.saidas.length)
+                        document.createTextNode(" de " + resumo.totalSaidas)
                     );
                 }
             } else {
                 atrasadasAlvo.textContent =
-                    resumo.atrasadas.length + " de " + resumo.saidas.length;
+                    resumo.atrasadas.length + " de " + resumo.totalSaidas;
             }
         }
         atualizarIndicador(
