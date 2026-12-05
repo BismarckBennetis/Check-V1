@@ -537,6 +537,8 @@
         .conteudo-principal > .painel-calendarios {
             grid-column: 1;
             grid-row: 1;
+            position: static;
+            z-index: auto;
         }
 
         /* 2º — Painel lateral sobre os demais elementos */
@@ -5632,13 +5634,15 @@ ESCOPO: SOMENTE MOBILE
     }
 
     .grade-cards {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-        align-items: stretch;
-        overflow-x: auto;
-        overflow-y: visible;
-        padding-bottom: 24px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    align-items: stretch;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 24px;
     }
 
     /* ID: MOB-045 | ALTURA COMPARTILHADA DOS CINCO PAINÉIS.
