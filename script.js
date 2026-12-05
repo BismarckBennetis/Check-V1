@@ -2826,7 +2826,7 @@ manager.financeiroNovoDialog.close();
         "Salvar"
     );
 
-    // AÇÕES DO FORMULÁRIO
+// AÇÕES DO FORMULÁRIO
 var acoesFinanceiro = elemento(
     "div",
     "financeiro-layout-novo__footer-actions"
@@ -2857,9 +2857,15 @@ botaoCancelarVisual.addEventListener("click", function () {
 
     inputDespesaVisual.value = "";
     inputValorVisual.value = "";
+
     seletorTipo.value = "mensal";
+
     quantidadeParcelasFinanceiro = null;
+    inputQuantidadeParcelas.value = "";
+    inputQuantidadeParcelasVisual.value = "";
+
     ultimoTipoLancamentoFinanceiro = seletorTipo.value;
+
     inputVencimento.value = "";
     textareaDescricao.value = "";
     checkboxPrioridade.checked = false;
@@ -2868,47 +2874,54 @@ botaoCancelarVisual.addEventListener("click", function () {
 
     manager.financeiroNovoDialog.close();
 
-    });
+});
 
-    acoesFinanceiro.appendChild(botaoCancelarVisual);
+acoesFinanceiro.appendChild(botaoCancelarVisual);
 
-    manager.financeiroBody.appendChild(acoesFinanceiro);
+manager.financeiroBody.appendChild(acoesFinanceiro);
 
-    manager.financeiroNovoDialog.appendChild(
+manager.financeiroNovoDialog.appendChild(
     manager.financeiroLayout
-    );
+);
 
-    // ABRIR O NOVO CADASTRO DIRETAMENTE NO PAINEL FINANCEIRO
-        manager.abrirNovoRegistroFinanceiro = function (data) {
-        manager.onlyReceipts = false;
-        manager.financeiroEditingId = null;
+// ABRIR O NOVO CADASTRO DIRETAMENTE NO PAINEL FINANCEIRO
+manager.abrirNovoRegistroFinanceiro = function (data) {
 
-        inputDespesaVisual.value = "";
-        inputValorVisual.value = "";
-        seletorTipo.value = "mensal";
-        quantidadeParcelasFinanceiro = null;
-        ultimoTipoLancamentoFinanceiro = seletorTipo.value;
-        inputVencimento.value = data || dataFinanceiroHoje;
-        textareaDescricao.value = "";
-        checkboxPrioridade.checked = false;
+    manager.onlyReceipts = false;
+    manager.financeiroEditingId = null;
 
-        atribuirStatus(manager, "", "");
+    inputDespesaVisual.value = "";
+    inputValorVisual.value = "";
 
-        // Preservar os estilos dos campos após retirar o diálogo
-        // da estrutura oculta de Meus Planos.
-        manager.financeiroNovoDialog.classList.add("check-module-panel");
+    seletorTipo.value = "mensal";
 
-        // Colocar o diálogo diretamente no documento principal.
-        if (manager.financeiroNovoDialog.parentElement !== document.body) {
-            document.body.appendChild(manager.financeiroNovoDialog);
-        }
+    quantidadeParcelasFinanceiro = null;
+    inputQuantidadeParcelas.value = "";
+    inputQuantidadeParcelasVisual.value = "";
 
-        manager.financeiroNovoDialog.showModal();
+    ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
-        inputDespesaVisual.focus({ preventScroll: true });
-    };
+    inputVencimento.value = data || dataFinanceiroHoje;
+    textareaDescricao.value = "";
+    checkboxPrioridade.checked = false;
 
-    raiz.appendChild(manager.financeiroNovoDialog);
+    atribuirStatus(manager, "", "");
+
+    // Preservar os estilos dos campos após retirar o diálogo
+    // da estrutura oculta de Meus Planos.
+    manager.financeiroNovoDialog.classList.add("check-module-panel");
+
+    // Colocar o diálogo diretamente no documento principal.
+    if (manager.financeiroNovoDialog.parentElement !== document.body) {
+        document.body.appendChild(manager.financeiroNovoDialog);
+    }
+
+    manager.financeiroNovoDialog.showModal();
+
+    inputDespesaVisual.focus({ preventScroll: true });
+};
+
+raiz.appendChild(manager.financeiroNovoDialog);
 }
 
 raiz.appendChild(manager.status);
