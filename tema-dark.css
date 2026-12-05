@@ -7688,7 +7688,24 @@ letter-spacing: -0.3px;
   border-radius: inherit;
   pointer-events: none;
   background: linear-gradient(135deg, transparent 55%, rgba(26, 125, 65, .42) 100%);
-  clip-path: polygon(97% 0, 100% 0, 100% 100%, 65% 100%, 77% 92%, 86% 74%, 93% 48%, 97% 0);
+  clip-path: polygon(
+    97% 0%,
+    100% 0%,
+    100% 100%,
+    76% 100%,
+    77.5% 94%,
+    79% 88%,
+    81.5% 80%,
+    85% 72%,
+    88.8% 63%,
+    91.2% 54%,
+    93% 45%,
+    94.5% 36%,
+    95.7% 27%,
+    96.5% 18%,
+    97.2% 9%,
+    97.5% 0%
+    );
 }
 
 .card-financeiro > .financeiro-agenda-hoje-wrap .compromisso-evento-dado > span {
