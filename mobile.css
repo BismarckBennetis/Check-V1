@@ -2376,6 +2376,13 @@ body::before {
         }
     }
 
+    /* ID: MOB-090 | SUBIR OS QUATRO CAMPOS DA DESPESA VAZIA */
+    .card-financeiro > .financeiro-agenda-hoje-wrap
+    #lista-financeiro-hoje > .financeiro-despesa-vazia
+    .compromisso-evento-dados > .compromisso-evento-dado {
+        top: -3px;
+    }
+
     /* ID: MOB-086 | REORGANIZAR ELEMENTOS DO PAINEL ESTUDO
     SOMENTE MOBILE */
 
@@ -6794,20 +6801,33 @@ ESCOPO: SOMENTE MOBILE
         width: 10px;
     }
 
-    #container-agenda-financeiro-hoje
-    #lista-financeiro-hoje > .financeiro-despesa-vazia {
-        flex: 0 0 100px;
-        height: 100px;
-        min-height: 100px;
-        box-sizing: border-box;
-        border: 1px solid rgba(47, 186, 97, .34);
-        border-radius: 10px;
-        background: linear-gradient(145deg, rgba(5, 24, 13, .96), rgba(4, 14, 9, .98));
-        box-shadow:
-            inset 1px 1px 4px rgba(109, 255, 157, .055),
-            inset -2px -2px 6px rgba(0, 0, 0, .34),
-            0 2px 7px rgba(0, 0, 0, .28);
-        cursor: default;
+    /* CARTÃO VAZIO — ACABAMENTO NEUMÓRFICO */
+#container-agenda-financeiro-hoje
+#lista-financeiro-hoje > .financeiro-despesa-vazia {
+    flex: 0 0 100px;
+    height: 100px;
+    min-height: 100px;
+    box-sizing: border-box;
+
+    /* Borda invisível: preserva a geometria original */
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(5, 24, 13, .96),
+        rgba(4, 14, 9, .98)
+    );
+
+    /* Neumorfismo reaproveitado do arquivo antigo */
+    box-shadow:
+        -2px -2px 5px rgba(220, 255, 232, 0.055),
+        -1px -1px 2px rgba(220, 255, 232, 0.025),
+        2px  2px 5px rgba(0, 0, 0, 0.38),
+        1px  1px 2px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    cursor: default;
     }
 
     #container-agenda-financeiro-hoje
@@ -6825,7 +6845,6 @@ ESCOPO: SOMENTE MOBILE
         justify-content: space-between;
         min-height: 26px;
     }
-}
 
 /* RÓTULO — TIPO DE LANÇAMENTO */
 .financeiro-layout-novo__field--tipo
