@@ -1484,38 +1484,24 @@ function limitarValor(valor, minimo, maximo) {
     filterSelect: null,
     formTitle: elemento("h3", "", "Novo registro"),
     submitButton: null
-};
+    };
 
-manager.status.setAttribute("role", "status");
-manager.status.setAttribute("aria-live", "polite");
-manager.summary.setAttribute("aria-label", "Resumo " + configuracao.titulo);
-manager.list.setAttribute("aria-label", "Registros de " + configuracao.titulo);
-manager.empty.setAttribute("role", "status");
-manager.empty.hidden = true;
-manager.status.textContent = "";
+    manager.status.setAttribute("role", "status");
+    manager.status.setAttribute("aria-live", "polite");
+    manager.summary.setAttribute("aria-label", "Resumo " + configuracao.titulo);
+    manager.list.setAttribute("aria-label", "Registros de " + configuracao.titulo);
+    manager.empty.setAttribute("role", "status");
+    manager.empty.hidden = true;
+    manager.status.textContent = "";
 
-// BOTÃO NOVO — CABEÇALHO FINANCEIRO
-if (configuracao.id === "financeiro") {
+    // BOTÃO NOVO — CABEÇALHO FINANCEIRO
+    if (configuracao.id === "financeiro") {
     manager.botaoNovoFinanceiro = criarBotao(
         "+ Novo",
         "check-module-add",
         function () {
-            manager.onlyReceipts = false;
-            manager.financeiroEditingId = null;
-
-            inputDespesaVisual.value = "";
-            inputValorVisual.value = "";
-            seletorTipo.value = "mensal";
-            inputVencimento.value = "";
-            textareaDescricao.value = "";
-            checkboxPrioridade.checked = false;
-
-            atribuirStatus(manager, "", "");
-
-            manager.financeiroNovoDialog.showModal();
-
-            inputDespesaVisual.focus({ preventScroll: true });
-        }
+    manager.abrirNovoRegistroFinanceiro();
+    }
     );
 
     manager.botaoNovoFinanceiro.setAttribute(
@@ -1526,8 +1512,8 @@ if (configuracao.id === "financeiro") {
     cabecalho.appendChild(manager.botaoNovoFinanceiro);
 }
 
-// NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
-if (configuracao.id === "financeiro") {
+    // NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
+    if (configuracao.id === "financeiro") {
 
     // BARRA DE PROGRESSO — VISUAL DO PAINEL ESTUDO
     manager.progressoFinanceiro = elemento(
@@ -2440,46 +2426,74 @@ botaoCancelarVisual.addEventListener("click", function () {
 
     manager.financeiroNovoDialog.close();
 
-});
+    });
 
-acoesFinanceiro.appendChild(botaoCancelarVisual);
+    acoesFinanceiro.appendChild(botaoCancelarVisual);
 
-manager.financeiroBody.appendChild(acoesFinanceiro);
+    manager.financeiroBody.appendChild(acoesFinanceiro);
 
     manager.financeiroNovoDialog.appendChild(
     manager.financeiroLayout
-);
+    );
+
+    // ABRIR O NOVO CADASTRO DIRETAMENTE NO PAINEL FINANCEIRO
+        manager.abrirNovoRegistroFinanceiro = function (data) {
+        manager.onlyReceipts = false;
+        manager.financeiroEditingId = null;
+
+        inputDespesaVisual.value = "";
+        inputValorVisual.value = "";
+        seletorTipo.value = "mensal";
+        inputVencimento.value = data || dataFinanceiroHoje;
+        textareaDescricao.value = "";
+        checkboxPrioridade.checked = false;
+
+        atribuirStatus(manager, "", "");
+
+        // Preservar os estilos dos campos após retirar o diálogo
+        // da estrutura oculta de Meus Planos.
+        manager.financeiroNovoDialog.classList.add("check-module-panel");
+
+        // Colocar o diálogo diretamente no documento principal.
+        if (manager.financeiroNovoDialog.parentElement !== document.body) {
+            document.body.appendChild(manager.financeiroNovoDialog);
+        }
+
+        manager.financeiroNovoDialog.showModal();
+
+        inputDespesaVisual.focus({ preventScroll: true });
+    };
 
     raiz.appendChild(manager.financeiroNovoDialog);
+}
+
+raiz.appendChild(manager.status);
+painel.appendChild(raiz);
+
+manager.status = raiz.querySelector(".check-module-feedback");
+manager.render = function () {
+    var registros;
+    try {
+        registros = escopo.CheckData.listar(configuracao.id);
+    } catch (erro) {
+        limpar(manager.list);
+        manager.empty.hidden = true;
+        configuracao.renderSummary(manager.summary, [], manager.filter, erro);
+        atribuirStatus(manager, erro.message, "erro");
+        return;
     }
-
-        raiz.appendChild(manager.status);
-        painel.appendChild(raiz);
-
-        manager.status = raiz.querySelector(".check-module-feedback");
-        manager.render = function () {
-            var registros;
-            try {
-                registros = escopo.CheckData.listar(configuracao.id);
-            } catch (erro) {
-                limpar(manager.list);
-                manager.empty.hidden = true;
-                configuracao.renderSummary(manager.summary, [], manager.filter, erro);
-                atribuirStatus(manager, erro.message, "erro");
-                return;
-            }
-            if (manager.filterSelect) manager.filterSelect.value = manager.filter;
-            var filtrados = configuracao.filterRecords(
-                registros,
-                manager.filter,
-                manager.onlyReceipts
-            );
-            filtrados.sort(configuracao.sort);
-            limpar(manager.list);
-            filtrados.forEach(function (registro) {
-                manager.list.appendChild(
-                    configuracao.renderItem(registro, manager)
-                );
+    if (manager.filterSelect) manager.filterSelect.value = manager.filter;
+    var filtrados = configuracao.filterRecords(
+        registros,
+        manager.filter,
+        manager.onlyReceipts
+    );
+    filtrados.sort(configuracao.sort);
+    limpar(manager.list);
+    filtrados.forEach(function (registro) {
+        manager.list.appendChild(
+            configuracao.renderItem(registro, manager)
+        );
             });
             manager.empty.hidden = filtrados.length > 0;
             if (manager.onlyReceipts && filtrados.length === 0) {
@@ -3103,38 +3117,81 @@ if (barraFinanceira) {
     }
 
     function criarLinhaConta(registro, iconeModelo) {
-        var linha = elemento("li", "financeiro-conta");
-        linha.dataset.recordId = registro.id;
-        var nome = elemento("span", "financeiro-conta-nome");
-        var icone = elemento("span", "financeiro-conta-icone");
-        icone.setAttribute("aria-hidden", "true");
-        if (iconeModelo) icone.appendChild(iconeModelo.cloneNode(true));
-        nome.appendChild(icone);
-        nome.appendChild(elemento("span", "financeiro-conta-nome-texto", registro.titulo));
-        linha.appendChild(nome);
-        var vencimento = elemento("span", "financeiro-conta-vencimento");
-        vencimento.appendChild(elemento("span", "financeiro-conta-vencimento-rotulo", "Vencimento:"));
-        var tempo = elemento("time", "financeiro-conta-data", formatarData(registro.data));
-        tempo.dateTime = registro.data;
-        vencimento.appendChild(tempo);
-        linha.appendChild(vencimento);
-        linha.appendChild(elemento("strong", "financeiro-conta-valor", formatarMoeda(registro.valorCentavos)));
-        var pagar = criarBotao(
-            registro.pago ? "Pendente" : "Paga",
-            "check-dashboard-action",
-            null
-        );
-        pagar.dataset.checkAction = "alternar-pagamento";
-        pagar.setAttribute("aria-label", registro.pago
-            ? "Marcar " + registro.titulo + " como pendente"
-            : "Marcar " + registro.titulo + " como paga");
-        linha.appendChild(pagar);
-        var excluir = criarBotao("×", "financeiro-conta-excluir", null);
-        excluir.dataset.checkAction = "excluir";
-        excluir.setAttribute("aria-label", "Excluir " + registro.titulo);
-        linha.appendChild(excluir);
-        return linha;
+    var linha = elemento("li", "financeiro-conta");
+    linha.dataset.recordId = registro.id;
+
+    // Ícone e nome
+    var nome = elemento("span", "financeiro-conta-nome");
+    var icone = elemento("span", "financeiro-conta-icone");
+    icone.setAttribute("aria-hidden", "true");
+
+    if (iconeModelo) {
+        icone.appendChild(iconeModelo.cloneNode(true));
     }
+
+    nome.appendChild(icone);
+    nome.appendChild(
+        elemento("span", "financeiro-conta-nome-texto", registro.titulo)
+    );
+
+    linha.appendChild(nome);
+
+    // Vencimento e data curta
+    var vencimento = elemento("span", "financeiro-conta-vencimento");
+
+    vencimento.appendChild(
+        elemento("span", "financeiro-conta-vencimento-rotulo", "Vencimento:")
+    );
+
+    var partesData = String(registro.data || "").split("-");
+
+    var dataCurta = partesData.length === 3
+        ? partesData[2] + "/" + partesData[1] + "/" + partesData[0].slice(-2)
+        : formatarData(registro.data);
+
+    var tempo = elemento(
+        "time",
+        "financeiro-conta-data",
+        dataCurta
+    );
+
+    tempo.dateTime = registro.data;
+    vencimento.appendChild(tempo);
+
+    linha.appendChild(vencimento);
+
+    // Valor separado para preservar a formatação original
+    var valorFormatado = formatarMoeda(registro.valorCentavos)
+        .replace(/^R\$\s*/u, "");
+
+    var indiceDecimal = valorFormatado.lastIndexOf(",");
+
+    var valorInteiro = indiceDecimal >= 0
+        ? valorFormatado.slice(0, indiceDecimal)
+        : valorFormatado;
+
+    var valorDecimal = indiceDecimal >= 0
+        ? valorFormatado.slice(indiceDecimal)
+        : ",00";
+
+    var valor = elemento("strong", "financeiro-conta-valor");
+
+    valor.appendChild(
+        elemento("span", "financeiro-valor-prefixo", "R$")
+    );
+
+    valor.appendChild(
+        elemento("span", "financeiro-valor-inteiro", valorInteiro)
+    );
+
+    valor.appendChild(
+        elemento("span", "financeiro-valor-decimal", valorDecimal)
+    );
+
+    linha.appendChild(valor);
+
+    return linha;
+}
 
     function criarDespesaDoDia(registro) {
         var artigo = elemento("article", "compromisso-evento");
@@ -3613,12 +3670,8 @@ var estadoFinanceiroGeral = null;
         var botaoDespesa = dashboardFinanceiro.querySelector(".botao-nova-despesa");
         if (botaoDespesa) {
             botaoDespesa.addEventListener("click", function () {
-                abrirPaginaMeusPlanos("financeiro", {
-                    abrirFormulario: true,
-                    tipo: "despesa",
-                    data: dataFinanceiroHoje
-                });
-            });
+            financeiro.abrirNovoRegistroFinanceiro(dataFinanceiroHoje);
+        });
         }
         var botaoComprovantes = dashboardFinanceiro.querySelector(".botao-comprovantes");
         if (botaoComprovantes) {

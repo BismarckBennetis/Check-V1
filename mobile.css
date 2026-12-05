@@ -4646,8 +4646,8 @@ ESCOPO: SOMENTE MOBILE
     /* FINANCEIRO — NOVO FORMULÁRIO — BORDA EXTERNA */
 
 @media (max-width: 652px) {
-    .meus-planos-painel[data-painel="financeiro"]
-    .financeiro-layout-novo {
+    .meus-planos-painel[data-painel="financeiro"] .financeiro-layout-novo,
+    .financeiro-novo-dialog .financeiro-layout-novo {
 
         display: block;
         width: 100%;
@@ -7179,4 +7179,43 @@ ESCOPO: SOMENTE MOBILE
         color: #41ed86;
     }
 
+}
+
+/* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
+
+@media (max-width: 999px) {
+
+    /* RECORTE EXTERNO */
+    .area-conteudo > .grade-cards > .card-financeiro
+    .financeiro-vencidas-viewport {
+        position: relative;
+        width: calc(100% - 4px);
+        max-width: calc(100% - 4px);
+        min-width: 0;
+        height: 100px;
+        min-height: 100px;
+        max-height: 100px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* LISTA COM ROLAGEM HORIZONTAL E VERTICAL */
+    .area-conteudo > .grade-cards > .card-financeiro
+    .financeiro-vencidas-viewport > #lista-financeiro-vencidas {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 100%;
+        max-height: 100%;
+        overflow-x: auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    /* REATIVAR A BARRA HORIZONTAL PERSONALIZADA */
+    .area-conteudo > .grade-cards > .card-financeiro
+    #barra-horizontal-financeiro-vencidas[role="scrollbar"] {
+        display: block;
+    }
 }
