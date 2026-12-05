@@ -2477,8 +2477,8 @@ var dataWrap = elemento(
 );
 
 dataWrap.style.position = "relative";
-dataWrap.style.width = "110px";
-dataWrap.style.marginLeft = "22px";
+dataWrap.style.width = "120px";
+dataWrap.style.marginLeft = "11px";
 dataWrap.style.maxWidth = "100%";
 dataWrap.style.boxSizing = "border-box";
 
