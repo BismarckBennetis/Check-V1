@@ -5645,9 +5645,9 @@ ESCOPO: SOMENTE MOBILE
     .area-conteudo > .grade-cards > #painel-rotina,
     .area-conteudo > .grade-cards > #painel-compromisso,
     .area-conteudo > .grade-cards > #painel-lembrete {
-        height: 720px;
-        min-height: 720px;
-        max-height: 720px;
+        height: 725px;
+        min-height: 725px;
+        max-height: 725px;
         box-sizing: border-box;
         width: 100%;
         min-width: 100%;
