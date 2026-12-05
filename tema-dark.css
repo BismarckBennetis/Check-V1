@@ -7687,7 +7687,12 @@ letter-spacing: -0.3px;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(135deg, transparent 55%, rgba(26, 125, 65, .42) 100%);
+  
+  background: linear-gradient(
+    135deg,
+    transparent 55%,
+    rgba(26, 125, 65, .42) 100%
+  );
   clip-path: polygon(
     97% 0%,
     100% 0%,
