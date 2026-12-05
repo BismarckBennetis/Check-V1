@@ -711,6 +711,30 @@ function limitarValor(valor, minimo, maximo) {
 
             resultado.tipoLancamento = tipoLancamento;
 
+            // QUANTIDADE DE PARCELAS
+            var quantidadeParcelas = registro.quantidadeParcelas;
+
+            if (
+                tipoLancamento === "parcelado" &&
+                quantidadeParcelas !== null &&
+                typeof quantidadeParcelas !== "undefined" &&
+                (
+                    !Number.isSafeInteger(quantidadeParcelas) ||
+                    quantidadeParcelas < 2
+                )
+            ) {
+                erroDeValidacao(
+                    "Informe uma quantidade válida de parcelas."
+                );
+            }
+
+            resultado.quantidadeParcelas =
+                tipoLancamento === "parcelado" &&
+                Number.isSafeInteger(quantidadeParcelas) &&
+                quantidadeParcelas >= 2
+                    ? quantidadeParcelas
+                    : null;
+
             resultado.valorCentavos = registro.valorCentavos;
             resultado.data = dataValida(registro.data, "registro financeiro", true);
             resultado.pago = booleanoValido(
@@ -2144,75 +2168,446 @@ manager.financeiroLayout = elemento(
         "financeiro-layout-novo__label",
         "Tipo de lançamento"
     );
+var seletorTipo = document.createElement("select");
+seletorTipo.name = "tipoLancamento";
+seletorTipo.dataset.field = "tipoLancamento";
+seletorTipo.required = true;
+seletorTipo.id = "financeiro-tipo-lancamento-visual";
+seletorTipo.className = "financeiro-layout-novo__select";
 
-    var seletorTipo = document.createElement("select");
-    seletorTipo.name = "tipoLancamento";
-    seletorTipo.dataset.field = "tipoLancamento";
-    seletorTipo.required = true;
-    seletorTipo.id = "financeiro-tipo-lancamento-visual";
-    seletorTipo.className = "financeiro-layout-novo__select";
+[
+    { value: "avista", label: "Único" },
+    { value: "mensal", label: "Fixo" },
+    { value: "parcelado", label: "Parcelado" }
+].forEach(function (opcao) {
+    var option = document.createElement("option");
+    option.value = opcao.value;
+    option.textContent = opcao.label;
+    seletorTipo.appendChild(option);
+});
 
-    [
-        { value: "avista", label: "À vista (único)" },
-        { value: "mensal", label: "Mensal (fixo)" },
-        { value: "parcelado", label: "Parcelado" }
-    ].forEach(function (opcao) {
-        var option = document.createElement("option");
-        option.value = opcao.value;
-        option.textContent = opcao.label;
-        seletorTipo.appendChild(option);
+seletorTipo.value = "mensal";
+
+// CONTROLE DA QUANTIDADE DE PARCELAS
+var quantidadeParcelasFinanceiro = null;
+var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
+
+    // DIÁLOGO PERSONALIZADO — QUANTIDADE DE PARCELAS
+    var dialogoQuantidadeParcelas = elemento(
+        "dialog",
+        "financeiro-parcelas-dialog"
+    );
+
+    dialogoQuantidadeParcelas.setAttribute(
+        "aria-label",
+        "Quantidade de parcelas"
+    );
+
+    dialogoQuantidadeParcelas.style.cssText = [
+        "position:fixed",
+        "top:50%",
+        "left:50%",
+        "transform:translate(-50%,-50%)",
+        "margin:0",
+        "box-sizing:border-box",
+        "width:min(320px,calc(100vw - 36px))",
+        "max-width:calc(100vw - 36px)",
+        "padding:20px",
+        "border:1px solid #424653",
+        "border-radius:14px",
+        "background:#242730",
+        "color:#f5f6f8",
+        "box-shadow:0 18px 55px rgba(0,0,0,.45)",
+        "font-family:inherit"
+    ].join(";");
+
+    var formularioQuantidadeParcelas = elemento(
+        "form",
+        "financeiro-parcelas-dialog__form"
+    );
+    formularioQuantidadeParcelas.noValidate = true;
+    formularioQuantidadeParcelas.style.cssText =
+        "display:flex;flex-direction:column;gap:14px;margin:0";
+
+    var labelQuantidadeParcelas = elemento(
+        "label",
+        "financeiro-parcelas-dialog__label",
+        "Quantidade:"
+    );
+    labelQuantidadeParcelas.style.cssText =
+        "display:block;margin:0;color:inherit;font-size:14px;font-weight:600;line-height:1.4";
+
+    var inputQuantidadeParcelas = document.createElement("input");
+    inputQuantidadeParcelas.type = "number";
+    inputQuantidadeParcelas.min = "2";
+    inputQuantidadeParcelas.step = "1";
+    inputQuantidadeParcelas.inputMode = "numeric";
+    inputQuantidadeParcelas.required = true;
+    inputQuantidadeParcelas.id = "financeiro-quantidade-parcelas";
+    inputQuantidadeParcelas.setAttribute(
+        "aria-label",
+        "Quantidade de parcelas"
+    );
+    inputQuantidadeParcelas.style.cssText = [
+        "display:block",
+        "box-sizing:border-box",
+        "width:100%",
+        "height:44px",
+        "margin-top:8px",
+        "padding:0 12px",
+        "border:1px solid #555b69",
+        "border-radius:8px",
+        "outline:none",
+        "background:#171a21",
+        "color:#ffffff",
+        "font:inherit",
+        "font-size:16px"
+    ].join(";");
+
+    labelQuantidadeParcelas.appendChild(inputQuantidadeParcelas);
+
+    var erroQuantidadeParcelas = elemento(
+        "p",
+        "financeiro-parcelas-dialog__error",
+        "Informe um número inteiro a partir de 2."
+    );
+    erroQuantidadeParcelas.hidden = true;
+    erroQuantidadeParcelas.setAttribute("role", "alert");
+    erroQuantidadeParcelas.style.cssText =
+        "margin: -5px 0 0;color:#ff7777;font-size:12px;line-height:1.4";
+
+    var acoesQuantidadeParcelas = elemento(
+        "div",
+        "financeiro-parcelas-dialog__actions"
+    );
+    acoesQuantidadeParcelas.style.cssText =
+        "display:flex;justify-content:flex-end;gap:8px;margin-top:2px";
+
+    var botaoCancelarParcelas = elemento(
+        "button",
+        "financeiro-parcelas-dialog__cancel",
+        "Cancelar"
+    );
+    botaoCancelarParcelas.type = "button";
+    botaoCancelarParcelas.style.cssText = [
+        "min-width:92px",
+        "height:40px",
+        "padding:0 14px",
+        "border:1px solid #555b69",
+        "border-radius:8px",
+        "background:#343946",
+        "color:#f5f6f8",
+        "font:inherit",
+        "font-size:14px",
+        "font-weight:600",
+        "cursor:pointer"
+    ].join(";");
+
+    var botaoConfirmarParcelas = elemento(
+        "button",
+        "financeiro-parcelas-dialog__confirm",
+        "OK"
+    );
+    botaoConfirmarParcelas.type = "submit";
+    botaoConfirmarParcelas.style.cssText = [
+        "min-width:76px",
+        "height:40px",
+        "padding:0 18px",
+        "border:0",
+        "border-radius:8px",
+        "background:#4778e8",
+        "color:#ffffff",
+        "font:inherit",
+        "font-size:14px",
+        "font-weight:700",
+        "cursor:pointer"
+    ].join(";");
+
+    acoesQuantidadeParcelas.appendChild(botaoCancelarParcelas);
+    acoesQuantidadeParcelas.appendChild(botaoConfirmarParcelas);
+    formularioQuantidadeParcelas.appendChild(labelQuantidadeParcelas);
+    formularioQuantidadeParcelas.appendChild(erroQuantidadeParcelas);
+    formularioQuantidadeParcelas.appendChild(acoesQuantidadeParcelas);
+    dialogoQuantidadeParcelas.appendChild(formularioQuantidadeParcelas);
+    document.body.appendChild(dialogoQuantidadeParcelas);
+
+    var estiloDialogoQuantidadeParcelas = document.createElement("style");
+    estiloDialogoQuantidadeParcelas.textContent =
+        ".financeiro-parcelas-dialog::backdrop{background:rgba(0,0,0,.62)}" +
+        ".financeiro-parcelas-dialog__cancel:hover{background:#424856!important}" +
+        ".financeiro-parcelas-dialog__confirm:hover{background:#3769d8!important}";
+    document.head.appendChild(estiloDialogoQuantidadeParcelas);
+
+    function abrirDialogoQuantidadeParcelas() {
+        inputQuantidadeParcelas.value = quantidadeParcelasFinanceiro !== null
+            ? String(quantidadeParcelasFinanceiro)
+            : "";
+        erroQuantidadeParcelas.hidden = true;
+
+        if (!dialogoQuantidadeParcelas.open) {
+            dialogoQuantidadeParcelas.showModal();
+        }
+
+        inputQuantidadeParcelas.focus({ preventScroll: true });
+        inputQuantidadeParcelas.select();
+    }
+
+    function cancelarQuantidadeParcelas() {
+        quantidadeParcelasFinanceiro = null;
+        seletorTipo.value = ultimoTipoLancamentoFinanceiro;
+        erroQuantidadeParcelas.hidden = true;
+
+        if (dialogoQuantidadeParcelas.open) {
+            dialogoQuantidadeParcelas.close();
+        }
+    }
+
+    formularioQuantidadeParcelas.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        var valorInformado = inputQuantidadeParcelas.value.trim();
+        var quantidadeInformada = Number(valorInformado);
+
+        if (
+            !valorInformado ||
+            !Number.isSafeInteger(quantidadeInformada) ||
+            quantidadeInformada < 2
+        ) {
+            erroQuantidadeParcelas.hidden = false;
+            inputQuantidadeParcelas.focus({ preventScroll: true });
+            return;
+        }
+
+        quantidadeParcelasFinanceiro = quantidadeInformada;
+
+    inputQuantidadeParcelasVisual.value =
+        quantidadeInformada + "x";
+
+    ultimoTipoLancamentoFinanceiro = "parcelado";
+    erroQuantidadeParcelas.hidden = true;
+    dialogoQuantidadeParcelas.close();
     });
 
-    seletorTipo.value = "mensal";
+    botaoCancelarParcelas.addEventListener(
+        "click",
+        cancelarQuantidadeParcelas
+    );
+
+    dialogoQuantidadeParcelas.addEventListener("cancel", function () {
+        quantidadeParcelasFinanceiro = null;
+        seletorTipo.value = ultimoTipoLancamentoFinanceiro;
+        erroQuantidadeParcelas.hidden = true;
+    });
+
+    seletorTipo.addEventListener("change", function () {
+        if (seletorTipo.value === "parcelado") {
+            abrirDialogoQuantidadeParcelas();
+            return;
+        }
+
+        quantidadeParcelasFinanceiro = null;
+        ultimoTipoLancamentoFinanceiro = seletorTipo.value;
+    });
+
+    dialogoQuantidadeParcelas.addEventListener("close", function () {
+        seletorTipo.focus({ preventScroll: true });
+    });
+
     labelTipo.htmlFor = seletorTipo.id;
 
     campoTipo.appendChild(labelTipo);
     campoTipo.appendChild(seletorTipo);
 
-    // CAMPO VENCIMENTO
-    var campoVencimento = elemento(
-        "div",
-        "financeiro-layout-novo__field financeiro-layout-novo__field--vencimento"
-    );
-
-    var labelVencimento = elemento(
-        "label",
-        "financeiro-layout-novo__label",
-        "Vencimento"
-    );
-
-    var dataWrap = elemento(
-        "div",
-        "financeiro-layout-novo__date-wrap"
-    );
-
-    var inputVencimento = document.createElement("input");
-    inputVencimento.type = "date";
-    inputVencimento.id = "financeiro-vencimento-visual";
-    inputVencimento.name = "data";
-    inputVencimento.dataset.field = "data";
-    inputVencimento.className = "financeiro-layout-novo__date";
-    inputVencimento.required = true;
-
-    var iconeCalendario = elemento(
-        "span",
-        "financeiro-layout-novo__calendar-icon"
-    );
-
-    iconeCalendario.setAttribute("aria-hidden", "true");
-
-    labelVencimento.htmlFor = inputVencimento.id;
-
-    dataWrap.appendChild(inputVencimento);
-
-    campoVencimento.appendChild(labelVencimento);
-    campoVencimento.appendChild(dataWrap);
-
-    // MONTAGEM
-    linhaTipoData.appendChild(campoTipo);
-    linhaTipoData.appendChild(campoVencimento);
 
     manager.financeiroBody.appendChild(linhaTipoData);
+
+    // CAMPO INDEPENDENTE — QUANTIDADE DE PARCELAS
+var campoQuantidadeParcelasVisual = elemento(
+    "div",
+    "financeiro-layout-novo__field financeiro-layout-novo__field--parcelas"
+);
+
+var labelQuantidadeParcelasVisual = elemento(
+    "label",
+    "financeiro-layout-novo__label",
+    "Parcelas"
+);
+
+var inputQuantidadeParcelasVisual = document.createElement("input");
+
+inputQuantidadeParcelasVisual.type = "text";
+inputQuantidadeParcelasVisual.id = "financeiro-quantidade-parcelas-visual";
+inputQuantidadeParcelasVisual.readOnly = true;
+inputQuantidadeParcelasVisual.placeholder = "";
+inputQuantidadeParcelasVisual.setAttribute(
+    "aria-label",
+    "Quantidade de parcelas"
+);
+
+inputQuantidadeParcelasVisual.style.transform = "translateY(-20px)";
+
+labelQuantidadeParcelasVisual.htmlFor =
+    inputQuantidadeParcelasVisual.id;
+
+campoQuantidadeParcelasVisual.appendChild(
+    labelQuantidadeParcelasVisual
+);
+
+campoQuantidadeParcelasVisual.appendChild(
+    inputQuantidadeParcelasVisual
+);
+
+    // CAMPO VENCIMENTO
+var campoVencimento = elemento(
+    "div",
+    "financeiro-layout-novo__field financeiro-layout-novo__field--vencimento"
+);
+
+var labelVencimento = elemento(
+    "label",
+    "financeiro-layout-novo__label",
+    "Vencimento"
+);
+
+labelVencimento.style.marginLeft = "22px";
+
+var dataWrap = elemento(
+    "div",
+    "financeiro-layout-novo__date-wrap"
+);
+
+dataWrap.style.position = "relative";
+dataWrap.style.width = "110px";
+dataWrap.style.marginLeft = "22px";
+dataWrap.style.maxWidth = "100%";
+dataWrap.style.boxSizing = "border-box";
+
+// TEXTO VISUAL DA DATA
+var textoDataVencimento = elemento(
+    "span",
+    "financeiro-layout-novo__date-display",
+    "dd/mm/aa"
+);
+
+textoDataVencimento.style.position = "absolute";
+textoDataVencimento.style.left = "10px";
+textoDataVencimento.style.top = "50%";
+textoDataVencimento.style.transform = "translateY(-50%)";
+textoDataVencimento.style.color = "#edf5ef";
+textoDataVencimento.style.fontSize = "15px";
+textoDataVencimento.style.pointerEvents = "none";
+textoDataVencimento.style.zIndex = "1";
+
+// CAMPO REAL DA DATA
+var inputVencimento = document.createElement("input");
+
+inputVencimento.type = "date";
+inputVencimento.id = "financeiro-vencimento-visual";
+inputVencimento.name = "data";
+inputVencimento.dataset.field = "data";
+inputVencimento.className = "financeiro-layout-novo__date";
+inputVencimento.required = true;
+
+inputVencimento.style.position = "absolute";
+inputVencimento.style.inset = "0";
+inputVencimento.style.width = "100%";
+inputVencimento.style.height = "100%";
+inputVencimento.style.opacity = "0";
+inputVencimento.style.cursor = "pointer";
+inputVencimento.style.zIndex = "2";
+
+// ÍCONE DO CALENDÁRIO
+var iconeCalendario = elemento(
+    "span",
+    "financeiro-layout-novo__calendar-icon"
+);
+
+iconeCalendario.style.position = "absolute";
+iconeCalendario.style.right = "10px";
+iconeCalendario.style.top = "50%";
+iconeCalendario.style.transform = "translateY(-50%)";
+iconeCalendario.style.pointerEvents = "none";
+iconeCalendario.style.zIndex = "1";
+
+labelVencimento.htmlFor = inputVencimento.id;
+
+// ATUALIZAÇÃO VISUAL
+function atualizarDataVencimentoVisual() {
+    var partes = inputVencimento.value.split("-");
+
+    textoDataVencimento.textContent = partes.length === 3
+        ? partes[2] + "/" + partes[1] + "/" + partes[0].slice(-2)
+        : "dd/mm/aa";
+}
+
+inputVencimento.addEventListener(
+    "change",
+    atualizarDataVencimentoVisual
+);
+
+dataWrap.appendChild(textoDataVencimento);
+dataWrap.appendChild(iconeCalendario);
+dataWrap.appendChild(inputVencimento);
+
+campoVencimento.appendChild(labelVencimento);
+campoVencimento.appendChild(dataWrap);
+
+    // AGRUPAMENTO — TIPO DE LANÇAMENTO E PARCELAS
+
+var campoTipoParcelas = elemento(
+    "div",
+    "financeiro-layout-novo__field financeiro-layout-novo__field--tipo-parcelas"
+);
+
+var linhaCamposTipoParcelas = elemento(
+    "div",
+    "financeiro-layout-novo__row-tipo-parcelas"
+);
+
+// Retira os títulos individuais dos campos
+campoTipo.removeChild(labelTipo);
+campoQuantidadeParcelasVisual.removeChild(
+    labelQuantidadeParcelasVisual
+);
+
+// Usa o título Tipo de lançamento para os dois campos
+campoTipoParcelas.appendChild(labelTipo);
+
+campoTipoParcelas.style.display = "flex";
+campoTipoParcelas.style.flexDirection = "column";
+campoTipoParcelas.style.alignItems = "stretch";
+
+labelTipo.style.display = "block";
+labelTipo.style.width = "100%";
+labelTipo.style.textAlign = "left";
+labelTipo.style.transform = "translateY(-20px)";
+
+// Organiza o seletor e a quantidade lado a lado
+linhaCamposTipoParcelas.style.display = "grid";
+linhaCamposTipoParcelas.style.gridTemplateColumns =
+    "minmax(0, 1fr) 54px";
+
+linhaCamposTipoParcelas.style.gap = "6px";
+
+linhaCamposTipoParcelas.appendChild(campoTipo);
+linhaCamposTipoParcelas.appendChild(campoQuantidadeParcelasVisual);
+
+campoTipoParcelas.appendChild(linhaCamposTipoParcelas);
+campoTipoParcelas.style.minWidth = "0";
+
+// MONTAGEM DA LINHA — TIPO/PARCELAS E VENCIMENTO
+
+linhaTipoData.style.display = "grid";
+
+linhaTipoData.style.gridTemplateColumns =
+    "minmax(0, 1.4fr) minmax(112px, 1fr)";
+
+linhaTipoData.style.gap = "8px";
+
+linhaTipoData.appendChild(campoTipoParcelas);
+linhaTipoData.appendChild(campoVencimento);
+
+manager.financeiroBody.appendChild(linhaTipoData);
 
     // CAMPO DESCRIÇÃO
     var campoDescricao = elemento(
@@ -2295,17 +2690,33 @@ botaoSalvarVisual.addEventListener("click", function () {
         }
     }
 
+    if (
+        seletorTipo.value === "parcelado" &&
+        (!Number.isSafeInteger(quantidadeParcelasFinanceiro) ||
+            quantidadeParcelasFinanceiro < 2)
+    ) {
+        atribuirStatus(
+            manager,
+            "Informe a quantidade de parcelas antes de salvar.",
+            "erro"
+        );
+        return;
+    }
+
     try {
 
         var dados = {
-            tipo: "despesa",
-            titulo: inputDespesaVisual.value.trim(),
-            descricao: textareaDescricao.value.trim(),
-            valorCentavos: converterMoeda(inputValorVisual.value),
-            data: inputVencimento.value,
-            tipoLancamento: seletorTipo.value,
-            prioritaria: checkboxPrioridade.checked
-        };
+    tipo: "despesa",
+    titulo: inputDespesaVisual.value.trim(),
+    descricao: textareaDescricao.value.trim(),
+    valorCentavos: converterMoeda(inputValorVisual.value),
+    data: inputVencimento.value,
+    tipoLancamento: seletorTipo.value,
+    quantidadeParcelas: seletorTipo.value === "parcelado"
+        ? quantidadeParcelasFinanceiro
+        : null,
+    prioritaria: checkboxPrioridade.checked
+};
 
         var registrosAtuais = escopo.CheckData.listar("financeiro");
 
@@ -2364,6 +2775,8 @@ manager.financeiroNovoDialog.close();
         inputDespesaVisual.value = "";
         inputValorVisual.value = "";
         seletorTipo.value = "mensal";
+        quantidadeParcelasFinanceiro = null;
+        ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = "";
         textareaDescricao.value = "";
         checkboxPrioridade.checked = false;
@@ -2445,6 +2858,8 @@ botaoCancelarVisual.addEventListener("click", function () {
     inputDespesaVisual.value = "";
     inputValorVisual.value = "";
     seletorTipo.value = "mensal";
+    quantidadeParcelasFinanceiro = null;
+    ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     inputVencimento.value = "";
     textareaDescricao.value = "";
     checkboxPrioridade.checked = false;
@@ -2471,6 +2886,8 @@ botaoCancelarVisual.addEventListener("click", function () {
         inputDespesaVisual.value = "";
         inputValorVisual.value = "";
         seletorTipo.value = "mensal";
+        quantidadeParcelasFinanceiro = null;
+        ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = data || dataFinanceiroHoje;
         textareaDescricao.value = "";
         checkboxPrioridade.checked = false;
@@ -2754,6 +3171,14 @@ if (acao === "editar") {
         ].indexOf(registro.tipoLancamento) !== -1
             ? registro.tipoLancamento
             : "mensal";
+
+            // RECUPERAR A QUANTIDADE DE PARCELAS
+        quantidadeParcelasFinanceiro =
+            Number.isSafeInteger(registro.quantidadeParcelas)
+                ? registro.quantidadeParcelas
+                : null;
+
+        ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
         inputVencimento.value = registro.data || "";
         textareaDescricao.value = registro.descricao || "";
