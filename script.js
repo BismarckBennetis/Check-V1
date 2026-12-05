@@ -1844,32 +1844,32 @@ function limitarValor(valor, minimo, maximo) {
             });
             if (configuracao.id === "financeiro") {
 
-    // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
-    manager.financeiroHeaderMonthSelect = criarMesSelect(
-        "check-module-month check-finance-header-month",
-        "Consultar registros por mês"
-    );
+        // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
+        manager.financeiroHeaderMonthSelect = criarMesSelect(
+            "check-module-month check-finance-header-month",
+            "Consultar registros por mês"
+        );
 
-    manager.financeiroHeaderMonthSelect.addEventListener(
-        "change",
-        function () {
-            manager.filter = manager.financeiroHeaderMonthSelect.value;
-            periodoFinanceiro = manager.filter;
+        manager.financeiroHeaderMonthSelect.addEventListener(
+            "change",
+            function () {
+                manager.filter = manager.financeiroHeaderMonthSelect.value;
+                periodoFinanceiro = manager.filter;
 
-            sincronizarMesFinanceiro();
-            manager.render();
-            renderizarFinanceiroInicio();
+                sincronizarMesFinanceiro();
+                manager.render();
+                renderizarFinanceiroInicio();
+            }
+        );
+
+        cabecalho.insertBefore(
+            manager.financeiroHeaderMonthSelect,
+            manager.botaoNovoFinanceiro
+        );
+
+        } else {
+            barra.appendChild(manager.filterSelect);
         }
-    );
-
-    cabecalho.insertBefore(
-        manager.financeiroHeaderMonthSelect,
-        manager.botaoNovoFinanceiro
-    );
-
-} else {
-    barra.appendChild(manager.filterSelect);
-}
         }
         if (configuracao.id === "financeiro") {
             manager.receiptsButton = criarBotao(
@@ -3249,41 +3249,90 @@ if (barraFinanceira) {
 }
 
     function criarDespesaDoDia(registro) {
-        var artigo = elemento("article", "compromisso-evento");
-        artigo.dataset.recordId = registro.id;
-        var cabecalho = elemento("header", "compromisso-evento-cabecalho");
-        cabecalho.appendChild(elemento("h4", "compromisso-evento-titulo", registro.titulo));
-        if (registro.prioritaria) {
-            cabecalho.appendChild(elemento("span", "check-record-priority", "Prioritária"));
-        }
-        artigo.appendChild(cabecalho);
-        artigo.appendChild(elemento(
-            "p",
-            "compromisso-evento-dado",
-            formatarMoeda(registro.valorCentavos) +
-                (registro.pago ? " · Paga" : " · Pendente")
-        ));
-        if (registro.descricao) {
-            artigo.appendChild(elemento("p", "compromisso-evento-descricao", registro.descricao));
-        }
-        var acoes = elemento("div", "check-dashboard-actions");
-        var pagar = criarBotao(
-            registro.pago ? "Marcar pendente" : "Marcar paga",
-            "check-dashboard-action",
-            null
+    var artigo = elemento(
+        "article",
+        "compromisso-evento financeiro-despesa-preenchida"
+    );
+
+    artigo.dataset.recordId = registro.id;
+
+    // CABEÇALHO — PRESERVAR OS ÍCONES ORIGINAIS
+    var cabecalho = elemento(
+        "header",
+        "compromisso-evento-cabecalho"
+    );
+
+    if (iconeDespesaHojeModelo) {
+        cabecalho.appendChild(
+            iconeDespesaHojeModelo.cloneNode(true)
         );
-        pagar.dataset.checkAction = "alternar-pagamento";
-        var prioridade = criarBotao(
-            registro.prioritaria ? "Remover prioridade" : "Priorizar",
-            "check-dashboard-action",
-            null
-        );
-        prioridade.dataset.checkAction = "alternar-prioridade";
-        acoes.appendChild(pagar);
-        acoes.appendChild(prioridade);
-        artigo.appendChild(acoes);
-        return artigo;
     }
+
+    var alfinete = elemento("span", "compromisso-fixar");
+    alfinete.setAttribute("aria-hidden", "true");
+
+    if (iconeFixarHojeModelo) {
+        alfinete.appendChild(
+            iconeFixarHojeModelo.cloneNode(true)
+        );
+    }
+
+    cabecalho.appendChild(alfinete);
+    artigo.appendChild(cabecalho);
+
+    // TIPO DE LANÇAMENTO
+    var tiposLancamento = {
+        avista: "À vista (único)",
+        mensal: "Mensal (fixo)",
+        parcelado: "Parcelado"
+    };
+
+    var tipoLancamento =
+        tiposLancamento[registro.tipoLancamento] || "Não informado";
+
+    // QUATRO CAMPOS DO CONTAINER
+    var dados = elemento("div", "compromisso-evento-dados");
+
+    var campos = [
+        {
+            rotulo: "Despesa",
+            valor: registro.titulo || "—"
+        },
+        {
+            rotulo: "Vencimento",
+            valor: formatarData(registro.data)
+        },
+        {
+            rotulo: "Modo de Pagamento",
+            valor: tipoLancamento
+        },
+        {
+            rotulo: "Valor",
+            valor: formatarMoeda(registro.valorCentavos)
+        }
+    ];
+
+    campos.forEach(function (item) {
+        var campo = elemento(
+            "div",
+            "compromisso-evento-dado campo-extra-mobile"
+        );
+
+        campo.appendChild(
+            elemento("span", "", item.rotulo)
+        );
+
+        campo.appendChild(
+            elemento("strong", "", item.valor)
+        );
+
+        dados.appendChild(campo);
+    });
+
+    artigo.appendChild(dados);
+
+    return artigo;
+}
 
     function criarDespesaVaziaDoDia(indice) {
         var artigo = elemento("article", "compromisso-evento financeiro-despesa-vazia");
