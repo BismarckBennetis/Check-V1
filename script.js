@@ -1488,6 +1488,13 @@ function limitarValor(valor, minimo, maximo) {
         obterDataHoje: function () { return dataFinanceiroHoje; },
         document: document
     });
+    escopo.CheckFinanceiroReceitasExtras.configurarDependencias({
+        elemento: elemento,
+        criarBotao: criarBotao,
+        formatarMoeda: formatarMoeda,
+        limpar: limpar,
+        obterCheckData: function () { return escopo.CheckData; }
+    });
     function criarPainel(configuracao) {
         var painel = document.querySelector(
             '.meus-planos-painel[data-painel="' + configuracao.id + '"]'
@@ -1713,153 +1720,12 @@ function limitarValor(valor, minimo, maximo) {
 
             manager.botaoEditarReceitaMensal = botaoEditarReceita;
 
+            manager.financeiroReceitasExtras =
+                escopo.CheckFinanceiroReceitasExtras.criarDialogo(manager, raiz);
+
             botaoEditarReceita.addEventListener("click", function () {
-
-    if (!manager.financeiroReceitaEscolhaDialog) {
-
-        var dialog = elemento(
-            "dialog",
-            "financeiro-receita-dialog"
-        );
-
-        var conteudo = elemento(
-            "section",
-            "check-module-form financeiro-receita-escolha"
-        );
-
-        var titulo = elemento(
-            "h3",
-            "",
-            "Receita Mensal"
-        );
-
-        var mensagem = elemento(
-            "p",
-            "",
-            "O que deseja fazer?"
-        );
-
-        mensagem.setAttribute("role", "status");
-
-        var lista = elemento(
-            "div",
-            "financeiro-receita-escolha-lista"
-        );
-
-        var acoes = elemento(
-            "div",
-            "check-module-form-actions"
-        );
-
-        // OPÇÃO EDITAR
-        var botaoEditar = criarBotao(
-            "Editar",
-            "check-module-add",
-            function () {
-
-                limpar(lista);
-
-                try {
-                    var receitasExtras = escopo.CheckData
-                        .listar("financeiro")
-                        .filter(function (registro) {
-                            return registro.tipo === "receita" &&
-                                registro.receitaExtra === true &&
-                                registro.data.slice(0, 7) === manager.filter;
-                        });
-
-                    if (!receitasExtras.length) {
-                        mensagem.textContent =
-                            "Nenhuma receita extra cadastrada neste mês.";
-
-                        return;
-                    }
-
-                    mensagem.textContent =
-                        "Selecione a receita que deseja corrigir:";
-
-                    receitasExtras.sort(function (a, b) {
-                        return b.data.localeCompare(a.data);
-                    });
-
-                    receitasExtras.forEach(function (registro) {
-
-                        var item = criarBotao(
-                            registro.titulo + " — " +
-                            formatarMoeda(registro.valorCentavos),
-                            "check-module-add",
-                            function () {
-                                dialog.close();
-
-                                manager.openForm(registro, {
-                                    receitaExtra: true
-                                });
-                            }
-                        );
-
-                        lista.appendChild(item);
-
-                    });
-
-                } catch (erro) {
-                    mensagem.textContent = erro.message;
-                }
-            }
-        );
-
-        // OPÇÃO ACRESCENTAR
-        var botaoAcrescentar = criarBotao(
-            "Acrescentar",
-            "check-module-save",
-            function () {
-
-                dialog.close();
-
-                manager.openForm(null, {
-                    tipo: "receita",
-                    data: manager.filter + "-01",
-                    pago: true,
-                    prioritaria: false,
-                    receitaExtra: true
-                });
-            }
-        );
-
-        // CANCELAR
-        var botaoCancelar = criarBotao(
-            "Cancelar",
-            "check-module-cancel",
-            function () {
-                dialog.close();
-            }
-        );
-
-        acoes.appendChild(botaoEditar);
-        acoes.appendChild(botaoAcrescentar);
-        acoes.appendChild(botaoCancelar);
-
-        conteudo.appendChild(titulo);
-        conteudo.appendChild(mensagem);
-        conteudo.appendChild(lista);
-        conteudo.appendChild(acoes);
-
-        dialog.appendChild(conteudo);
-        raiz.appendChild(dialog);
-
-        manager.financeiroReceitaEscolhaDialog = dialog;
-        manager.financeiroReceitaEscolhaMensagem = mensagem;
-        manager.financeiroReceitaEscolhaLista = lista;
-    }
-
-    // PREPARA A JANELA PARA A PRÓXIMA ABERTURA
-    manager.financeiroReceitaEscolhaMensagem.textContent =
-        "O que deseja fazer?";
-
-    limpar(manager.financeiroReceitaEscolhaLista);
-
-    manager.financeiroReceitaEscolhaDialog.showModal();
-
-});
+                manager.financeiroReceitasExtras.abrir();
+            });
 
         } else {
             campo.appendChild(valor);
