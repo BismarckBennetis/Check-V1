@@ -1,0 +1,547 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
+const FormularioFinanceiro = require('../financeiro/formulario.js');
+
+const ROOT = path.resolve(__dirname, '..');
+const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+
+function matchingEnd(source, openIndex, opening, closing) {
+    let depth = 0;
+    let quote = null;
+    let state = 'code';
+
+    for (let i = openIndex; i < source.length; i += 1) {
+        const current = source[i];
+        const next = source[i + 1] || '';
+
+        if (state === 'line-comment') {
+            if (current === '\n') state = 'code';
+            continue;
+        }
+        if (state === 'block-comment') {
+            if (current === '*' && next === '/') {
+                state = 'code';
+                i += 1;
+            }
+            continue;
+        }
+        if (quote) {
+            if (current === '\\') i += 1;
+            else if (current === quote) quote = null;
+            continue;
+        }
+        if (current === '/' && next === '/') {
+            state = 'line-comment';
+            i += 1;
+        } else if (current === '/' && next === '*') {
+            state = 'block-comment';
+            i += 1;
+        } else if (current === '"' || current === "'" || current === '`') {
+            quote = current;
+        } else if (current === opening) {
+            depth += 1;
+        } else if (current === closing) {
+            depth -= 1;
+            if (depth === 0) return i;
+        }
+    }
+    throw new Error(`delimitador ${opening}${closing} não foi fechado`);
+}
+
+function extractFunctionAfter(marker, label = marker) {
+    const markerIndex = script.indexOf(marker);
+    assert.notEqual(markerIndex, -1, `trecho ${label} não encontrado em script.js`);
+    let functionIndex = script.indexOf('function', markerIndex + marker.length);
+    assert.notEqual(functionIndex, -1, `função de ${label} não encontrada`);
+    if (script.slice(functionIndex - 6, functionIndex) === 'async ') functionIndex -= 6;
+    const bodyStart = script.indexOf('{', functionIndex);
+    const bodyEnd = matchingEnd(script, bodyStart, '{', '}');
+    return script.slice(functionIndex, bodyEnd + 1);
+}
+
+function extractNamedFunction(name) {
+    const declaration = new RegExp(`function\\s+${name}\\s*\\(`).exec(script);
+    assert.ok(declaration, `função ${name} não encontrada em script.js`);
+    const bodyStart = script.indexOf('{', declaration.index);
+    const bodyEnd = matchingEnd(script, bodyStart, '{', '}');
+    return script.slice(declaration.index, bodyEnd + 1);
+}
+
+function extractAssignedFunction(marker) {
+    const start = script.indexOf(marker);
+    assert.notEqual(start, -1, `atribuição ${marker} não encontrada`);
+    const functionIndex = script.indexOf('function', start + marker.indexOf('function'));
+    const bodyStart = script.indexOf('{', functionIndex);
+    const bodyEnd = matchingEnd(script, bodyStart, '{', '}');
+    return script.slice(functionIndex, bodyEnd + 1);
+}
+
+function inlineFunction(property) {
+    const marker = `${property}:`;
+    const start = script.indexOf(marker, script.indexOf('var financeiro = criarPainel({'));
+    assert.notEqual(start, -1, `propriedade ${property} não encontrada`);
+    let functionIndex = script.indexOf('function', start + marker.length);
+    if (script.slice(functionIndex - 6, functionIndex) === 'async ') functionIndex -= 6;
+    const bodyStart = script.indexOf('{', functionIndex);
+    const bodyEnd = matchingEnd(script, bodyStart, '{', '}');
+    return script.slice(functionIndex, bodyEnd + 1);
+}
+
+class FormElement {
+    constructor(tagName) {
+        this.tagName = tagName; this.children = []; this.listeners = Object.create(null);
+        this.attributes = Object.create(null); this.dataset = Object.create(null); this.style = {};
+        this.className = ''; this.value = ''; this.textContent = ''; this.checked = false; this.hidden = false; this.open = false;
+        this.classList = {
+            add: (...names) => { this.className = `${this.className} ${names.join(' ')}`.trim(); },
+            toggle: (name, enabled) => { this[name] = enabled; }
+        };
+    }
+    appendChild(child) { this.children.push(child); child.parentElement = this; return child; }
+    removeChild(child) { this.children.splice(this.children.indexOf(child), 1); child.parentElement = null; return child; }
+    setAttribute(name, value) { this.attributes[name] = String(value); }
+    addEventListener(name, callback) { (this.listeners[name] ||= []).push(callback); }
+    dispatch(name, event = {}) { for (const callback of this.listeners[name] || []) callback({ preventDefault() {}, ...event }); }
+    focus() {} select() {} reportValidity() { return true; }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.dispatch('close'); }
+}
+function findElement(root, predicate) {
+    if (predicate(root)) return root;
+    for (const child of root.children || []) { const match = findElement(child, predicate); if (match) return match; }
+    return null;
+}
+function createSpecificSubmit(CheckData, options = {}) {
+    const document = {
+        body: new FormElement('body'), head: new FormElement('head'),
+        createElement: (tag) => new FormElement(tag), createElementNS: (_ns, tag) => new FormElement(tag)
+    };
+    const manager = { filter: '2026-12', filterSelect: new FormElement('select'), status: new FormElement('output'), onlyReceipts: false, financeiroEditingId: null };
+    const root = new FormElement('section'), status = [], confirms = [];
+    const sharedElement = new Function('document', `return (${extractNamedFunction('elemento')});`)(document);
+    const sharedButton = new Function('elemento', `return (${extractNamedFunction('criarBotao')});`)(sharedElement);
+    const sharedMoney = new Function(`return (${extractNamedFunction('converterMoeda')});`)();
+    const sharedStatus = new Function(`return (${extractNamedFunction('atribuirStatus')});`)();
+    FormularioFinanceiro.configurarDependencias({
+        elemento: sharedElement, criarBotao: sharedButton, converterMoeda: sharedMoney,
+        atribuirStatus: (target, message, type) => { status.push({ message, type }); sharedStatus(target, message, type); },
+        obterCheckData: () => CheckData,
+        confirmar: (message) => { confirms.push(message); return options.confirm ?? true; },
+        obterDataHoje: () => '2026-12-06', document
+    });
+    FormularioFinanceiro.criarFormulario(manager, root);
+    const byId = (id) => findElement(root, (node) => node.id === id) || findElement(document.body, (node) => node.id === id);
+    const byClass = (name) => findElement(root, (node) => (node.className || '').split(/\s+/).includes(name)) || findElement(document.body, (node) => (node.className || '').split(/\s+/).includes(name));
+    const fields = {
+        inputDespesaVisual: byId('financeiro-despesa-visual'), inputValorVisual: byId('financeiro-valor-visual'),
+        seletorTipo: byClass('financeiro-layout-novo__select'), inputVencimento: byId('financeiro-vencimento-visual'),
+        inputQuantidadeParcelas: byId('financeiro-quantidade-parcelas'), inputQuantidadeParcelasVisual: byId('financeiro-quantidade-parcelas-visual'),
+        textareaDescricao: byId('financeiro-descricao-visual'), checkboxPrioridade: byId('financeiro-prioridade-visual'),
+        displayData: byClass('financeiro-layout-novo__date-display'), dialogoParcelas: byClass('financeiro-parcelas-dialog'),
+        formParcelas: byClass('financeiro-parcelas-dialog__form')
+    };
+    const save = byClass('financeiro-layout-novo__save'), cancel = byClass('financeiro-layout-novo__cancel');
+    if (options.editingId) {
+        const record = CheckData.listar('financeiro').find((item) => item.id === options.editingId);
+        if (record) manager.financeiroFormulario.editar(record);
+    }
+    fields.inputDespesaVisual.value = options.titulo || fields.inputDespesaVisual.value || 'Aluguel';
+    fields.inputValorVisual.value = options.valor || fields.inputValorVisual.value || '125,90';
+    fields.inputVencimento.value = options.data || fields.inputVencimento.value || '2026-12-20';
+    fields.textareaDescricao.value = options.descricao || fields.textareaDescricao.value || 'Referente ao m\u00eas';
+    fields.checkboxPrioridade.checked = options.prioritaria ?? fields.checkboxPrioridade.checked;
+    if (options.tipoLancamento && options.tipoLancamento !== fields.seletorTipo.value) {
+        fields.seletorTipo.value = options.tipoLancamento;
+        fields.seletorTipo.dispatch('change');
+        if (options.tipoLancamento === 'parcelado' && options.quantidadeParcelas != null) {
+            fields.inputQuantidadeParcelas.value = String(options.quantidadeParcelas);
+            fields.formParcelas.dispatch('submit');
+        }
+    }
+    return { submit: () => save.dispatch('click'), cancel: () => cancel.dispatch('click'), chooseType: (type) => { fields.seletorTipo.value = type; fields.seletorTipo.dispatch('change'); }, setQuantity: (value) => { fields.inputQuantidadeParcelas.value = value; fields.formParcelas.dispatch('submit'); }, manager, status, confirms, fields, document, root, byId, byClass };
+}
+function financialRecord(overrides = {}) {
+    return {
+        titulo: 'Conta existente', descricao: 'Descrição preservada',
+        tipo: 'despesa', valorCentavos: 12590, data: '2026-12-20',
+        tipoLancamento: 'mensal', quantidadeParcelas: null,
+        pago: false, prioritaria: false, comprovante: null,
+        receitaExtra: false, ...overrides
+    };
+}
+
+function createGenericForm(CheckData, options = {}) {
+    const manager = {
+        editingId: options.editingId || null,
+        submitButton: { disabled: false },
+        form: { reportValidity: () => true },
+        closeForm() { this.closed = true; },
+        render() { this.rendered = true; }
+    };
+    const status = [];
+    const confirms = [];
+    const callback = new Function(
+        'manager', 'escopo', 'configuracao', 'atribuirStatus',
+        `return (${extractFunctionAfter('manager.form.addEventListener("submit",', 'submit genérico')});`
+    )(
+        manager,
+        { CheckData, confirm(message) { confirms.push(message); return options.confirm ?? true; } },
+        {
+            id: 'financeiro',
+            async prepareForm(form, existing) {
+                return typeof options.prepare === 'function'
+                    ? options.prepare(form, existing)
+                    : financialRecord(options.data || {});
+            },
+            isDuplicate: new Function(`return (${inlineFunction('isDuplicate')});`)(),
+            defaults: () => ({})
+        },
+        (_manager, message, type) => status.push({ message, type })
+    );
+    return { callback, manager, status, confirms };
+}
+
+function createReaderEnvironment(outcome = 'success') {
+    class MockFileReader {
+        constructor() { this.listeners = Object.create(null); }
+        addEventListener(name, listener) { this.listeners[name] = listener; }
+        readAsDataURL(file) {
+            if (outcome === 'error') this.listeners.error();
+            else {
+                this.result = `data:${file.type};base64,QUJD`;
+                this.listeners.load();
+            }
+        }
+    }
+const reader = new Function('FileReader', `return (${extractNamedFunction('lerArquivoComprovante')});`)(MockFileReader);
+    return reader;
+}
+
+const fillGenericForm = new Function(`return (${inlineFunction('fillForm')});`)();
+const prepareGenericForm = new Function(
+    'converterMoeda', 'lerArquivoComprovante',
+    `return (${inlineFunction('prepareForm')});`
+)(
+    (value) => Math.round(Number(String(value).replace(',', '.')) * 100),
+    createReaderEnvironment()
+);
+const genericDuplicate = new Function(`return (${inlineFunction('isDuplicate')});`)();
+
+test('formulário específico cadastra despesa no CheckData real', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createSpecificSubmit(CheckData, { titulo: 'Aluguel', valor: '125,90' });
+    form.submit();
+
+    const [saved] = CheckData.listar('financeiro');
+    assert.equal(saved.titulo, 'Aluguel');
+    assert.equal(saved.valorCentavos, 12590);
+    assert.equal(saved.tipo, 'despesa');
+    assert.equal(saved.data, '2026-12-20');
+    assert.equal(saved.tipoLancamento, 'mensal');
+    assert.equal(saved.pago, false);
+    assert.equal(saved.prioritaria, false);
+    assert.equal(form.manager.financeiroNovoDialog.open, false);
+    assert.equal(form.status.at(-1).message, 'Registro salvo.');
+});
+
+test('edição específica atualiza o registro existente e preserva seus demais campos', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const original = CheckData.adicionar('financeiro', financialRecord({
+        tipoLancamento: 'parcelado', quantidadeParcelas: 3,
+        pago: true, comprovante: { nome: 'nota.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ==' }
+    }));
+    const form = createSpecificSubmit(CheckData, {
+        editingId: original.id, titulo: 'Aluguel atualizado',
+        tipoLancamento: 'parcelado', quantidadeParcelas: 3
+    });
+    form.submit();
+
+    const [updated] = CheckData.listar('financeiro');
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    assert.equal(updated.id, original.id);
+    assert.equal(updated.titulo, 'Aluguel atualizado');
+    assert.equal(updated.tipoLancamento, 'parcelado');
+    assert.equal(updated.quantidadeParcelas, 3);
+    assert.equal(updated.pago, true);
+    assert.deepEqual(updated.comprovante, original.comprovante);
+    assert.equal(updated.descricao, original.descricao);
+});
+
+test('edição específica preserva prioridade, descrição e data informadas no formulário', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const original = CheckData.adicionar('financeiro', financialRecord());
+    createSpecificSubmit(CheckData, {
+        editingId: original.id, descricao: 'Nova descrição', data: '2027-01-05', prioritaria: true
+    }).submit();
+    const saved = CheckData.listar('financeiro')[0];
+    assert.equal(saved.descricao, 'Nova descrição');
+    assert.equal(saved.data, '2027-01-05');
+    assert.equal(saved.prioritaria, true);
+});
+
+test('bot\u00e3o Cancelar fecha a edi\u00e7\u00e3o sem persistir os campos alterados', () => {
+    const { CheckData } = createCheckDataEnvironment(); const original = CheckData.adicionar('financeiro', financialRecord());
+    const form = createSpecificSubmit(CheckData, { editingId: original.id, titulo: 'N\u00e3o salvar' }); form.cancel();
+    assert.equal(CheckData.listar('financeiro')[0].titulo, original.titulo); assert.equal(form.confirms.length, 0);
+    assert.equal(form.manager.financeiroEditingId, null); assert.equal(form.manager.financeiroNovoDialog.open, false);
+});
+
+test('registro removido depois da abertura da edi\u00e7\u00e3o n\u00e3o \u00e9 recriado', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const original = CheckData.adicionar('financeiro', financialRecord());
+    const form = createSpecificSubmit(CheckData, { editingId: original.id });
+    CheckData.remover('financeiro', original.id);
+    form.submit();
+    assert.equal(CheckData.listar('financeiro').length, 0);
+    assert.equal(form.status.at(-1).type, 'erro');
+    assert.match(form.status.at(-1).message, /n\u00e3o existe mais/);
+});
+
+test('parcelamento real aceita quantidade inteira e persiste o valor escolhido', () => {
+    const { CheckData } = createCheckDataEnvironment(); const form = createSpecificSubmit(CheckData);
+    form.chooseType('parcelado'); form.setQuantity('12');
+    assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '12x'); form.submit();
+    assert.equal(CheckData.listar('financeiro')[0].quantidadeParcelas, 12);
+});
+
+for (const valor of ['', '1', '1.5']) {
+    test(`parcelamento real rejeita quantidade ${JSON.stringify(valor)}`, () => {
+        const { CheckData } = createCheckDataEnvironment(); const form = createSpecificSubmit(CheckData);
+        form.chooseType('parcelado'); form.fields.inputQuantidadeParcelas.value = valor; form.fields.formParcelas.dispatch('submit');
+        assert.equal(form.byClass('financeiro-parcelas-dialog__error').hidden, false);
+        assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '');
+        assert.equal(form.fields.dialogoParcelas.open, true); assert.equal(CheckData.listar('financeiro').length, 0);
+    });
+}
+
+test('cancelar escolha de parcelas restaura o tipo anterior no handler real', () => {
+    const { CheckData } = createCheckDataEnvironment(); const form = createSpecificSubmit(CheckData);
+    form.chooseType('parcelado'); assert.equal(form.fields.dialogoParcelas.open, true);
+    form.byClass('financeiro-parcelas-dialog__cancel').dispatch('click');
+    assert.equal(form.fields.seletorTipo.value, 'mensal'); assert.equal(form.fields.dialogoParcelas.open, false);
+});
+
+test('reabrir formul\u00e1rio n\u00e3o reutiliza quantidade anterior', () => {
+    const { CheckData } = createCheckDataEnvironment(); const form = createSpecificSubmit(CheckData);
+    form.chooseType('parcelado'); form.setQuantity('8');
+    assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '8x'); form.cancel();
+    form.manager.abrirNovoRegistroFinanceiro(); form.chooseType('parcelado');
+    assert.equal(form.fields.inputQuantidadeParcelas.value, ''); assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '');
+});
+
+test('duplicidade específica considera tipo de lançamento e exclui o id em edição', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const duplicate = CheckData.adicionar('financeiro', financialRecord({ titulo: 'Aluguel' }));
+    const form = createSpecificSubmit(CheckData, { titulo: 'Aluguel', confirm: false });
+    form.submit();
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    assert.equal(form.confirms.length, 1);
+
+    const edit = createSpecificSubmit(CheckData, {
+        editingId: duplicate.id, titulo: 'Aluguel', tipoLancamento: 'mensal'
+    });
+    edit.submit();
+    assert.equal(edit.confirms.length, 0);
+});
+
+test('duplicidade específica diferencia tipo de lançamento', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    CheckData.adicionar('financeiro', financialRecord({ titulo: 'Internet', tipoLancamento: 'mensal' }));
+    const form = createSpecificSubmit(CheckData, {
+        titulo: 'Internet', tipoLancamento: 'avista', confirm: false
+    });
+    form.submit();
+    assert.equal(form.confirms.length, 0);
+    assert.equal(CheckData.listar('financeiro').length, 2);
+});
+
+test('comparador específico considera tipo, data, valor e título', () => {
+    const variants = [
+        { tipo: 'receita' },
+        { data: '2026-12-21' },
+        { valorCentavos: 100 },
+        { titulo: 'Outra despesa' }
+    ];
+    for (const variant of variants) {
+        const { CheckData } = createCheckDataEnvironment();
+        CheckData.adicionar('financeiro', financialRecord({ titulo: 'Internet' }));
+        const form = createSpecificSubmit(CheckData, {
+            titulo: 'Internet', valor: '125,90', confirm: false
+        });
+        // Configurar cada desvio diretamente na coleção persistida real, mantendo o registro válido.
+        const [existing] = CheckData.listar('financeiro');
+        CheckData.atualizar('financeiro', existing.id, variant);
+        form.submit();
+        assert.equal(form.confirms.length, 0, JSON.stringify(variant));
+    }
+});
+
+test('comparador genérico preserva seus critérios distintos do específico', () => {
+    const original = financialRecord({ titulo: 'Internet', tipoLancamento: 'mensal' });
+    assert.equal(genericDuplicate(original, { ...original, titulo: 'internet ' }), true);
+    assert.equal(genericDuplicate(original, { ...original, tipoLancamento: 'avista' }), true);
+    assert.equal(genericDuplicate(original, { ...original, data: '2026-12-21' }), false);
+    assert.equal(genericDuplicate(original, { ...original, tipo: 'receita' }), false);
+});
+
+test('submit genérico confirma duplicidade e cancelamento não grava', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    CheckData.adicionar('financeiro', financialRecord({ titulo: 'Internet' }));
+    const form = createGenericForm(CheckData, { data: { titulo: 'internet' }, confirm: false });
+    await form.callback({ preventDefault() {} });
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    assert.equal(form.confirms.length, 1);
+    assert.equal(form.manager.submitButton.disabled, false);
+    assert.equal(form.status.at(-1).message, 'Cadastro duplicado cancelado.');
+});
+
+test('submit genérico não testa registro editado contra si mesmo', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const original = CheckData.adicionar('financeiro', financialRecord());
+    const form = createGenericForm(CheckData, {
+        editingId: original.id,
+        data: { titulo: 'Editado' }
+    });
+    await form.callback({ preventDefault() {} });
+    assert.equal(form.confirms.length, 0);
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    assert.equal(CheckData.listar('financeiro')[0].titulo, 'Editado');
+});
+
+test('formulário genérico preenche os campos reais de edição e usa CheckData para salvar', async () => {
+    const fields = {
+        tipo: { value: '' }, titulo: { value: '' }, descricao: { value: '' },
+        valor: { value: '' }, data: { value: '' }, pago: { checked: false },
+        prioritaria: { checked: false }
+    };
+    fillGenericForm({ elements: fields }, financialRecord({ tipo: 'receita', pago: true }));
+    assert.equal(fields.tipo.value, 'receita');
+    assert.equal(fields.valor.value, '125,90');
+    assert.equal(fields.data.value, '2026-12-20');
+    assert.equal(fields.pago.checked, true);
+
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createGenericForm(CheckData, { data: { tipo: 'receita', pago: true } });
+    await form.callback({ preventDefault() {} });
+    assert.equal(CheckData.listar('financeiro')[0].tipo, 'receita');
+    assert.equal(CheckData.listar('financeiro')[0].pago, true);
+});
+
+test('CheckData real rejeita atualização de registro que deixou de existir', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const original = CheckData.adicionar('financeiro', financialRecord());
+    CheckData.remover('financeiro', original.id);
+    const form = createGenericForm(CheckData, { editingId: original.id });
+    await form.callback({ preventDefault() {} });
+    assert.equal(CheckData.listar('financeiro').length, 0);
+    assert.match(form.status.at(-1).message, /removido em outra sess/);
+});
+
+test('handler change real atualiza o r\u00f3tulo visual da data', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createSpecificSubmit(CheckData);
+    form.fields.inputVencimento.value = '2026-12-09';
+    form.fields.inputVencimento.dispatch('change');
+    assert.equal(form.fields.displayData.textContent, '09/12/26');
+    form.fields.inputVencimento.value = '';
+    form.fields.inputVencimento.dispatch('change');
+    assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
+});
+
+test('abertura e edi\u00e7\u00e3o preenchem o input real, mas ainda n\u00e3o sincronizam o r\u00f3tulo automaticamente', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createSpecificSubmit(CheckData);
+    form.manager.abrirNovoRegistroFinanceiro('2026-12-11');
+    assert.equal(form.fields.inputVencimento.value, '2026-12-11');
+    assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
+    const record = CheckData.adicionar('financeiro', financialRecord({ data: '2027-01-05' }));
+    form.manager.financeiroFormulario.editar(record);
+    assert.equal(form.fields.inputVencimento.value, '2027-01-05');
+    assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
+});
+
+test.todo('futura correção: rótulo acompanha abertura, edição, alteração, cancelamento e limpeza');
+
+test('leitor real aceita PDF/JPEG/PNG/WebP e mantém o formato { nome, tipo, dados }', async () => {
+    const reader = createReaderEnvironment();
+    for (const type of ['application/pdf', 'image/jpeg', 'image/png', 'image/webp']) {
+        const receipt = await reader({ name: 'arquivo'.repeat(30) + '.pdf', type, size: 1024 * 1024 });
+        assert.deepEqual(Object.keys(receipt), ['nome', 'tipo', 'dados']);
+        assert.equal(receipt.nome.length <= 180, true);
+        assert.equal(receipt.tipo, type);
+        assert.equal(receipt.dados, `data:${type};base64,QUJD`);
+    }
+});
+
+for (const type of ['text/plain', 'image/gif', '']) {
+    test(`leitor real rejeita comprovante do tipo ${JSON.stringify(type)}`, async () => {
+        await assert.rejects(
+            createReaderEnvironment()({ name: 'arquivo', type, size: 10 }),
+            /Use um comprovante/
+        );
+    });
+}
+
+test('leitor real rejeita arquivo acima de 1 MB e propaga erro de leitura', async () => {
+    const reader = createReaderEnvironment();
+    await assert.rejects(
+        reader({ name: 'grande.pdf', type: 'application/pdf', size: 1024 * 1024 + 1 }),
+        /1 MB/
+    );
+    await assert.rejects(
+        createReaderEnvironment('error')({ name: 'falha.pdf', type: 'application/pdf', size: 10 }),
+        /comprovante selecionado/
+    );
+});
+
+test('prepareForm genérico preserva, remove e substitui comprovante sem mudar o esquema', async () => {
+    const existingReceipt = {
+        nome: 'antigo.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ=='
+    };
+    const form = (file = null, remove = false) => ({
+        dataset: { receitaExtra: 'false' },
+        elements: {
+            valor: { value: '19,99' }, removerComprovante: { checked: remove },
+            arquivoComprovante: { files: file ? [file] : [] }, tipo: { value: 'despesa' },
+            titulo: { value: 'Conta' }, descricao: { value: 'Descrição' },
+            data: { value: '2026-12-12' }, pago: { checked: true },
+            prioritaria: { checked: true }
+        }
+    });
+
+    const preserved = await prepareGenericForm(form(), { comprovante: existingReceipt });
+    assert.deepEqual(preserved.comprovante, existingReceipt);
+    assert.deepEqual(await prepareGenericForm(form(null, true), { comprovante: existingReceipt }).then((data) => data.comprovante), null);
+
+    const replacement = await prepareGenericForm(
+        form({ name: 'novo.png', type: 'image/png', size: 10 }),
+        { comprovante: existingReceipt }
+    );
+    assert.deepEqual(replacement.comprovante, {
+        nome: 'novo.png', tipo: 'image/png', dados: 'data:image/png;base64,QUJD'
+    });
+    assert.deepEqual(Object.keys(replacement.comprovante), ['nome', 'tipo', 'dados']);
+});
+
+test('CheckData real continua dono da validação, esquema e persistência do comprovante', () => {
+    const { CheckData, store, operations } = createCheckDataEnvironment();
+    const receipt = { nome: 'recibo.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ==' };
+    const saved = CheckData.adicionar('financeiro', financialRecord({ comprovante: receipt }));
+    assert.deepEqual(JSON.parse(JSON.stringify(saved.comprovante)), receipt);
+    assert.equal(operations.filter((operation) => operation.type === 'setItem').length, 1);
+    assert.match(store.get('check:dados:financeiro'), /"versaoEsquema":1/);
+    assert.throws(() => CheckData.adicionar('financeiro', financialRecord({
+        comprovante: { ...receipt, dados: 'não é Data URL' }
+    })), /formato/);
+    assert.equal(CheckData.listar('financeiro').length, 1);
+});
+
+test('formulário especializado não cria input de arquivo; fluxo genérico mantém o campo declarado', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createSpecificSubmit(CheckData);
+    assert.equal(findElement(form.root, (node) => node.tagName === 'input' && node.type === 'file'), null);
+    assert.match(script, /name:\s*["']arquivoComprovante["'][\s\S]*?type:\s*["']file["']/);
+});
