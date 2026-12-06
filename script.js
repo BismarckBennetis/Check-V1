@@ -3925,7 +3925,8 @@ var estadoFinanceiroGeral = null;
     if (!headerDia || !listaDia) return;
 
     var tituloOriginal = headerDia.querySelector("h3 strong");
-    var iconeCalendario = headerDia.querySelector(
+
+    var iconeCalendarioOriginal = headerDia.querySelector(
         ".compromisso-calendario-icone"
     );
 
@@ -3933,6 +3934,7 @@ var estadoFinanceiroGeral = null;
         "input",
         "check-finance-day-picker"
     );
+
     calendarioDiaInput.type = "date";
     calendarioDiaInput.id = "financeiro-seletor-data-dia";
     calendarioDiaInput.setAttribute(
@@ -3941,86 +3943,113 @@ var estadoFinanceiroGeral = null;
     );
     calendarioDiaInput.value = "";
 
+    calendarioDiaInput.style.position = "absolute";
+    calendarioDiaInput.style.width = "1px";
+    calendarioDiaInput.style.height = "1px";
+    calendarioDiaInput.style.minWidth = "1px";
+    calendarioDiaInput.style.minHeight = "1px";
+    calendarioDiaInput.style.maxWidth = "1px";
+    calendarioDiaInput.style.maxHeight = "1px";
+    calendarioDiaInput.style.margin = "-1px";
+    calendarioDiaInput.style.padding = "0";
+    calendarioDiaInput.style.border = "0";
+    calendarioDiaInput.style.opacity = "0";
+    calendarioDiaInput.style.overflow = "hidden";
+    calendarioDiaInput.style.clip = "rect(0, 0, 0, 0)";
+    calendarioDiaInput.style.clipPath = "inset(50%)";
+    calendarioDiaInput.style.pointerEvents = "none";
+    calendarioDiaInput.tabIndex = -1;
+
     var controlesCabecalho = elemento(
         "strong",
         "check-finance-day-controls"
     );
+
     controlesCabecalho.style.display = "inline-flex";
     controlesCabecalho.style.alignItems = "center";
     controlesCabecalho.style.gap = "8px";
 
-    var botaoCalendario = criarBotao(
-    "",
-    "compromisso-calendario-icone check-finance-day-calendar"
-);
-
-botaoCalendario.style.display = "inline-flex";
-botaoCalendario.style.alignItems = "center";
-botaoCalendario.style.justifyContent = "center";
-botaoCalendario.style.background = "transparent";
-botaoCalendario.style.border = "0";
-botaoCalendario.style.padding = "0";
-botaoCalendario.style.color = "inherit";
-botaoCalendario.style.cursor = "pointer";
-botaoCalendario.style.transform = "none";
-botaoCalendario.style.marginLeft = "8px";
-
-botaoCalendario.setAttribute(
-    "aria-label",
-    "Selecionar data das despesas"
-);
-
-var svgCalendario = document.createElementNS(
-    "http://www.w3.org/2000/svg",
-    "svg"
-);
-
-svgCalendario.setAttribute("viewBox", "0 0 512 512");
-svgCalendario.setAttribute("width", "20");
-svgCalendario.setAttribute("height", "20");
-svgCalendario.setAttribute("fill", "none");
-svgCalendario.setAttribute("aria-hidden", "true");
-
-var useCalendario = document.createElementNS(
-    "http://www.w3.org/2000/svg",
-    "use"
-);
-
-useCalendario.setAttribute(
-    "href",
-    "#icone-calendario-confirmacao"
-);
-
-svgCalendario.appendChild(useCalendario);
-botaoCalendario.appendChild(svgCalendario);
-
-if (iconeCalendario && iconeCalendario.parentNode) {
-    iconeCalendario.parentNode.removeChild(iconeCalendario);
-}
-
-    var botaoLimparFiltro = criarBotao(
-        "×",
-        "check-finance-day-clear"
+    // BOTÃO ÚNICO: CALENDÁRIO OU VASSOURA
+    var botaoAcaoData = criarBotao(
+        "",
+        "check-finance-day-calendar"
     );
-    botaoLimparFiltro.setAttribute(
-        "aria-label",
-        "Mostrar todas as despesas"
+
+    botaoAcaoData.style.display = "inline-flex";
+    botaoAcaoData.style.alignItems = "center";
+    botaoAcaoData.style.justifyContent = "center";
+    botaoAcaoData.style.background = "transparent";
+    botaoAcaoData.style.border = "0";
+    botaoAcaoData.style.padding = "0";
+    botaoAcaoData.style.color = "inherit";
+    botaoAcaoData.style.cursor = "pointer";
+    botaoAcaoData.style.transform = "none";
+    botaoAcaoData.style.marginLeft = "8px";
+
+    // CRIAR SVG A PARTIR DOS SÍMBOLOS DO INDEX.HTML
+    function criarIconeSprite(identificador, viewBox) {
+        var svg = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "svg"
+        );
+
+        svg.setAttribute("viewBox", viewBox);
+        svg.setAttribute("width", "20");
+        svg.setAttribute("height", "20");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+
+        svg.style.width = "20px";
+        svg.style.height = "20px";
+        svg.style.display = "block";
+
+        var use = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "use"
+        );
+
+        use.setAttribute("href", "#" + identificador);
+
+        svg.appendChild(use);
+
+        return svg;
+    }
+
+    // ÍCONE DO CALENDÁRIO
+    var svgCalendario = criarIconeSprite(
+        "icone-calendario-confirmacao",
+        "0 0 512 512"
     );
-    botaoLimparFiltro.title = "Mostrar todas as despesas";
-    botaoLimparFiltro.style.display = "none";
-    botaoLimparFiltro.style.background = "transparent";
-    botaoLimparFiltro.style.border = "0";
-    botaoLimparFiltro.style.padding = "0 3px";
-    botaoLimparFiltro.style.color = "inherit";
-    botaoLimparFiltro.style.cursor = "pointer";
 
-    controlesCabecalho.appendChild(botaoCalendario);
-    controlesCabecalho.appendChild(botaoLimparFiltro);
+    // ÍCONE DA VASSOURA
+    var svgVassoura = criarIconeSprite(
+        "icone-vassoura-check",
+        "0 0 920 896"
+    );
 
+    svgVassoura.style.display = "none";
+
+    botaoAcaoData.appendChild(svgCalendario);
+    botaoAcaoData.appendChild(svgVassoura);
+
+    // REMOVER O ÍCONE ANTIGO
+    if (
+        iconeCalendarioOriginal &&
+        iconeCalendarioOriginal.parentNode
+    ) {
+        iconeCalendarioOriginal.parentNode.removeChild(
+            iconeCalendarioOriginal
+        );
+    }
+
+    controlesCabecalho.appendChild(botaoAcaoData);
+
+    // MANTER O TÍTULO ORIGINAL
     if (tituloOriginal) {
         tituloOriginal.replaceWith(controlesCabecalho);
     } else {
         var titulo = headerDia.querySelector("h3");
+
         if (titulo) {
             titulo.appendChild(controlesCabecalho);
         } else {
@@ -4031,9 +4060,36 @@ if (iconeCalendario && iconeCalendario.parentNode) {
         }
     }
 
+    // ATUALIZAR O ÍCONE CONFORME O FILTRO
+    function atualizarIconeAcao() {
+        var filtroAtivo = Boolean(calendarioDiaInput.value);
+
+        svgCalendario.style.display = filtroAtivo
+            ? "none"
+            : "block";
+
+        svgVassoura.style.display = filtroAtivo
+            ? "block"
+            : "none";
+
+        botaoAcaoData.setAttribute(
+            "aria-label",
+            filtroAtivo
+                ? "Limpar filtro e mostrar todas as despesas"
+                : "Selecionar data das despesas"
+        );
+
+        botaoAcaoData.title = filtroAtivo
+            ? "Mostrar todas as despesas"
+            : "Selecionar data";
+    }
+
+    // ABRIR O SELETOR DE DATA
     function abrirSeletorData() {
         try {
-            if (typeof calendarioDiaInput.showPicker === "function") {
+            if (
+                typeof calendarioDiaInput.showPicker === "function"
+            ) {
                 calendarioDiaInput.showPicker();
             } else {
                 calendarioDiaInput.focus();
@@ -4045,45 +4101,33 @@ if (iconeCalendario && iconeCalendario.parentNode) {
         }
     }
 
-    botaoCalendario.addEventListener("click", abrirSeletorData);
+    // CALENDÁRIO: ABRIR SELETOR
+    // VASSOURA: LIMPAR FILTRO
+    botaoAcaoData.addEventListener("click", function () {
+        if (calendarioDiaInput.value) {
+            calendarioDiaInput.value = "";
+            dataFinanceiroHoje = dataISO(new Date());
 
-    if (botaoCalendario.tagName !== "BUTTON") {
-        botaoCalendario.addEventListener("keydown", function (evento) {
-            if (evento.key === "Enter" || evento.key === " ") {
-                evento.preventDefault();
-                abrirSeletorData();
-            }
-        });
-    }
+            renderizarListaDiaFinanceiro();
+            atualizarIconeAcao();
 
+            return;
+        }
+
+        abrirSeletorData();
+    });
+
+    // SELEÇÃO MANUAL DE UMA DATA
     calendarioDiaInput.addEventListener("change", function () {
         if (!calendarioDiaInput.value) return;
 
         dataFinanceiroHoje = calendarioDiaInput.value;
-        botaoLimparFiltro.style.display = "inline-flex";
-
-        botaoCalendario.setAttribute(
-            "aria-label",
-            "Data selecionada: " + formatarData(dataFinanceiroHoje) +
-                ". Selecionar outra data."
-        );
 
         renderizarListaDiaFinanceiro();
+        atualizarIconeAcao();
     });
 
-    botaoLimparFiltro.addEventListener("click", function () {
-        calendarioDiaInput.value = "";
-        dataFinanceiroHoje = dataISO(new Date());
-        botaoLimparFiltro.style.display = "none";
-
-        botaoCalendario.setAttribute(
-            "aria-label",
-            "Selecionar data das despesas"
-        );
-
-        renderizarListaDiaFinanceiro();
-    });
-
+    // POSICIONAR O SELETOR NO CABEÇALHO
     var setasOriginais = headerDia.querySelectorAll(
         ".compromisso-agenda-seta"
     );
@@ -4097,6 +4141,7 @@ if (iconeCalendario && iconeCalendario.parentNode) {
         headerDia.appendChild(calendarioDiaInput);
     }
 
+    // NAVEGAÇÃO ENTRE DIAS
     var setas = headerDia.querySelectorAll(
         ".compromisso-agenda-seta"
     );
@@ -4106,40 +4151,59 @@ if (iconeCalendario && iconeCalendario.parentNode) {
             "‹",
             "compromisso-agenda-seta check-finance-day-arrow"
         );
-        anterior.setAttribute("aria-label", "Dia anterior");
+
+        anterior.setAttribute(
+            "aria-label",
+            "Dia anterior"
+        );
 
         var seguinte = criarBotao(
             "›",
             "compromisso-agenda-seta check-finance-day-arrow"
         );
-        seguinte.setAttribute("aria-label", "Próximo dia");
+
+        seguinte.setAttribute(
+            "aria-label",
+            "Próximo dia"
+        );
 
         setas[0].replaceWith(anterior);
         setas[1].replaceWith(seguinte);
 
         anterior.addEventListener("click", function () {
             mudarDiaFinanceiro(-1);
+            atualizarIconeAcao();
         });
 
         seguinte.addEventListener("click", function () {
             mudarDiaFinanceiro(1);
+            atualizarIconeAcao();
         });
     }
+
+    // ESTADO INICIAL: MOSTRAR CALENDÁRIO
+    atualizarIconeAcao();
 }
 
-    function mudarDiaFinanceiro(diferenca) {
-        var partes = dataFinanceiroHoje.split("-");
-        var data = new Date(
-            Number(partes[0]),
-            Number(partes[1]) - 1,
-            Number(partes[2]) + diferenca,
-            12
-        );
-        dataFinanceiroHoje = dataISO(data);
-        if (calendarioDiaInput) calendarioDiaInput.value = dataFinanceiroHoje;
-        renderizarListaDiaFinanceiro();
+// COLE AQUI A FUNÇÃO:
+function mudarDiaFinanceiro(diferenca) {
+    var partes = dataFinanceiroHoje.split("-");
+
+    var data = new Date(
+        Number(partes[0]),
+        Number(partes[1]) - 1,
+        Number(partes[2]) + diferenca,
+        12
+    );
+
+    dataFinanceiroHoje = dataISO(data);
+
+    if (calendarioDiaInput) {
+        calendarioDiaInput.value = dataFinanceiroHoje;
     }
 
+    renderizarListaDiaFinanceiro();
+}
     
 function renderizarListaDiaFinanceiro() {
     if (!listaDia || !headerDia) return;
@@ -4184,58 +4248,19 @@ function renderizarListaDiaFinanceiro() {
             seta.style.display = "inline-flex";
         });
 
-    var registros;
-
     try {
-        registros = escopo.CheckData.listar("financeiro");
+        escopo.CheckFinanceiroAgenda.renderizar(
+            listaDia,
+            escopo.CheckData,
+            dataFiltro,
+            criarDespesaDoDia,
+            criarDespesaVaziaDoDia
+        );
     } catch (erro) {
         limpar(listaDia);
         criarEstadoVazio(listaDia, erro.message);
         listaDia._checkEstadoVazio.hidden = false;
         return;
-    }
-
-    // TODAS AS CONTAS OU SOMENTE AS DO DIA SELECIONADO
-    var doDia = registros.filter(function (registro) {
-        return registro.tipo !== "receita" &&
-            (
-                !dataFiltro ||
-                registro.data === dataFiltro
-            );
-    }).sort(function (a, b) {
-
-        // PRIMEIRO: PRIORITÁRIAS
-        if (a.prioritaria !== b.prioritaria) {
-            return a.prioritaria ? -1 : 1;
-        }
-
-        // SEGUNDO: VENCIMENTO MAIS PRÓXIMO
-        var ordemData = a.data.localeCompare(b.data);
-
-        if (ordemData !== 0) {
-            return ordemData;
-        }
-
-        // TERCEIRO: ORDEM ALFABÉTICA
-        return a.titulo.localeCompare(b.titulo, "pt-BR");
-    });
-
-    limpar(listaDia);
-
-    // EXIBIR AS CONTAS
-    doDia.forEach(function (registro) {
-        listaDia.appendChild(criarDespesaDoDia(registro));
-    });
-
-    // MANTER TRÊS POSIÇÕES VISUAIS RESERVADAS
-    for (
-        var indiceVazio = doDia.length;
-        indiceVazio < 3;
-        indiceVazio += 1
-    ) {
-        listaDia.appendChild(
-            criarDespesaVaziaDoDia(indiceVazio + 1)
-        );
     }
 
     // ESTADO VAZIO
