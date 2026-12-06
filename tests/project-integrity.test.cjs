@@ -154,6 +154,9 @@ test('a inicialização preserva a ordem de dependência dos scripts', () => {
     const html = read('index.html');
     const studyModule = html.lastIndexOf('src="estudo/painel.js"');
     const commitmentModule = html.lastIndexOf('src="compromisso/painel.js"');
+    const reminderModule = html.lastIndexOf('src="lembrete/painel.js"');
+    assert.notEqual(reminderModule, -1);
+    assert.ok(reminderModule < html.lastIndexOf('src="script.js"'));
     const routineModule = html.lastIndexOf('src="rotina/painel.js"');
     const scriptCore = html.lastIndexOf('src="script.js"');
     const scriptMobile = html.lastIndexOf('src="mobile.js"');
@@ -173,6 +176,11 @@ test('os controladores dependem da camada compartilhada e reagem ao evento de da
     const estudo = read('estudo/painel.js');
     const compromisso = read('compromisso/painel.js');
     const rotina = read('rotina/painel.js');
+    const lembrete = read('lembrete/painel.js');
+    assert.match(js, /CheckLembretePainel\.configurarDependencias/);
+    assert.match(lembrete, /eventTarget\.addEventListener\("check:dados-alterados"/);
+    assert.match(js, /CheckLembretePainel\.configurarDependencias\(\{\s*app: escopo\.CheckApp,\s*CheckData: escopo\.CheckData,\s*document: document,\s*eventTarget: escopo\s*\}\);\s*escopo\.CheckLembretePainel\.inicializar\(\)/);
+    assert.match(lembrete, /evento\.detail && evento\.detail\.modulo === "lembrete"/);
     const controladores = [
         'configurarModuloFinanceiro',
         'configurarModuloEstudo',
@@ -185,7 +193,7 @@ test('os controladores dependem da camada compartilhada e reagem ao evento de da
     for (const nome of controladores) {
         assert.ok(js.includes(`function ${nome}`), `${nome} não foi encontrado`);
     }
-    assert.ok(((js + estudo + compromisso + rotina).match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
+    assert.ok(((js + estudo + compromisso + rotina + lembrete).match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
         'os controladores centrais deixaram de observar o evento compartilhado');
     assert.match(estudo,
         /eventTarget\.addEventListener\("check:dados-alterados",\s*function \(evento\) \{[\s\S]*?evento\.detail && evento\.detail\.modulo === "estudo"[\s\S]*?renderizarInicio\(\)/,

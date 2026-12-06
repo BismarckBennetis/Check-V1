@@ -9,6 +9,7 @@ const script = read('script.js');
 const estudo = read('estudo/painel.js');
 const compromisso = read('compromisso/painel.js');
 const rotina = read('rotina/painel.js');
+const lembrete = read('lembrete/painel.js');
 
 function extractFunction(name) {
     const declaration = new RegExp(`function\\s+${name}\\s*\\(`).exec(script);
@@ -69,8 +70,11 @@ test('os quatro módulos usam o construtor compartilhado de métricas', () => {
     assert.equal((script.match(/function criarMetrica\s*\(/g) || []).length, 1);
     assert.match(script, /app\.criarMetrica\s*=\s*criarMetrica/);
     const aliasCompartilhado = /var criarMetrica = app\.criarMetrica;/g;
-    assert.equal((script.match(aliasCompartilhado) || []).length, 1,
-        'o controlador que permanece em script.js devem usar o helper compartilhado');
+    assert.equal((lembrete.match(aliasCompartilhado) || []).length, 1,
+        'Lembrete deve usar o helper compartilhado');
+    assert.equal((script.match(aliasCompartilhado) || []).length, 0);
+    assert.match(lembrete, /"criarMetrica"/);
+    assert.match(lembrete, /app\.obterFaixaVisualizacao\(/);
     assert.equal((estudo.match(aliasCompartilhado) || []).length, 1,
         'o painel Estudo deve receber criarMetrica pelo CheckApp injetado');
     assert.match(estudo, /"criarMetrica"/,
@@ -99,7 +103,7 @@ test('os helpers de data e faixa de visualização foram centralizados', () => {
     assert.equal((script.match(/function dataInicioSemana\s*\(/g) || []).length, 1);
     assert.equal((script.match(/function obterFaixaVisualizacao\s*\(/g) || []).length, 1);
     assert.match(script, /app\.obterFaixaVisualizacao\s*=\s*obterFaixaVisualizacao/);
-    assert.equal((script.match(/app\.dataMaisDias;/g) || []).length, 1);
+    assert.equal((lembrete.match(/app\.dataMaisDias;/g) || []).length, 1);
     assert.equal((compromisso.match(/app\.dataMaisDias;/g) || []).length, 1);
 });
 
