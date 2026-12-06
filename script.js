@@ -1864,6 +1864,8 @@ function limitarValor(valor, minimo, maximo) {
 
             manager.financeiroReceitaDialog.appendChild(manager.form);
             raiz.appendChild(manager.financeiroReceitaDialog);
+        } else {
+            raiz.appendChild(manager.form);
         }
 
         raiz.appendChild(manager.list);
@@ -1974,7 +1976,12 @@ manager.editingId = null;
 
             // Oculta os campos desnecessários na receita extra.
             if (campoTipo) campoTipo.hidden = receitaExtra;
-            manager.form.elements.tipo.disabled = receitaExtra;
+            if (
+                configuracao.id === "financeiro" &&
+                manager.form.elements.tipo
+            ) {
+                manager.form.elements.tipo.disabled = receitaExtra;
+            }
 
             if (campoDescricao) campoDescricao.hidden = receitaExtra;
             if (campoPrioridade) campoPrioridade.hidden = receitaExtra;
