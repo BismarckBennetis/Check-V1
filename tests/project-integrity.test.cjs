@@ -153,23 +153,26 @@ test('os JavaScripts ativos passam na verificação de sintaxe do Node', () => {
 test('a inicialização preserva a ordem de dependência dos scripts', () => {
     const html = read('index.html');
     const studyModule = html.lastIndexOf('src="estudo/painel.js"');
+    const commitmentModule = html.lastIndexOf('src="compromisso/painel.js"');
     const scriptCore = html.lastIndexOf('src="script.js"');
     const scriptMobile = html.lastIndexOf('src="mobile.js"');
     assert.notEqual(studyModule, -1, 'estudo/painel.js não encontrado no HTML');
+    assert.notEqual(commitmentModule, -1, 'compromisso/painel.js não encontrado no HTML');
     assert.notEqual(scriptCore, -1, 'script.js não encontrado no HTML');
     assert.notEqual(scriptMobile, -1, 'mobile.js não encontrado no HTML');
     assert.ok(studyModule < scriptCore, 'estudo/painel.js deve carregar antes de script.js');
+    assert.ok(commitmentModule < scriptCore, 'compromisso/painel.js deve carregar antes de script.js');
     assert.ok(scriptCore < scriptMobile, 'mobile.js deve carregar depois de script.js');
 });
 
-test('os cinco controladores dependem da camada compartilhada e reagem ao evento de dados', () => {
+test('os controladores dependem da camada compartilhada e reagem ao evento de dados', () => {
     const js = read('script.js');
     const estudo = read('estudo/painel.js');
+    const compromisso = read('compromisso/painel.js');
     const controladores = [
         'configurarModuloFinanceiro',
         'configurarModuloEstudo',
         'configurarModuloRotina',
-        'configurarModuloCompromisso',
         'configurarModuloLembrete'
     ];
     const posicoes = controladores.map((nome) => js.indexOf(`function ${nome}`));
@@ -178,7 +181,7 @@ test('os cinco controladores dependem da camada compartilhada e reagem ao evento
     for (const nome of controladores) {
         assert.ok(js.includes(`function ${nome}`), `${nome} não foi encontrado`);
     }
-    assert.ok((js.match(/addEventListener\("check:dados-alterados"/g) || []).length >= 5,
+    assert.ok(((js + estudo + compromisso).match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
         'os controladores centrais deixaram de observar o evento compartilhado');
     assert.match(estudo,
         /eventTarget\.addEventListener\("check:dados-alterados",\s*function \(evento\) \{[\s\S]*?evento\.detail && evento\.detail\.modulo === "estudo"[\s\S]*?renderizarInicio\(\)/,
@@ -186,4 +189,10 @@ test('os cinco controladores dependem da camada compartilhada e reagem ao evento
     assert.match(js,
         /CheckEstudoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp[\s\S]*?CheckData:\s*escopo\.CheckData/,
         'o painel Estudo deve receber os serviços compartilhados por injeção');
+    assert.match(compromisso,
+        /eventTarget\.addEventListener\("check:dados-alterados",\s*function \(evento\) \{[\s\S]*?evento\.detail && evento\.detail\.modulo === "compromisso"[\s\S]*?renderizarInicio\(\)/,
+        'o painel Compromisso deve atualizar a página inicial quando seus dados mudarem');
+    assert.match(js,
+        /CheckCompromissoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp[\s\S]*?CheckData:\s*escopo\.CheckData/,
+        'o painel Compromisso deve receber os serviços compartilhados por injeção');
 });

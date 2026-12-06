@@ -7,6 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const script = read('script.js');
 const estudo = read('estudo/painel.js');
+const compromisso = read('compromisso/painel.js');
 
 function extractFunction(name) {
     const declaration = new RegExp(`function\\s+${name}\\s*\\(`).exec(script);
@@ -67,8 +68,8 @@ test('os quatro módulos usam o construtor compartilhado de métricas', () => {
     assert.equal((script.match(/function criarMetrica\s*\(/g) || []).length, 1);
     assert.match(script, /app\.criarMetrica\s*=\s*criarMetrica/);
     const aliasCompartilhado = /var criarMetrica = app\.criarMetrica;/g;
-    assert.equal((script.match(aliasCompartilhado) || []).length, 3,
-        'os três controladores que permanecem em script.js devem usar o helper compartilhado');
+    assert.equal((script.match(aliasCompartilhado) || []).length, 2,
+        'os dois controladores que permanecem em script.js devem usar o helper compartilhado');
     assert.equal((estudo.match(aliasCompartilhado) || []).length, 1,
         'o painel Estudo deve receber criarMetrica pelo CheckApp injetado');
     assert.match(estudo, /"criarMetrica"/,
@@ -76,6 +77,13 @@ test('os quatro módulos usam o construtor compartilhado de métricas', () => {
     assert.match(script,
         /CheckEstudoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp/,
         'script.js deve injetar o CheckApp no módulo Estudo');
+    assert.equal((compromisso.match(aliasCompartilhado) || []).length, 1,
+        'o painel Compromisso deve receber criarMetrica pelo CheckApp injetado');
+    assert.match(compromisso, /"criarMetrica"/,
+        'criarMetrica deve fazer parte do contrato de dependências do módulo Compromisso');
+    assert.match(script,
+        /CheckCompromissoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp/,
+        'script.js deve injetar o CheckApp no módulo Compromisso');
 });
 
 test('os helpers de data e faixa de visualização foram centralizados', () => {
@@ -83,7 +91,8 @@ test('os helpers de data e faixa de visualização foram centralizados', () => {
     assert.equal((script.match(/function dataInicioSemana\s*\(/g) || []).length, 1);
     assert.equal((script.match(/function obterFaixaVisualizacao\s*\(/g) || []).length, 1);
     assert.match(script, /app\.obterFaixaVisualizacao\s*=\s*obterFaixaVisualizacao/);
-    assert.equal((script.match(/app\.dataMaisDias;/g) || []).length, 3);
+    assert.equal((script.match(/app\.dataMaisDias;/g) || []).length, 2);
+    assert.equal((compromisso.match(/app\.dataMaisDias;/g) || []).length, 1);
 });
 
 test('o cálculo compartilhado de datas preserva virada de mês, ano e ano bissexto', () => {
