@@ -1,0 +1,301 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const financeiroResumo = require('../financeiro/resumo.js');
+
+function registro(id, tipo, data, valorCentavos, pago, prioritaria = false) {
+    return {
+        id,
+        titulo: id,
+        tipo,
+        data,
+        valorCentavos,
+        pago,
+        prioritaria
+    };
+}
+
+function assertResumo(resumo, esperado) {
+    for (const campo of [
+        'receitas',
+        'rendaDisponivel',
+        'despesas',
+        'pagas',
+        'pendentes',
+        'saldo',
+        'totalSaidas',
+        'valorAtrasado',
+        'progresso'
+    ]) {
+        if (Object.prototype.hasOwnProperty.call(esperado, campo)) {
+            assert.equal(resumo[campo], esperado[campo], campo);
+        }
+    }
+
+    if (Object.prototype.hasOwnProperty.call(esperado, 'atrasadas')) {
+        assert.deepEqual(
+            Array.from(resumo.atrasadas, (item) => item.id),
+            esperado.atrasadas,
+            'atrasadas'
+        );
+    }
+
+    if (Object.prototype.hasOwnProperty.call(esperado, 'saidas')) {
+        assert.deepEqual(
+            Array.from(resumo.saidas, (item) => item.id),
+            esperado.saidas,
+            'saidas'
+        );
+    }
+
+    if (Object.prototype.hasOwnProperty.call(esperado, 'prioridadeId')) {
+        assert.equal(
+            resumo.prioridade && resumo.prioridade.id,
+            esperado.prioridadeId,
+            'prioridade'
+        );
+    }
+}
+
+test('financeiro/resumo.js exige dataISO e mantém os cenários de caracterização', async (t) => {
+    await t.test('rejeita o cálculo antes da configuração', () => {
+        assert.throws(
+            () => financeiroResumo.calcularResumoFinanceiro([], '2026-03'),
+            /Configure/
+        );
+    });
+
+    financeiroResumo.configurarDependencias({
+        dataISO: () => '2026-03-15'
+    });
+
+    await t.test('mês vazio retorna totais e progresso zerados', () => {
+        const resumo = financeiroResumo.calcularResumoFinanceiro([], '2026-03');
+
+        assertResumo(resumo, {
+            receitas: 0,
+            rendaDisponivel: 0,
+            despesas: 0,
+            pagas: 0,
+            pendentes: 0,
+            saldo: 0,
+            atrasadas: [],
+            totalSaidas: 0,
+            valorAtrasado: 0,
+            saidas: [],
+            prioridadeId: null,
+            progresso: 0
+        });
+    });
+
+    await t.test('mês sem movimentação ainda informa despesas antigas atrasadas', () => {
+        const registros = [
+            registro('fevereiro-atrasada', 'despesa', '2026-02-28', 730, false)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            receitas: 0,
+            rendaDisponivel: 0,
+            despesas: 0,
+            pagas: 0,
+            pendentes: 0,
+            saldo: 0,
+            atrasadas: ['fevereiro-atrasada'],
+            totalSaidas: 1,
+            valorAtrasado: 730,
+            saidas: [],
+            prioridadeId: null,
+            progresso: 0
+        });
+    });
+
+    await t.test('receitas, despesas e filtro mensal respeitam o limite entre meses', () => {
+        const registros = [
+            registro('receita-paga', 'receita', '2026-03-05', 10001, true),
+            registro('receita-pendente', 'receita', '2026-03-31', 20002, false),
+            registro('receita-fevereiro', 'receita', '2026-02-28', 90000, true),
+            registro('despesa-paga', 'despesa', '2026-03-02', 1001, true),
+            registro('despesa-atrasada', 'despesa', '2026-03-14', 2500, false),
+            registro('despesa-fevereiro', 'despesa', '2026-02-28', 3000, false),
+            registro('despesa-abril', 'despesa', '2026-04-01', 5000, false)
+        ];
+
+        assert.deepEqual(
+            Array.from(financeiroResumo.registrosDoMes(registros, '2026-03'),
+                (item) => item.id),
+            [
+                'receita-paga',
+                'receita-pendente',
+                'despesa-paga',
+                'despesa-atrasada'
+            ]
+        );
+
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+        assertResumo(resumo, {
+            receitas: 30003,
+            rendaDisponivel: 10001,
+            despesas: 3501,
+            pagas: 1001,
+            pendentes: 2500,
+            saldo: 26502,
+            atrasadas: ['despesa-atrasada', 'despesa-fevereiro'],
+            totalSaidas: 4,
+            valorAtrasado: 5500,
+            saidas: ['despesa-paga', 'despesa-atrasada'],
+            prioridadeId: null,
+            progresso: 50
+        });
+    });
+
+    await t.test('todas as saídas pagas produzem progresso de 100 por cento', () => {
+        const registros = [
+            registro('paga-vencida', 'despesa', '2026-03-14', 123, true),
+            registro('paga-futura', 'despesa', '2026-03-20', 77, true)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            despesas: 200,
+            pagas: 200,
+            pendentes: 0,
+            atrasadas: [],
+            totalSaidas: 2,
+            valorAtrasado: 0,
+            progresso: 100
+        });
+    });
+
+    await t.test('saídas pendentes passadas, de hoje e futuras usam atraso estrito', () => {
+        const registros = [
+            registro('ontem', 'despesa', '2026-03-14', 301, false),
+            registro('hoje', 'despesa', '2026-03-15', 302, false),
+            registro('amanha', 'despesa', '2026-03-16', 303, false)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            despesas: 906,
+            pagas: 0,
+            pendentes: 906,
+            atrasadas: ['ontem'],
+            totalSaidas: 3,
+            valorAtrasado: 301,
+            progresso: 0
+        });
+    });
+
+    await t.test('a prioridade é a saída mais antiga do mês, mesmo se já estiver paga', () => {
+        const registros = [
+            registro('prioritaria-paga', 'despesa', '2026-03-04', 1000, true, true),
+            registro('prioritaria-pendente', 'despesa', '2026-03-09', 2000, false, true),
+            registro('nao-prioritaria', 'despesa', '2026-03-01', 3000, false),
+            registro('prioritaria-fevereiro', 'despesa', '2026-02-01', 4000, false, true)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assert.equal(resumo.prioridade && resumo.prioridade.id, 'prioritaria-paga');
+    });
+
+    await t.test('o saldo pode ser negativo', () => {
+        const registros = [
+            registro('receita', 'receita', '2026-03-10', 99, false),
+            registro('despesa', 'despesa', '2026-03-11', 100, true)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            receitas: 99,
+            rendaDisponivel: 0,
+            despesas: 100,
+            pagas: 100,
+            pendentes: 0,
+            saldo: -1
+        });
+    });
+
+    await t.test('as somas mantêm precisão em centavos', () => {
+        const registros = [
+            registro('receita-um-centavo', 'receita', '2026-03-01', 1, true),
+            registro('receita-dois-centavos', 'receita', '2026-03-02', 2, false),
+            registro('despesa-sete-centavos', 'despesa', '2026-03-03', 7, true),
+            registro('despesa-onze-centavos', 'despesa', '2026-03-04', 11, false)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            receitas: 3,
+            rendaDisponivel: 1,
+            despesas: 18,
+            pagas: 7,
+            pendentes: 11,
+            saldo: -15,
+            progresso: 50
+        });
+    });
+
+    await t.test('registros do tipo conta também são contabilizados como saídas', () => {
+        const registros = [
+            registro('conta-pendente', 'conta', '2026-03-10', 500, false)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            despesas: 500,
+            pagas: 0,
+            pendentes: 500,
+            saidas: ['conta-pendente'],
+            totalSaidas: 1,
+            progresso: 0
+        });
+    });
+
+    await t.test('atrasos e total de saídas consideram todos os meses', () => {
+        const registros = [
+            registro('despesa-paga-marco', 'despesa', '2026-03-14', 100, true),
+            registro('despesa-futura-marco', 'despesa', '2026-03-16', 200, false),
+            registro('conta-atrasada-fevereiro', 'conta', '2026-02-28', 300, false),
+            registro('despesa-futura-abril', 'despesa', '2026-04-01', 400, false),
+            registro('receita-fevereiro', 'receita', '2026-02-01', 999, true)
+        ];
+        const resumo = financeiroResumo.calcularResumoFinanceiro(
+            registros,
+            '2026-03'
+        );
+
+        assertResumo(resumo, {
+            despesas: 300,
+            pagas: 100,
+            pendentes: 200,
+            saldo: -300,
+            atrasadas: ['conta-atrasada-fevereiro'],
+            totalSaidas: 4,
+            valorAtrasado: 300,
+            progresso: 50
+        });
+    });
+});

@@ -1079,6 +1079,10 @@ function limitarValor(valor, minimo, maximo) {
             String(data.getDate()).padStart(2, "0");
     }
 
+    escopo.CheckFinanceiroResumo.configurarDependencias({
+        dataISO: dataISO
+    });
+
     /* ID: JAS-005 | HELPERS COMPARTILHADOS DE DATA
        Unifica os cálculos usados por Rotina, Compromisso e Lembrete. */
     function dataMaisDias(valor, quantidade) {
@@ -3234,75 +3238,15 @@ if (acao === "editar") {
     }
 
     function registrosDoMes(registros, periodo) {
-        return registros.filter(function (registro) {
-            return registro.data.slice(0, 7) === periodo;
-        });
+        return escopo.CheckFinanceiroResumo.registrosDoMes(registros, periodo);
     }
 
     function calcularResumoFinanceiro(registros, periodo) {
-    var hoje = dataISO(new Date());
-
-    // Registros do mês selecionado
-    var mes = registrosDoMes(registros, periodo);
-
-    // Despesas do mês selecionado
-    var saidas = mes.filter(function (item) {
-        return item.tipo !== "receita";
-    });
-
-    // Todas as despesas, independentemente do mês
-    var saidasTodas = registros.filter(function (item) {
-        return item.tipo !== "receita";
-    });
-
-    var receitas = mes.filter(function (item) {
-        return item.tipo === "receita";
-    });
-
-    var pagas = saidas.filter(function (item) {
-        return item.pago;
-    });
-
-    var pendentes = saidas.filter(function (item) {
-        return !item.pago;
-    });
-
-    // Contas vencidas de todos os meses
-    var atrasadas = saidasTodas.filter(function (item) {
-        return !item.pago && item.data < hoje;
-    });
-
-    var prioridade = saidas.filter(function (item) {
-        return item.prioritaria;
-    }).sort(function (a, b) {
-        return a.data.localeCompare(b.data);
-    })[0] || null;
-
-    function somar(itens) {
-        return itens.reduce(function (total, item) {
-            return total + item.valorCentavos;
-        }, 0);
+        return escopo.CheckFinanceiroResumo.calcularResumoFinanceiro(
+            registros,
+            periodo
+        );
     }
-
-    return {
-        receitas: somar(receitas),
-        rendaDisponivel: somar(receitas.filter(function (item) {
-            return item.pago;
-        })),
-        despesas: somar(saidas),
-        pagas: somar(pagas),
-        pendentes: somar(pendentes),
-        saldo: somar(receitas) - somar(saidas),
-        atrasadas: atrasadas,
-        totalSaidas: saidasTodas.length,
-        valorAtrasado: somar(atrasadas),
-        saidas: saidas,
-        prioridade: prioridade,
-        progresso: saidas.length
-            ? Math.round((pagas.length / saidas.length) * 100)
-            : 0
-    };
-}
 
     /* ID: JAS-006 | COMPONENTE COMPARTILHADO DE MÉTRICA
        O terceiro argumento permanece opcional para estados do Financeiro. */
