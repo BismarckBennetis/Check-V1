@@ -7866,7 +7866,14 @@ letter-spacing: -0.3px;
 /* ID: DARK-236 | TÍTULO CONTAS — AJUSTE HORIZONTAL */
 
 #container-agenda-financeiro-hoje .compromisso-agenda-cabecalho h3 {
-    transform: translateX(-4px);
+    transform: translate(-4px, -3px);
+}
+
+#container-agenda-financeiro-hoje
+.compromisso-agenda-cabecalho
+.check-finance-day-controls {
+    position: relative;
+    top: 4px;
 }
 
 /* ID: DARK-237 | TÍTULO CONTAS — PESO DA FONTE */
