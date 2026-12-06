@@ -8,6 +8,7 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const script = read('script.js');
 const estudo = read('estudo/painel.js');
 const compromisso = read('compromisso/painel.js');
+const rotina = read('rotina/painel.js');
 
 function extractFunction(name) {
     const declaration = new RegExp(`function\\s+${name}\\s*\\(`).exec(script);
@@ -68,8 +69,8 @@ test('os quatro módulos usam o construtor compartilhado de métricas', () => {
     assert.equal((script.match(/function criarMetrica\s*\(/g) || []).length, 1);
     assert.match(script, /app\.criarMetrica\s*=\s*criarMetrica/);
     const aliasCompartilhado = /var criarMetrica = app\.criarMetrica;/g;
-    assert.equal((script.match(aliasCompartilhado) || []).length, 2,
-        'os dois controladores que permanecem em script.js devem usar o helper compartilhado');
+    assert.equal((script.match(aliasCompartilhado) || []).length, 1,
+        'o controlador que permanece em script.js devem usar o helper compartilhado');
     assert.equal((estudo.match(aliasCompartilhado) || []).length, 1,
         'o painel Estudo deve receber criarMetrica pelo CheckApp injetado');
     assert.match(estudo, /"criarMetrica"/,
@@ -86,12 +87,19 @@ test('os quatro módulos usam o construtor compartilhado de métricas', () => {
         'script.js deve injetar o CheckApp no módulo Compromisso');
 });
 
+test('Rotina utiliza os helpers pelo CheckApp injetado', () => {
+    assert.equal((rotina.match(/var criarMetrica = app\.criarMetrica;/g) || []).length, 1);
+    assert.equal((rotina.match(/app\.dataMaisDias;/g) || []).length, 1);
+    assert.match(rotina, /"criarMetrica"/);
+    assert.match(script, /CheckRotinaPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp/);
+});
+
 test('os helpers de data e faixa de visualização foram centralizados', () => {
     assert.equal((script.match(/function dataMaisDias\s*\(/g) || []).length, 1);
     assert.equal((script.match(/function dataInicioSemana\s*\(/g) || []).length, 1);
     assert.equal((script.match(/function obterFaixaVisualizacao\s*\(/g) || []).length, 1);
     assert.match(script, /app\.obterFaixaVisualizacao\s*=\s*obterFaixaVisualizacao/);
-    assert.equal((script.match(/app\.dataMaisDias;/g) || []).length, 2);
+    assert.equal((script.match(/app\.dataMaisDias;/g) || []).length, 1);
     assert.equal((compromisso.match(/app\.dataMaisDias;/g) || []).length, 1);
 });
 
