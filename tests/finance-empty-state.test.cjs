@@ -2,12 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 const agendaFinanceira = require('../financeiro-agenda.js');
+const financeiroRenderizadores = require('../financeiro/renderizadores.js');
 const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
 const mobile = fs.readFileSync(path.join(ROOT, 'mobile.css'), 'utf8');
 
 function criarListaAdaptadora() {
@@ -232,37 +231,57 @@ test('cada cartão-modelo contém os quatro rótulos e reutiliza os dois ícones
         setAttribute(name, value) {
             this.attributes[name] = String(value);
         }
-        cloneNode() {
+        cloneNode(deep = false) {
             const copy = new FakeElement(this.tagName, this.className, this.textContent);
             copy.attributes = { ...this.attributes };
+            copy.dataset = { ...this.dataset };
+            if (deep) {
+                this.children.forEach((child) => copy.appendChild(child.cloneNode(true)));
+            }
             return copy;
         }
     }
 
-    const marker = '    function criarDespesaVaziaDoDia(indice) {';
-    const start = script.indexOf(marker);
-    const end = script.indexOf('    function nomeDiaFinanceiro(chave) {', start);
-    assert.notEqual(start, -1, 'criador dos cartões vazios não encontrado');
-    assert.notEqual(end, -1, 'fim do criador dos cartões vazios não encontrado');
-    const functionSource = script.slice(start, end);
-
-    const context = {
-        elemento: (tag, className, text) => new FakeElement(tag, className, text),
+    const modelos = {
         iconeDespesaHojeModelo: new FakeElement('svg', 'icone-despesa-modelo'),
         iconeFixarHojeModelo: new FakeElement('svg', 'icone-alfinete-modelo')
     };
-    const criar = vm.runInNewContext(
-        `(function () { ${functionSource}; return criarDespesaVaziaDoDia; })()`,
-        context,
-        { timeout: 1000 }
-    );
-    const card = criar(2);
+    modelos.iconeDespesaHojeModelo.setAttribute('viewBox', '0 0 36 36');
+    modelos.iconeFixarHojeModelo.setAttribute('viewBox', '-4 -18 279 281');
+    const solicitacoes = [];
+
+    financeiroRenderizadores.configurarDependencias({
+        elemento: (tag, className, text) => new FakeElement(tag, className, text),
+        criarBotao: (rotulo, classe) => new FakeElement('button', classe, rotulo),
+        dataISO: () => '2026-12-06',
+        formatarData: (data) => data,
+        formatarMoeda: (valor) => String(valor),
+        obterModeloSvg(nome) {
+            solicitacoes.push(nome);
+            return modelos[nome] || null;
+        }
+    });
+
+    const card = financeiroRenderizadores.criarDespesaVaziaDoDia(2);
 
     assert.match(card.className, /financeiro-despesa-vazia/);
+    assert.equal(card.className, 'compromisso-evento financeiro-despesa-vazia');
     assert.equal(card.attributes['aria-hidden'], 'true');
     assert.equal(card.dataset.slot, '2');
     assert.equal(card.children[0].children[0].tagName, 'svg');
     assert.equal(card.children[0].children[1].children[0].tagName, 'svg');
+    assert.equal(card.children[0].children[0].className, 'icone-despesa-modelo');
+    assert.equal(card.children[0].children[0].attributes.viewBox, '0 0 36 36');
+    assert.equal(card.children[0].children[1].children[0].className, 'icone-alfinete-modelo');
+    assert.equal(
+        card.children[0].children[1].children[0].attributes.viewBox,
+        '-4 -18 279 281'
+    );
+    assert.notStrictEqual(card.children[0].children[0], modelos.iconeDespesaHojeModelo);
+    assert.notStrictEqual(
+        card.children[0].children[1].children[0],
+        modelos.iconeFixarHojeModelo
+    );
 
     const campos = card.children[1].children;
     assert.equal(campos.length, 4);
@@ -272,4 +291,8 @@ test('cada cartão-modelo contém os quatro rótulos e reutiliza os dois ícones
     );
     assert.ok(campos.every((campo) => campo.children[1].textContent === '\u00a0'));
     assert.equal(card.dataset.recordId, undefined, 'cartão vazio não pode ter ID de registro');
+    assert.deepEqual(solicitacoes, [
+        'iconeDespesaHojeModelo',
+        'iconeFixarHojeModelo'
+    ]);
 });
