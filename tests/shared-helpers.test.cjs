@@ -6,6 +6,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const script = read('script.js');
+const estudo = read('estudo/painel.js');
 
 function extractFunction(name) {
     const declaration = new RegExp(`function\\s+${name}\\s*\\(`).exec(script);
@@ -65,7 +66,16 @@ function functionFactory(name, dependencies = []) {
 test('os quatro módulos usam o construtor compartilhado de métricas', () => {
     assert.equal((script.match(/function criarMetrica\s*\(/g) || []).length, 1);
     assert.match(script, /app\.criarMetrica\s*=\s*criarMetrica/);
-    assert.equal((script.match(/var criarMetrica = app\.criarMetrica;/g) || []).length, 4);
+    const aliasCompartilhado = /var criarMetrica = app\.criarMetrica;/g;
+    assert.equal((script.match(aliasCompartilhado) || []).length, 3,
+        'os três controladores que permanecem em script.js devem usar o helper compartilhado');
+    assert.equal((estudo.match(aliasCompartilhado) || []).length, 1,
+        'o painel Estudo deve receber criarMetrica pelo CheckApp injetado');
+    assert.match(estudo, /"criarMetrica"/,
+        'criarMetrica deve fazer parte do contrato de dependências do módulo Estudo');
+    assert.match(script,
+        /CheckEstudoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp/,
+        'script.js deve injetar o CheckApp no módulo Estudo');
 });
 
 test('os helpers de data e faixa de visualização foram centralizados', () => {

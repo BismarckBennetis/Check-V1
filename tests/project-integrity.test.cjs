@@ -152,15 +152,19 @@ test('os JavaScripts ativos passam na verificação de sintaxe do Node', () => {
 
 test('a inicialização preserva a ordem de dependência dos scripts', () => {
     const html = read('index.html');
+    const studyModule = html.lastIndexOf('src="estudo/painel.js"');
     const scriptCore = html.lastIndexOf('src="script.js"');
     const scriptMobile = html.lastIndexOf('src="mobile.js"');
+    assert.notEqual(studyModule, -1, 'estudo/painel.js não encontrado no HTML');
     assert.notEqual(scriptCore, -1, 'script.js não encontrado no HTML');
     assert.notEqual(scriptMobile, -1, 'mobile.js não encontrado no HTML');
+    assert.ok(studyModule < scriptCore, 'estudo/painel.js deve carregar antes de script.js');
     assert.ok(scriptCore < scriptMobile, 'mobile.js deve carregar depois de script.js');
 });
 
 test('os cinco controladores dependem da camada compartilhada e reagem ao evento de dados', () => {
     const js = read('script.js');
+    const estudo = read('estudo/painel.js');
     const controladores = [
         'configurarModuloFinanceiro',
         'configurarModuloEstudo',
@@ -174,6 +178,12 @@ test('os cinco controladores dependem da camada compartilhada e reagem ao evento
     for (const nome of controladores) {
         assert.ok(js.includes(`function ${nome}`), `${nome} não foi encontrado`);
     }
-    assert.ok((js.match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
-        'os controladores deixaram de observar o evento compartilhado');
+    assert.ok((js.match(/addEventListener\("check:dados-alterados"/g) || []).length >= 5,
+        'os controladores centrais deixaram de observar o evento compartilhado');
+    assert.match(estudo,
+        /eventTarget\.addEventListener\("check:dados-alterados",\s*function \(evento\) \{[\s\S]*?evento\.detail && evento\.detail\.modulo === "estudo"[\s\S]*?renderizarInicio\(\)/,
+        'o painel Estudo deve atualizar a página inicial quando seus dados mudarem');
+    assert.match(js,
+        /CheckEstudoPainel\.configurarDependencias\(\{[\s\S]*?app:\s*escopo\.CheckApp[\s\S]*?CheckData:\s*escopo\.CheckData/,
+        'o painel Estudo deve receber os serviços compartilhados por injeção');
 });
