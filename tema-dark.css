@@ -6312,7 +6312,7 @@ left: -15px;
 #card-agenda-hoje .rotina-agenda-seta {
 
   flex-shrink: 0;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 /* SETAS — NEUMORFISMO EXTERNO SOMENTE NO SÍMBOLO */
