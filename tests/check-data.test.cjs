@@ -1,82 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
-
-const SOURCE = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
-const START_MARKER = '(function configurarArmazenamentoCheck(escopo) {';
-const END_MARKER = '})(window);';
-const start = SOURCE.indexOf(START_MARKER);
-const end = SOURCE.indexOf(END_MARKER, start);
-
-assert.notEqual(start, -1, 'bloco CheckData não encontrado em script.js');
-assert.notEqual(end, -1, 'fim do bloco CheckData não encontrado em script.js');
-
-const CHECK_DATA_SOURCE = SOURCE.slice(start, end + END_MARKER.length);
-
-class TestCustomEvent {
-    constructor(type, options = {}) {
-        this.type = type;
-        this.detail = options.detail;
-    }
-}
-
-function criarAmbiente() {
-    const store = new Map();
-    const events = [];
-    let id = 0;
-
-    const windowMock = {
-        localStorage: {
-            getItem(key) {
-                return store.has(key) ? store.get(key) : null;
-            },
-            setItem(key, value) {
-                store.set(key, String(value));
-            },
-            removeItem(key) {
-                store.delete(key);
-            }
-        },
-        crypto: {
-            randomUUID() {
-                id += 1;
-                return `check-test-${id}`;
-            }
-        },
-        dispatchEvent(event) {
-            events.push(event);
-            return true;
-        }
-    };
-
-    const context = {
-        window: windowMock,
-        CustomEvent: TestCustomEvent,
-        console,
-        Date,
-        Math,
-        JSON,
-        Object,
-        Array,
-        Number,
-        String,
-        RegExp,
-        Error
-    };
-
-    vm.runInNewContext(CHECK_DATA_SOURCE, context, {
-        filename: 'script.js — CheckData',
-        timeout: 1000
-    });
-
-    return {
-        CheckData: windowMock.CheckData,
-        store,
-        events
-    };
-}
+const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
 
 const exemplos = {
     financeiro: {
@@ -130,7 +54,7 @@ const exemplos = {
 
 for (const [modulo, exemplo] of Object.entries(exemplos)) {
     test(`CheckData: CRUD completo no módulo ${modulo}`, () => {
-        const { CheckData, events } = criarAmbiente();
+        const { CheckData, events } = createCheckDataEnvironment();
         const criado = CheckData.adicionar(modulo, exemplo);
 
         assert.ok(criado.id);
@@ -154,13 +78,13 @@ for (const [modulo, exemplo] of Object.entries(exemplos)) {
 }
 
 test('CheckData expõe os cinco módulos e o esquema versão 1', () => {
-    const { CheckData } = criarAmbiente();
+    const { CheckData } = createCheckDataEnvironment();
     assert.equal(CheckData.versaoEsquema, 1);
     assert.deepEqual(Array.from(CheckData.modulos), Object.keys(exemplos));
 });
 
 test('CheckData rejeita uma data inexistente e não persiste o registro', () => {
-    const { CheckData } = criarAmbiente();
+    const { CheckData } = createCheckDataEnvironment();
     assert.throws(
         () => CheckData.adicionar('rotina', { ...exemplos.rotina, data: '2026-02-30' }),
         /data válida/
@@ -169,7 +93,7 @@ test('CheckData rejeita uma data inexistente e não persiste o registro', () => 
 });
 
 test('CheckData preserva metadados ao salvar registros e devolve cópias isoladas', () => {
-    const { CheckData } = criarAmbiente();
+    const { CheckData } = createCheckDataEnvironment();
     CheckData.adicionar('rotina', exemplos.rotina);
     CheckData.definirMetadado('rotina', 'dias-manual', ['2026-12-03', '2026-12-04']);
 
@@ -192,7 +116,7 @@ test('CheckData preserva metadados ao salvar registros e devolve cópias isolada
 });
 
 test('CheckData não sobrescreve dados quando o JSON armazenado está corrompido', () => {
-    const { CheckData, store } = criarAmbiente();
+    const { CheckData, store } = createCheckDataEnvironment();
     store.set('check:dados:rotina', '{json-inválido');
 
     assert.throws(() => CheckData.listar('rotina'), /corrompidos/);
@@ -200,7 +124,7 @@ test('CheckData não sobrescreve dados quando o JSON armazenado está corrompido
 });
 
 test('CheckData rejeita módulos e chaves de metadados desconhecidos', () => {
-    const { CheckData } = criarAmbiente();
+    const { CheckData } = createCheckDataEnvironment();
     assert.throws(() => CheckData.listar('desconhecido'), /não é reconhecido/);
     assert.throws(() => CheckData.obterMetadado('rotina', 'Chave Inválida'), /chave de metadados/);
 });

@@ -116,16 +116,16 @@ test('HTML carrega as três folhas de estilo e os dois scripts ativos', () => {
     }
 });
 
-test('os cinco painéis compartilham altura mobile de 720px sem !important', () => {
+test('os cinco painéis compartilham altura mobile de 725px sem !important', () => {
     const css = read('mobile.css');
     const marker = css.indexOf('ID: MOB-045 | ALTURA COMPARTILHADA DOS CINCO PAINÉIS');
     assert.notEqual(marker, -1, 'regra efetiva MOB-045 não encontrada');
     const trecho = css.slice(marker);
     const rule = trecho.match(/\.area-conteudo\s*>\s*\.grade-cards\s*>\s*\.card-financeiro\s*,[\s\S]*?#painel-lembrete\s*\{([^}]*)\}/);
     assert.ok(rule, 'regra compartilhada dos cinco painéis não encontrada');
-    assert.match(rule[1], /height:\s*720px\s*;/);
-    assert.match(rule[1], /min-height:\s*720px\s*;/);
-    assert.match(rule[1], /max-height:\s*720px\s*;/);
+    assert.match(rule[1], /height:\s*725px\s*;/);
+    assert.match(rule[1], /min-height:\s*725px\s*;/);
+    assert.match(rule[1], /max-height:\s*725px\s*;/);
     assert.match(rule[1], /flex:\s*0\s+0\s+100%\s*;/);
     assert.doesNotMatch(rule[1], /!important/);
     assert.doesNotMatch(css, /\.card-financeiro\s*\{[^}]*flex:\s*0\s+0\s+720px/s);

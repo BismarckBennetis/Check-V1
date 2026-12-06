@@ -3,18 +3,207 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const agendaFinanceira = require('../financeiro-agenda.js');
+const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
 const mobile = fs.readFileSync(path.join(ROOT, 'mobile.css'), 'utf8');
 
-test('a agenda financeira preenche até três posições sem criar registros fictícios', () => {
-    assert.match(script, /function criarDespesaVaziaDoDia\(indice\)/);
-    assert.match(script, /for \(var indiceVazio = doDia\.length; indiceVazio < 3;/);
-    assert.match(script, /\["Despesa", "Vencimento", "Modo de Pagamento", "Valor"\]/);
-    assert.match(script, /iconeDespesaHojeModelo\.cloneNode\(true\)/);
-    assert.match(script, /iconeFixarHojeModelo\.cloneNode\(true\)/);
-    assert.match(script, /financeiro-despesa-vazia/);
+function criarListaAdaptadora() {
+    const lista = {
+        children: [{ tipo: 'antigo' }],
+        appendChild(no) {
+            this.children.push(no);
+            return no;
+        },
+        removeChild(no) {
+            const indice = this.children.indexOf(no);
+            if (indice === -1) throw new Error('nó não encontrado');
+            this.children.splice(indice, 1);
+            return no;
+        }
+    };
+
+    Object.defineProperty(lista, 'firstChild', {
+        get() {
+            return this.children[0] || null;
+        }
+    });
+
+    return lista;
+}
+
+const despesasTeste = [
+    {
+        titulo: 'Zeta',
+        descricao: '',
+        tipo: 'despesa',
+        valorCentavos: 1000,
+        data: '2026-12-02',
+        pago: false,
+        prioritaria: false,
+        comprovante: null
+    },
+    {
+        titulo: 'Beta',
+        descricao: '',
+        tipo: 'despesa',
+        valorCentavos: 1100,
+        data: '2026-12-01',
+        pago: false,
+        prioritaria: false,
+        comprovante: null
+    },
+    {
+        titulo: 'Alpha',
+        descricao: '',
+        tipo: 'despesa',
+        valorCentavos: 1200,
+        data: '2026-12-01',
+        pago: false,
+        prioritaria: true,
+        comprovante: null
+    },
+    {
+        titulo: 'Gamma',
+        descricao: '',
+        tipo: 'despesa',
+        valorCentavos: 1300,
+        data: '2026-12-01',
+        pago: false,
+        prioritaria: false,
+        comprovante: null
+    },
+    {
+        titulo: 'Epsilon',
+        descricao: '',
+        tipo: 'despesa',
+        valorCentavos: 1400,
+        data: '2026-12-03',
+        pago: false,
+        prioritaria: false,
+        comprovante: null
+    }
+];
+
+function criarReceitaTeste() {
+    return {
+        titulo: 'Salário',
+        descricao: '',
+        tipo: 'receita',
+        valorCentavos: 90000,
+        data: '2026-12-01',
+        pago: false,
+        prioritaria: true,
+        comprovante: null
+    };
+}
+
+function adicionarRegistros(ambiente, quantidade, incluirReceita) {
+    const idsDespesas = despesasTeste.slice(0, quantidade).map((dados) =>
+        ambiente.CheckData.adicionar('financeiro', dados).id
+    );
+
+    if (incluirReceita) {
+        ambiente.CheckData.adicionar('financeiro', criarReceitaTeste());
+    }
+
+    return idsDespesas;
+}
+
+function renderizarComCheckData(ambiente, dataFiltro = '') {
+    const snapshotAntes = ambiente.snapshotStorage();
+    const operacoesAntes = ambiente.operations.map((operacao) => ({ ...operacao }));
+    const registrosAntes = ambiente.CheckData.listar('financeiro');
+    const registrosSerializadosAntes = JSON.stringify(registrosAntes);
+    const lista = criarListaAdaptadora();
+    const itens = agendaFinanceira.renderizar(
+        lista,
+        ambiente.CheckData,
+        dataFiltro,
+        (registro) => ({
+            tipo: 'despesa',
+            dataset: { recordId: registro.id }
+        }),
+        (slot) => ({
+            tipo: 'vazio',
+            slot,
+            dataset: {}
+        })
+    );
+
+    assert.deepEqual(ambiente.snapshotStorage(), snapshotAntes);
+    assert.deepEqual(ambiente.operations, operacoesAntes);
+    assert.equal(
+        JSON.stringify(ambiente.CheckData.listar('financeiro')),
+        registrosSerializadosAntes
+    );
+
+    return { itens, lista, registrosAntes };
+}
+
+for (const [quantidade, vaziosEsperados, totalEsperado] of [
+    [0, 3, 3],
+    [1, 2, 3],
+    [2, 1, 3],
+    [3, 0, 3],
+    [5, 0, 5]
+]) {
+    test(`${quantidade} despesas reais produzem ${vaziosEsperados} espaços vazios`, () => {
+        const ambiente = createCheckDataEnvironment();
+        const idsInseridos = adicionarRegistros(ambiente, quantidade, false);
+        const resultado = renderizarComCheckData(ambiente);
+        const despesasExibidas = resultado.itens.filter((item) => item.tipo === 'despesa');
+        const vaziosExibidos = resultado.itens.filter((item) => item.tipo === 'vazio');
+        const idsExibidos = despesasExibidas.map((item) => item.registro.id);
+
+        assert.equal(despesasExibidas.length, quantidade);
+        assert.equal(vaziosExibidos.length, vaziosEsperados);
+        assert.equal(resultado.itens.length, totalEsperado);
+        assert.equal(resultado.lista.children.length, totalEsperado);
+        assert.deepEqual([...idsExibidos].sort(), [...idsInseridos].sort());
+        assert.ok(vaziosExibidos.every((item) =>
+            item.slot >= 1 &&
+            item.slot <= 3 &&
+            !Object.prototype.hasOwnProperty.call(item, 'registro')
+        ));
+        assert.ok(resultado.lista.children
+            .filter((item) => item.tipo === 'vazio')
+            .every((item) => !Object.prototype.hasOwnProperty.call(item.dataset, 'recordId')));
+    });
+}
+
+test('a agenda ordena despesas por prioridade, data e título sem perder IDs reais', () => {
+    const ambiente = createCheckDataEnvironment();
+    const idsInseridos = adicionarRegistros(ambiente, 5, false);
+    const resultado = renderizarComCheckData(ambiente);
+    const despesasExibidas = resultado.itens.filter((item) => item.tipo === 'despesa');
+
+    assert.deepEqual(
+        despesasExibidas.map((item) => item.registro.titulo),
+        ['Alpha', 'Beta', 'Gamma', 'Zeta', 'Epsilon']
+    );
+    assert.deepEqual(
+        [...despesasExibidas.map((item) => item.registro.id)].sort(),
+        [...idsInseridos].sort()
+    );
+});
+
+test('a agenda filtra pela data e não exibe receitas como despesas', () => {
+    const ambiente = createCheckDataEnvironment();
+    adicionarRegistros(ambiente, 5, true);
+    const resultado = renderizarComCheckData(ambiente, '2026-12-01');
+    const despesasExibidas = resultado.itens.filter((item) => item.tipo === 'despesa');
+
+    assert.deepEqual(
+        despesasExibidas.map((item) => item.registro.titulo),
+        ['Alpha', 'Beta', 'Gamma']
+    );
+    assert.ok(despesasExibidas.every((item) =>
+        item.registro.tipo === 'despesa' && item.registro.data === '2026-12-01'
+    ));
+    assert.equal(resultado.itens.filter((item) => item.tipo === 'vazio').length, 0);
 });
 
 test('a rolagem mobile financeira tem viewport limitado e barra independente habilitada', () => {
