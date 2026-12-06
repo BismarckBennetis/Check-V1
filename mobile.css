@@ -7267,11 +7267,7 @@ ESCOPO: SOMENTE MOBILE
 
 }
 
-/* FINANCEIRO — OCULTAR DIÁLOGO QUANDO ESTIVER FECHADO */
 
-dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
-    display: none;
-}
 
 /* FINANCEIRO — SELETOR MENSAL NO CABEÇALHO DE MEUS PLANOS */
 
@@ -7358,4 +7354,10 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     opacity: 0;
     overflow: hidden;
     pointer-events: none;
+}
+
+/* FINANCEIRO — OCULTAR DIÁLOGO QUANDO ESTIVER FECHADO */
+
+dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
+    display: none;
 }
