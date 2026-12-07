@@ -38,9 +38,10 @@ class Node {
     cloneNode() { return new Node(this.textContent); }
 }
 
-function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
+function setup({ records = [], metadata = {}, answer = true, hour = 10, date = [2026,11,9], minute = 30 } = {}) {
+    let instant=[...date,hour,minute];
     class Clock extends Date {
-        constructor(...args) { super(...(args.length ? args : [2026, 11, 9, hour, 30])); }
+        constructor(...args) { super(...(args.length ? args : instant)); }
     }
     const context = { module: { exports: {} }, Date: Clock };
     vm.runInNewContext(source, context);
@@ -54,6 +55,8 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
     progress.selectors['.rotina-progresso-preenchimento'] = new Node();
     const month = panel.selectors['.rotina-mes-card'] = new Node();
     const header = panel.selectors['.rotina-agenda-hoje .rotina-agenda-cabecalho'] = new Node();
+    const title = panel.selectors['.rotina-agenda-hoje .rotina-agenda-cabecalho h3'] = new Node();
+    const yesterdayTitle = panel.selectors['.rotina-agenda-ontem .rotina-agenda-cabecalho h3'] = new Node();
     const add = panel.selectors['.rotina-botao-adicionar'] = new Node();
     const days = Array.from({ length: 7 }, () => {
         const day = new Node();
@@ -69,6 +72,8 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
     const next = new Node();
     panel.groups['.rotina-agenda-seta'] = [previous, next];
     const listeners = {}, updates = [], writes = [], prompts = [], navigation = [];
+    const registrations={}, clears=new Map();
+    let current;
     let config, monthSelect, renders = 0, reads = 0;
     const manager = { filter: '2026-12', filterSelect: {}, render() { renders += 1; } };
     const app = {
@@ -80,7 +85,7 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
         },
         dataMaisDias(iso, count) { const date = new Date(iso + 'T12:00:00'); date.setDate(date.getDate() + count); return app.dataISO(date); },
         formatarData(iso) { return iso; },
-        limpar(node) { node.children = []; },
+        limpar(node) { clears.set(node,(clears.get(node)||0)+1);node.children = []; },
         criarMesSelect() { monthSelect = new Node(); return monthSelect; },
         adicionarEstadoVazioMobile(node, options, message) { node.appendChild(new Node(message)); },
         abrirModulo(...args) { navigation.push(args); },
@@ -95,9 +100,11 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
             definirMetadado(...args) { writes.push(clone(args)); metadata = clone(args[2]); }
         },
         document: { querySelector() { return panel; } },
-        eventTarget: { addEventListener(name, listener) { listeners[name] = listener; } },
+        eventTarget: { CheckClock:{obterEstado:()=>current},addEventListener(name, listener) { listeners[name] = listener;registrations[name]=(registrations[name]||0)+1; } },
         confirm(message) { prompts.push(message); return answer; }
     };
+    const snapshot=()=>Object.freeze({dataLocal:app.dataISO(new Clock()),hora:instant[3],minuto:instant[4]});
+    current=snapshot();
     api.configurarDependencias(deps).inicializar();
     function event(modulo = 'rotina') { listeners['check:dados-alterados']({ detail: { modulo } }); }
     function toggle(index, keyboard = false) {
@@ -106,11 +113,13 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10 } = {}) {
         panel.fire(keyboard ? 'keydown' : 'click', { target, key: 'Enter' });
     }
     return {
-        api, deps, config, manager, today, yesterday, pending, progress, days, periods,
+        api, deps, config, manager, today, yesterday, pending, progress, days, periods,registrations,clears,title,yesterdayTitle,
         monthSelect, dateInput: header.children[0], previous, next, add,
         prompts, updates, writes, navigation, event, toggle,
         setRecords(value) { records = value; },
         setMetadata(value) { metadata = value; },
+        setClock(value) { instant=value;current=snapshot();listeners['check:tempo-alterado']({detail:current}); },
+        get metadata(){return clone(metadata);},get records(){return clone(records);},
         get renders() { return renders; }, get reads() { return reads; }
     };
 }
@@ -236,4 +245,113 @@ test('evento Rotina efetivamente atualiza lista e progresso; outro módulo não 
     assert.equal(s.progress.attributes['aria-valuenow'], '100');
     s.config.handleAction('alternar-conclusao', record('nova', undefined, 'manha', true));
     assert.deepEqual(clone(s.updates), [['rotina', 'nova', { concluida: false }]]);
+});
+
+test('tempo: inicialização tardia e repetida consome snapshot sem duplicar listeners ou controles',()=>{
+    const s=setup({date:[2028,1,29],hour:18});
+    const count=s.clears.get(s.today), reads=s.reads;
+    assert.equal(s.dateInput.value,'2028-02-29');assert.equal(s.config.defaults().periodo,'noite');
+    assert.strictEqual(s.api.inicializar(),s.manager);
+    assert.deepEqual(s.registrations,{'check:dados-alterados':1,'check:tempo-alterado':1});
+    assert.equal(s.clears.get(s.today),count);assert.equal(s.reads,reads);
+});
+
+test('tempo: atraso estrito muda uma vez após o minuto e preserva atividades concluídas',()=>{
+    const task={...record('limite'),horario:'10:30'};
+    const s=setup({records:[task,{...task,id:'feito',concluida:true}]});
+    const counts=[s.today,s.yesterday,s.pending].map(n=>s.clears.get(n));
+    const status=id=>s.today.children.find(n=>n.dataset.recordId===id).children[0];
+    const node=s.today.children[0];
+    for(const minute of [29,30]) {
+        s.setClock([2026,11,9,10,minute]);assert.doesNotMatch(status('limite').className,/check-routine-overdue/);
+    }
+    assert.strictEqual(s.today.children[0],node);
+    s.setClock([2026,11,9,10,31]);assert.match(status('limite').className,/check-routine-overdue/);
+    assert.match(status('feito').className,/rotina-status-ok/);assert.doesNotMatch(status('feito').className,/check-routine-overdue/);
+    for(const [i,n] of [s.today,s.yesterday,s.pending].entries())assert.equal(s.clears.get(n),counts[i]+1);
+    s.setClock([2026,11,9,10,32]);s.setClock([2026,11,9,10,32]);
+    assert.equal(s.clears.get(s.today),counts[0]+1);assert.equal(s.renders,0);
+    assert.deepEqual(s.writes,[]);assert.deepEqual(s.updates,[]);
+});
+
+test('tempo: manhã, tarde e noite usam hora atual nos defaults sem reconstruir listas',()=>{
+    const s=setup({hour:11,minute:59});
+    const count=s.clears.get(s.today);
+    for(const [hour,minute,period] of [[11,59,'manha'],[12,0,'tarde'],[17,59,'tarde'],[18,0,'noite'],[10,0,'manha']]) {
+        s.setClock([2026,11,9,hour,minute]);
+        assert.equal(s.config.defaults().periodo,period);assert.equal(s.config.defaults().horario,'09:00');
+    }
+    assert.equal(s.clears.get(s.today),count);assert.equal(s.renders,0);
+});
+
+for(const [index,period] of ['manha','tarde','noite'].entries())
+test(`tempo: período manual ${period} persiste através de horários e viradas`,()=>{
+    const s=setup();s.periods[index].fire('click');
+    for(const time of [[2026,11,9,12,0],[2026,11,9,18,0],[2026,11,10,0,0]]) {
+        s.setClock(time);assert.equal(s.config.defaults().periodo,period);
+        assert.equal(s.periods[index].attributes['aria-pressed'],'true');
+    }
+    s.periods[index].fire('click');assert.equal(s.config.defaults().periodo,'manha');
+});
+
+for(const [date,next] of [
+    [[2026,11,9],[2026,11,10,0,0]],[[2026,10,30],[2026,11,1,0,0]],
+    [[2026,11,31],[2027,0,1,0,0]],[[2028,1,28],[2028,1,29,0,0]],
+    [[2028,1,29],[2028,2,1,0,0]],[[2026,11,9],[2027,1,10,0,0]],
+    [[2026,11,9],[2026,11,3,0,0]]
+])test(`tempo: acompanhamento civil ${date} → ${next.slice(0,3)} sem replay ou gravações`,()=>{
+    const s=setup({date,hour:23,minute:59});
+    const initial=s.dateInput.value;
+    s.setRecords([{...record('limite',initial),horario:'23:59'},record('feito',initial,'manha',true)]);s.event();
+    const metadata={[initial]:{concluida:true,pendencias:true}};s.setMetadata(metadata);
+    const records=s.records,count=s.clears.get(s.today), beforeRenders=s.renders;
+    s.setClock(next);
+    const expected=s.deps.app.dataISO(new Date(...next));
+    assert.equal(s.dateInput.value,expected);assert.equal(s.config.defaults().data,expected);
+    assert.equal(s.manager.filter,expected.slice(0,7));assert.equal(s.monthSelect.value,s.manager.filter);
+    assert.equal(s.clears.get(s.today),count+1);
+    assert.equal(s.renders,beforeRenders+(initial.slice(0,7)!==expected.slice(0,7)?1:0));
+    assert.deepEqual(s.metadata,metadata);assert.deepEqual(s.records,records);
+    s.setClock(next);assert.equal(s.clears.get(s.today),count+1);
+    assert.deepEqual(s.writes,[]);assert.deepEqual(s.updates,[]);assert.deepEqual(s.prompts,[]);
+});
+
+test('tempo: seleção manual igual a hoje, setas e filtros fixam a consulta semanal e preservam ontem',()=>{
+    for(const control of ['picker','arrows','month','filter']) {
+        const s=setup({records:[record('ontem','2026-12-08','manha',true),record('hoje','2026-12-09','manha',true)]});
+        if(control==='picker'){s.dateInput.value='2026-12-09';s.dateInput.fire('change');}
+        if(control==='arrows'){s.next.fire('click');s.previous.fire('click');}
+        if(control==='month'){s.monthSelect.value='2026-12';s.monthSelect.fire('change');}
+        if(control==='filter'){s.manager.filter='2026-12';s.config.onFilterChange(s.manager);}
+        const date=s.dateInput.value, week=s.days.map(n=>n.dataset.date), previous=ids(s.yesterday);
+        const count=s.clears.get(s.today), node=s.today.children[0];
+        s.setClock([2027,0,1,0,0]);
+        assert.equal(s.dateInput.value,date);assert.deepEqual(s.days.map(n=>n.dataset.date),week);
+        assert.deepEqual(ids(s.yesterday),previous);assert.equal(s.manager.filter,'2026-12');
+        assert.equal(s.clears.get(s.today),count);assert.strictEqual(s.today.children[0],node);
+        if(date==='2026-12-09')assert.match(s.yesterdayTitle.textContent,/2026-12-08/);
+    }
+});
+
+test('tempo: confirmações anteriores mantêm conteúdo e regra visual existente sem reescrever tarefas',()=>{
+    const metadata={'2026-12-08':{concluida:true,pendencias:false},'2026-12-09':{concluida:true,pendencias:true}};
+    const records=[record('histórico','2026-12-08','manha',true),record('pendente'),record('pendente-dia-seguinte','2026-12-10')];
+    const s=setup({records,metadata});
+    assert.equal(state(s.days[3],'concluido'),true);
+    s.setClock([2026,11,10,0,0]);
+    assert.equal(state(s.days[3],'pendente'),true);assert.equal(s.days[3].attributes['aria-pressed'],'true');
+    assert.equal(state(s.days[2],'concluido'),true);
+    assert.deepEqual(ids(s.yesterday),['pendente']);assert.deepEqual(ids(s.today),['pendente-dia-seguinte']);
+    assert.deepEqual(s.metadata,metadata);assert.deepEqual(s.records,records);
+    assert.deepEqual(s.writes,[]);assert.deepEqual(s.updates,[]);assert.deepEqual(s.prompts,[]);
+});
+
+test('tempo: virada de semana acompanha consulta, recalcula progresso e mantém filtro de período',()=>{
+    const s=setup({date:[2026,11,12],hour:23,minute:59,records:[
+        record('feito','2026-12-13','manha',true),record('pendente','2026-12-13','manha'),record('tarde','2026-12-13','tarde')
+    ]});
+    s.periods[0].fire('click');s.setClock([2026,11,13,0,0]);
+    assert.equal(s.days[0].dataset.date,'2026-12-13');assert.equal(state(s.days[0],'pendente'),true);
+    assert.equal(s.periods[0].attributes['aria-pressed'],'true');assert.deepEqual(ids(s.today),['feito','pendente']);
+    assert.equal(s.progress.attributes['aria-valuenow'],'50');
 });

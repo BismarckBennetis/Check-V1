@@ -9,6 +9,7 @@
 }(typeof window !== "undefined" ? window : this, function () {
     "use strict";
     var configuracao = null;
+    var instancia = null;
 
     function configurarDependencias(deps) {
         var metodosApp = [
@@ -32,6 +33,7 @@
 
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias antes de inicializar a Rotina.");
+        if (instancia) return instancia;
         var app = configuracao.app;
         var CheckData = configuracao.CheckData;
         var document = configuracao.document;
@@ -41,8 +43,11 @@
         var criarBotao = app.criarBotao;
         var criarMetrica = app.criarMetrica;
         var dataMaisDias = app.dataMaisDias;
-        var hoje = app.dataISO(new Date());
+        var estadoTemporal = eventTarget.CheckClock && eventTarget.CheckClock.obterEstado();
+        if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do painel Rotina.");
+        var hoje = estadoTemporal.dataLocal;
         var dataExibida = hoje;
+        var acompanharDataAtual = true;
         var periodoSelecionado = "";
         var seletorMesRotina = null;
         var calendarioRotina = null;
@@ -162,7 +167,7 @@
                 { name: "concluida", label: "Atividade concluída", type: "checkbox" }
             ],
             defaults: function () {
-                var hora = new Date().getHours();
+                var hora = estadoTemporal.hora;
                 return {
                     data: dataExibida,
                     horario: "09:00",
@@ -213,6 +218,7 @@
                 }
             },
             onFilterChange: function (manager) {
+                acompanharDataAtual = false;
                 dataExibida = manager.filter + "-01";
                 if (seletorMesRotina) seletorMesRotina.value = manager.filter;
                 if (calendarioRotina) calendarioRotina.value = dataExibida;
@@ -220,13 +226,18 @@
             }
         });
 
+        function estaAtrasada(registro, tempo) {
+            tempo = tempo || estadoTemporal;
+            var minutoLocal = String(tempo.hora).padStart(2, "0") + ":" +
+                String(tempo.minuto).padStart(2, "0");
+            return !registro.concluida && (registro.data < tempo.dataLocal ||
+                (registro.data === tempo.dataLocal && registro.horario < minutoLocal));
+        }
+
         function criarLinha(registro, lista) {
             var linha = elemento("div", "rotina-item-horario");
             linha.dataset.recordId = registro.id;
-            var atrasada = !registro.concluida &&
-                (registro.data < hoje ||
-                    (registro.data === hoje &&
-                        registro.horario < new Date().toTimeString().slice(0, 5)));
+            var atrasada = estaAtrasada(registro);
             var estado = elemento(
                 "span",
                 "rotina-status " + (registro.concluida
@@ -268,6 +279,7 @@
         }
 
         function alterarDataExibida(data) {
+            acompanharDataAtual = false;
             dataExibida = data;
             rotina.filter = dataExibida.slice(0, 7);
             if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
@@ -565,6 +577,7 @@
             }
             painelRotina.querySelectorAll(".rotina-agenda-seta").forEach(function (botao) {
                 botao.addEventListener("click", function () {
+                    acompanharDataAtual = false;
                     dataExibida = dataMaisDias(
                         dataExibida,
                         botao.classList.contains("rotina-agenda-seta-anterior") ? -1 : 1
@@ -648,7 +661,46 @@
         eventTarget.addEventListener("check:dados-alterados", function (evento) {
             if (evento.detail && evento.detail.modulo === "rotina") renderizarInicio();
         });
+        function atualizarTempo(evento) {
+            var novo = evento.detail;
+            if (!novo) return;
+            var anterior = estadoTemporal;
+            estadoTemporal = novo;
+            hoje = novo.dataLocal;
+            var mudouExibicao = acompanharDataAtual && dataExibida !== hoje;
+            var filtroAnterior = rotina.filter;
+            if (mudouExibicao) {
+                dataExibida = hoje;
+                rotina.filter = dataExibida.slice(0, 7);
+                if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
+            }
+            if (!mudouExibicao && anterior.dataLocal === hoje &&
+                    anterior.hora === novo.hora && anterior.minuto === novo.minuto) return;
+            var mudouClassificacao;
+            try {
+                mudouClassificacao = CheckData.listar("rotina").some(function (registro) {
+                    return estaAtrasada(registro, anterior) !== estaAtrasada(registro, novo);
+                });
+            } catch (erro) {
+                renderizarInicio();
+                return;
+            }
+            if (mudouExibicao || mudouClassificacao) {
+                renderizarInicio();
+                if (mudouExibicao && filtroAnterior !== rotina.filter) rotina.render();
+            } else if (anterior.dataLocal !== hoje) {
+                var painel = document.querySelector("#painel-rotina");
+                var titulo = painel && painel.querySelector(".rotina-agenda-hoje .rotina-agenda-cabecalho h3");
+                if (titulo) {
+                    var nomeDia = isoParaData(dataExibida).toLocaleDateString("pt-BR", { weekday: "long" });
+                    titulo.textContent = (dataExibida === hoje ? "Hoje" : app.formatarData(dataExibida)) + " - " + nomeDia;
+                }
+            }
+        }
+        eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
         renderizarInicio();
+        instancia = rotina;
+        return rotina;
     }
 
     var api = Object.freeze({ configurarDependencias: configurarDependencias, inicializar: inicializar });

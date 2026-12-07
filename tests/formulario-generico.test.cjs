@@ -612,14 +612,14 @@ test('Compromisso integrado: edição aberta mantém contexto e persiste altera�
     assert.equal(h.manager.editingId,null);assert.equal(h.form.elements.data.value,'2026-12-07');
 });
 
-test('navegação compartilhada: Compromisso e Lembrete usam defaults próprios sem alterar os demais módulos',()=>{
+test('navegação compartilhada: Compromisso, Lembrete e Rotina usam defaults próprios sem alterar Financeiro ou Estudo',()=>{
     const h=setupStudyCalendar();h.advance('2026-12-07');
     for(const modulo of ['financeiro','estudo','rotina','lembrete','compromisso']) {
         let options, receiptState;
         const manager={render(){},openForm(record,value){options=value;receiptState=this.onlyReceipts;}};
         h.modulos[modulo]=manager;
         h.app.abrirModulo(modulo,{abrirFormulario:true});
-        assert.deepEqual(options,['compromisso','lembrete'].includes(modulo)?{}:{data:'2026-12-06'});
+        assert.deepEqual(options,['compromisso','lembrete','rotina'].includes(modulo)?{}:{data:'2026-12-06'});
         h.app.abrirModulo(modulo,{abrirFormulario:true,data:'2026-12-20'});
         assert.deepEqual(options,modulo==='estudo'?{data:'2026-12-20',dataCalendario:'2026-12-20'}:{data:'2026-12-20'});
         if(modulo==='financeiro') {
@@ -727,6 +727,158 @@ test('Lembrete integrado: Calendário real preserva data explícita durante vira
     await h.form.listeners.submit[0]({preventDefault(){}});
     const saved=h.data.listar('lembrete');assert.equal(saved.length,1,h.manager.status.textContent);
     assert.equal(saved[0].data,'2026-12-20');assert.equal(h.form.hidden,true);
+    const cell=h.calendarPanel.querySelector('.calendario-dias').children.find(n=>n.dataset.date==='2026-12-20');
+    assert.match(cell.getAttribute('aria-label'),/1 plano\(s\)/);
+});
+
+function setupRoutineCalendar() {
+    const shared=setupStudyCalendar();
+    const context={module:{exports:{}}};
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT,'rotina/painel.js'),'utf8'),context);
+    const home=new PanelNode('section'), month=new PanelNode('div'), header=new PanelNode('header');
+    const today=new PanelNode('div'), yesterday=new PanelNode('div'), pending=new PanelNode('div');
+    const nodes={'.rotina-mes-card':month,'.rotina-agenda-hoje .rotina-agenda-cabecalho':header,
+        '#lista-agenda-hoje':today,'#lista-agenda-ontem':yesterday,'#lista-pendencias-rotina':pending};
+    home.querySelector=selector=>nodes[selector] || null;
+    const periods=['Manhã','Tarde','Noite'].map(text=>{
+        const node=new PanelNode('div');node.appendChild(new PanelNode('h3','',text));return node;
+    });
+    home.querySelectorAll=selector=>selector==='.rotina-periodo-card'?periods:[];
+    let panel,focused=null;
+    const app={...shared.app,
+        dataISO(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');},
+        criarPainel(config){panel=createRealPanel(config,shared.data);return panel.manager;}
+    };
+    app.dataMaisDias=(date,days)=>{const [y,m,d]=date.split('-').map(Number);return app.dataISO(new Date(y,m-1,d+days,12));};
+    const routine=context.module.exports;
+    routine.configurarDependencias({app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events,
+        confirm(){assert.fail('Tempo não pode pedir confirmação diária.');}});
+    const manager=routine.inicializar();shared.modulos.rotina=manager;
+    for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
+    return {...shared,app,manager,form:manager.form,config:panel.config,periods,today,yesterday,pending,
+        get focused(){return focused;},
+        select(date){header.children[0].value=date;header.children[0].dispatch('change');},
+        createRoutine(date){
+            shared.app.criarPlanoNaData(date);
+            const status=shared.calendarPanel.querySelector('.check-calendario-status');
+            status.children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT').value='rotina';
+            status.children.find(n=>n.tagName==='BUTTON').click();
+        }};
+}
+
+test('Rotina integrada: abertura sem data após virada não herda fallback financeiro antigo',()=>{
+    const h=setupRoutineCalendar();h.advance('2026-12-07T00:00:00Z');
+    h.app.abrirModulo('rotina',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');
+});
+
+test('Rotina integrada: abertura normal preserva consulta manual, mês e período escolhido',()=>{
+    const h=setupRoutineCalendar();h.select('2026-11-15');h.periods[2].click();
+    h.advance('2026-12-07T12:00:00Z');
+    h.app.abrirModulo('rotina',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-11-15');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.concluida.checked,false);
+    assert.equal(h.manager.filter,'2026-11');assert.equal(h.manager.filterSelect.value,'2026-11');
+    h.manager.closeForm();h.manager.filterSelect.value='2026-10';h.manager.filterSelect.dispatch('change');
+    h.advance('2027-01-01');h.app.abrirModulo('rotina',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-10-01');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.manager.filter,'2026-10');
+});
+
+for(const date of ['2026-12-06','2026-12-07','2026-12-20'])
+test(`Rotina integrada: data explícita ${date} prevalece sobre default e fallback financeiro`,()=>{
+    const h=setupRoutineCalendar();h.advance('2026-12-07');
+    h.app.abrirModulo('rotina',{abrirFormulario:true,data:date});
+    assert.equal(h.form.elements.data.value,date);
+    h.advance('2026-12-08');assert.equal(h.form.elements.data.value,date);
+});
+
+function addRoutine(h, overrides={}) {
+    return h.data.adicionar('rotina',{titulo:'Caminhada',descricao:'Histórico',data:'2026-12-06',
+        horario:'23:59',periodo:'manha',concluida:false,...overrides});
+}
+
+test('Rotina integrada: confirmações, histórico e instâncias repetidas ficam intactos em notificações temporais',()=>{
+    const h=setupRoutineCalendar();
+    for(const [data,concluida] of [['2026-12-05',true],['2026-12-06',false],['2026-12-07',false]])
+        addRoutine(h,{data,concluida});
+    const confirmations={'2026-12-05':{concluida:true,pendencias:false},'2026-12-06':{concluida:true,pendencias:true}};
+    h.data.definirMetadado('rotina','dias-concluidos',confirmations);
+    const storage=h.environment.snapshotStorage(), operations=h.environment.operations.length;
+    const records=JSON.stringify(h.data.listar('rotina'));
+    for(const instant of ['2026-12-07T00:00:00Z','2027-01-01T00:00:00Z','2028-02-29T00:00:00Z','2026-12-06T12:00:00Z']) {
+        h.advance(instant,'visibilidade');
+        assert.deepEqual(h.environment.snapshotStorage(),storage);
+        assert.equal(h.environment.operations.length,operations);
+        assert.equal(JSON.stringify(h.data.listar('rotina')),records);
+        assert.equal(JSON.stringify(h.data.obterMetadado('rotina','dias-concluidos')),JSON.stringify(confirmations));
+        assert.equal(h.timers.size,1);
+    }
+});
+
+test('Rotina integrada: cadastro aberto preserva campos, foco e período durante virada e retomadas',()=>{
+    const h=setupRoutineCalendar();addRoutine(h);h.periods[2].click();
+    h.app.abrirModulo('rotina',{abrirFormulario:true});
+    h.form.elements.titulo.value='Rascunho';h.form.elements.data.value='2026-12-20';
+    h.form.elements.horario.value='15:15';h.form.elements.periodo.value='tarde';h.form.elements.data.dispatch('input');
+    h.form.elements.titulo.focus();
+    const before=formState(h), node=h.form.elements.titulo, focus=h.focused;
+    const storage=h.environment.snapshotStorage(), writes=h.environment.operations.length;
+    const count=h.pending.children[0];
+    assert.ok(count,'A lista de pendências contém a atividade antes da virada.');
+    let renders=0;const render=h.manager.render;
+    h.manager.render=()=>{renders++;return render();};
+    h.advance('2026-12-07T00:00:00Z','visibilidade');
+    assert.deepEqual(formState(h),before);assert.strictEqual(h.form.elements.titulo,node);assert.strictEqual(h.focused,focus);
+    assert.notStrictEqual(h.pending.children[0],count);
+    const after=h.pending.children[0];
+    h.advance('2026-12-07T00:01:00Z');h.advance('2026-12-07T00:01:00Z','pageshow');
+    assert.strictEqual(h.pending.children[0],after);assert.equal(renders,0);
+    assert.equal(h.timers.size,1);assert.equal(h.environment.operations.length,writes);assert.deepEqual(h.environment.snapshotStorage(),storage);
+    h.manager.closeForm();h.app.abrirModulo('rotina',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.titulo.value,'');
+});
+
+test('Rotina integrada: novas aberturas usam período atualizado sem alterar o formulário que já está aberto',()=>{
+    const h=setupRoutineCalendar();
+    h.advance('2026-12-06T11:59:00Z');h.app.abrirModulo('rotina',{abrirFormulario:true});
+    assert.equal(h.form.elements.periodo.value,'manha');
+    for(const [instant,period] of [['2026-12-06T12:00:00Z','tarde'],['2026-12-06T18:00:00Z','noite']]) {
+        const before=formState(h);h.advance(instant);
+        assert.deepEqual(formState(h),before);assert.equal(h.config.defaults().periodo,period);
+        h.manager.closeForm();h.app.abrirModulo('rotina',{abrirFormulario:true});
+        assert.equal(h.form.elements.periodo.value,period);
+    }
+    h.manager.openForm(null,{data:'2026-12-01',periodo:'tarde',horario:'14:45'});
+    h.advance('2026-12-07');
+    assert.equal(h.form.elements.periodo.value,'tarde');assert.equal(h.form.elements.data.value,'2026-12-01');
+    assert.equal(h.form.elements.horario.value,'14:45');
+});
+
+test('Rotina integrada: edição na virada mantém identidade e dados, e só salva por submit explícito',async()=>{
+    const h=setupRoutineCalendar();const record=addRoutine(h);h.manager.openForm(record);
+    h.form.elements.descricao.value='Editando';h.form.elements.data.value='2026-12-22';
+    h.form.elements.periodo.value='noite';h.form.elements.horario.value='20:00';h.form.elements.descricao.focus();
+    const before=formState(h), focus=h.focused, writes=h.environment.operations.length;
+    h.advance('2026-12-07T00:00:00Z');
+    assert.deepEqual(formState(h),before);assert.strictEqual(h.focused,focus);assert.equal(h.environment.operations.length,writes);
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('rotina');assert.equal(saved.length,1,h.manager.status.textContent);
+    assert.equal(saved[0].id,record.id);assert.equal(saved[0].data,'2026-12-22');
+    assert.equal(saved[0].horario,'20:00');assert.equal(saved[0].periodo,'noite');assert.equal(saved[0].descricao,'Editando');
+    h.manager.openForm(saved[0]);h.manager.closeForm();h.manager.openForm();
+    assert.equal(h.manager.editingId,null);assert.equal(h.form.elements.data.value,'2026-12-07');
+});
+
+test('Rotina integrada: Calendário real encaminha data explícita, preservada até o cadastro',async()=>{
+    const h=setupRoutineCalendar();h.periods[1].click();h.createRoutine('2026-12-20');
+    assert.equal(h.form.elements.data.value,'2026-12-20');assert.equal(h.form.elements.periodo.value,'tarde');
+    h.form.elements.titulo.value='Calendário';h.advance('2026-12-07');
+    assert.equal(h.form.elements.data.value,'2026-12-20');
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('rotina');assert.equal(saved.length,1,h.manager.status.textContent);
+    assert.equal(saved[0].data,'2026-12-20');assert.equal(saved[0].periodo,'tarde');assert.equal(h.form.hidden,true);
     const cell=h.calendarPanel.querySelector('.calendario-dias').children.find(n=>n.dataset.date==='2026-12-20');
     assert.match(cell.getAttribute('aria-label'),/1 plano\(s\)/);
 });
