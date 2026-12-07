@@ -1009,9 +1009,20 @@ function limitarValor(valor, minimo, maximo) {
         lembrete: "Lembrete"
     };
     var modulos = Object.create(null);
-    var hojeData = dataISO(new Date());
-    var periodoFinanceiro = hojeData.slice(0, 7);
-    var dataFinanceiroHoje = hojeData;
+    var dataCivilInicialFinanceiro = obterDataCivilFinanceiro();
+    var competenciaInicialPaineis = dataCivilInicialFinanceiro.slice(0, 7);
+    var referenciaNavegacaoFinanceiro = dataCivilInicialFinanceiro;
+    // Vazio significa TODAS; o input apenas apresenta esta consulta.
+    var dataConsultadaAgendaFinanceiro = "";
+
+    function obterDataCivilFinanceiro() {
+        return dataISO(new Date());
+    }
+
+    function obterDataReferenciaFormularioFinanceiro() {
+        // O formulário copia esta referência somente na abertura.
+        return referenciaNavegacaoFinanceiro;
+    }
 
     function elemento(tag, classe, texto) {
         var no = document.createElement(tag);
@@ -1318,7 +1329,7 @@ function limitarValor(valor, minimo, maximo) {
         seletor.appendChild(opcao);
     }
 
-    seletor.value = periodoFinanceiro;
+    seletor.value = financeiro ? financeiro.filter : competenciaInicialPaineis;
 
     return seletor;
 }
@@ -1439,7 +1450,7 @@ function limitarValor(valor, minimo, maximo) {
         atribuirStatus: atribuirStatus,
         obterCheckData: function () { return escopo.CheckData; },
         confirmar: function (mensagem) { return escopo.confirm(mensagem); },
-        obterDataHoje: function () { return dataFinanceiroHoje; },
+        obterDataReferenciaFormulario: obterDataReferenciaFormularioFinanceiro,
         document: document
     });
     escopo.CheckFinanceiroReceitasExtras.configurarDependencias({
@@ -1488,7 +1499,7 @@ function limitarValor(valor, minimo, maximo) {
     panel: painel,
     root: raiz,
     onlyReceipts: false,
-    filter: periodoFinanceiro,
+    filter: financeiro ? financeiro.filter : competenciaInicialPaineis,
     editingId: null,
     financeiroEditingId: null,
     status: elemento("p", "check-module-feedback"),
@@ -1715,6 +1726,8 @@ function limitarValor(valor, minimo, maximo) {
             }
             if (configuracao.id === "financeiro") {
 
+        manager.intencaoConsultaMensal = "automatica";
+
         // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
         manager.financeiroHeaderMonthSelect = criarMesSelect(
             "check-module-month check-finance-header-month",
@@ -1726,7 +1739,7 @@ function limitarValor(valor, minimo, maximo) {
             "change",
             function () {
                 manager.filter = manager.financeiroHeaderMonthSelect.value;
-                periodoFinanceiro = manager.filter;
+                manager.intencaoConsultaMensal = "manual";
 
                 sincronizarMesFinanceiro();
                 manager.render();
@@ -2239,7 +2252,7 @@ if (barraFinanceira) {
         defaults: function () {
             return {
                 tipo: "despesa",
-                data: dataFinanceiroHoje,
+                data: obterDataReferenciaFormularioFinanceiro(),
                 pago: false,
                 prioritaria: false
             };
@@ -2251,7 +2264,7 @@ if (barraFinanceira) {
             form.elements.valor.value = typeof dados.valorCentavos === "number"
                 ? (dados.valorCentavos / 100).toFixed(2).replace(".", ",")
                 : (dados.valor || "");
-            form.elements.data.value = dados.data || dataFinanceiroHoje;
+            form.elements.data.value = dados.data || obterDataReferenciaFormularioFinanceiro();
             form.elements.pago.checked = Boolean(dados.pago);
             form.elements.prioritaria.checked = Boolean(dados.prioritaria);
         },
@@ -2423,7 +2436,7 @@ var estadoFinanceiroGeral = null;
 
         function sincronizarMesFinanceiro() {
         if (seletorMesInicio && seletorMesInicio.tagName === "SELECT") {
-            seletorMesInicio.value = periodoFinanceiro;
+            seletorMesInicio.value = financeiro.filter;
         }
 
     }
@@ -2444,8 +2457,8 @@ var estadoFinanceiroGeral = null;
         seletorMesInicio = seletor;
 
         seletor.addEventListener("change", function () {
-            periodoFinanceiro = seletor.value;
-            financeiro.filter = periodoFinanceiro;
+            financeiro.filter = seletor.value;
+            financeiro.intencaoConsultaMensal = "manual";
 
             sincronizarMesFinanceiro();
             financeiro.render();
@@ -2473,7 +2486,7 @@ var estadoFinanceiroGeral = null;
         "aria-label",
         "Selecionar data das despesas"
     );
-    calendarioDiaInput.value = "";
+    calendarioDiaInput.value = dataConsultadaAgendaFinanceiro;
 
     calendarioDiaInput.style.position = "absolute";
     calendarioDiaInput.style.width = "1px";
@@ -2594,7 +2607,7 @@ var estadoFinanceiroGeral = null;
 
     // ATUALIZAR O ÍCONE CONFORME O FILTRO
     function atualizarIconeAcao() {
-        var filtroAtivo = Boolean(calendarioDiaInput.value);
+        var filtroAtivo = Boolean(dataConsultadaAgendaFinanceiro);
 
         svgCalendario.style.display = filtroAtivo
             ? "none"
@@ -2636,9 +2649,10 @@ var estadoFinanceiroGeral = null;
     // CALENDÁRIO: ABRIR SELETOR
     // VASSOURA: LIMPAR FILTRO
     botaoAcaoData.addEventListener("click", function () {
-        if (calendarioDiaInput.value) {
+        if (dataConsultadaAgendaFinanceiro) {
+            dataConsultadaAgendaFinanceiro = "";
             calendarioDiaInput.value = "";
-            dataFinanceiroHoje = dataISO(new Date());
+            referenciaNavegacaoFinanceiro = obterDataCivilFinanceiro();
 
             renderizarListaDiaFinanceiro();
             atualizarIconeAcao();
@@ -2653,7 +2667,8 @@ var estadoFinanceiroGeral = null;
     calendarioDiaInput.addEventListener("change", function () {
         if (!calendarioDiaInput.value) return;
 
-        dataFinanceiroHoje = calendarioDiaInput.value;
+        dataConsultadaAgendaFinanceiro = calendarioDiaInput.value;
+        referenciaNavegacaoFinanceiro = dataConsultadaAgendaFinanceiro;
 
         renderizarListaDiaFinanceiro();
         atualizarIconeAcao();
@@ -2719,7 +2734,7 @@ var estadoFinanceiroGeral = null;
 
 // COLE AQUI A FUNÇÃO:
 function mudarDiaFinanceiro(diferenca) {
-    var partes = dataFinanceiroHoje.split("-");
+    var partes = referenciaNavegacaoFinanceiro.split("-");
 
     var data = new Date(
         Number(partes[0]),
@@ -2728,10 +2743,11 @@ function mudarDiaFinanceiro(diferenca) {
         12
     );
 
-    dataFinanceiroHoje = dataISO(data);
+    referenciaNavegacaoFinanceiro = dataISO(data);
+    dataConsultadaAgendaFinanceiro = referenciaNavegacaoFinanceiro;
 
     if (calendarioDiaInput) {
-        calendarioDiaInput.value = dataFinanceiroHoje;
+        calendarioDiaInput.value = dataConsultadaAgendaFinanceiro;
     }
 
     renderizarListaDiaFinanceiro();
@@ -2740,19 +2756,8 @@ function mudarDiaFinanceiro(diferenca) {
 function renderizarListaDiaFinanceiro() {
     if (!listaDia || !headerDia) return;
 
-    // NA PRIMEIRA EXECUÇÃO, MOSTRAR TODAS AS CONTAS
-    if (!renderizarListaDiaFinanceiro.inicializada) {
-        if (calendarioDiaInput) {
-            calendarioDiaInput.value = "";
-        }
-
-        renderizarListaDiaFinanceiro.inicializada = true;
-    }
-
     // DATA VAZIA = LISTA COMPLETA
-    var dataFiltro = calendarioDiaInput
-        ? calendarioDiaInput.value
-        : "";
+    var dataFiltro = dataConsultadaAgendaFinanceiro;
 
     var botaoDia = headerDia.querySelector(
         ".check-finance-day-label"
@@ -2850,7 +2855,7 @@ function renderizarListaDiaFinanceiro() {
                 return registro.tipo === "conta";
             });
         }
-        var resumo = calcularResumoFinanceiro(registros, periodoFinanceiro);
+        var resumo = calcularResumoFinanceiro(registros, financeiro.filter);
         atualizarIndicador(
             ".financeiro-renda-texto",
             formatarMoeda(resumo.rendaDisponivel)
@@ -2941,7 +2946,7 @@ function renderizarListaDiaFinanceiro() {
         if (opcoes.abrirFormulario) {
             var opcoesFormulario = {};
             if (opcoes.data || (modulo !== "compromisso" && modulo !== "lembrete" && modulo !== "rotina")) {
-                opcoesFormulario.data = opcoes.data || dataFinanceiroHoje;
+                opcoesFormulario.data = opcoes.data || referenciaNavegacaoFinanceiro;
             }
             if (modulo === "estudo" && opcoes.data) {
                 opcoesFormulario.dataCalendario = opcoes.data;
@@ -2990,7 +2995,7 @@ function renderizarListaDiaFinanceiro() {
         var botaoDespesa = dashboardFinanceiro.querySelector(".botao-nova-despesa");
         if (botaoDespesa) {
             botaoDespesa.addEventListener("click", function () {
-            financeiro.abrirNovoRegistroFinanceiro(dataFinanceiroHoje);
+            financeiro.abrirNovoRegistroFinanceiro(obterDataReferenciaFormularioFinanceiro());
         });
         }
         var botaoComprovantes = dashboardFinanceiro.querySelector(".botao-comprovantes");

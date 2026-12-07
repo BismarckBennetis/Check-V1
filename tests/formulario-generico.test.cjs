@@ -222,10 +222,10 @@ function createRealPanel(config, checkData, options = {}) {
         }
     };
     const createPanel = new Function(
-        'document', 'limpar', 'elemento', 'periodoFinanceiro', 'criarBotao',
+        'document', 'limpar', 'elemento', 'competenciaInicialPaineis', 'criarBotao',
         'criarMesSelect', 'criarCampo', 'atribuirStatus', 'modulos', 'escopo',
-        'dataFinanceiroHoje', 'sincronizarMesFinanceiro', 'renderizarFinanceiroInicio',
-        `return (${createPanelImplementation});`
+        'referenciaNavegacaoFinanceiro', 'sincronizarMesFinanceiro', 'renderizarFinanceiroInicio',
+        `var financeiro; return (${createPanelImplementation});`
     )(
         document,
         limpar,
@@ -364,7 +364,7 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
     const start=script.indexOf('function abrirPaginaMeusPlanos(');
     const navigationSource=script.slice(start,matchingBrace(script,script.indexOf('{',start))+1);
     const modulos={estudo:manager};
-    app.abrirModulo=new Function('modulos','document','escopo','nomes','atribuirStatus','dataFinanceiroHoje',`return (${navigationSource});`)(
+    app.abrirModulo=new Function('modulos','document','escopo','nomes','atribuirStatus','referenciaNavegacaoFinanceiro',`return (${navigationSource});`)(
         modulos,navigationDocument,{localStorage:{setItem(){}}},{estudo:'Estudo'},()=>{},'2026-12-06');
     const calendarPanel=new PanelNode('section');
     for(const cls of ['calendario-titulo','calendario-ano','calendario-dias-semana','calendario-dias','seta-anterior','seta-proxima'])calendarPanel.appendChild(new PanelNode('span',cls));
@@ -1152,7 +1152,8 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
             pago: false, prioritaria: false
         });
     }
-    const criarMesSelect = new Function('elemento', 'Date', 'periodoFinanceiro', `
+    const criarMesSelect = new Function('elemento', 'Date', 'competenciaInicialPaineis', `
+        var financeiro = null;
         ${extract('function dataISO(')}
         return (${extract('function criarMesSelect(')});
     `)((tag, css, text) => new PanelNode(tag, css, text), FixedDate, '2026-12');
@@ -1173,6 +1174,10 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
     assert.ok(month.children.some(n => n.value === '2026-11'));
     assert.equal(manager.filterSelect, null);
     assert.equal(month.listeners.change.length, 1);
+    assert.equal(manager.intencaoConsultaMensal, 'automatica');
+    month.value = '2026-12'; month.dispatch('change');
+    assert.equal(manager.intencaoConsultaMensal, 'manual');
+    assert.equal(manager.filter, '2026-12');
     month.value = '2026-11'; month.dispatch('change');
     assert.equal(manager.filter, '2026-11');
     assert.equal(manager.list.children.length, 1);
@@ -1184,6 +1189,7 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
     month.value = '2026-12'; month.dispatch('change');
     assert.equal(manager.list.children.length, 1);
     assert.equal(manager.list.children[0].textContent, '2026-12-06');
+    assert.equal(manager.intencaoConsultaMensal, 'manual');
     assert.equal(manager.root.querySelector('h2').textContent, 'Financeiro');
     assert.deepEqual(environment.snapshotStorage(), before);
     // Known defect, not an acceptance contract: sincronizarMesFinanceiro does not

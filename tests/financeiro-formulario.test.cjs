@@ -148,7 +148,7 @@ function createSpecificSubmit(CheckData, options = {}) {
         atribuirStatus: (target, message, type) => { status.push({ message, type }); sharedStatus(target, message, type); },
         obterCheckData: () => CheckData,
         confirmar: (message) => { confirms.push(message); return options.confirm ?? true; },
-        obterDataHoje: () => '2026-12-06', document
+        obterDataReferenciaFormulario: options.obterDataReferenciaFormulario || (() => '2026-12-06'), document
     });
     FormularioFinanceiro.criarFormulario(manager, root);
     const byId = (id) => findElement(root, (node) => node.id === id) || findElement(document.body, (node) => node.id === id);
@@ -238,7 +238,8 @@ const reader = new Function('FileReader', `return (${extractNamedFunction('lerAr
     return reader;
 }
 
-const fillGenericForm = new Function(`return (${inlineFunction('fillForm')});`)();
+const fillGenericForm = new Function('obterDataReferenciaFormularioFinanceiro',
+    `return (${inlineFunction('fillForm')});`)(() => '2026-12-06');
 const prepareGenericForm = new Function(
     'converterMoeda', 'lerArquivoComprovante',
     `return (${inlineFunction('prepareForm')});`
@@ -265,8 +266,9 @@ class FinancialDate extends Date {
     static now() { return new FinancialDate().getTime(); }
 }
 
-function createAgendaNavigation() {
-    const environment = createCheckDataEnvironment({ Date: FinancialDate });
+function createAgendaNavigation(options = {}) {
+    const date = options.Date || FinancialDate;
+    const environment = createCheckDataEnvironment({ Date: date });
     for (const [titulo, data, tipo] of [
         ['Novembro', '2026-11-30', 'despesa'],
         ['Dezembro', '2026-12-06', 'despesa'],
@@ -286,10 +288,10 @@ function createAgendaNavigation() {
         var escopo = { CheckData: environment.CheckData, CheckFinanceiroAgenda: agenda };
         var document = { createElementNS: function (_ns, tag) { return elemento(tag); } };
         var calendarioDiaInput = null;
-        var dataFinanceiroHoje = '2026-12-06';
-        var periodoFinanceiro = '2026-12';
+        ${script.slice(script.indexOf('    var dataCivilInicialFinanceiro ='),
+            script.indexOf('    function elemento(', script.indexOf('    var dataCivilInicialFinanceiro =')))}
         var seletorMesInicio = elemento('div');
-        var financeiro = { filter: periodoFinanceiro };
+        var financeiro = { filter: competenciaInicialPaineis, intencaoConsultaMensal: 'automatica' };
         var filterRecords = (${inlineFunction('filterRecords')});
         financeiro.render = function () {
             financeiro.visible = filterRecords(escopo.CheckData.listar('financeiro'), financeiro.filter, false);
@@ -315,8 +317,12 @@ function createAgendaNavigation() {
         financeiro.render();
         return { environment: environment, input: calendarioDiaInput, list: listaDia,
             header: headerDia, monthly: seletorMesInicio, financeiro: financeiro,
-            reference: function () { return dataFinanceiroHoje; } };
-    `)(environment, element, header, list, FinancialDate, require('../financeiro-agenda.js'));
+            reference: obterDataReferenciaFormularioFinanceiro,
+            today: obterDataCivilFinanceiro,
+            consulted: function () { return dataConsultadaAgendaFinanceiro; },
+            move: mudarDiaFinanceiro,
+            render: renderizarListaDiaFinanceiro };
+    `)(environment, element, header, list, date, require('../financeiro-agenda.js'));
 }
 
 test('agenda financeira inicia em TODAS, consulta data e retorna a TODAS pelo handler real', () => {
@@ -370,6 +376,105 @@ test('cadastro financeiro usa data explícita ou referência e mantém título s
     }
     h.cancel();
     assert.equal(CheckData.listar('financeiro').length, 0);
+});
+
+test('estados financeiros: hoje civil independe da consulta e da referência, sem atualização automática', () => {
+    let now = [2026, 11, 6, 12];
+    class ControlledDate extends Date {
+        constructor(...args) { super(...(args.length ? args : now)); }
+    }
+    const h = createAgendaNavigation({ Date: ControlledDate });
+    const before = h.environment.snapshotStorage();
+    const writes = h.environment.operations.length;
+    h.input.value = '2025-02-28'; h.input.dispatch('change');
+    assert.equal(h.today(), '2026-12-06');
+    assert.equal(h.consulted(), '2025-02-28');
+    assert.equal(h.reference(), '2025-02-28');
+    h.move(1);
+    assert.equal(h.reference(), '2025-03-01');
+    assert.equal(h.consulted(), '2025-03-01');
+    assert.equal(h.input.value, '2025-03-01');
+    assert.equal(h.financeiro.filter, '2026-12');
+    now = [2027, 0, 2, 12];
+    assert.equal(h.today(), '2027-01-02');
+    assert.equal(h.reference(), '2025-03-01');
+    assert.equal(h.consulted(), '2025-03-01');
+    assert.equal(h.financeiro.filter, '2026-12');
+    h.header.querySelector('.check-finance-day-calendar').dispatch('click');
+    assert.equal(h.reference(), '2027-01-02');
+    assert.equal(h.consulted(), '');
+    h.render(); h.render();
+    assert.equal(h.input.value, '');
+    assert.equal(h.consulted(), '');
+    assert.equal(h.list.children.filter(n => n.record).length, 2);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+    assert.equal(h.environment.operations.length, writes);
+});
+
+test('estados financeiros: seleção explícita do mês atual é manual e não muda TODAS', () => {
+    const h = createAgendaNavigation();
+    const before = h.environment.snapshotStorage();
+    const writes = h.environment.operations.length;
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'automatica');
+    h.monthly.value = h.today().slice(0, 7); h.monthly.dispatch('change');
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.financeiro.filter, '2026-12');
+    assert.equal(h.consulted(), '');
+    h.move(-1);
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.financeiro.filter, '2026-12');
+    h.monthly.value = '2026-11'; h.monthly.dispatch('change');
+    h.monthly.value = '2026-12'; h.monthly.dispatch('change');
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.consulted(), '2026-12-05');
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+    assert.equal(h.environment.operations.length, writes);
+});
+
+test('estados financeiros: cadastro e edição abertos preservam data e dados após navegação e troca mensal', () => {
+    const h = createAgendaNavigation();
+    const form = createSpecificSubmit(h.environment.CheckData, {
+        obterDataReferenciaFormulario: h.reference
+    });
+    const before = h.environment.snapshotStorage();
+    const writes = h.environment.operations.length;
+    form.manager.abrirNovoRegistroFinanceiro();
+    const dateNode = form.fields.inputVencimento;
+    assert.equal(dateNode.value, '2026-12-06');
+    form.fields.inputDespesaVisual.value = 'Cadastro independente';
+    form.fields.inputValorVisual.value = '45,67';
+    form.fields.textareaDescricao.value = 'Rascunho';
+    form.chooseType('parcelado'); form.setQuantity('4');
+    h.input.value = '2027-01-31'; h.input.dispatch('change');
+    h.monthly.value = '2026-11'; h.monthly.dispatch('change');
+    h.move(1);
+    assert.equal(h.reference(), '2027-02-01');
+    assert.equal(form.manager.financeiroNovoDialog.open, true);
+    assert.equal(form.fields.inputVencimento, dateNode);
+    assert.equal(dateNode.value, '2026-12-06');
+    assert.equal(form.fields.inputDespesaVisual.value, 'Cadastro independente');
+    assert.equal(form.fields.textareaDescricao.value, 'Rascunho');
+    assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '4x');
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+    assert.equal(h.environment.operations.length, writes);
+    form.submit();
+    const record = h.environment.CheckData.listar('financeiro').find(r => r.titulo === 'Cadastro independente');
+    assert.equal(record.data, '2026-12-06');
+    assert.equal(record.tipoLancamento, 'parcelado');
+    assert.equal(record.quantidadeParcelas, 4);
+    assert.equal(record.valorCentavos, 4567);
+    const saved = h.environment.snapshotStorage();
+    form.manager.financeiroFormulario.editar(record);
+    form.fields.textareaDescricao.value = 'Não salvar';
+    h.header.querySelector('.check-finance-day-calendar').dispatch('click');
+    assert.equal(dateNode.value, record.data);
+    assert.equal(form.manager.financeiroEditingId, record.id);
+    form.cancel();
+    assert.deepEqual(h.environment.snapshotStorage(), saved);
+    form.manager.abrirNovoRegistroFinanceiro();
+    assert.equal(dateNode.value, h.reference());
+    form.cancel();
+    assert.deepEqual(h.environment.snapshotStorage(), saved);
 });
 
 for (const tipoLancamento of ['avista', 'mensal', 'parcelado']) {

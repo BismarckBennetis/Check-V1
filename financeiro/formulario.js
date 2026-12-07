@@ -21,7 +21,7 @@
             "atribuirStatus",
             "obterCheckData",
             "confirmar",
-            "obterDataHoje",
+            "obterDataReferenciaFormulario",
             "document"
         ];
         if (!novasDependencias || obrigatorias.some(function (nome) {
@@ -914,7 +914,7 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
 
     ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
-    inputVencimento.value = data || dependencias.obterDataHoje();
+    inputVencimento.value = data || dependencias.obterDataReferenciaFormulario();
     atualizarDataVencimentoVisual();
     textareaDescricao.value = "";
     checkboxPrioridade.checked = false;
