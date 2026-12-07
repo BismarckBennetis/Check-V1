@@ -2966,7 +2966,7 @@ function renderizarListaDiaFinanceiro() {
         manager.render();
         if (opcoes.abrirFormulario) {
             var opcoesFormulario = {};
-            if (opcoes.data || modulo !== "compromisso") {
+            if (opcoes.data || (modulo !== "compromisso" && modulo !== "lembrete")) {
                 opcoesFormulario.data = opcoes.data || dataFinanceiroHoje;
             }
             if (modulo === "estudo" && opcoes.data) {

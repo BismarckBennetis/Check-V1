@@ -43,8 +43,8 @@ const helperSource = ['dataISO', 'dataMaisDias', 'dataInicioSemana', 'obterFaixa
     const start = core.indexOf('    function ' + name + '(');
     return core.slice(start, core.indexOf('\n    }', start) + 6);
 }).join('\n');
-function setup({ records = [], missing = false, readError = false } = {}) {
-    let instant = [2026, 11, 9, 10, 30];
+function setup({ records = [], missing = false, readError = false, initial = [2026, 11, 9, 10, 30] } = {}) {
+    let instant = initial;
     class Clock extends Date { constructor(...args) { super(...(args.length ? args : instant)); } }
     const context = { module: { exports: {} }, Date: Clock };
     vm.runInNewContext(source, context);
@@ -58,35 +58,38 @@ function setup({ records = [], missing = false, readError = false } = {}) {
     panel.groups['.lembrete-compromissos-semana .compromisso-dia'] = days;
     const modelSelectors = ['.lembrete-compromissos-semana .compromisso-dia-status .rotina-status-svg--check', '.lembrete-compromissos-semana .compromisso-dia-status .rotina-status-svg--alerta', '.lembrete-tarefa-icone svg', '.lembrete-proximo-icone svg'];
     for (const key of modelSelectors) panel.selectors[key] = new Node('svg');
-    let config, reads = 0, writeError = false;
+    let config, reads = 0, writeError = false, renders = 0;
+    const registrations = {}, clears = new Map();
+    const snapshot = () => ({dataLocal:context.helpers.dataISO(new Clock()),hora:instant[3],minuto:instant[4]});
+    let current = snapshot();
     const app = {
         ...context.helpers,
         elemento(tag, className, text) { const n = new Node(text); n.className = className; return n; },
         criarBotao(text, className, handler) { const n = new Node(text); n.className = className; if (handler) n.addEventListener('click', handler); return n; },
         criarMetrica(label, value) { return new Node(label + ':' + value); },
-        limpar(n) { n.children = []; }, formatarData(value) { return value; },
+        limpar(n) { clears.set(n,(clears.get(n)||0)+1);n.children = []; }, formatarData(value) { return value; },
         criarEstadoVazioMobile(options) { const n = new Node(options.title); n.options = options; return n; },
         adicionarEstadoVazioMobile(n, options, fallback) { const child = new Node(fallback); child.options = options; n.appendChild(child); },
         abrirModulo(...args) { navigation.push(args); },
-        criarPainel(value) { config = value; return {}; }
+        criarPainel(value) { config = value; return {render(){renders++;}}; }
     };
     const event = (modulo = 'lembrete') => listeners['check:dados-alterados']?.({detail:{modulo}});
     const deps = { app, document: { querySelector() { return missing ? null : panel; } },
-        eventTarget: { addEventListener(name, fn) { listeners[name] = fn; } },
+        eventTarget: { CheckClock:{obterEstado:()=>current},addEventListener(name, fn) { listeners[name] = fn;registrations[name]=(registrations[name]||0)+1; } },
         CheckData: {
             listar() { reads++; if (readError) throw new Error('falha leitura'); return clone(records); },
             atualizar(modulo, id, data) { if (writeError) throw new Error('falha gravação'); updates.push([modulo,id,data]); records = records.map(r => r.id === id ? {...r,...data} : r); event(); }
         }
     };
-    api.configurarDependencias(deps).inicializar();
+    const manager=api.configurarDependencias(deps).inicializar();
     const list = index => panel.selectors[selectors[index]];
     const dateInput = panel.selectors['.lembrete-mes-card'].children[0];
     const category = index => panel.fire('click', {target:{closest(sel) { return sel.includes('categoria') ? categories[index] : null; }}});
     const toggle = id => panel.fire('click', {target:{closest(sel) { return sel.includes('categoria') ? null : {dataset:{checkAction:'alternar-conclusao'}, closest() { return {dataset:{recordId:id}}; }}; }}});
-    return {api, deps, panel, config, days, categories, dateInput, navigation, updates, event, category, toggle, list,
+    return {api, deps, panel, config, days, categories, dateInput, navigation, updates, event, category, toggle, list,manager,registrations,clears,
         progress: panel.children.find(n => n.className === 'check-mobile-reminder-progress'),
         setRecords(value) { records = value; }, setReadError(value) { readError=value; }, setWriteError(value) { writeError=value; },
-        setClock(value) { instant=value; }, get reads() { return reads; }
+        setClock(value) { instant=value;current=snapshot();listeners['check:tempo-alterado']({detail:current}); }, get reads() { return reads; },get renders(){return renders;}
     };
 }
 const record = (id, data = '2026-12-09', horario = '09:00', concluido = false) => ({id, titulo:id, descricao:'', data, horario, concluido});
@@ -194,7 +197,102 @@ test('falhas de leitura/gravação preservam dados e exibem feedback', () => {
     const initial=setup({readError:true});assert.match(initial.list(2).children[0].textContent,/falha leitura/);
 });
 
-test('limitação preservada: hoje permanece fixo após a meia-noite', () => {
+test('tempo: hoje acompanha a meia-noite e reclassifica o prazo do dia anterior', () => {
     const s=setup();s.setClock([2026,11,10,0,1]);
-    assert.equal(state(s.config,record('a','2026-12-09','23:59')),'Pendente');
+    assert.equal(state(s.config,record('a','2026-12-09','23:59')),'Atrasado');
+    assert.equal(s.dateInput.value,'2026-12-10');
+});
+
+test('tempo: inicialização tardia e repetida consome estado atual sem duplicar listeners ou controles',()=>{
+    const s=setup({initial:[2028,1,29,0,0]});
+    const count=s.clears.get(s.list(2)), controls=s.panel.children.length;
+    assert.equal(s.dateInput.value,'2028-02-29');assert.equal(s.config.defaults().data,'2028-02-29');
+    assert.strictEqual(s.api.inicializar(),s.manager);
+    assert.deepEqual(s.registrations,{'check:dados-alterados':1,'check:tempo-alterado':1});
+    assert.equal(s.clears.get(s.list(2)),count);assert.equal(s.panel.children.length,controls);
+});
+
+test('tempo: limite de minuto muda classificação uma vez e preserva concluídos e nós quando irrelevante',()=>{
+    const r=record('limite',undefined,'10:30'), done=record('feito',undefined,'10:30',true);
+    const s=setup({records:[r,done]});
+    const counts=[0,1,2,3].map(i=>s.clears.get(s.list(i))), node=s.list(2).children[0];
+    s.setClock([2026,11,9,10,29]);assert.equal(state(s.config,r),'Pendente');
+    s.setClock([2026,11,9,10,30]);assert.equal(state(s.config,r),'Pendente');
+    assert.strictEqual(s.list(2).children[0],node);assert.equal(s.renders,0);
+    s.setClock([2026,11,9,10,31]);assert.equal(state(s.config,r),'Atrasado');
+    assert.equal(state(s.config,done),'Concluído');assert.equal(s.renders,1);
+    for(let i=0;i<4;i++)assert.equal(s.clears.get(s.list(i)),counts[i]+1);
+    s.setClock([2026,11,9,10,32]);s.setClock([2026,11,9,10,32]);
+    assert.equal(s.renders,1);assert.equal(s.clears.get(s.list(2)),counts[2]+1);
+    assert.deepEqual(s.updates,[]);
+});
+
+for(const [initial,next] of [
+    [[2026,11,9,23,59],[2026,11,10,0,0]],
+    [[2026,10,30,23,59],[2026,11,1,0,0]],
+    [[2026,11,31,23,59],[2027,0,1,0,0]],
+    [[2028,1,28,23,59],[2028,1,29,0,0]],
+    [[2028,1,29,23,59],[2028,2,1,0,0]],
+    [[2026,11,9,23,59],[2027,1,10,0,0]],
+    [[2026,11,9,10,30],[2026,11,3,10,30]]
+])test(`tempo: acompanha salto civil ${initial.slice(0,3)} → ${next.slice(0,3)} sem replay`,()=>{
+    const s=setup({initial});
+    const date=s.dateInput.value;
+    s.setRecords([record('limite',date,'23:59'),record('feito',date,'09:00',true)]);s.event();
+    const count=s.clears.get(s.list(2));
+    s.setClock(next);
+    const expected=s.deps.app.dataISO(new Date(...next));
+    assert.equal(s.dateInput.value,expected);assert.equal(s.config.defaults().data,expected);
+    assert.equal(state(s.config,record('limite',date,'23:59')),expected>date?'Atrasado':'Pendente');
+    assert.equal(state(s.config,record('feito',date,'09:00',true)),'Concluído');
+    assert.equal(s.clears.get(s.list(2)),count+1);assert.equal(s.renders,expected>date?1:0);
+    s.setClock(next);assert.equal(s.clears.get(s.list(2)),count+1);assert.deepEqual(s.updates,[]);
+});
+
+test('tempo: ontem segue o dia real mesmo com consulta manual; distribuição continua exclusiva',()=>{
+    const s=setup({records:[record('old','2026-12-08','09:00',true),record('new','2026-12-09','09:00',true),
+        record('late','2026-12-09','23:59'),record('main','2026-12-20'),record('next','2026-12-21')]});
+    s.dateInput.value='2026-12-20';s.dateInput.fire('change');
+    assert.deepEqual(ids(s.list(1)),['old']);s.setClock([2026,11,10,0,0]);
+    assert.deepEqual([0,1,2,3].map(i=>ids(s.list(i))),[['late'],['new'],['main'],['next']]);
+    assert.equal(s.dateInput.value,'2026-12-20');assert.equal(s.progress.attributes['aria-valuenow'],'40');
+    const all=[0,1,2,3].flatMap(i=>ids(s.list(i)));assert.equal(new Set(all).size,all.length);
+});
+
+test('tempo: selecionar hoje e navegar de volta a hoje são escolhas manuais persistentes',()=>{
+    for(const navigate of [false,true]) {
+        const s=setup();
+        if(navigate)for(const arrow of s.panel.selectors['#card-lembrete-hoje'].children)arrow.fire('click');
+        else {s.dateInput.value='2026-12-09';s.dateInput.fire('change');}
+        s.setClock([2026,11,10,0,0]);assert.equal(s.dateInput.value,'2026-12-09');
+        assert.equal(s.config.defaults().data,'2026-12-09');
+    }
+});
+
+test('tempo: mudança automática de semana atualiza indicadores e mantém progresso e categoria',()=>{
+    const s=setup({initial:[2026,11,12,23,59],records:[record('feito','2026-12-13','09:00',true),record('futuro','2026-12-14')]});
+    s.category(1);s.setClock([2026,11,13,0,0]);
+    assert.equal(s.categories[1].attributes['aria-pressed'],'true');
+    assert.equal(s.days[0].dataset.date,'2026-12-13');
+    assert.equal(s.days[0].querySelector('.compromisso-dia-status').classList.contains('feito'),true);
+    assert.equal(s.days[1].querySelector('.compromisso-dia-status').classList.contains('pendente'),true);
+    assert.equal(s.progress.attributes['aria-valuenow'],'50');
+});
+
+test('tempo: categoria mensal automática acompanha ano, filtro mensal manual permanece fixado',()=>{
+    const s=setup({initial:[2026,11,31,23,59],records:[record('jan','2027-01-05')]});
+    s.category(2);s.setClock([2027,0,1,0,0]);
+    assert.equal(s.categories[2].attributes['aria-pressed'],'true');assert.deepEqual(ids(s.list(2)),['jan']);
+    s.config.onFilterChange({filter:'2026-12'});s.setClock([2027,1,1,0,0]);
+    assert.equal(s.dateInput.value,'2026-12-01');assert.equal(s.categories[2].attributes['aria-pressed'],'true');
+});
+
+test('tempo: consulta manual sem alteração de distribuição preserva listas na virada e atualiza só título',()=>{
+    const s=setup({records:[record('feito','2026-12-09','09:00',true)]});
+    s.dateInput.value='2026-12-09';s.dateInput.fire('change');
+    const count=s.clears.get(s.list(2)), node=s.list(2).children[0];
+    s.setClock([2026,11,10,0,0]);
+    assert.equal(s.clears.get(s.list(2)),count);assert.strictEqual(s.list(2).children[0],node);
+    assert.equal(s.panel.selectors['#card-lembrete-hoje > h3'].textContent,'2026-12-09');
+    assert.equal(s.renders,0);
 });

@@ -612,14 +612,14 @@ test('Compromisso integrado: edição aberta mantém contexto e persiste altera�
     assert.equal(h.manager.editingId,null);assert.equal(h.form.elements.data.value,'2026-12-07');
 });
 
-test('navegação compartilhada: somente Compromisso deixa de receber fallback financeiro',()=>{
+test('navegação compartilhada: Compromisso e Lembrete usam defaults próprios sem alterar os demais módulos',()=>{
     const h=setupStudyCalendar();h.advance('2026-12-07');
     for(const modulo of ['financeiro','estudo','rotina','lembrete','compromisso']) {
         let options, receiptState;
         const manager={render(){},openForm(record,value){options=value;receiptState=this.onlyReceipts;}};
         h.modulos[modulo]=manager;
         h.app.abrirModulo(modulo,{abrirFormulario:true});
-        assert.deepEqual(options,modulo==='compromisso'?{}:{data:'2026-12-06'});
+        assert.deepEqual(options,['compromisso','lembrete'].includes(modulo)?{}:{data:'2026-12-06'});
         h.app.abrirModulo(modulo,{abrirFormulario:true,data:'2026-12-20'});
         assert.deepEqual(options,modulo==='estudo'?{data:'2026-12-20',dataCalendario:'2026-12-20'}:{data:'2026-12-20'});
         if(modulo==='financeiro') {
@@ -627,6 +627,108 @@ test('navegação compartilhada: somente Compromisso deixa de receber fallback f
             assert.deepEqual(options,{data:'2026-12-06',tipo:'receita'});assert.equal(receiptState,true);
         }
     }
+});
+
+function setupReminderCalendar() {
+    const shared=setupStudyCalendar();
+    const context={module:{exports:{}}};
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT,'lembrete/painel.js'),'utf8'),context);
+    const home=new PanelNode('section'), month=new PanelNode('div');
+    home.querySelector=selector=>selector==='.lembrete-mes-card'?month:null;
+    let panel, focused=null;
+    const app={...shared.app,
+        dataISO(date) {return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');},
+        obterFaixaVisualizacao:date=>({inicio:date,fim:date}),
+        criarPainel(config){panel=createRealPanel(config,shared.data);return panel.manager;}
+    };
+    app.dataMaisDias=(date,days)=>{const [y,m,d]=date.split('-').map(Number);return app.dataISO(new Date(y,m-1,d+days,12));};
+    app.dataInicioSemana=date=>{const [y,m,d]=date.split('-').map(Number);return app.dataMaisDias(date,-new Date(y,m-1,d,12).getDay());};
+    const reminder=context.module.exports;
+    reminder.configurarDependencias({app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
+    const manager=reminder.inicializar();shared.modulos.lembrete=manager;
+    for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
+    return {...shared,app,manager,form:manager.form,config:panel.config,
+        get focused(){return focused;},
+        select(date){month.children[0].value=date;month.children[0].dispatch('change');},
+        createReminder(date){
+            shared.app.criarPlanoNaData(date);
+            const status=shared.calendarPanel.querySelector('.check-calendario-status');
+            status.children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT').value='lembrete';
+            status.children.find(n=>n.tagName==='BUTTON').click();
+        }};
+}
+
+test('Lembrete integrado: sem data explícita após virada não herda referência financeira antiga',()=>{
+    const h=setupReminderCalendar();h.advance('2026-12-07T00:00:00Z');
+    h.app.abrirModulo('lembrete',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');
+});
+
+test('Lembrete integrado: abertura normal respeita a data exibida manual e filtro mensal preservado',()=>{
+    const h=setupReminderCalendar();h.select('2026-11-15');h.advance('2026-12-07');
+    h.app.abrirModulo('lembrete',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-11-15');
+    assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.concluido.checked,false);
+    h.manager.filterSelect.value='2026-11';h.manager.filterSelect.dispatch('change');
+    h.advance('2027-01-01');
+    assert.equal(h.manager.filter,'2026-11');assert.equal(h.manager.filterSelect.value,'2026-11');
+    h.manager.closeForm();h.app.abrirModulo('lembrete',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-11-01');
+});
+
+for(const date of ['2026-12-06','2026-12-07','2026-12-20'])
+test(`Lembrete integrado: data explícita ${date} é preservada`,()=>{
+    const h=setupReminderCalendar();h.advance('2026-12-07');
+    h.app.abrirModulo('lembrete',{abrirFormulario:true,data:date});
+    assert.equal(h.form.elements.data.value,date);
+});
+
+function addReminder(h, horario='23:59') {
+    return h.data.adicionar('lembrete',{titulo:'Lembrete',descricao:'Detalhes',data:'2026-12-06',horario,concluido:false});
+}
+
+test('Lembrete integrado: formulário de cadastro sobrevive à virada e cancelar/reabrir atualiza default',()=>{
+    const h=setupReminderCalendar();addReminder(h);
+    h.app.abrirModulo('lembrete',{abrirFormulario:true});
+    h.form.elements.data.value='2026-12-20';h.form.elements.data.dispatch('input');
+    h.form.elements.titulo.value='Rascunho';h.form.elements.titulo.focus();
+    const before=formState(h), focused=h.focused, control=h.form.elements.titulo;
+    const writes=h.environment.operations.length, storage=h.environment.snapshotStorage();
+    let renders=0;const render=h.manager.render;
+    h.manager.render=()=>{renders++;return render();};
+    h.advance('2026-12-07T00:00:00Z','visibilidade');
+    assert.deepEqual(formState(h),before);assert.strictEqual(h.focused,focused);assert.strictEqual(h.form.elements.titulo,control);
+    assert.equal(renders,1);assert.equal(h.timers.size,1);
+    h.advance('2026-12-07T00:01:00Z');h.advance('2026-12-07T00:01:00Z','pageshow');
+    assert.equal(renders,1);assert.equal(h.timers.size,1);
+    assert.equal(h.environment.operations.length,writes);assert.deepEqual(h.environment.snapshotStorage(),storage);
+    h.manager.closeForm();h.app.abrirModulo('lembrete',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');assert.equal(h.form.elements.titulo.value,'');
+});
+
+test('Lembrete integrado: edição aberta durante a virada mantém identidade, foco e valores até salvar',async()=>{
+    const h=setupReminderCalendar();const record=addReminder(h);
+    h.manager.openForm(record);h.form.elements.descricao.value='Editando';
+    h.form.elements.data.value='2026-12-22';h.form.elements.descricao.focus();
+    const before=formState(h), focus=h.focused, writes=h.environment.operations.length;
+    h.advance('2026-12-07T00:00:00Z');
+    assert.deepEqual(formState(h),before);assert.strictEqual(h.focused,focus);assert.equal(h.environment.operations.length,writes);
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('lembrete');assert.equal(saved.length,1,h.manager.status.textContent);
+    assert.equal(saved[0].id,record.id);assert.equal(saved[0].data,'2026-12-22');assert.equal(saved[0].descricao,'Editando');
+    h.manager.openForm(saved[0]);h.manager.closeForm();h.manager.openForm();
+    assert.equal(h.manager.editingId,null);assert.equal(h.form.elements.data.value,'2026-12-07');
+});
+
+test('Lembrete integrado: Calendário real preserva data explícita durante virada e cadastro',async()=>{
+    const h=setupReminderCalendar();h.createReminder('2026-12-20');
+    assert.equal(h.form.elements.data.value,'2026-12-20');h.form.elements.titulo.value='Calendário';
+    h.advance('2026-12-07');assert.equal(h.form.elements.data.value,'2026-12-20');
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('lembrete');assert.equal(saved.length,1,h.manager.status.textContent);
+    assert.equal(saved[0].data,'2026-12-20');assert.equal(h.form.hidden,true);
+    const cell=h.calendarPanel.querySelector('.calendario-dias').children.find(n=>n.dataset.date==='2026-12-20');
+    assert.match(cell.getAttribute('aria-label'),/1 plano\(s\)/);
 });
 
 function addStudy(h, overrides = {}) {

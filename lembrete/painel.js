@@ -9,6 +9,7 @@
 }(typeof window !== "undefined" ? window : this, function () {
     "use strict";
     var configuracao = null;
+    var instancia = null;
     function configurarDependencias(deps) {
         var metodosApp = [
             "elemento", "criarBotao", "criarMetrica", "dataMaisDias", "dataInicioSemana",
@@ -26,12 +27,11 @@
         configuracao = deps;
         return api;
     }
-    // Limitações preservadas: hoje fixo na inicialização, sem timer de vencimento
-    // ou sincronização entre abas; ontem é a data do registro, não da conclusão.
+    // Ontem é a data do registro, não da conclusão.
     // Categorias dependem do texto; erro de leitura mantém progresso/indicadores.
-    // Inicializar deve ser chamado uma única vez.
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias antes de inicializar o Lembrete.");
+        if (instancia) return instancia;
         var app = configuracao.app;
         var CheckData = configuracao.CheckData;
         var document = configuracao.document;
@@ -41,8 +41,11 @@
         var criarMetrica = app.criarMetrica;
         var dataMaisDias = app.dataMaisDias;
         var dataInicioSemana = app.dataInicioSemana;
-        var hoje = app.dataISO(new Date());
+        var estadoTemporal = eventTarget.CheckClock && eventTarget.CheckClock.obterEstado();
+        if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do painel Lembrete.");
+        var hoje = estadoTemporal.dataLocal;
         var dataExibida = hoje;
+        var acompanharDataAtual = true;
         var visualizacaoLembrete = "hoje";
         var seletorData = null;
         var painelInicio = document.querySelector("#painel-lembrete");
@@ -92,10 +95,12 @@
             );
         }
 
-        function estaVencido(registro) {
-            return registro.data < hoje ||
-                (registro.data === hoje &&
-                    registro.horario < new Date().toTimeString().slice(0, 5));
+        function estaVencido(registro, tempo) {
+            tempo = tempo || estadoTemporal;
+            var minutoLocal = String(tempo.hora).padStart(2, "0") + ":" +
+                String(tempo.minuto).padStart(2, "0");
+            return registro.data < tempo.dataLocal ||
+                (registro.data === tempo.dataLocal && registro.horario < minutoLocal);
         }
 
         function estadoLembrete(registro) {
@@ -173,6 +178,7 @@
         }
 
         function mudarData(dias) {
+            acompanharDataAtual = false;
             dataExibida = dataMaisDias(dataExibida, dias);
             renderizarInicio();
         }
@@ -554,6 +560,7 @@
                 }
             },
             onFilterChange: function (manager) {
+                acompanharDataAtual = false;
                 var partes = manager.filter.split("-");
                 dataExibida = app.dataISO(new Date(
                     Number(partes[0]),
@@ -575,6 +582,7 @@
                 cartaoMes.appendChild(seletorData);
                 seletorData.addEventListener("change", function () {
                     if (!seletorData.value) return;
+                    acompanharDataAtual = false;
                     dataExibida = seletorData.value;
                     visualizacaoLembrete = "hoje";
                     renderizarInicio();
@@ -679,7 +687,49 @@
                 renderizarInicio();
             }
         });
+        function atualizarTempo(evento) {
+            var novo = evento.detail;
+            if (!novo) return;
+            var anterior = estadoTemporal;
+            var mudouDia = anterior.dataLocal !== novo.dataLocal;
+            estadoTemporal = novo;
+            hoje = novo.dataLocal;
+            if (acompanharDataAtual && mudouDia) dataExibida = hoje;
+            if (!mudouDia && anterior.hora === novo.hora && anterior.minuto === novo.minuto) return;
+            var mudouClassificacao;
+            var mudouOntem = false;
+            try {
+                var registros = CheckData.listar("lembrete");
+                mudouClassificacao = registros.some(function (registro) {
+                    return !registro.concluido && estaVencido(registro, anterior) !== estaVencido(registro, novo);
+                });
+                if (mudouDia && !acompanharDataAtual) {
+                    var faixa = faixaVisualizacao();
+                    var ontemAnterior = dataMaisDias(anterior.dataLocal, -1);
+                    var ontemAtual = dataMaisDias(hoje, -1);
+                    mudouOntem = registros.some(function (registro) {
+                        return registro.concluido &&
+                            (registro.data < faixa.inicio || registro.data > faixa.fim) &&
+                            (registro.data === ontemAnterior || registro.data === ontemAtual);
+                    });
+                }
+            } catch (erro) {
+                lembrete.render();
+                renderizarInicio();
+                return;
+            }
+            if (mudouClassificacao) lembrete.render();
+            if ((mudouDia && acompanharDataAtual) || mudouClassificacao || mudouOntem) {
+                renderizarInicio();
+            } else if (mudouDia && painelInicio && visualizacaoLembrete === "hoje") {
+                var titulo = painelInicio.querySelector("#card-lembrete-hoje > h3");
+                if (titulo) titulo.textContent = dataExibida === hoje ? "Hoje" : app.formatarData(dataExibida);
+            }
+        }
+        eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
         renderizarInicio();
+        instancia = lembrete;
+        return lembrete;
     }
     var api = Object.freeze({ configurarDependencias: configurarDependencias, inicializar: inicializar });
     return api;
