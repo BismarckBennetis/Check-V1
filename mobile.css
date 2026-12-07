@@ -25,12 +25,12 @@
 
         /* ==========================================================
         GRUPO RESPONSIVO — DISPOSITIVOS MÓVEIS
-    ESCOPO: APP MOBILE EM TODAS AS TELAS
+        ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
 
         /* ==========================================================
-        GRUPO MOB-001 A MOB-014 — ESTRUTURA PRINCIPAL MOBILE
-    ESCOPO: APP MOBILE EM TODAS AS TELAS
+        GRUPO MOB-001 A MOB-013 — ESTRUTURA PRINCIPAL MOBILE
+        ESCOPO: APP MOBILE EM TODAS AS TELAS
         ========================================================== */
     @media all {
         /* ======================================================
@@ -289,29 +289,6 @@
             line-height: 1.1;
         }
 
-        /* ==========================================================
-        ID: MOB-014
-        REF: APP.NAVIGATION.PRIMARY.TOGGLE_ARROW
-        FUNÇÃO: POSICIONAR E DIMENSIONAR A SETA DO MENU
-        ESCOPO: SOMENTE MOBILE
-            ========================================================== */
-        body .menu-principal > .botao-menu[data-menu-lateral-toggle] .seta-menu-direcao {
-            position: relative;
-            right: auto;
-            top: auto;
-
-            transform: translateX(38px);
-            transform-origin: center;
-            transform-box: fill-box;
-            transition: transform 180ms ease;
-
-            display: block;
-            width: 30px;
-            height: 30px;
-            flex: 0 0 30px;
-
-            color: #8af0ae;
-        }
     }
 
     /* ==========================================================
@@ -479,17 +456,6 @@
             width: 54px;
             height: 54px;
             flex: 0 0 54px;
-        }
-
-        /* ==========================================================
-        ID: MOB-028
-        REF: APP.NAVIGATION.PRIMARY.TOGGLE_STATE
-        FUNÇÃO: ROTACIONAR A SETA QUANDO O MENU ESTÁ RECOLHIDO
-        ESCOPO: SOMENTE MOBILE
-            ========================================================== */
-
-        body .menu-principal > .botao-menu[data-menu-lateral-toggle][aria-expanded="false"] .seta-menu-direcao {
-            transform: translateX(38px) rotate(-90deg);
         }
 
         /* ==========================================================
@@ -5409,10 +5375,13 @@ ESCOPO: SOMENTE MOBILE
 
 @media (max-width: 999px) {
     body .menu-principal > .botao-menu {
-        gap: 8px;
-        align-items: center;
-        justify-content: flex-start;
-        padding-inline: 12px;
+    gap: 8px;
+    height: 38px;
+    min-height: 38px;
+    align-self: center;
+    align-items: center;
+    justify-content: flex-start;
+    padding-inline: 12px;
     }
 
     body .menu-principal > .botao-menu .botao-icone {
@@ -5425,7 +5394,8 @@ ESCOPO: SOMENTE MOBILE
 
     body .menu-principal > .botao-menu .botao-texto {
         min-width: 0;
-        font-size: clamp(12px, calc(3.3vw + 1px), 14px);
+        font-family: "Segoe UI", sans-serif;
+        font-size: clamp(13px, calc(3.3vw + 2px), 15px);
         text-align: left;
         white-space: nowrap;
     }
@@ -5433,9 +5403,9 @@ ESCOPO: SOMENTE MOBILE
     body .menu-principal > .botao-menu[data-menu-lateral-toggle] {
         width: 100%;
         max-width: 100%;
-        height: auto;
-        min-height: 44px;
-        align-self: stretch;
+        height: 35px;
+        min-height: 35px;
+        align-self: center;
         justify-self: stretch;
         padding-inline: 12px;
     }
@@ -5448,16 +5418,6 @@ ESCOPO: SOMENTE MOBILE
 
     body .menu-principal > .botao-menu[data-menu-lateral-toggle] .botao-texto {
         font-size: 19px;
-    }
-
-    body .menu-principal > .botao-menu[data-menu-lateral-toggle] .seta-menu-direcao {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: 14px;
-        height: 14px;
-        flex-basis: 14px;
-        transform: none;
     }
 
     body .menu-principal > .botao-menu:nth-child(6) > .botao-icone,
