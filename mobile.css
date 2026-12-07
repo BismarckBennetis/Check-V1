@@ -312,11 +312,32 @@
             border-radius: 8px;
             justify-self: start;
 
+            border: 1px solid #49df79;
+            border-top-color: #9bffbd;
+            border-bottom-color: #239d48;
+
+            border: 1px solid #49df79;
+            border-top-color: #9bffbd;
+            border-bottom-color: #239d48;
+
             background: linear-gradient(
-                to right,
-                #187037 0%,
-                #04461b 100%
-                );
+                180deg,
+                #145629 0%,
+                #092b17 45%,
+                #071b0e 100%
+            );
+
+            box-shadow:
+                inset 0 2px 7px rgba(91, 255, 137, 0.25),
+                inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+                0 0 8px rgba(39, 216, 91, 0.22),
+                0 4px 8px rgba(0, 0, 0, 0.35);
+
+            box-shadow:
+                inset 0 2px 7px rgba(91, 255, 137, 0.25),
+                inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+                0 0 8px rgba(39, 216, 91, 0.22),
+                0 4px 8px rgba(0, 0, 0, 0.35);
         }
 
         /* MOBILE — AUMENTAR FONTE DO BOTÃO MENU */
@@ -4292,6 +4313,26 @@ ESCOPO: SOMENTE MOBILE
             inset 2px 2px 5px rgba(0, 0, 0, .26);
     }
 
+    /* FINANCEIRO — BORDA EXTERNA DO CONTAINER DE RECEITAS */
+    .check-financial-record[data-tipo="receita"] {
+    border: 1px solid rgba(104, 255, 161, 0.35);
+    border-radius: 16px;
+    font-family: "Segoe UI", sans-serif;
+
+    background: linear-gradient(
+        180deg,
+        #071a10 0%,
+        #04120b 45%,
+        #020b06 100%
+    );
+
+    box-shadow:
+        inset 0 1px 3px rgba(180, 255, 210, 0.08),
+        inset 0 -1px 3px rgba(20, 90, 45, 0.35),
+        0 0 8px rgba(30, 255, 120, 0.10),
+        0 4px 8px rgba(0, 0, 0, 0.32);
+}
+
     .check-module-metric {
         display: grid;
         gap: 4px;
@@ -4453,16 +4494,97 @@ ESCOPO: SOMENTE MOBILE
         overflow-wrap: anywhere;
     }
 
+    /* FINANCEIRO — TÍTULO DO CONTAINER DE RECEITAS */
+    .check-financial-record[data-tipo="receita"] .check-record-header h3 {
+    border-left: 3px solid #65ef96;
+    padding-left: 9px;
+
+    color: #edf5ef;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
     .check-record-state,
     .check-record-priority {
         color: var(--ci-green-bright, #41ed86);
         font-size: 12px;
     }
 
+    /* FINANCEIRO — STATUS DO CONTAINER DE RECEITAS */
+    .check-financial-record[data-tipo="receita"] .check-record-state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 12px;
+    border: 1px solid #38794e;
+    border-top-color: #72ad85;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        180deg,
+        #153323 0%,
+        #0b1910 100%
+    );
+
+    box-shadow:
+        inset 0 2px 5px rgba(108, 221, 145, 0.15),
+        0 0 5px rgba(46, 196, 105, 0.10);
+
+    color: #65ef96;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    }
+
     .check-record-meta,
     .check-record-description {
         margin: 7px 0 0;
         overflow-wrap: anywhere;
+    }
+
+    /* FINANCEIRO — FAIXA DE INFORMAÇÕES DA RECEITA */
+    .check-financial-record[data-tipo="receita"] .check-record-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 8px 10px;
+
+    border: 1px solid rgba(104, 255, 161, 0.20);
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #10251a 0%,
+        #09170f 100%
+    );
+
+    box-shadow:
+        inset 0 1px 4px rgba(108, 221, 145, 0.08);
+
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 500;
+    }
+
+    /* FINANCEIRO — ALINHAMENTO DOS ÍCONES INFORMATIVOS */
+    .check-financial-record[data-tipo="receita"]
+    .check-record-meta > * {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* FINANCEIRO — DIVISÓRIAS DAS INFORMAÇÕES DA RECEITA */
+    .check-financial-record[data-tipo="receita"]
+    .check-record-meta > * + * {
+        border-left: 1px solid rgba(104, 255, 161, 0.25);
+        padding-left: 8px;
     }
 
     .check-record-amount {
@@ -4472,12 +4594,139 @@ ESCOPO: SOMENTE MOBILE
         font-size: 18px;
     }
 
+    /* FINANCEIRO — CONTAINER DO VALOR DA RECEITA */
+    .check-financial-record[data-tipo="receita"] .check-record-amount {
+    margin-top: 10px;
+    padding: 10px 12px;
+
+    border: 1px solid #38794e;
+    border-top-color: #72ad85;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        180deg,
+        #102d1c 0%,
+        #091a10 100%
+    );
+
+    box-shadow:
+        inset 0 2px 6px rgba(108, 221, 145, 0.12),
+        inset 0 -2px 5px rgba(47, 167, 83, 0.08),
+        0 0 6px rgba(46, 196, 105, 0.09);
+
+    color: #65ef96;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    }
+
     .check-record-actions {
         margin-top: 9px;
     }
 
+    /* FINANCEIRO — DIVISÓRIA E ALINHAMENTO DAS AÇÕES DA RECEITA */
+    .check-financial-record[data-tipo="receita"] .check-record-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 52px 52px;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(104, 255, 161, 0.25);
+    }
+
     .check-record-actions button {
         flex: 1 1 auto;
+    }
+
+    /* FINANCEIRO — BOTÃO DE RECEBIMENTO DA RECEITA */
+    .check-financial-record[data-tipo="receita"]
+    .check-record-actions > button[data-check-action="alternar-pagamento"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #145629 0%,
+        #092b17 45%,
+        #071b0e 100%
+    );
+
+    box-shadow:
+        inset 0 2px 7px rgba(91, 255, 137, 0.25),
+        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+        0 0 6px rgba(39, 216, 91, 0.15),
+        0 4px 8px rgba(0, 0, 0, 0.35);
+
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    }
+
+    /* FINANCEIRO — BOTÃO EDITAR RECEITA */
+    .check-financial-record[data-tipo="receita"]
+    .check-record-actions > button[data-check-action="editar"] {
+    min-height: 36px;
+    padding: 6px 12px;
+
+    border: 1px solid #38794e;
+    border-top-color: #72ad85;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #153323 0%,
+        #0d2115 45%,
+        #0b1910 100%
+    );
+
+    box-shadow:
+        inset 0 2px 6px rgba(108, 221, 145, 0.12),
+        0 0 6px rgba(46, 196, 105, 0.09),
+        0 3px 7px rgba(0, 0, 0, 0.30);
+
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 600;
+    }
+
+    /* FINANCEIRO — BOTÃO EXCLUIR RECEITA */
+    .check-financial-record[data-tipo="receita"]
+    .check-record-actions > button[data-check-action="excluir"] {
+    min-height: 36px;
+    padding: 6px 12px;
+
+    border: 1px solid #8c3945;
+    border-top-color: #bd6572;
+    border-bottom-color: #57232c;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #35171d 0%,
+        #200e12 45%,
+        #14090c 100%
+    );
+
+    box-shadow:
+        inset 0 2px 6px rgba(255, 108, 132, 0.12),
+        0 0 6px rgba(196, 46, 70, 0.09),
+        0 3px 7px rgba(0, 0, 0, 0.30);
+
+    color: #ffb5bf;
+    font-size: 12px;
+    font-weight: 600;
     }
 
     /* Preserva a borda de exclusão sobre o estilo genérico dos botões. */

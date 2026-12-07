@@ -57,6 +57,7 @@
         var hoje = dependencias.dataISO(new Date());
         var artigo = dependencias.elemento("article", "check-record check-financial-record");
         artigo.dataset.recordId = registro.id;
+        artigo.dataset.tipo = registro.tipo;
         var cabecalho = dependencias.elemento("header", "check-record-header");
         var titulo = dependencias.elemento("h3", "", registro.titulo);
         var estado = registro.tipo === "receita"
@@ -64,19 +65,81 @@
             : (registro.pago ? "Paga" :
                 (registro.data < hoje ? "Atrasada" : "Pendente"));
         cabecalho.appendChild(titulo);
-        cabecalho.appendChild(dependencias.elemento("span", "check-record-state", estado));
+        var estadoElemento = dependencias.elemento(
+        "span", "check-record-state", estado
+        );
+
+        if (registro.tipo === "receita" && registro.pago) {
+            estadoElemento.insertAdjacentHTML("afterbegin",
+                '<svg width="20" height="15" viewBox="0 0 24 18" fill="none" ' +
+                'stroke="currentColor" stroke-width="1.6" ' +
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<circle cx="9" cy="9" r="7.5"/>' +
+                '<path d="M5.5 9 L8 11.5 L12.5 7"/>' +
+                '</svg>'
+            );
+        }
+
+        cabecalho.appendChild(estadoElemento);
         artigo.appendChild(cabecalho);
-        artigo.appendChild(dependencias.elemento(
-            "p",
-            "check-record-meta",
-            registro.tipo.charAt(0).toUpperCase() + registro.tipo.slice(1) +
-                " · " + dependencias.formatarData(registro.data)
-        ));
-        artigo.appendChild(dependencias.elemento(
+        var meta = dependencias.elemento(
+        registro.tipo === "receita" ? "div" : "p",
+        "check-record-meta"
+        );
+
+        if (registro.tipo === "receita") {
+            meta.appendChild(dependencias.elemento(
+                "span", "check-receita-tipo", "Receita"
+            ));
+
+            meta.lastElementChild.insertAdjacentHTML("afterbegin", `
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="#65ef96" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                    <path d="M4 5 V19 C4 23 20 23 20 19 V5"/>
+                    <path d="M4 12 C4 16 20 16 20 12"/>
+                </svg>
+            `);
+
+            meta.appendChild(dependencias.elemento(
+                "span", "check-receita-data",
+                dependencias.formatarData(registro.data)
+            ));
+
+            meta.lastElementChild.insertAdjacentHTML("afterbegin", `
+            <svg width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="#65ef96" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M7 3 V7"/>
+                <path d="M17 3 V7"/>
+                <path d="M3 10 H21"/>
+            </svg>
+        `);
+
+        } else {
+            meta.textContent =
+                registro.tipo.charAt(0).toUpperCase() +
+                registro.tipo.slice(1) +
+                " · " + dependencias.formatarData(registro.data);
+        }
+
+        var valor = dependencias.elemento(
             "strong",
             "check-record-amount",
             dependencias.formatarMoeda(registro.valorCentavos)
-        ));
+        );
+
+        if (registro.tipo === "receita") {
+            artigo.appendChild(valor);
+            artigo.appendChild(meta);
+        } else {
+            artigo.appendChild(meta);
+            artigo.appendChild(valor);
+        }
         if (registro.descricao) {
             artigo.appendChild(dependencias.elemento("p", "check-record-description", registro.descricao));
         }
@@ -102,6 +165,24 @@
             ));
         }
 
+        if (registro.tipo === "receita") {
+            var comprovante = artigo.lastElementChild;
+
+            comprovante.insertAdjacentHTML("afterbegin", `
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="#65ef96" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M6 3 H14 L20 9 V21 H6 Z"/>
+                    <path d="M14 3 V9 H20"/>
+                    <path d="M9 13 H17"/>
+                    <path d="M9 17 H15"/>
+                </svg>
+            `);
+
+            meta.appendChild(comprovante);
+        }
+
         var acoes = dependencias.elemento("div", "check-record-actions");
         if (registro.tipo !== "receita") {
             acoes.appendChild(dependencias.criarBotao(
@@ -116,18 +197,68 @@
                 null
             ));
             acoes.lastElementChild.dataset.checkAction = "alternar-prioridade";
-        } else {
+            } else {
             acoes.appendChild(dependencias.criarBotao(
-                registro.pago ? "Marcar não recebida" : "Marcar recebida",
+                registro.pago ? "Desfazer recebimento" : "Marcar recebida",
                 "check-record-action",
                 null
             ));
             acoes.lastElementChild.dataset.checkAction = "alternar-pagamento";
+
+            if (registro.pago) {
+                acoes.lastElementChild.insertAdjacentHTML("afterbegin", `
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M9 14 L3 8 L9 2"/>
+                        <path d="M3 8 H14 A7 7 0 1 1 7 15"/>
+                    </svg>
+                `);
+            }
         }
         acoes.appendChild(dependencias.criarBotao("Editar", "check-record-action", null));
         acoes.lastElementChild.dataset.checkAction = "editar";
+        if (registro.tipo === "receita") {
+            var botaoEditar = acoes.lastElementChild;
+
+            botaoEditar.setAttribute("aria-label", "Editar receita");
+            botaoEditar.title = "Editar receita";
+
+            botaoEditar.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="#65ef96" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M15 5 L19 9"/>
+                    <path d="M4 20 L5 15 L16 4
+                            Q18 2 20 4
+                            Q22 6 20 8
+                            L9 19 Z"/>
+                </svg>
+            `;
+        }
         acoes.appendChild(dependencias.criarBotao("Excluir", "check-record-action check-record-delete", null));
         acoes.lastElementChild.dataset.checkAction = "excluir";
+        if (registro.tipo === "receita") {
+        var botaoExcluir = acoes.lastElementChild;
+
+        botaoExcluir.setAttribute("aria-label", "Excluir receita");
+        botaoExcluir.title = "Excluir receita";
+
+        botaoExcluir.innerHTML = `
+            <svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 6 H21"/>
+                <path d="M8 6 V3 H16 V6"/>
+                <path d="M5 6 L6 21 H18 L19 6"/>
+                <path d="M10 10 V17"/>
+                <path d="M14 10 V17"/>
+            </svg>
+        `;
+    }
         artigo.appendChild(acoes);
         return artigo;
     }
