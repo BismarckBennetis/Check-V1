@@ -851,6 +851,7 @@ manager.financeiroNovoDialog.close();
         quantidadeParcelasFinanceiro = null;
         ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = "";
+        atualizarDataVencimentoVisual();
         textareaDescricao.value = "";
         checkboxPrioridade.checked = false;
 
@@ -940,6 +941,7 @@ botaoCancelarVisual.addEventListener("click", function () {
     ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
     inputVencimento.value = "";
+    atualizarDataVencimentoVisual();
     textareaDescricao.value = "";
     checkboxPrioridade.checked = false;
 
@@ -975,6 +977,7 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
     ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
     inputVencimento.value = data || dependencias.obterDataHoje();
+    atualizarDataVencimentoVisual();
     textareaDescricao.value = "";
     checkboxPrioridade.checked = false;
 
@@ -1009,6 +1012,7 @@ raiz.appendChild(manager.financeiroNovoDialog);
             : null;
         ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = registro.data || "";
+        atualizarDataVencimentoVisual();
         textareaDescricao.value = registro.descricao || "";
         checkboxPrioridade.checked = Boolean(registro.prioritaria);
         atribuirStatus(manager, "Despesa carregada para edição.", "sucesso");

@@ -451,19 +451,76 @@ test('handler change real atualiza o r\u00f3tulo visual da data', () => {
     assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
 });
 
-test('abertura e edi\u00e7\u00e3o preenchem o input real, mas ainda n\u00e3o sincronizam o r\u00f3tulo automaticamente', () => {
+test('abertura e edi\u00e7\u00e3o sincronizam o r\u00f3tulo sem alterar o input real', () => {
     const { CheckData } = createCheckDataEnvironment();
     const form = createSpecificSubmit(CheckData);
     form.manager.abrirNovoRegistroFinanceiro('2026-12-11');
     assert.equal(form.fields.inputVencimento.value, '2026-12-11');
-    assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
+    assert.equal(form.fields.displayData.textContent, '11/12/26');
     const record = CheckData.adicionar('financeiro', financialRecord({ data: '2027-01-05' }));
     form.manager.financeiroFormulario.editar(record);
     assert.equal(form.fields.inputVencimento.value, '2027-01-05');
-    assert.equal(form.fields.displayData.textContent, 'dd/mm/aa');
+    assert.equal(form.fields.displayData.textContent, '05/01/27');
+    assert.equal(CheckData.listar('financeiro')[0].data, '2027-01-05');
 });
 
-test.todo('futura correção: rótulo acompanha abertura, edição, alteração, cancelamento e limpeza');
+test('rótulo acompanha abertura, edição, alteração, cancelamento e limpeza', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const form = createSpecificSubmit(CheckData);
+    const assertDate = (real, visual) => {
+        assert.equal(form.fields.inputVencimento.value, real);
+        assert.equal(form.fields.displayData.textContent, visual);
+    };
+    form.manager.abrirNovoRegistroFinanceiro();
+    assertDate('2026-12-06', '06/12/26');
+    assert.equal(form.manager.financeiroNovoDialog.open, true);
+    form.fields.inputVencimento.value = '2026-12-31';
+    form.fields.inputVencimento.dispatch('change');
+    assertDate('2026-12-31', '31/12/26');
+    form.fields.inputVencimento.value = '';
+    form.fields.inputVencimento.dispatch('change');
+    assertDate('', 'dd/mm/aa');
+    form.fields.inputVencimento.value = '2027-01-01';
+    form.fields.inputVencimento.dispatch('change');
+    form.cancel();
+    assertDate('', 'dd/mm/aa');
+    assert.equal(form.manager.financeiroNovoDialog.open, false);
+    assert.equal(CheckData.listar('financeiro').length, 0);
+
+    form.manager.abrirNovoRegistroFinanceiro('2027-02-28');
+    assertDate('2027-02-28', '28/02/27');
+    form.fields.inputDespesaVisual.value = 'Data preservada';
+    form.fields.inputValorVisual.value = '125,90';
+    form.submit();
+    const [saved] = CheckData.listar('financeiro');
+    assert.ok(saved, form.manager.status.textContent);
+    assert.equal(saved.data, '2027-02-28');
+    assertDate('', 'dd/mm/aa');
+    assert.equal(form.manager.financeiroNovoDialog.open, false);
+
+    form.manager.financeiroFormulario.editar(saved);
+    assertDate('2027-02-28', '28/02/27');
+    form.fields.inputVencimento.value = '2028-02-29';
+    form.fields.inputVencimento.dispatch('change');
+    assertDate('2028-02-29', '29/02/28');
+    form.submit();
+    assertDate('', 'dd/mm/aa');
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    const [edited] = CheckData.listar('financeiro');
+    assert.equal(edited.id, saved.id);
+    assert.equal(edited.data, '2028-02-29');
+
+    form.manager.financeiroFormulario.editar(edited);
+    assertDate('2028-02-29', '29/02/28');
+    form.fields.inputVencimento.value = '2029-01-01';
+    form.fields.inputVencimento.dispatch('change');
+    form.cancel();
+    assertDate('', 'dd/mm/aa');
+    assert.equal(CheckData.listar('financeiro')[0].data, '2028-02-29');
+    form.manager.abrirNovoRegistroFinanceiro();
+    assertDate('2026-12-06', '06/12/26');
+    form.cancel();
+});
 
 test('leitor real aceita PDF/JPEG/PNG/WebP e mantém o formato { nome, tipo, dados }', async () => {
     const reader = createReaderEnvironment();
