@@ -118,7 +118,7 @@ text-shadow:
   stroke: #32cf71;
 }
 
-/* PERFIL DO USUÁRIO — REFLEXO BRANCO SUAVIZADO */
+/* PERFIL DO USUÁRIO — VIDRO ESMERALDA */
 .perfil-usuario {
     position: relative;
 
@@ -127,42 +127,35 @@ text-shadow:
     flex-shrink: 0;
     overflow: hidden;
     border-radius: 50%;
+    isolation: isolate;
 
-    background: linear-gradient(
-        145deg,
-        #42e987 0%,
-        #20c969 45%,
-        #087b3d 100%
-    );
+    background:
+        radial-gradient(ellipse at 50% 112%, rgba(85, 255, 156, .95), transparent 48%),
+        radial-gradient(ellipse at 22% 8%, rgba(137, 255, 194, .55), transparent 48%),
+        linear-gradient(145deg, #24da75 0%, #009c45 36%, #005e2c 73%, #009d45 100%);
 
-    border: 1px solid rgba(190, 255, 210, .38);
+    border: 1px solid rgba(163, 255, 202, .78);
 
-    box-shadow:
-        -5px -5px 10px rgba(210, 255, 225, .07),
-         6px  7px 14px rgba(0, 0, 0, .58),
-        inset 1px 1px 2px rgba(255, 255, 255, .18),
-        inset -3px -4px 7px rgba(0, 45, 20, .32);
+    transition: filter .25s ease;
+}
 
-    transition:
-        background .25s ease,
-        box-shadow .25s ease,
-        transform .25s ease;
+/* Reflexo curvo interno */
+.perfil-usuario::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+
+    background:
+        radial-gradient(ellipse at 22% 9%, rgba(255, 255, 255, .72), transparent 31%),
+        linear-gradient(153deg, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .08) 49%, transparent 50%);
+
+    pointer-events: none;
 }
 
 /* HOVER — REFLEXO CONTROLADO */
 .perfil-usuario:hover {
-    background: linear-gradient(
-        145deg,
-        #55f397 0%,
-        #27d875 48%,
-        #0a8845 100%
-    );
-
-    box-shadow:
-        -6px -6px 12px rgba(210, 255, 225, .09),
-         7px  8px 16px rgba(0, 0, 0, .62),
-        inset 1px 1px 2px rgba(255, 255, 255, .22),
-        inset -3px -4px 7px rgba(0, 45, 20, .30);
+    filter: brightness(1.08);
 }
 
 /* PERFIL — ACABAMENTO PRATA METÁLICO */
@@ -170,20 +163,22 @@ text-shadow:
 /* ID: DARK-007 | REF: APP.BASE | SELETOR: .perfil-cabeca, .perfil-corpo */
 .perfil-cabeca,
 .perfil-corpo {
+    z-index: 1;
+
     background: linear-gradient(
         145deg,
-        #ffffff 0%,
-        #edf5f0 25%,
-        #bdcec3 48%,
-        #ffffff 68%,
-        #c9d9ce 100%
+        #ffffff 8%,
+        #eef7f3 37%,
+        #c0d3cc 76%,
+        #f3fff9 100%
     );
 
     box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, .95),
-        inset 0 -2px 3px rgba(35, 64, 46, .18),
-        0 1px 2px rgba(0, 0, 0, .25);
+        inset 0 1px 1px rgba(255, 255, 255, .9),
+        inset 0 -1px 1px rgba(43, 89, 65, .16),
+        0 1px 2px rgba(0, 28, 13, .32);
 }
+
 /* Navegação superior */
 /* ID: DARK-008 | REF: APP.NAVIGATION.PRIMARY | SELETOR: .botao-menu */
 .botao-menu {
@@ -1504,15 +1499,16 @@ header.cabecalho .logo-simbolo {
         0 0 6px rgba(255, 45, 60, .20);
 }
 
-/* NEUMORFISMO — ÍCONE DE PERFIL/LOGIN */
+/* PERFIL/LOGIN — PROFUNDIDADE E ARO LUMINOSO */
 
 /* ID: DARK-128 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .perfil-usuario */
 .acoes-cabecalho .perfil-usuario {
     box-shadow:
-        -6px -6px 13px rgba(210, 255, 225, .09),
-         7px  7px 15px rgba(0, 0, 0, .75),
-         0 0 8px rgba(38, 170, 85, .08)
-       ;
+        inset 0 1px 2px rgba(234, 255, 244, .55),
+        inset 0 -2px 4px rgba(34, 255, 127, .48),
+        inset 0 0 4px rgba(0, 55, 23, .28),
+        0 0 5px rgba(34, 255, 127, .30),
+        0 2px 5px rgba(0, 0, 0, .48);
 }
 
 /* SINO — NEUMORFISMO DO ÍCONE DE PERFIL */
