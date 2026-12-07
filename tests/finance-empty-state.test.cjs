@@ -253,7 +253,7 @@ test('cada cartão-modelo contém os quatro rótulos e reutiliza os dois ícones
     financeiroRenderizadores.configurarDependencias({
         elemento: (tag, className, text) => new FakeElement(tag, className, text),
         criarBotao: (rotulo, classe) => new FakeElement('button', classe, rotulo),
-        dataISO: () => '2026-12-06',
+        obterDataHoje: () => '2026-12-06',
         formatarData: (data) => data,
         formatarMoeda: (valor) => String(valor),
         obterModeloSvg(nome) {

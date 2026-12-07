@@ -11,14 +11,14 @@
 }(typeof window !== "undefined" ? window : this, function () {
     "use strict";
 
-    var dataISO = null;
+    var obterDataHoje = null;
 
     function configurarDependencias(dependencias) {
-        if (!dependencias || typeof dependencias.dataISO !== "function") {
-            throw new TypeError("A dependência dataISO deve ser uma função.");
+        if (!dependencias || typeof dependencias.obterDataHoje !== "function") {
+            throw new TypeError("A dependência obterDataHoje deve ser uma função.");
         }
 
-        dataISO = dependencias.dataISO;
+        obterDataHoje = dependencias.obterDataHoje;
         return api;
     }
 
@@ -29,13 +29,13 @@
     }
 
     function calcularResumoFinanceiro(registros, periodo) {
-        if (typeof dataISO !== "function") {
+        if (typeof obterDataHoje !== "function") {
             throw new Error(
-                "Configure a dependência dataISO antes de calcular o resumo financeiro."
+                "Configure a dependência obterDataHoje antes de calcular o resumo financeiro."
             );
         }
 
-        var hoje = dataISO(new Date());
+        var hoje = obterDataHoje();
 
         // Registros do mês selecionado
         var mes = registrosDoMes(registros, periodo);

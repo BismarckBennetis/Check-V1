@@ -1154,6 +1154,7 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
     }
     const criarMesSelect = new Function('elemento', 'Date', 'competenciaInicialPaineis', `
         var financeiro = null;
+        function obterDataCivilFinanceiro() { return '2026-12-06'; }
         ${extract('function dataISO(')}
         return (${extract('function criarMesSelect(')});
     `)((tag, css, text) => new PanelNode(tag, css, text), FixedDate, '2026-12');
@@ -1192,9 +1193,8 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
     assert.equal(manager.intencaoConsultaMensal, 'manual');
     assert.equal(manager.root.querySelector('h2').textContent, 'Financeiro');
     assert.deepEqual(environment.snapshotStorage(), before);
-    // Known defect, not an acceptance contract: sincronizarMesFinanceiro does not
-    // update financeiroHeaderMonthSelect when another selector changes the month.
-    // Do not assert stale header values; a future correction must remain possible.
+    // Cross-selector synchronization and clock-driven renewal are exercised with
+    // the production handlers in financeiro-formulario.test.cjs.
 });
 
 test('criarPainel preserva o formulário genérico e o formulário especializado do Financeiro', () => {

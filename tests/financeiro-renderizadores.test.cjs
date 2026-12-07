@@ -150,6 +150,10 @@ class FakeElement {
     }
 
     get children() { return this.childNodes.filter(node => node.nodeType === 1); }
+    querySelector(selector) {
+        assert.ok(selector.startsWith('.'));
+        return findByClass(this, selector.slice(1));
+    }
 
     set innerHTML(markup) {
         const nodes = parseSvgFragment(markup);
@@ -296,7 +300,7 @@ const criarDespesaDoDia = financeiroRenderizadores.criarDespesaDoDia;
 const criarDespesaVaziaDoDia = financeiroRenderizadores.criarDespesaVaziaDoDia;
 const iconeContaModelo = new FakeElement('svg', 'icone-cifrao-modelo');
 
-function configurarRenderizadoresFinanceiros() {
+function configurarRenderizadoresFinanceiros(obterDataHoje = dataISO) {
     const modelos = {
         iconeContaModelo,
         iconeDespesaHojeModelo,
@@ -307,7 +311,7 @@ function configurarRenderizadoresFinanceiros() {
     financeiroRenderizadores.configurarDependencias({
         elemento,
         criarBotao,
-        dataISO,
+        obterDataHoje,
         formatarData,
         formatarMoeda,
         obterModeloSvg(nome) {
@@ -324,6 +328,57 @@ function configurarRenderizadoresFinanceiros() {
 }
 
 configurarRenderizadoresFinanceiros();
+
+test('tempo financeiro: atualização de estados preserva cartões, ações, comprovantes e SVGs de receitas', () => {
+    let hoje = '2028-02-29';
+    configurarRenderizadoresFinanceiros(() => hoje);
+    try {
+        const records = [
+            criarRegistro({ id: 'pendente', data: '2028-02-29', pago: false }),
+            criarRegistro({ id: 'paga', data: '2028-02-28', pago: true }),
+            criarRegistro({ id: 'receita', tipo: 'receita', data: '2028-02-28', pago: true,
+                comprovante: { nome: 'nota.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ==' } })
+        ];
+        const list = new FakeElement('div');
+        const cards = records.map(r => list.appendChild(criarRegistroFinanceiro(r, {})));
+        const actions = cards.map(c => findByClass(c, 'check-record-actions'));
+        const receita = findByClass(cards[2], 'check-record-state');
+        const svgNodes = [...receita.childNodes];
+        const receipt = findByClass(cards[2], 'check-receipt-link');
+        hoje = '2028-03-01';
+        financeiroRenderizadores.atualizarEstadosTemporais(list, records);
+        assert.equal(findByClass(cards[0], 'check-record-state').textContent, 'Atrasada');
+        const textNode = findByClass(cards[0], 'check-record-state').childNodes[0];
+        financeiroRenderizadores.atualizarEstadosTemporais(list, records);
+        assert.equal(findByClass(cards[0], 'check-record-state').childNodes[0], textNode);
+        hoje = '2028-02-28';
+        financeiroRenderizadores.atualizarEstadosTemporais(list, records);
+        assert.equal(findByClass(cards[0], 'check-record-state').textContent, 'Pendente');
+        assert.deepEqual(list.children, cards);
+        assert.deepEqual(cards.map(c => findByClass(c, 'check-record-actions')), actions);
+        assert.deepEqual(receita.childNodes, svgNodes);
+        assert.equal(findByClass(cards[2], 'check-receipt-link'), receipt);
+        assert.equal(findByClass(cards[1], 'check-record-state').textContent, 'Paga');
+    } finally { configurarRenderizadoresFinanceiros(); }
+});
+
+test('fonte financeira: cartões usam a data injetada, incluindo hoje, futuro, pagos e receitas', () => {
+    let hoje = '2028-02-29';
+    configurarRenderizadoresFinanceiros(() => hoje);
+    try {
+        const records = [
+            criarRegistro({ data: '2028-02-28', pago: false }),
+            criarRegistro({ data: '2028-02-29', pago: false }),
+            criarRegistro({ data: '2028-03-01', pago: false }),
+            criarRegistro({ data: '2028-02-28', pago: true }),
+            criarRegistro({ tipo: 'receita', data: '2028-02-28', pago: false })
+        ];
+        const states = () => records.map(r => findByClass(criarRegistroFinanceiro(r, {}), 'check-record-state').textContent);
+        assert.deepEqual(states(), ['Atrasada', 'Pendente', 'Pendente', 'Paga', 'Prevista']);
+        hoje = '2028-03-01';
+        assert.deepEqual(states(), ['Atrasada', 'Atrasada', 'Pendente', 'Paga', 'Prevista']);
+    } finally { configurarRenderizadoresFinanceiros(); }
+});
 
 function carregarRenderizadoresNaoConfigurados() {
     const isolatedModule = { exports: {} };

@@ -1011,12 +1011,17 @@ function limitarValor(valor, minimo, maximo) {
     var modulos = Object.create(null);
     var dataCivilInicialFinanceiro = obterDataCivilFinanceiro();
     var competenciaInicialPaineis = dataCivilInicialFinanceiro.slice(0, 7);
+    var competenciaOpcoesFinanceiro = competenciaInicialPaineis;
     var referenciaNavegacaoFinanceiro = dataCivilInicialFinanceiro;
     // Vazio significa TODAS; o input apenas apresenta esta consulta.
     var dataConsultadaAgendaFinanceiro = "";
+    var ultimaDataRenderizadaFinanceiro = dataCivilInicialFinanceiro;
+    var atualizacaoTemporalFinanceiroInstalada = false;
 
     function obterDataCivilFinanceiro() {
-        return dataISO(new Date());
+        var estado = escopo.CheckClock && escopo.CheckClock.obterEstado();
+        if (!estado) throw new Error("Inicialize CheckClock antes do Financeiro.");
+        return estado.dataLocal;
     }
 
     function obterDataReferenciaFormularioFinanceiro() {
@@ -1042,7 +1047,7 @@ function limitarValor(valor, minimo, maximo) {
     }
 
     escopo.CheckFinanceiroResumo.configurarDependencias({
-        dataISO: dataISO
+        obterDataHoje: obterDataCivilFinanceiro
     });
 
     /* ID: JAS-005 | HELPERS COMPARTILHADOS DE DATA
@@ -1143,7 +1148,7 @@ function limitarValor(valor, minimo, maximo) {
     escopo.CheckFinanceiroRenderizadores.configurarDependencias({
         elemento: elemento,
         criarBotao: criarBotao,
-        dataISO: dataISO,
+        obterDataHoje: obterDataCivilFinanceiro,
         formatarData: formatarData,
         formatarMoeda: formatarMoeda,
         obterModeloSvg: obterModeloSvg
@@ -1286,20 +1291,15 @@ function limitarValor(valor, minimo, maximo) {
         }
     }
 
-    function criarMesSelect(classe, label, formato) {
-    var seletor = elemento("select", classe);
+    function criarMesSelect(classe, label, formato, seletorExistente) {
+    var seletor = seletorExistente || elemento("select", classe);
+    if (seletorExistente) limpar(seletor);
     seletor.setAttribute("aria-label", label);
 
-    var agora = new Date();
+    var partesHoje = obterDataCivilFinanceiro().split("-");
+    var agora = new Date(Number(partesHoje[0]), Number(partesHoje[1]) - 1, Number(partesHoje[2]), 12);
 
-    for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
-        var data = new Date(
-            agora.getFullYear(),
-            agora.getMonth() + deslocamento,
-            1,
-            12
-        );
-
+    function adicionarOpcao(data) {
         var valor = dataISO(data).slice(0, 7);
 
         var mesCompleto = formato === "mes-completo" ||
@@ -1327,9 +1327,21 @@ function limitarValor(valor, minimo, maximo) {
         });
 
         seletor.appendChild(opcao);
+        return opcao;
     }
 
-    seletor.value = financeiro ? financeiro.filter : competenciaInicialPaineis;
+    for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
+        adicionarOpcao(new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1, 12));
+    }
+    var selecionado = financeiro ? financeiro.filter : competenciaInicialPaineis;
+    if (seletorExistente && !Array.from(seletor.children).some(function (opcao) {
+        return opcao.value === selecionado;
+    })) {
+        var partes = selecionado.split("-");
+        var opcaoSelecionada = adicionarOpcao(new Date(Number(partes[0]), Number(partes[1]) - 1, 1, 12));
+        if (selecionado < seletor.firstChild.value) seletor.insertBefore(opcaoSelecionada, seletor.firstChild);
+    }
+    seletor.value = selecionado;
 
     return seletor;
 }
@@ -2378,8 +2390,8 @@ if (barraFinanceira) {
             Number(partes[2]),
             12
         );
-        var hoje = new Date();
-        hoje.setHours(12, 0, 0, 0);
+        var partesHoje = obterDataCivilFinanceiro().split("-");
+        var hoje = new Date(Number(partesHoje[0]), Number(partesHoje[1]) - 1, Number(partesHoje[2]), 12);
         var diferenca = Math.round(
             (selecionada.getTime() - hoje.getTime()) / 86400000
         );
@@ -2435,10 +2447,16 @@ var estadoFinanceiroGeral = null;
     }
 
         function sincronizarMesFinanceiro() {
-        if (seletorMesInicio && seletorMesInicio.tagName === "SELECT") {
-            seletorMesInicio.value = financeiro.filter;
+        var competenciaAtual = obterDataCivilFinanceiro().slice(0, 7);
+        var renovarOpcoes = competenciaOpcoesFinanceiro !== competenciaAtual;
+        function sincronizar(seletor, formato, label) {
+            if (!seletor || seletor.tagName !== "SELECT") return;
+            if (renovarOpcoes) criarMesSelect(seletor.className, label, formato, seletor);
+            seletor.value = financeiro.filter;
         }
-
+        sincronizar(financeiro.financeiroHeaderMonthSelect, "mes-completo-ano", "Consultar registros por mês");
+        sincronizar(seletorMesInicio, "mes-completo", "Selecionar mês financeiro");
+        competenciaOpcoesFinanceiro = competenciaAtual;
     }
 
     function instalarMesInicio() {
@@ -2758,23 +2776,7 @@ function renderizarListaDiaFinanceiro() {
 
     // DATA VAZIA = LISTA COMPLETA
     var dataFiltro = dataConsultadaAgendaFinanceiro;
-
-    var botaoDia = headerDia.querySelector(
-        ".check-finance-day-label"
-    );
-
-    if (botaoDia) {
-        botaoDia.textContent = dataFiltro
-            ? nomeDiaFinanceiro(dataFiltro)
-            : "TODAS";
-
-        botaoDia.setAttribute(
-            "aria-label",
-            dataFiltro
-                ? "Selecionar data: " + formatarData(dataFiltro)
-                : "Todas as despesas. Selecionar uma data específica."
-        );
-    }
+    atualizarRotuloDiaFinanceiro();
 
     // MANTER AS SETAS VISÍVEIS
         var setas = headerDia.querySelectorAll(
@@ -2817,7 +2819,7 @@ function renderizarListaDiaFinanceiro() {
         if (alvo) alvo.textContent = valor;
     }
 
-    function renderizarFinanceiroInicio() {
+    function renderizarFinanceiroInicio(preservarAgenda) {
         if (!dashboardFinanceiro) return;
         var registros;
         try {
@@ -2920,7 +2922,49 @@ function renderizarListaDiaFinanceiro() {
                 variant: "warning"
             });
         }
-        renderizarListaDiaFinanceiro();
+        if (!preservarAgenda) renderizarListaDiaFinanceiro();
+    }
+
+    function atualizarRotuloDiaFinanceiro() {
+        var botaoDia = headerDia && headerDia.querySelector(".check-finance-day-label");
+        if (!botaoDia) return;
+        var data = dataConsultadaAgendaFinanceiro;
+        botaoDia.textContent = data ? nomeDiaFinanceiro(data) : "TODAS";
+        botaoDia.setAttribute("aria-label", data
+            ? "Selecionar data: " + formatarData(data)
+            : "Todas as despesas. Selecionar uma data específica.");
+    }
+
+    function atualizarTempoFinanceiro() {
+        var hoje = obterDataCivilFinanceiro();
+        if (hoje === ultimaDataRenderizadaFinanceiro) return;
+        ultimaDataRenderizadaFinanceiro = hoje;
+        if (!dataConsultadaAgendaFinanceiro) referenciaNavegacaoFinanceiro = hoje;
+        var mudouConsultaMensal = financeiro.intencaoConsultaMensal === "automatica" &&
+            financeiro.filter !== hoje.slice(0, 7);
+        if (mudouConsultaMensal) financeiro.filter = hoje.slice(0, 7);
+        sincronizarMesFinanceiro();
+        if (mudouConsultaMensal) {
+            financeiro.render();
+        } else {
+            try {
+                var registros = escopo.CheckData.listar("financeiro");
+                escopo.CheckFinanceiroRenderizadores.atualizarEstadosTemporais(financeiro.list, registros);
+                renderizarResumoFinanceiro(financeiro.summary, registros, financeiro.filter, null);
+            } catch (erro) {
+                financeiro.render();
+            }
+        }
+        atualizarRotuloDiaFinanceiro();
+        renderizarFinanceiroInicio(true);
+    }
+
+    function instalarAtualizacaoTemporalFinanceiro() {
+        if (atualizacaoTemporalFinanceiroInstalada) return;
+        atualizacaoTemporalFinanceiroInstalada = true;
+        escopo.addEventListener("check:tempo-alterado", atualizarTempoFinanceiro);
+        // Também consome o snapshot mais recente se a instalação for tardia.
+        atualizarTempoFinanceiro();
     }
 
     function abrirPaginaMeusPlanos(modulo, opcoes) {
@@ -3078,6 +3122,7 @@ function renderizarListaDiaFinanceiro() {
     });
 
     if (seletorMesInicio) sincronizarMesFinanceiro();
+    instalarAtualizacaoTemporalFinanceiro();
 })(window);
 
 /* ==========================================================

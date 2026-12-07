@@ -17,7 +17,7 @@
         var nomes = [
             "elemento",
             "criarBotao",
-            "dataISO",
+            "obterDataHoje",
             "formatarData",
             "formatarMoeda",
             "obterModeloSvg"
@@ -27,7 +27,7 @@
             return typeof novasDependencias[nome] !== "function";
         })) {
             throw new TypeError(
-                "Configure elemento, criarBotao, dataISO, formatarData, formatarMoeda e obterModeloSvg."
+                "Configure elemento, criarBotao, obterDataHoje, formatarData, formatarMoeda e obterModeloSvg."
             );
         }
 
@@ -54,7 +54,7 @@
     function criarRegistroFinanceiro(registro, manager) {
         exigirDependencias();
 
-        var hoje = dependencias.dataISO(new Date());
+        var hoje = dependencias.obterDataHoje();
         var artigo = dependencias.elemento("article", "check-record check-financial-record");
         artigo.dataset.recordId = registro.id;
         artigo.dataset.tipo = registro.tipo;
@@ -259,8 +259,23 @@
             </svg>
         `;
     }
+
         artigo.appendChild(acoes);
         return artigo;
+    }
+
+    function atualizarEstadosTemporais(lista, registros) {
+        exigirDependencias();
+        var hoje = dependencias.obterDataHoje();
+        var porId = Object.create(null);
+        registros.forEach(function (registro) { porId[registro.id] = registro; });
+        Array.from(lista.children).forEach(function (cartao) {
+            var registro = porId[cartao.dataset.recordId];
+            if (!registro || registro.tipo === "receita" || registro.pago) return;
+            var alvo = cartao.querySelector(".check-record-state");
+            var texto = registro.data < hoje ? "Atrasada" : "Pendente";
+            if (alvo && alvo.textContent !== texto) alvo.textContent = texto;
+        });
     }
 
     function criarLinhaConta(registro, iconeModelo) {
@@ -467,6 +482,7 @@
     var api = Object.freeze({
         configurarDependencias: configurarDependencias,
         criarRegistroFinanceiro: criarRegistroFinanceiro,
+        atualizarEstadosTemporais: atualizarEstadosTemporais,
         criarLinhaConta: criarLinhaConta,
         criarDespesaDoDia: criarDespesaDoDia,
         criarDespesaVaziaDoDia: criarDespesaVaziaDoDia

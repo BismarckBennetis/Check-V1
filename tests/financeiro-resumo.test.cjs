@@ -56,7 +56,7 @@ function assertResumo(resumo, esperado) {
     }
 }
 
-test('financeiro/resumo.js exige dataISO e mantém os cenários de caracterização', async (t) => {
+test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracterização', async (t) => {
     await t.test('rejeita o cálculo antes da configuração', () => {
         assert.throws(
             () => financeiroResumo.calcularResumoFinanceiro([], '2026-03'),
@@ -65,7 +65,7 @@ test('financeiro/resumo.js exige dataISO e mantém os cenários de caracterizaç
     });
 
     financeiroResumo.configurarDependencias({
-        dataISO: () => '2026-03-15'
+        obterDataHoje: () => '2026-03-15'
     });
 
     await t.test('mês vazio retorna totais e progresso zerados', () => {

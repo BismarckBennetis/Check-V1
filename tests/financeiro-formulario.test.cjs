@@ -102,13 +102,23 @@ class FormElement {
     }
     appendChild(child) { this.children.push(child); child.parentElement = this; return child; }
     removeChild(child) { this.children.splice(this.children.indexOf(child), 1); child.parentElement = null; return child; }
+    insertBefore(child, before) {
+        if (child.parentElement) child.parentElement.removeChild(child);
+        this.children.splice(this.children.indexOf(before), 0, child);
+        child.parentElement = this;
+        return child;
+    }
     setAttribute(name, value) { this.attributes[name] = String(value); }
     addEventListener(name, callback) { (this.listeners[name] ||= []).push(callback); }
     dispatch(name, event = {}) { for (const callback of this.listeners[name] || []) callback({ preventDefault() {}, ...event }); }
-    focus() {} select() {} reportValidity() { return true; }
+    focus() { FormElement.focused = this; }
+    select() {} reportValidity() { return true; }
     showModal() { this.open = true; }
     close() { this.open = false; this.dispatch('close'); }
     get firstChild() { return this.children[0] || null; }
+    get lastElementChild() { return this.children.at(-1) || null; }
+    // SVG presentation is covered by financeiro-renderizadores; no SVG layout here.
+    insertAdjacentHTML(_position, markup) { this.insertedMarkup = markup; }
     querySelector(selector) {
         return findElement({ children: this.children }, node => selector.startsWith('.')
             ? (node.className || '').split(/\s+/).includes(selector.slice(1))
@@ -255,12 +265,11 @@ const genericDuplicate = new Function(`return (${inlineFunction('isDuplicate')})
 // - financeiro-resumo: strict overdue boundary, paid items and cross-month totals;
 // - existing tests below: edit/cancel preserve date, flags, receipt and identity;
 // - receitas-extras: first day of the selected month, not today's date.
-// Desired later (not asserted here): CheckClock refreshes civil "today" while
-// preserving manual consultation and open forms. No stale initial date is frozen
-// as an acceptance contract. These tests do not simulate a full page's clock.
+// C/D/E also exercise the real clock factory and temporal handlers below.
+// The DOM boundary does not simulate a complete browser page or native pickers.
 // The optional home month control is exercised with a DOM fixture; current
-// index.html has no .financeiro-mes-card. Header synchronization is a known
-// defect documented in formulario-generico, not a required stale-value result.
+// index.html has no .financeiro-mes-card. Synchronization is covered in both
+// directions, without stale-value contracts.
 class FinancialDate extends Date {
     constructor(...args) { super(...(args.length ? args : [2026, 11, 6, 12])); }
     static now() { return new FinancialDate().getTime(); }
@@ -279,31 +288,58 @@ function createAgendaNavigation(options = {}) {
     const list = new FormElement('div');
     const element = (tag, className = '', text = '') => {
         const node = new FormElement(tag);
+        if (tag === 'select') node.tagName = 'SELECT';
         node.className = className; node.textContent = text;
         return node;
     };
     // Execute production navigation, filtering and render orchestration together.
     // Only DOM boundaries and individual row presentation are adapted here.
-    return new Function('environment', 'elemento', 'headerDia', 'listaDia', 'Date', 'agenda', `
-        var escopo = { CheckData: environment.CheckData, CheckFinanceiroAgenda: agenda };
+    return new Function('environment', 'elemento', 'headerDia', 'listaDia', 'Date', 'agenda', 'clock', 'options', 'renderizadores', 'resumo', `
+        var counts = { panel: 0, agenda: 0, home: 0, summary: 0 };
+        var escopo = { CheckData: environment.CheckData, CheckFinanceiroAgenda: agenda,
+            CheckFinanceiroRenderizadores: renderizadores, CheckFinanceiroResumo: resumo,
+            addEventListener: function (type, listener) { options.eventTarget.addEventListener(type, listener); },
+            CheckClock: clock || { obterEstado: function () { return { dataLocal: dataISO(new Date()) }; } } };
+        escopo.CheckFinanceiroAgenda = { renderizar: function () {
+            counts.agenda++; return agenda.renderizar.apply(agenda, arguments);
+        } };
         var document = { createElementNS: function (_ns, tag) { return elemento(tag); } };
         var calendarioDiaInput = null;
         ${script.slice(script.indexOf('    var dataCivilInicialFinanceiro ='),
             script.indexOf('    function elemento(', script.indexOf('    var dataCivilInicialFinanceiro =')))}
         var seletorMesInicio = elemento('div');
         var financeiro = { filter: competenciaInicialPaineis, intencaoConsultaMensal: 'automatica' };
+        financeiro.list = elemento('div');
+        financeiro.summary = elemento('div');
+        elemento('section').appendChild(financeiro.summary);
         var filterRecords = (${inlineFunction('filterRecords')});
         financeiro.render = function () {
+            counts.panel++;
             financeiro.visible = filterRecords(escopo.CheckData.listar('financeiro'), financeiro.filter, false);
+            limpar(financeiro.list);
+            financeiro.visible.forEach(function (registro) {
+                financeiro.list.appendChild(renderizadores.criarRegistroFinanceiro(registro, financeiro));
+            });
+            renderizarResumoFinanceiro(financeiro.summary, escopo.CheckData.listar('financeiro'), financeiro.filter, null);
         };
-        function renderizarFinanceiroInicio() { renderizarListaDiaFinanceiro(); }
+        function renderizarFinanceiroInicio(preservarAgenda) {
+            counts.home++; if (!preservarAgenda) renderizarListaDiaFinanceiro();
+        }
         function criarDespesaDoDia(registro) { var row = elemento('article'); row.record = registro; return row; }
         function criarDespesaVaziaDoDia() { return elemento('article'); }
         function limpar(node) { while (node.firstChild) node.removeChild(node.firstChild); }
         ${extractNamedFunction('criarBotao')}
         ${extractNamedFunction('dataISO')}
         ${extractNamedFunction('formatarData')}
+        ${extractNamedFunction('formatarMoeda')}
+        ${extractNamedFunction('criarMetrica')}
+        ${extractNamedFunction('calcularResumoFinanceiro')}
+        var resumoReal = (${extractNamedFunction('renderizarResumoFinanceiro')});
+        function renderizarResumoFinanceiro() { counts.summary++; return resumoReal.apply(null, arguments); }
         ${extractNamedFunction('nomeDiaFinanceiro')}
+        ${extractNamedFunction('atualizarRotuloDiaFinanceiro')}
+        ${extractNamedFunction('atualizarTempoFinanceiro')}
+        ${extractNamedFunction('instalarAtualizacaoTemporalFinanceiro')}
         ${extractNamedFunction('criarEstadoVazio')}
         ${extractNamedFunction('renderizarListaDiaFinanceiro')}
         ${extractNamedFunction('mudarDiaFinanceiro')}
@@ -311,19 +347,258 @@ function createAgendaNavigation(options = {}) {
         ${extractNamedFunction('criarMesSelect')}
         ${extractNamedFunction('sincronizarMesFinanceiro')}
         ${extractNamedFunction('instalarMesInicio')}
+        resumo.configurarDependencias({ obterDataHoje: obterDataCivilFinanceiro });
+        renderizadores.configurarDependencias({ elemento: elemento, criarBotao: criarBotao,
+            obterDataHoje: obterDataCivilFinanceiro, formatarData: formatarData,
+            formatarMoeda: formatarMoeda, obterModeloSvg: function () { return null; } });
         instalarNavegacaoDia();
+        financeiro.financeiroHeaderMonthSelect = criarMesSelect('check-finance-header-month', 'Consultar registros por mês', 'mes-completo-ano');
+        var manager = financeiro;
+        financeiro.financeiroHeaderMonthSelect.addEventListener('change',
+            (${extractFunctionAfter('manager.financeiroHeaderMonthSelect.addEventListener(')}));
         instalarMesInicio();
         renderizarListaDiaFinanceiro();
         financeiro.render();
+        if (options.temporal) instalarAtualizacaoTemporalFinanceiro();
         return { environment: environment, input: calendarioDiaInput, list: listaDia,
             header: headerDia, monthly: seletorMesInicio, financeiro: financeiro,
             reference: obterDataReferenciaFormularioFinanceiro,
             today: obterDataCivilFinanceiro,
+            relative: nomeDiaFinanceiro,
+            counts: counts,
+            install: instalarAtualizacaoTemporalFinanceiro,
+            summary: function () { return resumo.calcularResumoFinanceiro(escopo.CheckData.listar('financeiro'), financeiro.filter); },
             consulted: function () { return dataConsultadaAgendaFinanceiro; },
             move: mudarDiaFinanceiro,
             render: renderizarListaDiaFinanceiro };
-    `)(environment, element, header, list, date, require('../financeiro-agenda.js'));
+    `)(environment, element, header, list, date, require('../financeiro-agenda.js'), options.CheckClock, options,
+        require('../financeiro/renderizadores.js'), require('../financeiro/resumo.js'));
 }
+
+function createTemporalNavigation(initial = '2026-12-06T23:59', options = {}) {
+    const instant = civil => {
+        const [y, m, d, hour = 12, minute = 0] = civil.split(/[-T:]/).map(Number);
+        return new Date(y, m - 1, d, hour, minute).getTime();
+    };
+    let now = instant(initial), offset = 0, id = 0;
+    const active = new Map(), listeners = [];
+    class ClockDate extends Date { getTimezoneOffset() { return offset; } }
+    class ClockEvent { constructor(type, options) { this.type = type; this.detail = options.detail; } }
+    const eventTarget = {
+        addEventListener(type, fn) { assert.equal(type, 'check:tempo-alterado'); listeners.push(fn); },
+        dispatchEvent(event) { for (const fn of listeners) fn(event); }
+    };
+    const factory = new Function('Date', 'CustomEvent', `return (${extractNamedFunction('criarRelogioTemporal')});`)(ClockDate, ClockEvent);
+    const clock = factory({
+        obterAgora: () => now,
+        agendar(fn, delay) { const timer = ++id; active.set(timer, { fn, delay }); return timer; },
+        cancelar(timer) { active.delete(timer); },
+        aoAtualizar() {}, eventTarget
+    });
+    clock.iniciar();
+    const h = createAgendaNavigation({ temporal: !options.deferInstall, CheckClock: clock, eventTarget });
+    return { ...h, clock, active, listeners,
+        advance(civil, nextOffset = offset) { now = instant(civil); offset = nextOffset; clock.atualizar('visibilidade'); },
+        repeat() { eventTarget.dispatchEvent(new ClockEvent('check:tempo-alterado', { detail: clock.obterEstado() })); }
+    };
+}
+
+test('tempo financeiro: instalação tardia consome snapshot atual sem perder virada ou duplicar assinatura', () => {
+    const h = createTemporalNavigation('2026-12-31T23:59', { deferInstall: true });
+    const before = h.environment.snapshotStorage();
+    assert.equal(h.listeners.length, 0);
+    h.advance('2027-02-10T10:00');
+    assert.equal(h.financeiro.filter, '2026-12');
+    h.install();
+    assert.equal(h.financeiro.filter, '2027-02');
+    assert.equal(h.reference(), '2027-02-10');
+    const counts = { ...h.counts };
+    h.install(); h.repeat();
+    assert.deepEqual(h.counts, counts);
+    assert.equal(h.listeners.length, 1);
+    assert.equal(h.active.size, 1);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+test('controles financeiros: seletores sincronizam nos dois sentidos sem eventos artificiais ou duplicação', () => {
+    const h = createTemporalNavigation();
+    const header = h.financeiro.financeiroHeaderMonthSelect, home = h.monthly;
+    const before = h.environment.snapshotStorage();
+    const counts = { ...h.counts };
+    home.value = '2026-11'; home.dispatch('change');
+    assert.equal(header.value, '2026-11');
+    assert.equal(h.financeiro.filter, '2026-11');
+    assert.equal(h.counts.panel, counts.panel + 1);
+    assert.equal(h.counts.home, counts.home + 1);
+    assert.equal(h.counts.agenda, counts.agenda + 1);
+    header.value = '2026-12'; header.dispatch('change');
+    assert.equal(home.value, '2026-12');
+    assert.equal(h.financeiro.filter, '2026-12');
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.counts.panel, counts.panel + 2);
+    assert.equal(h.counts.home, counts.home + 2);
+    assert.equal(header.listeners.change.length, 1);
+    assert.equal(home.listeners.change.length, 1);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+test('controles financeiros: janela mensal renova opções sem trocar seletores, listeners ou consulta manual', () => {
+    const h = createTemporalNavigation('2026-12-31T23:59');
+    const header = h.financeiro.financeiroHeaderMonthSelect, home = h.monthly;
+    const oldOption = header.children[0];
+    h.advance('2027-01-01T00:00');
+    assert.equal(h.financeiro.financeiroHeaderMonthSelect, header);
+    assert.equal(h.monthly, home);
+    assert.equal(header.value, '2027-01');
+    assert.equal(home.value, '2027-01');
+    assert.equal(header.children.length, 73);
+    assert.equal(header.children[0].value, '2024-01');
+    assert.notEqual(header.children[0], oldOption);
+    assert.equal(header.children.at(-1).value, '2030-01');
+    const currentOption = header.children[0];
+    h.advance('2027-01-02T00:00');
+    assert.equal(header.children[0], currentOption);
+    header.value = '2027-01'; header.dispatch('change');
+    const before = h.environment.snapshotStorage();
+    h.advance('2035-05-10T10:00');
+    for (const select of [header, home]) {
+        assert.equal(select.value, '2027-01');
+        assert.equal(select.children.length, 74);
+        assert.equal(select.children[0].value, '2027-01');
+        assert.equal(select.children.filter(n => n.value === '2027-01').length, 1);
+        assert.equal(select.listeners.change.length, 1);
+    }
+    assert.equal(h.financeiro.filter, '2027-01');
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.listeners.length, 1);
+    assert.equal(h.active.size, 1);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+test('tempo financeiro: meia-noite atualiza atrasos sem reconstruir cartões nem agenda TODAS', () => {
+    const h = createTemporalNavigation();
+    const before = h.environment.snapshotStorage(), writes = h.environment.operations.length;
+    const counts = { ...h.counts }, cards = [...h.financeiro.list.children], rows = [...h.list.children];
+    const current = () => h.financeiro.list.children.find(n => n.dataset.recordId === h.financeiro.visible.find(r => r.titulo === 'Dezembro').id);
+    assert.equal(current().querySelector('.check-record-state').textContent, 'Pendente');
+    h.advance('2026-12-07T00:00');
+    assert.equal(current().querySelector('.check-record-state').textContent, 'Atrasada');
+    assert.deepEqual(h.financeiro.list.children, cards);
+    assert.deepEqual(h.list.children, rows);
+    assert.equal(h.consulted(), '');
+    assert.equal(h.reference(), '2026-12-07');
+    assert.equal(h.counts.panel, counts.panel);
+    assert.equal(h.counts.agenda, counts.agenda);
+    assert.equal(h.counts.home, counts.home + 1);
+    assert.equal(h.counts.summary, counts.summary + 1);
+    assert.equal(h.summary().atrasadas.length, 2);
+    const after = { ...h.counts };
+    h.advance('2026-12-07T00:01'); h.repeat(); h.install(); h.install();
+    assert.deepEqual(h.counts, after);
+    assert.equal(h.listeners.length, 1);
+    assert.equal(h.active.size, 1);
+    assert.equal(h.environment.operations.length, writes);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+for (const [from, to] of [
+    ['2026-12-31T23:59', '2027-01-01T00:00'],
+    ['2028-02-28T23:59', '2028-02-29T00:00'],
+    ['2028-02-29T23:59', '2028-03-01T00:00'],
+    ['2026-12-06T23:59', '2028-05-10T10:00'],
+    ['2026-12-06T23:59', '2026-11-03T10:00']
+]) test(`tempo financeiro: competência automática acompanha ${from} → ${to} sem replay`, () => {
+    const h = createTemporalNavigation(from);
+    const before = h.environment.snapshotStorage(), counts = { ...h.counts };
+    h.advance(to);
+    assert.equal(h.today(), to.slice(0, 10));
+    assert.equal(h.financeiro.filter, to.slice(0, 7));
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'automatica');
+    assert.equal(h.reference(), to.slice(0, 10));
+    assert.equal(h.consulted(), '');
+    assert.equal(h.counts.panel - counts.panel, Number(from.slice(0, 7) !== to.slice(0, 7)));
+    assert.equal(h.counts.agenda, counts.agenda);
+    assert.equal(h.counts.home, counts.home + 1);
+    assert.equal(h.counts.summary, counts.summary + 1);
+    h.repeat(); assert.equal(h.counts.home, counts.home + 1);
+    assert.equal(h.active.size, 1);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+test('tempo financeiro: mês e dia explicitamente iguais ao atual continuam manuais após virada e fuso', () => {
+    const h = createTemporalNavigation('2026-12-31T23:59');
+    h.monthly.value = '2026-12'; h.monthly.dispatch('change');
+    h.input.value = '2026-12-31'; h.input.dispatch('change');
+    const before = h.environment.snapshotStorage(), rows = [...h.list.children];
+    h.advance('2027-01-01T00:00', -840);
+    assert.equal(h.financeiro.filter, '2026-12');
+    assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
+    assert.equal(h.consulted(), '2026-12-31');
+    assert.equal(h.reference(), '2026-12-31');
+    assert.equal(h.relative('2026-12-31'), 'ONTEM');
+    assert.deepEqual(h.list.children, rows);
+    const counts = { ...h.counts };
+    h.advance('2027-01-01T00:01', 120);
+    assert.deepEqual(h.counts, counts);
+    h.advance('2026-12-30T23:00', 120);
+    assert.equal(h.relative('2026-12-31'), 'AMANHÃ');
+    assert.equal(h.consulted(), '2026-12-31');
+    assert.equal(h.active.size, 1);
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+});
+
+test('tempo financeiro: formulário parcelado e edição com comprovante sobrevivem a eventos sem gravações', () => {
+    const h = createTemporalNavigation('2026-12-31T23:59');
+    const form = createSpecificSubmit(h.environment.CheckData, { obterDataReferenciaFormulario: h.reference });
+    form.manager.abrirNovoRegistroFinanceiro();
+    form.fields.inputDespesaVisual.value = 'Rascunho temporal';
+    form.fields.inputValorVisual.value = '12,34';
+    form.chooseType('parcelado'); form.setQuantity('3');
+    const dateNode = form.fields.inputVencimento;
+    const before = h.environment.snapshotStorage();
+    dateNode.focus();
+    h.advance('2027-01-01T00:00'); h.advance('2027-02-01T00:00'); h.repeat();
+    assert.equal(form.manager.financeiroNovoDialog.open, true);
+    assert.equal(form.fields.inputVencimento, dateNode);
+    assert.equal(FormElement.focused, dateNode);
+    assert.equal(dateNode.value, '2026-12-31');
+    assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '3x');
+    assert.equal(form.fields.inputDespesaVisual.value, 'Rascunho temporal');
+    assert.deepEqual(h.environment.snapshotStorage(), before);
+    form.cancel();
+    const original = h.environment.CheckData.adicionar('financeiro', financialRecord({
+        pago: true, comprovante: { nome: 'nota.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ==' }
+    }));
+    form.manager.financeiroFormulario.editar(original);
+    form.fields.textareaDescricao.value = 'Editar sem perder';
+    const editingStorage = h.environment.snapshotStorage();
+    h.advance('2025-02-01T00:00');
+    assert.equal(form.manager.financeiroEditingId, original.id);
+    assert.equal(dateNode.value, original.data);
+    assert.equal(form.fields.textareaDescricao.value, 'Editar sem perder');
+    assert.deepEqual(h.environment.snapshotStorage(), editingStorage);
+    form.submit();
+    const saved = h.environment.CheckData.listar('financeiro').find(r => r.id === original.id);
+    assert.deepEqual(saved.comprovante, original.comprovante);
+    assert.equal(saved.data, original.data);
+    assert.equal(saved.descricao, 'Editar sem perder');
+});
+
+test('fonte financeira: inicialização tardia, rótulos e resumo usam a data civil do CheckClock', () => {
+    const clock = { obterEstado: () => ({ dataLocal: '2028-02-29' }) };
+    const h = createAgendaNavigation({ CheckClock: clock });
+    assert.equal(h.today(), '2028-02-29');
+    assert.equal(h.reference(), '2028-02-29');
+    assert.equal(h.financeiro.filter, '2028-02');
+    assert.equal(h.relative('2028-02-29'), 'HOJE');
+    assert.equal(h.relative('2028-02-28'), 'ONTEM');
+    assert.equal(h.relative('2028-03-01'), 'AMANHÃ');
+    const resumo = require('../financeiro/resumo.js');
+    resumo.configurarDependencias({ obterDataHoje: h.today });
+    const registros = ['2028-02-28', '2028-02-29', '2028-03-01'].map(data => financialRecord({ data }));
+    assert.deepEqual(resumo.calcularResumoFinanceiro(registros, '2028-03').atrasadas.map(r => r.data), ['2028-02-28']);
+    assert.throws(() => createAgendaNavigation({ CheckClock: { obterEstado: () => null } }), /Inicialize CheckClock/);
+});
 
 test('agenda financeira inicia em TODAS, consulta data e retorna a TODAS pelo handler real', () => {
     const h = createAgendaNavigation();
