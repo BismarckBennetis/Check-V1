@@ -5,6 +5,8 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const vm = require('node:vm');
+const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
 
 function matchingBrace(source, openingIndex) {
     let depth = 0;
@@ -66,6 +68,8 @@ class PanelNode {
         this.style = {};
         this.classList = {
             add: (...names) => { this.className = `${this.className} ${names.join(' ')}`.trim(); },
+            contains: (name) => this.className.split(/\s+/).includes(name),
+            remove: (...names) => { this.className = this.className.split(/\s+/).filter(n => !names.includes(n)).join(' '); },
             toggle: (name, enabled) => { this[name] = enabled; }
         };
         this.hidden = false;
@@ -92,6 +96,10 @@ class PanelNode {
         child.parentElement = null;
         return child;
     }
+    get firstChild() { return this.children[0] || null; }
+    set innerHTML(value) { assert.equal(value, ''); this.children = []; }
+    contains(node) { return node === this || this.children.some(c => c.contains(node)); }
+    closest(selector) { return this.matches(selector) ? this : this.parentElement?.closest(selector) || null; }
     setAttribute(name, value) { this.attributes[name] = String(value); }
     getAttribute(name) { return this.attributes[name] ?? null; }
     removeAttribute(name) { delete this.attributes[name]; }
@@ -100,7 +108,8 @@ class PanelNode {
         for (const listener of this.listeners[name] || []) listener({ preventDefault() {}, target: this, ...event });
     }
     click() { this.dispatch('click'); }
-    reset() {}
+    reset() { this.dispatch('reset'); }
+    reportValidity() { return true; }
     focus() {}
     scrollIntoView() {}
     showModal() { this.open = true; }
@@ -117,7 +126,7 @@ class PanelNode {
         if (selector.startsWith('.')) return this.className.split(/\s+/).includes(selector.slice(1));
         const dataField = selector.match(/^\[data-field="([^"]+)"\]$/);
         if (dataField) return this.dataset.field === dataField[1];
-        return false;
+        return this.tagName === selector.toUpperCase();
     }
     querySelector(selector) {
         if (selector.startsWith('input') || selector.startsWith('select') || selector.startsWith('textarea')) {
@@ -161,7 +170,7 @@ function makePanelConfig(id, fields, defaults, fillForm) {
     };
 }
 
-function createRealPanel(config) {
+function createRealPanel(config, checkData) {
     const panel = new PanelNode('section', 'meus-planos-painel');
     const document = {
         querySelector(selector) {
@@ -197,7 +206,7 @@ function createRealPanel(config) {
         createCalls: 0
     };
     const escopo = {
-        CheckData: { listar: () => [] },
+        CheckData: checkData || { listar: () => [] },
         CheckFinanceiroReceitasExtras: {
             criarDialogo() { return { abrir() {} }; }
         },
@@ -283,6 +292,163 @@ const camposFinanceiros = [
     'tipo', 'titulo', 'descricao', 'valor', 'data', 'pago', 'prioritaria',
     'arquivoComprovante', 'removerComprovante'
 ];
+
+// Integration boundary: real Estudo module, core panel/form/navigation and CheckData.
+// Only the DOM is represented by PanelNode; no study date rule is mocked.
+function setupStudyCalendar() {
+    const environment = createCheckDataEnvironment();
+    const data = environment.CheckData;
+    const events = new PanelNode('window');
+    environment.events.push = function (event) {
+        Array.prototype.push.call(this, event);
+        events.dispatch(event.type, event);
+        return this.length;
+    };
+    const load = file => {
+        const context = {module:{exports:{}}};
+        vm.runInNewContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), context);
+        return context.module.exports;
+    };
+    let panel;
+    const app = {
+        elemento: (tag, cls, text) => new PanelNode(tag, cls, text),
+        criarBotao(text, cls, action) { const n=new PanelNode('button',cls,text); if(action)n.addEventListener('click',action); return n; },
+        criarMetrica: (label,value) => new PanelNode('div','',label+value),
+        dataISO: () => '2026-12-06', formatarData: value => value,
+        limpar(n) { n.children=[]; }, criarEstadoVazioMobile: () => new PanelNode('div'),
+        adicionarEstadoVazioMobile() {}, criarMesSelect: () => new PanelNode('select'),
+        abrirModulo() {}, criarPainel(config) { panel=createRealPanel(config,data); return panel.manager; }
+    };
+    const study=load('estudo/painel.js');
+    study.configurarDependencias({app,CheckData:data,document:{querySelector:()=>null},eventTarget:events});
+    const manager=study.inicializar();
+    const navigationDocument={body:new PanelNode('body'),querySelector:()=>new PanelNode('button')};
+    const start=script.indexOf('function abrirPaginaMeusPlanos(');
+    const navigationSource=script.slice(start,matchingBrace(script,script.indexOf('{',start))+1);
+    const modulos={estudo:manager};
+    app.abrirModulo=new Function('modulos','document','escopo','nomes','atribuirStatus','dataFinanceiroHoje',`return (${navigationSource});`)(
+        modulos,navigationDocument,{localStorage:{setItem(){}}},{estudo:'Estudo'},()=>{},'2026-12-06');
+    const calendarPanel=new PanelNode('section');
+    for(const cls of ['calendario-titulo','calendario-ano','calendario-dias-semana','calendario-dias','seta-anterior','seta-proxima'])calendarPanel.appendChild(new PanelNode('span',cls));
+    const calendar=load('calendario/painel.js');
+    calendar.configurarDependencias({document:{getElementById:()=>calendarPanel,createElement:tag=>new PanelNode(tag),querySelector:()=>calendarPanel.querySelector('.check-calendario-status')},
+        eventTarget:events,obterApp:()=>app,obterCheckData:()=>data,calcularPascoa:()=>new Date(2026,3,5),ehFeriadoNacional:()=>false,salvarPaginaAtiva(){},avisar(){}});
+    calendar.prepararGrade(new Date(2026,11,6)); calendar.inicializar();
+    app.criarPlanoNaData=date=>calendar.criarPlanoNaData(date);
+    const form=manager.form;
+    const dates=()=>({inicio:form.elements.dataInicio.value,prazo:form.elements.dataPrazo.value});
+    const type=value=>{form.elements.tipo.value=value;form.elements.tipo.dispatch('change');};
+    const edit=(name,value,event='input')=>{form.elements[name].value=value;form.elements[name].dispatch(event);};
+    const create=(date)=>{
+        const grid=calendarPanel.querySelector('.calendario-dias');
+        grid.dispatch('click',{target:grid.children.find(n=>n.dataset.date===date)});
+        calendarPanel.querySelector('.check-calendario-status').querySelector('button').click();
+        const status=calendarPanel.querySelector('.check-calendario-status');
+        status.children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT').value='estudo';
+        status.children.find(n=>n.tagName==='BUTTON').click();
+    };
+    return {app,data,manager,form,dates,type,edit,create,calendarPanel,events,modulos,config:panel.config};
+}
+
+test('Calendário–Estudo: Atividade recebe prazo passado, presente e futuro sem mudar início', () => {
+    const h=setupStudyCalendar();
+    for(const date of ['2026-12-02','2026-12-06','2026-12-20']) {
+        h.create(date);
+        assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:date});
+        assert.equal(h.form.elements.tipo.value,'atividade');
+        assert.equal(h.form.hidden,false);
+        h.manager.closeForm();
+    }
+});
+test('Calendário–Estudo: abertura explícita como Disciplina recebe início e não inventa prazo', () => {
+    const h=setupStudyCalendar();
+    for(const date of ['2026-12-02','2026-12-06','2026-12-20']) {
+        h.app.abrirModulo('estudo',{abrirFormulario:true,data:date,tipo:'assunto'});
+        assert.deepEqual(h.dates(),{inicio:date,prazo:''});
+    }
+});
+test('Calendário–Estudo: troca de tipo transfere apenas a data automática e restaura defaults', () => {
+    const h=setupStudyCalendar();
+    for(const date of ['2026-12-02','2026-12-06','2026-12-20']) {
+        h.create(date);h.type('assunto');assert.deepEqual(h.dates(),{inicio:date,prazo:''});
+        h.type('atividade');assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:date});
+        h.type('assunto');assert.deepEqual(h.dates(),{inicio:date,prazo:''});
+        h.manager.closeForm();
+    }
+});
+test('Calendário–Estudo: datas manuais, inclusive vazias ou iguais ao automático, nunca são sobrescritas', () => {
+    for(const value of ['', '2026-12-20', '2026-11-01'])for(const event of ['input','change']) {
+        const h=setupStudyCalendar();h.create('2026-12-20');
+        h.edit('dataPrazo',value,event);h.type('assunto');h.edit('dataInicio',value,event);
+        for(const type of ['atividade','assunto','atividade']) { h.type(type);assert.deepEqual(h.dates(),{inicio:value,prazo:value}); }
+    }
+    const h=setupStudyCalendar();h.create('2026-12-20');
+    h.edit('dataInicio','');h.type('assunto');assert.deepEqual(h.dates(),{inicio:'',prazo:''});
+    h.type('atividade');assert.deepEqual(h.dates(),{inicio:'',prazo:'2026-12-20'});
+});
+test('Calendário–Estudo: abertura normal e Cadastrar Assunto preservam os defaults e não ativam contexto', () => {
+    const h=setupStudyCalendar();
+    for(const options of [{abrirFormulario:true},{abrirFormulario:true,tipo:'assunto'}]) {
+        h.app.abrirModulo('estudo',options);assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:''});
+        h.type('assunto');h.type('atividade');assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:''});
+    }
+    h.manager.openForm(null,h.config.defaults());assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:''});
+});
+test('Calendário–Estudo: edição de registro preserva datas e não herda contexto anterior', () => {
+    const h=setupStudyCalendar();h.create('2026-12-20');
+    const r=h.data.adicionar('estudo',{titulo:'editar',tipo:'atividade',assunto:'Matemática',dataInicio:'2026-11-01',dataPrazo:'2026-12-10',horasDiarias:1,concluida:false,prioritaria:false});
+    h.manager.openForm(r,{dataCalendario:'2026-12-20'});
+    h.type('assunto');h.type('atividade');assert.deepEqual(h.dates(),{inicio:r.dataInicio,prazo:r.dataPrazo});
+});
+test('Calendário–Estudo: cancelar/reabrir limpa contexto e mantém registro único de listeners', () => {
+    const h=setupStudyCalendar();
+    for(let i=0;i<4;i++) {
+        h.create('2026-12-20');h.edit('dataPrazo','');h.manager.closeForm();
+        h.app.abrirModulo('estudo',{abrirFormulario:true});h.type('assunto');
+        assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:''});
+        h.manager.closeForm();
+    }
+    h.create('2026-12-21');assert.equal(h.dates().prazo,'2026-12-21');
+    assert.equal(h.form.elements.tipo.listeners.change.length,1);
+    assert.equal(h.form.listeners.reset.length,1);
+    for(const name of ['dataInicio','dataPrazo'])for(const event of ['input','change'])assert.equal(h.form.elements[name].listeners[event].length,1);
+    assert.equal(h.data.listar('estudo').length,0);
+});
+test('Calendário–Estudo: submit real persiste datas e calendário real reage na data correta', async () => {
+    for(const date of ['2026-12-02','2026-12-06','2026-12-20'])for(const tipo of ['atividade','assunto']) {
+        const h=setupStudyCalendar();h.create(date);h.type(tipo);
+        h.form.elements.titulo.value='Teste '+tipo;h.form.elements.assunto.value='Matemática';
+        await h.form.listeners.submit[0]({preventDefault(){}});
+        const records=h.data.listar('estudo');assert.equal(records.length,1,h.manager.status.textContent);
+        assert.equal(records[0][tipo==='atividade'?'dataPrazo':'dataInicio'],date);
+        const cell=h.calendarPanel.querySelector('.calendario-dias').children.find(n=>n.dataset.date===date);
+        assert.match(cell.getAttribute('aria-label'),/1 plano\(s\)/);
+        assert.equal(h.form.hidden,true);
+        assert.equal(Object.hasOwn(records[0],'dataCalendario'),false);
+    }
+    for (const value of ['', '2026-12-25']) {
+        const h=setupStudyCalendar();h.create('2026-12-02');
+        h.edit('dataInicio',value);h.edit('dataPrazo',value);h.type('assunto');h.type('atividade');
+        h.form.elements.titulo.value='Datas manuais';h.form.elements.assunto.value='Matemática';
+        await h.form.listeners.submit[0]({preventDefault(){}});
+        const record=h.data.listar('estudo')[0];assert.ok(record,h.manager.status.textContent);
+        assert.equal(record.dataInicio,value);assert.equal(record.dataPrazo,value);
+    }
+});
+test('Calendário–Estudo: núcleo mantém opções dos outros módulos e só encaminha data explícita', () => {
+    const h=setupStudyCalendar();
+    for(const modulo of ['financeiro','rotina','compromisso','lembrete']) {
+        let received;
+        h.modulos[modulo]={render(){},openForm(r,o){received=o;}};
+        h.app.abrirModulo(modulo,{abrirFormulario:true,data:'2026-12-20'});
+        assert.deepEqual(received,{data:'2026-12-20'});
+    }
+    let received;
+    h.modulos.estudo={render(){},openForm(r,o){received=o;}};
+    h.app.abrirModulo('estudo',{abrirFormulario:true});assert.deepEqual(received,{data:'2026-12-06'});
+    h.app.abrirModulo('estudo',{abrirFormulario:true,data:'2026-12-20',tipo:'assunto'});
+    assert.deepEqual(received,{data:'2026-12-20',dataCalendario:'2026-12-20',tipo:'assunto'});
+});
 
 for (const modulo of ['compromisso', 'rotina', 'lembrete']) {
     test(`manager.openForm abre o formulário ${modulo} sem campo tipo`, () => {

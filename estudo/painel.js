@@ -181,6 +181,27 @@
         return artigo;
     }
 
+    var contextoDataCalendario = null;
+
+    // Restaura apenas preenchimentos automáticos; vazio digitado também é edição.
+    function aplicarDataCalendario(form) {
+        if (!contextoDataCalendario) return;
+        ["dataInicio", "dataPrazo"].forEach(function (nome) {
+            var estado = contextoDataCalendario.campos[nome];
+            if (estado.automatico && !estado.editado &&
+                form.elements[nome].value === contextoDataCalendario.data) {
+                form.elements[nome].value = estado.original;
+            }
+            estado.automatico = false;
+        });
+        var nome = form.elements.tipo.value === "assunto" ? "dataInicio" : "dataPrazo";
+        var estado = contextoDataCalendario.campos[nome];
+        if (!estado.editado) {
+            form.elements[nome].value = contextoDataCalendario.data;
+            estado.automatico = true;
+        }
+    }
+
     var estudo = app.criarPainel({
         id: "estudo",
         titulo: "Estudo",
@@ -229,6 +250,7 @@
             };
         },
         fillForm: function (form, dados) {
+            contextoDataCalendario = null;
             form.elements.tipo.value = dados.tipo || "atividade";
             form.elements.titulo.value = dados.titulo || "";
             form.elements.assunto.value = dados.assunto || "";
@@ -245,6 +267,17 @@
                     checkbox.checked = dados.dias.indexOf(Number(checkbox.value)) !== -1;
                 }
             );
+            if (!dados.id && dados.dataCalendario) {
+                contextoDataCalendario = { data: dados.dataCalendario, campos: {} };
+                ["dataInicio", "dataPrazo"].forEach(function (nome) {
+                    contextoDataCalendario.campos[nome] = {
+                        original: form.elements[nome].value,
+                        automatico: false,
+                        editado: false
+                    };
+                });
+                aplicarDataCalendario(form);
+            }
         },
         prepareForm: function (form) {
             var tipo = form.elements.tipo.value;
@@ -299,6 +332,20 @@
             if (manager.filterSelect) seletorMesEstudo.value = manager.filter;
             renderizarInicio();
         }
+    });
+
+    estudo.form.elements.tipo.addEventListener("change", function () {
+        aplicarDataCalendario(estudo.form);
+    });
+    ["dataInicio", "dataPrazo"].forEach(function (nome) {
+        function marcarEdicao() {
+            if (contextoDataCalendario) contextoDataCalendario.campos[nome].editado = true;
+        }
+        estudo.form.elements[nome].addEventListener("input", marcarEdicao);
+        estudo.form.elements[nome].addEventListener("change", marcarEdicao);
+    });
+    estudo.form.addEventListener("reset", function () {
+        contextoDataCalendario = null;
     });
 
     function textoOuVazio(no, texto) {

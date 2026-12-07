@@ -2905,6 +2905,9 @@ function renderizarListaDiaFinanceiro() {
             var opcoesFormulario = {
                 data: opcoes.data || dataFinanceiroHoje
             };
+            if (modulo === "estudo" && opcoes.data) {
+                opcoesFormulario.dataCalendario = opcoes.data;
+            }
             if (opcoes.tipo) opcoesFormulario.tipo = opcoes.tipo;
             manager.openForm(null, opcoesFormulario);
         }
