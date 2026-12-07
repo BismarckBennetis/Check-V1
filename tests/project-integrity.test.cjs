@@ -141,7 +141,7 @@ test('as três folhas CSS têm blocos de chaves balanceados', () => {
 });
 
 test('os JavaScripts ativos passam na verificação de sintaxe do Node', () => {
-    for (const file of ['script.js', 'mobile.js']) {
+    for (const file of ['script.js', 'mobile.js', 'calendario/painel.js']) {
         const result = spawnSync(process.execPath, ['--check', file], {
             cwd: ROOT,
             encoding: 'utf8'
@@ -160,6 +160,9 @@ test('a inicialização preserva a ordem de dependência dos scripts', () => {
     const routineModule = html.lastIndexOf('src="rotina/painel.js"');
     const scriptCore = html.lastIndexOf('src="script.js"');
     const scriptMobile = html.lastIndexOf('src="mobile.js"');
+    const calendarModule = html.lastIndexOf('src="calendario/painel.js"');
+    assert.notEqual(calendarModule, -1);
+    assert.ok(calendarModule < scriptCore);
     assert.notEqual(studyModule, -1, 'estudo/painel.js não encontrado no HTML');
     assert.notEqual(commitmentModule, -1, 'compromisso/painel.js não encontrado no HTML');
     assert.notEqual(scriptCore, -1, 'script.js não encontrado no HTML');
@@ -177,6 +180,11 @@ test('os controladores dependem da camada compartilhada e reagem ao evento de da
     const compromisso = read('compromisso/painel.js');
     const rotina = read('rotina/painel.js');
     const lembrete = read('lembrete/painel.js');
+    const calendario = read('calendario/painel.js');
+    assert.match(js, /CheckCalendarioPainel\.configurarDependencias/);
+    assert.ok(js.indexOf('CheckCalendarioPainel.prepararGrade(hoje)') < js.indexOf('function configurarArmazenamentoCheck'));
+    assert.ok(js.indexOf('CheckCalendarioPainel.inicializar()') > js.indexOf('CheckLembretePainel.inicializar()'));
+    assert.match(calendario, /eventTarget\.addEventListener\("check:dados-alterados"/);
     assert.match(js, /CheckLembretePainel\.configurarDependencias/);
     assert.match(lembrete, /eventTarget\.addEventListener\("check:dados-alterados"/);
     assert.match(js, /CheckLembretePainel\.configurarDependencias\(\{\s*app: escopo\.CheckApp,\s*CheckData: escopo\.CheckData,\s*document: document,\s*eventTarget: escopo\s*\}\);\s*escopo\.CheckLembretePainel\.inicializar\(\)/);
@@ -193,7 +201,7 @@ test('os controladores dependem da camada compartilhada e reagem ao evento de da
     for (const nome of controladores) {
         assert.ok(js.includes(`function ${nome}`), `${nome} não foi encontrado`);
     }
-    assert.ok(((js + estudo + compromisso + rotina + lembrete).match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
+    assert.ok(((js + estudo + compromisso + rotina + lembrete + calendario).match(/addEventListener\("check:dados-alterados"/g) || []).length >= 6,
         'os controladores centrais deixaram de observar o evento compartilhado');
     assert.match(estudo,
         /eventTarget\.addEventListener\("check:dados-alterados",\s*function \(evento\) \{[\s\S]*?evento\.detail && evento\.detail\.modulo === "estudo"[\s\S]*?renderizarInicio\(\)/,
