@@ -1228,11 +1228,14 @@ function limitarValor(valor, minimo, maximo) {
 
         var valor = dataISO(data).slice(0, 7);
 
+        var mesCompleto = formato === "mes-completo" ||
+                  formato === "mes-completo-ano";
+
         var mes = data.toLocaleDateString("pt-BR", {
-            month: formato === "mes-completo" ? "long" : "short"
+            month: mesCompleto ? "long" : "short"
         }).replace(/\.$/, "");
 
-        if (formato === "mes-completo") {
+        if (mesCompleto) {
             mes = mes.charAt(0).toLocaleUpperCase("pt-BR") + mes.slice(1);
         }
 
@@ -1655,7 +1658,8 @@ function limitarValor(valor, minimo, maximo) {
         // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
         manager.financeiroHeaderMonthSelect = criarMesSelect(
             "check-module-month check-finance-header-month",
-            "Consultar registros por mês"
+            "Consultar registros por mês",
+            "mes-completo-ano"
         );
 
         manager.financeiroHeaderMonthSelect.addEventListener(

@@ -4175,12 +4175,37 @@ ESCOPO: SOMENTE MOBILE
         white-space: nowrap;
     }
 
-    /* BOTÃO NOVO — REUTILIZA O PADRÃO DOS BOTÕES DO PAINEL */
+    /* FINANCEIRO — BOTÃO NOVO — NEON VERDE */
     .check-module-panel[aria-labelledby="check-titulo-financeiro"]
     > .check-module-header > .check-module-add {
-        flex: 0 0 auto;
-        min-height: 44px;
-        padding: 8px 14px;
+    flex: 0 0 auto;
+    height: 28px;
+    min-height: 28px;
+    padding: 0 14px;
+
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        180deg,
+        #145629 0%,
+        #092b17 45%,
+        #071b0e 100%
+    );
+
+    box-shadow:
+        inset 0 2px 7px rgba(91, 255, 137, 0.25),
+        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+        0 0 8px rgba(39, 216, 91, 0.22),
+        0 4px 8px rgba(0, 0, 0, 0.35);
+
+    color: #f1f7f3;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
     }
 
     .check-module-header p,
@@ -7235,34 +7260,49 @@ ESCOPO: SOMENTE MOBILE
 
 
 
-/* FINANCEIRO — SELETOR MENSAL NO CABEÇALHO DE MEUS PLANOS */
-
+/* FINANCEIRO — SELETOR MENSAL — NEON SUAVE */
 @media (max-width: 652px) {
     .meus-planos-painel[data-painel="financeiro"]
-    .check-module-header > .check-module-month {
+    .check-module-header > .check-finance-header-month {
         display: block;
-        flex: 0 0 96px;
+        flex: 0 0 110px;
+        width: 110px;
+        max-width: 110px;
+        min-width: 110px;
 
-        width: 96px;
-        min-width: 96px;
-        max-width: 96px;
-
-        height: 40px;
-        min-height: 40px;
+        height: 26px;
+        min-height: 26px;
 
         margin: 0;
-        padding: 6px 8px;
-
+        padding: 0 8px 0 0;
         box-sizing: border-box;
 
-        border: 1px solid rgba(46, 196, 105, .45);
+        border: 1px solid #38794e;
+        border-top-color: #72ad85;
+        border-bottom-color: #28653e;
         border-radius: 10px;
 
-        background: #101a14;
-        color: #edf5ef;
+        background: linear-gradient(
+            180deg,
+            #153323 0%,
+            #0d2115 45%,
+            #0b1910 100%
+        );
 
+        box-shadow:
+            inset 0 2px 6px rgba(108, 221, 145, 0.12),
+            inset 0 -2px 5px rgba(47, 167, 83, 0.08),
+            0 0 6px rgba(46, 196, 105, 0.09),
+            0 3px 7px rgba(0, 0, 0, 0.30);
+
+        color: #edf5ef;
+        font-family: "Segoe UI", sans-serif;
         font-size: 12px;
+        font-weight: 600;
         text-align: center;
+        text-align-last: center;
+        line-height: normal;
+        cursor: pointer;
     }
 }
 
