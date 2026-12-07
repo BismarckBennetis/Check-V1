@@ -211,8 +211,8 @@
                         fill="none" stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round"
                         aria-hidden="true">
-                        <path d="M9 14 L3 8 L9 2"/>
-                        <path d="M3 8 H14 A7 7 0 1 1 7 15"/>
+                        <path d="M9 5 L4 10 L9 15"/>
+                        <path d="M4 10 H15 A5 5 0 0 1 15 20 H11"/>
                     </svg>
                 `);
             }

@@ -4494,17 +4494,38 @@ ESCOPO: SOMENTE MOBILE
         overflow-wrap: anywhere;
     }
 
-    /* FINANCEIRO — TÍTULO DO CONTAINER DE RECEITAS */
     .check-financial-record[data-tipo="receita"] .check-record-header h3 {
-    border-left: 3px solid #65ef96;
-    padding-left: 9px;
+    position: relative;
+    padding-left: 23px;
 
     color: #edf5ef;
     font-family: "Segoe UI", sans-serif;
     font-size: 20px;
     font-weight: 700;
     line-height: 1.2;
-}
+    }
+
+    .check-financial-record[data-tipo="receita"] .check-record-header h3::before,
+    .check-financial-record[data-tipo="receita"] .check-record-header h3::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 7px;
+        transform: translate(-50%, -50%);
+        background: #65ef96;
+        border-radius: 999px;
+        box-shadow: 0 0 6px rgba(101, 239, 150, 0.35);
+    }
+
+    .check-financial-record[data-tipo="receita"] .check-record-header h3::before {
+        width: 3px;
+        height: 14px;
+    }
+
+    .check-financial-record[data-tipo="receita"] .check-record-header h3::after {
+        width: 14px;
+        height: 3px;
+    }
 
     .check-record-state,
     .check-record-priority {
@@ -4514,35 +4535,23 @@ ESCOPO: SOMENTE MOBILE
 
     /* FINANCEIRO — STATUS DO CONTAINER DE RECEITAS */
     .check-financial-record[data-tipo="receita"] .check-record-state {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
 
-    padding: 4px 12px;
-    border: 1px solid #38794e;
-    border-top-color: #72ad85;
-    border-radius: 20px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
 
-    background: linear-gradient(
-        180deg,
-        #153323 0%,
-        #0b1910 100%
-    );
-
-    box-shadow:
-        inset 0 2px 5px rgba(108, 221, 145, 0.15),
-        0 0 5px rgba(46, 196, 105, 0.10);
-
-    color: #65ef96;
-    font-family: "Segoe UI", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
+        color: #ffffff;
+        font-family: "Segoe UI", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
     }
 
-    .check-record-meta,
-    .check-record-description {
-        margin: 7px 0 0;
-        overflow-wrap: anywhere;
+    .check-financial-record[data-tipo="receita"] .check-record-state svg {
+        color: #ffffff;
     }
 
     /* FINANCEIRO — FAIXA DE INFORMAÇÕES DA RECEITA */
@@ -4596,8 +4605,8 @@ ESCOPO: SOMENTE MOBILE
 
     /* FINANCEIRO — CONTAINER DO VALOR DA RECEITA */
     .check-financial-record[data-tipo="receita"] .check-record-amount {
-    margin-top: 10px;
-    padding: 10px 12px;
+    margin-top: 6px;
+    padding: 5px 12px;
 
     border: 1px solid #38794e;
     border-top-color: #72ad85;
