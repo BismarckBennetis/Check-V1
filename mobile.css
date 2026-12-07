@@ -2274,12 +2274,18 @@ body::before {
         /* CARD PENDÊNCIAS */
         #painel-lembrete #card-lembrete-pendencias {
             left: 15px;
-            top: -165px;
             order: 1;
 
             height: 160px;
             min-height: 160px;
             max-height: 160px;
+        }
+
+        /* ID: MOB-LEMBRETE-PENDENCIAS-TOP | Deslocamento preservado somente no mobile. */
+        @media (max-width: 999px) {
+            #painel-lembrete #card-lembrete-pendencias {
+                top: -165px;
+            }
         }
 
         /* CENTRALIZAÇÃO DOS TRÊS TÍTULOS */
