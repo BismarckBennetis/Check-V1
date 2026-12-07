@@ -2965,9 +2965,10 @@ function renderizarListaDiaFinanceiro() {
         manager.onlyReceipts = Boolean(opcoes.comprovantes);
         manager.render();
         if (opcoes.abrirFormulario) {
-            var opcoesFormulario = {
-                data: opcoes.data || dataFinanceiroHoje
-            };
+            var opcoesFormulario = {};
+            if (opcoes.data || modulo !== "compromisso") {
+                opcoesFormulario.data = opcoes.data || dataFinanceiroHoje;
+            }
             if (modulo === "estudo" && opcoes.data) {
                 opcoesFormulario.dataCalendario = opcoes.data;
             }

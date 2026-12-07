@@ -302,6 +302,7 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
     let instant = Date.parse(initialDate + 'T12:00:00Z');
     let nextTimer = 0;
     const timers = new Map();
+    // UTC getters model a fixed local test zone; no machine timezone or real clock is consulted.
     class LocalDate extends Date {
         getFullYear() { return this.getUTCFullYear(); }
         getMonth() { return this.getUTCMonth(); }
@@ -486,6 +487,146 @@ test('Calendário–Estudo: núcleo mantém opções dos outros módulos e só e
     h.app.abrirModulo('estudo',{abrirFormulario:true});assert.deepEqual(received,{data:'2026-12-06'});
     h.app.abrirModulo('estudo',{abrirFormulario:true,data:'2026-12-20',tipo:'assunto'});
     assert.deepEqual(received,{data:'2026-12-20',dataCalendario:'2026-12-20',tipo:'assunto'});
+});
+
+function setupCommitmentCalendar() {
+    const shared=setupStudyCalendar();
+    const context={module:{exports:{}}};
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT,'compromisso/painel.js'),'utf8'),context);
+    const home=new PanelNode('section');
+    const today=new PanelNode('div'), yesterday=new PanelNode('div'), pending=new PanelNode('div');
+    const header=new PanelNode('header'), icon=header.appendChild(new PanelNode('span','compromisso-calendario-icone'));
+    const homeNodes={'#lista-compromissos-hoje':today,'#lista-compromissos-ontem':yesterday,
+        '#lista-compromissos-pendentes':pending,'#agenda-compromissos-hoje .compromisso-agenda-cabecalho':header};
+    home.querySelector=selector=>homeNodes[selector] || null;
+    let panel;
+    const app={...shared.app,
+        dataISO(date) { return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-'); },
+        obterFaixaVisualizacao:date=>({inicio:date,fim:date}),
+        criarPainel(config) { panel=createRealPanel(config,shared.data);return panel.manager; }
+    };
+    // Production copies this helper into a local variable; it must not rely on `this`.
+    app.dataMaisDias=(date,days)=>{
+        const [y,m,d]=date.split('-').map(Number);
+        return app.dataISO(new Date(y,m-1,d+days,12));
+    };
+    const commitment=context.module.exports;
+    commitment.configurarDependencias({app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
+    const manager=commitment.inicializar();
+    shared.modulos.compromisso=manager;
+    let focused=null;
+    for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
+    return {...shared,app,manager,form:manager.form,config:panel.config,commitment,today,
+        get focused(){return focused;},
+        select(date) { icon.children[0].value=date;icon.children[0].dispatch('change'); },
+        createCommitment(date) {
+            shared.app.criarPlanoNaData(date);
+            const status=shared.calendarPanel.querySelector('.check-calendario-status');
+            status.children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT').value='compromisso';
+            status.children.find(n=>n.tagName==='BUTTON').click();
+        }};
+}
+
+test('Compromisso integrado: abertura sem data após meia-noite não herda referência financeira antiga',()=>{
+    const h=setupCommitmentCalendar();
+    h.advance('2026-12-07T00:00:00Z');
+    h.app.abrirModulo('compromisso',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');
+    assert.equal(h.form.elements.horario.value,'09:00');
+});
+
+test('Compromisso integrado: fallback próprio ignora referência financeira antiga e consulta manual',()=>{
+    const h=setupCommitmentCalendar();
+    h.select('2026-11-15');h.advance('2027-01-10');
+    h.app.abrirModulo('compromisso',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2027-01-10');
+    assert.equal(h.config.defaults().data,'2027-01-10');
+    assert.equal(h.form.elements.horario.value,'09:00');
+    assert.equal(h.form.elements.local.value,'');
+    assert.equal(h.form.elements.concluido.checked,false);
+    assert.equal(h.form.elements.prioritario.checked,false);
+});
+
+for(const date of ['2026-12-06','2026-12-07','2026-12-20'])
+test(`Compromisso integrado: data explícita ${date} prevalece sobre o default e a referência financeira`,()=>{
+    const h=setupCommitmentCalendar();h.advance('2026-12-07');
+    h.app.abrirModulo('compromisso',{abrirFormulario:true,data:date});
+    assert.equal(h.form.elements.data.value,date);
+});
+
+test('Compromisso integrado: Calendário real encaminha data explícita e cadastro persiste essa data',async()=>{
+    const h=setupCommitmentCalendar();
+    h.advance('2026-12-07');h.createCommitment('2026-12-20');
+    assert.equal(h.form.elements.data.value,'2026-12-20');
+    h.form.elements.titulo.value='Consulta pelo Calendário';
+    h.advance('2026-12-08');
+    assert.equal(h.form.elements.data.value,'2026-12-20');
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('compromisso');
+    assert.equal(saved.length,1,h.manager.status.textContent);
+    assert.equal(saved[0].data,'2026-12-20');assert.equal(h.form.hidden,true);
+    const cell=h.calendarPanel.querySelector('.calendario-dias').children.find(n=>n.dataset.date==='2026-12-20');
+    assert.match(cell.getAttribute('aria-label'),/1 plano\(s\)/);
+});
+
+function addCommitment(h, data='2026-12-06', horario='23:59') {
+    return h.data.adicionar('compromisso',{titulo:'Consulta',descricao:'Anotação',data,horario,
+        local:'Clínica',concluido:false,prioritario:true});
+}
+
+test('Compromisso integrado: cadastro aberto mantém campos, nós e foco apesar de renderização temporal',()=>{
+    const h=setupCommitmentCalendar();addCommitment(h);
+    h.app.abrirModulo('compromisso',{abrirFormulario:true});
+    h.form.elements.data.value='2026-12-20';h.form.elements.data.dispatch('input');
+    h.form.elements.titulo.value='Rascunho';h.form.elements.titulo.focus();
+    const before=formState(h), node=h.form.elements.titulo, focused=h.focused;
+    const writes=h.environment.operations.length, storage=h.environment.snapshotStorage();
+    let renders=0;const render=h.manager.render;
+    h.manager.render=()=>{renders++;return render();};
+    h.advance('2026-12-07T00:00:00Z');
+    assert.deepEqual(formState(h),before);
+    assert.strictEqual(h.form.elements.titulo,node);assert.strictEqual(h.focused,focused);
+    assert.equal(renders,1);assert.equal(h.timers.size,1);
+    assert.equal(h.environment.operations.length,writes);assert.deepEqual(h.environment.snapshotStorage(),storage);
+    h.advance('2026-12-07T00:01:00Z');h.advance('2026-12-07T00:01:00Z','pageshow');
+    assert.equal(renders,1);assert.equal(h.timers.size,1);
+    h.manager.closeForm();h.app.abrirModulo('compromisso',{abrirFormulario:true});
+    assert.equal(h.form.elements.data.value,'2026-12-07');assert.equal(h.form.elements.titulo.value,'');
+});
+
+test('Compromisso integrado: edição aberta mantém contexto e persiste alterações somente no submit',async()=>{
+    const h=setupCommitmentCalendar();const record=addCommitment(h,'2026-12-06','12:30');
+    h.manager.openForm(record);h.form.elements.descricao.value='Edição em andamento';
+    h.form.elements.data.value='2026-12-22';h.form.elements.descricao.focus();
+    const before=formState(h), focus=h.focused, writes=h.environment.operations.length;
+    h.advance('2026-12-06T12:31:00Z');
+    assert.deepEqual(formState(h),before);assert.strictEqual(h.focused,focus);
+    assert.equal(h.environment.operations.length,writes);
+    assert.equal(h.manager.editingId,record.id);
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('compromisso');
+    assert.equal(saved.length,1);assert.equal(saved[0].id,record.id);
+    assert.equal(saved[0].data,'2026-12-22');assert.equal(saved[0].descricao,'Edição em andamento');
+    h.manager.openForm(saved[0]);h.manager.closeForm();
+    h.advance('2026-12-07');h.manager.openForm();
+    assert.equal(h.manager.editingId,null);assert.equal(h.form.elements.data.value,'2026-12-07');
+});
+
+test('navegação compartilhada: somente Compromisso deixa de receber fallback financeiro',()=>{
+    const h=setupStudyCalendar();h.advance('2026-12-07');
+    for(const modulo of ['financeiro','estudo','rotina','lembrete','compromisso']) {
+        let options, receiptState;
+        const manager={render(){},openForm(record,value){options=value;receiptState=this.onlyReceipts;}};
+        h.modulos[modulo]=manager;
+        h.app.abrirModulo(modulo,{abrirFormulario:true});
+        assert.deepEqual(options,modulo==='compromisso'?{}:{data:'2026-12-06'});
+        h.app.abrirModulo(modulo,{abrirFormulario:true,data:'2026-12-20'});
+        assert.deepEqual(options,modulo==='estudo'?{data:'2026-12-20',dataCalendario:'2026-12-20'}:{data:'2026-12-20'});
+        if(modulo==='financeiro') {
+            h.app.abrirModulo(modulo,{abrirFormulario:true,tipo:'receita',comprovantes:true});
+            assert.deepEqual(options,{data:'2026-12-06',tipo:'receita'});assert.equal(receiptState,true);
+        }
+    }
 });
 
 function addStudy(h, overrides = {}) {

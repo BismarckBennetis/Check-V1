@@ -11,6 +11,7 @@
     "use strict";
 
     var configuracao = null;
+    var instancia = null;
 
     function configurarDependencias(novasDependencias) {
         var metodosApp = [
@@ -42,6 +43,7 @@
 
     function inicializar() {
         exigirDependencias();
+        if (instancia) return instancia;
         var app = configuracao.app;
         var CheckData = configuracao.CheckData;
         var document = configuracao.document;
@@ -50,15 +52,20 @@
     var criarBotao = app.criarBotao;
     var criarMetrica = app.criarMetrica;
     var dataMaisDias = app.dataMaisDias;
-    var hoje = app.dataISO(new Date());
-    var dataExibida = hoje;
+    var estadoTemporal = eventTarget.CheckClock && eventTarget.CheckClock.obterEstado();
+    if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do painel Compromisso.");
+    var dataReal = estadoTemporal.dataLocal;
+    var dataExibida = dataReal;
+    var acompanharDataAtual = true;
     var visualizacaoCompromisso = "hoje";
     var seletorDataCompromisso = null;
 
-    function passou(registro) {
-        return registro.data < hoje ||
-            (registro.data === hoje &&
-                registro.horario < new Date().toTimeString().slice(0, 5));
+    function passou(registro, tempo) {
+        tempo = tempo || estadoTemporal;
+        var minutoLocal = String(tempo.hora).padStart(2, "0") + ":" +
+            String(tempo.minuto).padStart(2, "0");
+        return registro.data < tempo.dataLocal ||
+            (registro.data === tempo.dataLocal && registro.horario < minutoLocal);
     }
 
     function faixaVisualizacao() {
@@ -151,7 +158,7 @@
         ],
         defaults: function () {
             return {
-                data: hoje,
+                data: dataReal,
                 horario: "09:00",
                 local: "",
                 concluido: false,
@@ -161,7 +168,7 @@
         fillForm: function (form, dados) {
             form.elements.titulo.value = dados.titulo || "";
             form.elements.descricao.value = dados.descricao || "";
-            form.elements.data.value = dados.data || hoje;
+            form.elements.data.value = dados.data || dataReal;
             form.elements.horario.value = dados.horario || "09:00";
             form.elements.local.value = dados.local || "";
             form.elements.concluido.checked = Boolean(dados.concluido);
@@ -402,6 +409,7 @@
     }
 
     function moverVisualizacaoCompromisso(direcao) {
+        acompanharDataAtual = false;
         if (visualizacaoCompromisso === "mensal") {
             var partes = dataExibida.split("-");
             dataExibida = app.dataISO(new Date(
@@ -423,7 +431,7 @@
         var adicionar = painel.querySelector(".compromisso-prioridade-adicionar");
         if (adicionar) {
             adicionar.addEventListener("click", function () {
-                app.abrirModulo("compromisso", { abrirFormulario: true, data: hoje });
+                app.abrirModulo("compromisso", { abrirFormulario: true, data: dataReal });
             });
         }
         var detalhes = painel.querySelector(".botao-detalhes");
@@ -461,6 +469,7 @@
             iconeCalendario.appendChild(seletorDataCompromisso);
             seletorDataCompromisso.addEventListener("change", function () {
                 if (!seletorDataCompromisso.value) return;
+                acompanharDataAtual = false;
                 dataExibida = seletorDataCompromisso.value;
                 visualizacaoCompromisso = "hoje";
                 renderizarInicio();
@@ -526,7 +535,33 @@
     eventTarget.addEventListener("check:dados-alterados", function (evento) {
         if (evento.detail && evento.detail.modulo === "compromisso") renderizarInicio();
     });
+    function atualizarTempo(evento) {
+        var novo = evento.detail;
+        if (!novo) return;
+        var anterior = estadoTemporal;
+        estadoTemporal = novo;
+        dataReal = novo.dataLocal;
+        var mudouExibicao = acompanharDataAtual && dataExibida !== dataReal;
+        if (mudouExibicao) dataExibida = dataReal;
+        if (!mudouExibicao && anterior.dataLocal === novo.dataLocal &&
+                anterior.hora === novo.hora && anterior.minuto === novo.minuto) return;
+        var mudouClassificacao;
+        try {
+            mudouClassificacao = CheckData.listar("compromisso").some(function (registro) {
+                return !registro.concluido && passou(registro, anterior) !== passou(registro, novo);
+            });
+        } catch (erro) {
+            compromisso.render();
+            renderizarInicio();
+            return;
+        }
+        if (mudouClassificacao) compromisso.render();
+        if (mudouExibicao || mudouClassificacao) renderizarInicio();
+    }
+    eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
     renderizarInicio();
+    instancia = compromisso;
+    return compromisso;
     }
 
     var api = Object.freeze({
