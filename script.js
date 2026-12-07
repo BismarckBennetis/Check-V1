@@ -22,8 +22,6 @@
    O Check utiliza um único calendário: o mês atual, navegável
    pelas setas anterior e próximo.
 ========================================================== */
-var hoje = null;
-
 // A single scheduler; consumers receive primitives, never a shared Date.
 function criarRelogioTemporal(deps) {
     var estado = null;
@@ -151,7 +149,7 @@ function ehFeriadoNacional(data) {
         data.getDate() === paixaoDeCristo.getDate();
 }
 
-/* Atualiza relógio, data e destaque do dia no calendário mobile. */
+/* Atualiza apenas o cabeçalho; o Calendário assina o evento temporal. */
 function atualizarApresentacaoTemporal(estado) {
     var agora = new Date(estado.instante);
     var horarioValor = document.querySelector(".horario-valor");
@@ -175,10 +173,6 @@ function atualizarApresentacaoTemporal(estado) {
         if (anoData) anoData.textContent = agora.getFullYear();
     }
 
-    hoje = agora;
-    if (estado.mudouDia) {
-        window.CheckCalendarioPainel.sincronizarData(agora, estado.mudouMes);
-    }
 }
 
 function verificarDataEAgendarAtualizacao(motivo) {
@@ -192,7 +186,7 @@ window.addEventListener("pageshow", function () {
     verificarDataEAgendarAtualizacao("pageshow");
 });
 relogioTemporal.iniciar();
-window.CheckCalendarioPainel.prepararGrade(hoje);
+window.CheckCalendarioPainel.prepararGrade();
 
 /* Utilitário compartilhado pelos controladores de rolagem. */
 function limitarValor(valor, minimo, maximo) {

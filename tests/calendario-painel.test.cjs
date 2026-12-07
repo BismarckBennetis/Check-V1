@@ -49,9 +49,11 @@ class Element {
     querySelectorAll(s) { return this.children.flatMap(c => [...(s.split(',').some(x => c.matches(x.trim())) ? [c] : []), ...c.querySelectorAll(s)]); }
     querySelector(s) { return this.querySelectorAll(s)[0] || null; }
 }
-function setup({ records = {}, missing = false, partial = false, fallback = false, errorModule = '', storageError = false, earlyOnly = false } = {}) {
-    let instant = [2026, 11, 9, 10, 30], reads = 0;
-    class Clock extends Date { constructor(...args) { super(...(args.length ? args : instant)); } }
+function setup({ records = {}, missing = false, partial = false, fallback = false, errorModule = '', storageError = false, earlyOnly = false, initialTime = [2026, 11, 9, 10, 30] } = {}) {
+    let instant = initialTime, reads = 0, wallReads = 0;
+    class Clock extends Date {
+        constructor(...args) { if (!args.length) wallReads++; super(...(args.length ? args : instant)); }
+    }
     const document = new Element('document'), body = document.appendChild(new Element('body'));
     document.body = body; document.createElement = tag => new Element(tag);
     document.getElementById = id => document.querySelector('#' + id);
@@ -89,8 +91,8 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
     const data = { modulos: modules, listar(m) { reads++; if (m === errorModule) throw new Error('leitura ' + m); return records[m] || []; } };
     vm.runInContext(fs.readFileSync(modulePath, 'utf8'), context);
     win.CheckCalendarioPainel = context.module.exports;
-    vm.runInContext(core.slice(core.indexOf('var hoje = null;'), core.indexOf('function limitarValor')), context);
-    if (!earlyOnly) {
+    vm.runInContext(core.slice(core.indexOf('function criarRelogioTemporal(deps) {'), core.indexOf('function limitarValor')), context);
+    function initialize() {
         // Execute the actual compatibility bridge and late bootstrap from the core.
         context.app = app; context.escopo = win;
         const bridge = /app\.criarPlanoNaData = function \(chave\) \{[\s\S]*?\n    \};/.exec(core);
@@ -99,8 +101,10 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
         win.CheckApp = fallback ? undefined : app; win.CheckData = data;
         vm.runInContext(core.slice(core.lastIndexOf('window.CheckCalendarioPainel.inicializar();')), context);
     }
+    if (!earlyOnly) initialize();
     return { win, document, panel, title, year, week, grid, prev, next, clock, dateHeader, timers, activeTimers, app, navigation, saved, warnings,
-        get reads() { return reads; }, get status() { return panel.querySelector('.check-calendario-status'); },
+        get reads() { return reads; }, get wallReads() { return wallReads; }, initialize,
+        get status() { return panel.querySelector('.check-calendario-status'); },
         day(date) { return grid.children.find(n => n.dataset.date === date); },
         select(date, key) { const target = this.day(date); assert.ok(target, date); return grid.fire(key ? 'keydown' : 'click', {target, key}); },
         setClock(value) { instant = value; }, setError(value) { errorModule = value; }, setRecords(value) { records = value; },
@@ -226,15 +230,15 @@ test('eventos: duas fases, listeners separados e atualização pública/por dado
     h.win.CheckCalendar.atualizar(11,2026); assert.equal(h.win.CheckCalendar.dataSelecionada(),'2026-12-09');
     const reads=h.reads; h.next.click(); assert.equal(h.reads-reads,10); // preserve both original listeners
 });
-test('relógio: minuto não recalcula pendências; dia/visibilidade/mês sincronizam sem mudar regras', () => {
+test('relógio: minuto recalcula pendências e virada preserva período manual', () => {
     const h=setup({records:{lembrete:[record('vence',{horario:'10:30'})]}}); const before=h.reads;
     assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'),false);
-    h.setClock([2026,11,9,10,31]); h.tick(); assert.equal(h.clock.textContent,'10:31'); assert.equal(h.reads,before);
-    assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'),false);
+    h.setClock([2026,11,9,10,31]); h.tick(); assert.equal(h.clock.textContent,'10:31'); assert.equal(h.reads,before+5);
+    assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'),true);
     h.select('2026-12-09'); assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'),true);
     h.setClock([2026,11,10,0,0]); h.document.hidden=false; h.document.fire('visibilitychange');
     assert.ok(h.day('2026-12-10').classList.contains('hoje')); assert.equal(h.win.CheckCalendar.dataSelecionada(),'2026-12-09');
-    h.prev.click(); h.setClock([2027,0,1,0,0]); h.tick(); assert.equal(h.panel.dataset.mes,'0'); assert.equal(h.panel.dataset.ano,'2027');
+    h.prev.click(); h.setClock([2027,0,1,0,0]); h.tick(); assert.equal(h.panel.dataset.mes,'10'); assert.equal(h.panel.dataset.ano,'2026');
     assert.equal(h.win.listeners.storage,undefined); assert.equal(h.timers.at(-1).delay,60000);
 });
 test('ausência do calendário ou grade: não instala integração, relógio continua', () => {
@@ -302,5 +306,155 @@ test('seleção de ano preserva resumo anterior; ocultar aba não antecipa sincr
     assert.equal(h.status.textContent,summary); // existing stale summary is not fixed by extraction
     h.document.hidden=true; h.setClock([2027,0,1,0,0]); h.document.fire('visibilitychange');
     assert.equal(h.panel.dataset.ano,'2025');
-    h.document.hidden=false; h.document.fire('visibilitychange'); assert.equal(h.panel.dataset.ano,'2027');
+    h.document.hidden=false; h.document.fire('visibilitychange'); assert.equal(h.panel.dataset.ano,'2025');
+});
+
+for (const modulo of ['rotina', 'compromisso', 'lembrete']) {
+    test(`tempo: ${modulo} vence somente após o minuto e preserva concluídos sem remontar grade`, () => {
+        const concluido = modulo === 'rotina' ? 'concluida' : 'concluido';
+        const h = setup({initialTime:[2026,11,9,10,29], records:{[modulo]:[
+            record('vence', {horario:'10:30'}),
+            record('já concluído', {horario:'10:30', [concluido]:true})
+        ]}});
+        h.select('2026-12-09');
+        const cells = h.grid.children.slice(), day = h.day('2026-12-09');
+        assert.equal(day.classList.contains('tem-pendencia'), false, 'antes do vencimento');
+        day.focus();
+        for (const minute of [30, 31]) {
+            const reads = h.reads, wallReads = h.wallReads;
+            h.setClock([2026,11,9,10,minute]); h.tick();
+            assert.equal(h.reads - reads, 5, 'uma leitura por coleção por notificação');
+            assert.equal(h.wallReads - wallReads, 1, 'só o relógio lê o instante real');
+            assert.deepEqual(h.grid.children, cells);
+            assert.strictEqual(h.day('2026-12-09'), day);
+            assert.equal(day.focused, true);
+            assert.equal(day.classList.contains('tem-pendencia'), minute === 31);
+            const rows = h.status.querySelectorAll('li');
+            assert.equal(rows.length, 2);
+            assert.equal(rows[0].querySelectorAll('.check-calendario-pendente').length, minute === 31 ? 1 : 0);
+            assert.equal(rows[1].querySelectorAll('.check-calendario-pendente').length, 0);
+            assert.equal(h.activeTimers.size, 1);
+        }
+        assert.deepEqual(h.saved, []);
+    });
+}
+
+test('tempo: automático acompanha ano/mês; salto e retrocesso não reproduzem dias perdidos', () => {
+    const h = setup({initialTime:[2026,11,31,23,59]});
+    for (const [instant, month, year] of [
+        [[2027,0,1,0,0], '0', '2027'],
+        [[2028,1,29,12,0], '1', '2028'],
+        [[2026,10,9,10,0], '10', '2026']
+    ]) {
+        const reads = h.reads;
+        h.setClock(instant); h.tick();
+        assert.equal(h.panel.dataset.mes, month); assert.equal(h.panel.dataset.ano, year);
+        assert.equal(h.reads - reads, 5, 'reconstrução e agregação únicas');
+        const iso = h.win.CheckClock.obterEstado().dataLocal;
+        assert.ok(h.day(iso).classList.contains('hoje'));
+        assert.equal(h.grid.querySelectorAll('.hoje').length, 1);
+        assert.equal(h.activeTimers.size, 1);
+    }
+    assert.deepEqual(h.saved, []);
+});
+
+test('tempo: dia bissexto atualiza classes no mesmo mês sem reconstrução', () => {
+    const h = setup({initialTime:[2028,1,28,23,59]});
+    const day = h.day('2028-02-29'), cells = h.grid.children.slice();
+    h.setClock([2028,1,29,0,0]); h.tick();
+    assert.deepEqual(h.grid.children, cells);
+    assert.strictEqual(h.day('2028-02-29'), day);
+    assert.ok(day.classList.contains('hoje'));
+    assert.ok(h.day('2028-02-28').classList.contains('dia-passado'));
+    h.setClock([2028,1,28,23,58]); h.tick();
+    assert.ok(h.day('2028-02-28').classList.contains('hoje'));
+    assert.equal(day.classList.contains('dia-passado'), false);
+});
+
+test('tempo: mês manual permanece fixado mesmo após navegar de volta ao mês atual', () => {
+    const h = setup({initialTime:[2026,11,31,23,59]});
+    h.next.click(); h.prev.click();
+    h.select('2026-12-25');
+    const cells = h.grid.children.slice();
+    h.setClock([2027,0,1,0,0]); h.tick();
+    assert.equal(h.panel.dataset.mes, '11'); assert.equal(h.panel.dataset.ano, '2026');
+    assert.deepEqual(h.grid.children, cells);
+    assert.equal(h.win.CheckCalendar.dataSelecionada(), '2026-12-25');
+    assert.equal(h.day('2026-12-25').attributes['aria-pressed'], 'true');
+    assert.match(h.status.textContent, /25 de dezembro de 2026/);
+});
+
+test('tempo: seleção manual igual a hoje fixa período e data durante a virada', () => {
+    const h = setup({initialTime:[2026,11,31,23,59]});
+    h.select('2026-12-31');
+    const day = h.day('2026-12-31');
+    h.setClock([2027,0,1,0,0]); h.tick();
+    assert.equal(h.panel.dataset.mes, '11'); assert.equal(h.panel.dataset.ano, '2026');
+    assert.strictEqual(h.day('2026-12-31'), day);
+    assert.equal(h.win.CheckCalendar.dataSelecionada(), '2026-12-31');
+    assert.equal(day.attributes['aria-pressed'], 'true');
+    assert.equal(day.classList.contains('hoje'), false);
+    assert.equal(day.classList.contains('dia-passado'), true);
+});
+
+test('tempo: editor de ano aberto permanece intacto e confirmação do mesmo ano fixa consulta', () => {
+    const h = setup({initialTime:[2026,11,31,23,59]});
+    h.year.click();
+    const input = h.year.querySelector('input'); input.value = '2030';
+    h.setClock([2027,0,1,0,0]); h.tick();
+    assert.strictEqual(h.year.querySelector('input'), input);
+    assert.equal(input.value, '2030');
+    input.value = '2026'; input.fire('change');
+    h.setClock([2028,0,1,0,0]); h.tick();
+    assert.equal(h.panel.dataset.ano, '2026');
+});
+
+test('tempo: inicialização tardia consome snapshot atual e instala um único assinante', () => {
+    const h = setup({earlyOnly:true});
+    h.setClock([2027,0,5,8,0]); h.tick();
+    const reads = h.reads;
+    h.initialize();
+    assert.equal(h.panel.dataset.mes, '0'); assert.equal(h.panel.dataset.ano, '2027');
+    assert.ok(h.day('2027-01-05').classList.contains('hoje'));
+    assert.equal(h.reads - reads, 5);
+    assert.equal(h.win.listeners['check:tempo-alterado'].length, 1);
+    assert.equal(h.activeTimers.size, 1);
+});
+
+test('tempo: criação de plano preserva seletor e data; abrir Estudo não é repetido pelo relógio', () => {
+    const h = setup({initialTime:[2026,11,31,23,59]});
+    h.select('2026-12-31'); buttons(h)[0].click();
+    const select = h.status.querySelector('select'); select.value = 'estudo';
+    h.setClock([2027,0,1,0,0]); h.tick();
+    assert.strictEqual(h.status.querySelector('select'), select);
+    assert.equal(select.value, 'estudo');
+    buttons(h)[0].click();
+    assert.deepEqual(h.navigation, [['estudo', {abrirFormulario:true, data:'2026-12-31'}]]);
+    const form = h.document.body.appendChild(new Element('form'));
+    const data = form.appendChild(new Element('input')); data.value = '2026-12-31';
+    const title = form.appendChild(new Element('input')); title.value = 'Rascunho manual';
+    const blank = form.appendChild(new Element('input')); blank.value = '';
+    title.focus();
+    h.setClock([2027,0,2,0,0]); h.tick();
+    assert.equal(h.navigation.length, 1, 'não reabre nem preenche formulário aberto');
+    assert.deepEqual(form.children, [data, title, blank]);
+    assert.equal(data.value, '2026-12-31'); assert.equal(title.value, 'Rascunho manual');
+    assert.equal(blank.value, ''); assert.equal(title.focused, true);
+    assert.deepEqual(h.saved, []);
+});
+
+test('tempo: atualiza só por evento central, sem ponte legada ou leitura de relógio independente', () => {
+    const h = setup({records:{lembrete:[record('vence', {horario:'10:30'})]}});
+    const reads = h.reads;
+    h.setClock([2026,11,9,10,31]);
+    assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'), false);
+    assert.equal(h.reads, reads);
+    h.win.fire('pageshow');
+    assert.equal(h.reads - reads, 5);
+    assert.equal(h.day('2026-12-09').classList.contains('tem-pendencia'), true);
+    assert.equal(h.win.CheckCalendarioPainel.sincronizarData, undefined);
+    assert.doesNotMatch(core, /CheckCalendarioPainel\.sincronizarData/);
+    const source = fs.readFileSync(modulePath, 'utf8');
+    assert.doesNotMatch(source, /new Date\(\)|setTimeout\(|setInterval\(/);
+    assert.equal(h.activeTimers.size, 1);
 });

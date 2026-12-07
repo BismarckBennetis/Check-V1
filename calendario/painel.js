@@ -9,7 +9,14 @@
 }(typeof window !== "undefined" ? window : this, function () {
     "use strict";
     var configuracao = null;
-    var document, eventTarget, calcularPascoa, ehFeriadoNacional, hoje;
+    var document, eventTarget, calcularPascoa, ehFeriadoNacional;
+    var estadoTemporal;
+    var acompanharPeriodoAtual = true;
+    var dataCriacaoPlano = null;
+
+    function obterEstadoTemporal() {
+        return eventTarget.CheckClock ? eventTarget.CheckClock.obterEstado() : estadoTemporal;
+    }
     function configurarDependencias(deps) {
         if (!deps || !deps.document || typeof deps.document.getElementById !== "function" ||
             typeof deps.document.createElement !== "function" || !deps.eventTarget ||
@@ -27,7 +34,7 @@
         ehFeriadoNacional = deps.ehFeriadoNacional;
         return api;
     }
-    // Duas fases, uma chamada de cada: grade antes do relógio; integração após os painéis.
+    // Duas fases: grade após o relógio; integração após os painéis.
     // Acesso tardio aos serviços preserva a ordem original e os fallbacks sem CheckApp.
     var mesAtual;
     var anoAtual;
@@ -63,7 +70,6 @@
 
         var primeiroDia = new Date(ano, mes, 1).getDay();
         var quantidadeDias = new Date(ano, mes + 1, 0).getDate();
-        var dataAtual = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
 
         for (var i = 0; i < primeiroDia; i++) {
             var espacoVazio = document.createElement("span");
@@ -91,10 +97,10 @@
             if (ehFeriadoNacional(dataCelula)) {
                 celulaDia.classList.add("feriado-nacional");
             }
-            if (dataCelula < dataAtual) {
+            if (chaveData < estadoTemporal.dataLocal) {
                 celulaDia.classList.add("dia-passado");
             }
-            if (dataCelula.getTime() === dataAtual.getTime()) {
+            if (chaveData === estadoTemporal.dataLocal) {
                 celulaDia.classList.add("hoje");
             }
             gradeDias.appendChild(celulaDia);
@@ -110,6 +116,8 @@
 
     function navegarCalendario(diferenca) {
         if (!calendarioAtual) return;
+        acompanharPeriodoAtual = false;
+        dataCriacaoPlano = null;
 
         var mes = Number(calendarioAtual.dataset.mes);
         var ano = Number(calendarioAtual.dataset.ano);
@@ -128,9 +136,20 @@
 
     function prepararGrade(dataAtual) {
         if (!configuracao) throw new Error("Configure as dependencias do Calendario geral.");
-        hoje = dataAtual;
-        mesAtual = hoje.getMonth();
-        anoAtual = hoje.getFullYear();
+        estadoTemporal = obterEstadoTemporal();
+        // Compatibility for standalone callers supplying an explicit date, without a clock.
+        if (!estadoTemporal && dataAtual) {
+            estadoTemporal = Object.freeze({
+                dataLocal: String(dataAtual.getFullYear()) + "-" +
+                    String(dataAtual.getMonth() + 1).padStart(2, "0") + "-" +
+                    String(dataAtual.getDate()).padStart(2, "0"),
+                hora: dataAtual.getHours(), minuto: dataAtual.getMinutes(),
+                mes: dataAtual.getMonth() + 1, ano: dataAtual.getFullYear()
+            });
+        }
+        if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do Calendario.");
+        mesAtual = estadoTemporal.mes - 1;
+        anoAtual = estadoTemporal.ano;
         calendarioAtual = document.getElementById("calendario-atual");
         if (calendarioAtual) {
             var setaAnterior = calendarioAtual.querySelector(".seta-anterior");
@@ -150,16 +169,6 @@
             preencherCalendario(mesAtual, anoAtual);
         }
     }
-    function sincronizarData(agora, mudouMes) {
-        hoje = agora;
-        if (mudouMes) {
-            mesAtual = agora.getMonth();
-            anoAtual = agora.getFullYear();
-            preencherCalendario(mesAtual, anoAtual);
-        } else if (calendarioAtual) {
-            preencherCalendario(Number(calendarioAtual.dataset.mes), Number(calendarioAtual.dataset.ano));
-        }
-    }
     var nomesModulos = {
         financeiro: "Financeiro",
         estudo: "Estudo",
@@ -171,6 +180,7 @@
         var app = configuracao.obterApp();
         var status = document.querySelector(".check-calendario-status");
         if (!status) return;
+        dataCriacaoPlano = chave;
         app.limpar(status);
         status.appendChild(app.elemento("strong", "", "Criar plano em " + app.formatarData(chave)));
         var rotulo = app.elemento("label", "check-calendar-module-select");
@@ -188,6 +198,7 @@
             "Continuar",
             "check-calendario-acao",
             function () {
+                dataCriacaoPlano = null;
                 app.abrirModulo(seletor.value, {
                     abrirFormulario: true,
                     data: chave
@@ -271,7 +282,10 @@
             return registro.data || "";
         }
 
-        function registroPendente(modulo, registro, hojeISO) {
+        function registroPendente(modulo, registro, estado) {
+            var hojeISO = estado.dataLocal;
+            var horario = String(estado.hora).padStart(2, "0") + ":" +
+                String(estado.minuto).padStart(2, "0");
             if (modulo === "financeiro") {
                 return registro.tipo !== "receita" &&
                     !registro.pago &&
@@ -287,18 +301,12 @@
                 return !registro.concluida &&
                     (registro.data < hojeISO ||
                         (registro.data === hojeISO &&
-                            registro.horario < String(
-                                new Date().getHours()
-                            ).padStart(2, "0") + ":" +
-                                String(new Date().getMinutes()).padStart(2, "0")));
+                            registro.horario < horario));
             }
             return !registro.concluido &&
                 (registro.data < hojeISO ||
                     (registro.data === hojeISO &&
-                        registro.horario < String(
-                            new Date().getHours()
-                        ).padStart(2, "0") + ":" +
-                            String(new Date().getMinutes()).padStart(2, "0")));
+                        registro.horario < horario));
         }
 
         function carregarRegistros() {
@@ -350,7 +358,7 @@
             if (atalho) atalho.click();
         }
 
-        function mostrarSelecao(chave, todosRegistros, erroDeLeitura) {
+        function mostrarSelecao(chave, todosRegistros, erroDeLeitura, estado) {
             dataSelecionada = chave;
             limparElemento(avisoCalendario);
             if (!chave) return;
@@ -387,9 +395,8 @@
             }
             var registros = buscarRegistrosDaData(chave, todosRegistros);
 
-            var hojeISO = dataLocalISO(new Date());
             var pendentes = registros.filter(function (item) {
-                return registroPendente(item.modulo, item.registro, hojeISO);
+                return registroPendente(item.modulo, item.registro, estado);
             });
 
             if (!registros.length) {
@@ -455,7 +462,7 @@
 
         function atualizar(mes, ano) {
             var dias = gradeDias.querySelectorAll(".calendario-dia");
-            var hojeISO = dataLocalISO(new Date());
+            var estado = estadoTemporal;
             var todosRegistros = [];
             var erroDeLeitura = null;
             try {
@@ -465,6 +472,8 @@
             }
             dias.forEach(function (celula) {
                 var chave = celula.dataset.date;
+                celula.classList.toggle("hoje", chave === estado.dataLocal);
+                celula.classList.toggle("dia-passado", chave < estado.dataLocal);
                 var feriado = nomeFeriado(chave);
                 if (erroDeLeitura) {
                     celula.setAttribute("aria-description", erroDeLeitura.message);
@@ -474,7 +483,7 @@
                 celula.removeAttribute("aria-description");
                 var registros = buscarRegistrosDaData(chave, todosRegistros);
                 var pendencias = registros.filter(function (item) {
-                    return registroPendente(item.modulo, item.registro, hojeISO);
+                    return registroPendente(item.modulo, item.registro, estado);
                 });
                 celula.classList.toggle("tem-plano", registros.length > 0);
                 celula.classList.toggle("tem-pendencia", pendencias.length > 0);
@@ -495,13 +504,14 @@
                 celula.title = feriado || "";
             });
 
-            if (dataSelecionada) {
-                mostrarSelecao(dataSelecionada, todosRegistros, erroDeLeitura);
+            if (dataSelecionada && !dataCriacaoPlano) {
+                mostrarSelecao(dataSelecionada, todosRegistros, erroDeLeitura, estado);
             }
         }
 
         function iniciarSelecaoAno() {
             if (anoElemento.querySelector("input")) return;
+            acompanharPeriodoAtual = false;
             var valorAnterior = Number(anoElemento.textContent);
             var entrada = document.createElement("input");
             entrada.type = "number";
@@ -528,6 +538,8 @@
                     return;
                 }
                 anoAtual = novoAno;
+                acompanharPeriodoAtual = false;
+                dataCriacaoPlano = null;
                 dataSelecionada = "";
                 preencherCalendario(Number(calendarioAtual.dataset.mes), novoAno);
             }
@@ -548,6 +560,8 @@
             var celula = evento.target.closest(".calendario-dia");
             if (!celula || !gradeDias.contains(celula)) return;
             dataSelecionada = celula.dataset.date;
+            acompanharPeriodoAtual = false;
+            dataCriacaoPlano = null;
             atualizar(
                 Number(calendarioAtual.dataset.mes),
                 Number(calendarioAtual.dataset.ano)
@@ -560,6 +574,8 @@
             if (!celula || !gradeDias.contains(celula)) return;
             evento.preventDefault();
             dataSelecionada = celula.dataset.date;
+            acompanharPeriodoAtual = false;
+            dataCriacaoPlano = null;
             atualizar(
                 Number(calendarioAtual.dataset.mes),
                 Number(calendarioAtual.dataset.ano)
@@ -600,16 +616,28 @@
             atualizar: atualizar,
             dataSelecionada: function () { return dataSelecionada; }
         });
-        atualizar(
-            Number(calendarioAtual.dataset.mes),
-            Number(calendarioAtual.dataset.ano)
-        );
+        function receberTempo(estado) {
+            estadoTemporal = estado;
+            if (acompanharPeriodoAtual && (
+                Number(calendarioAtual.dataset.mes) !== estado.mes - 1 ||
+                Number(calendarioAtual.dataset.ano) !== estado.ano
+            )) {
+                mesAtual = estado.mes - 1;
+                anoAtual = estado.ano;
+                preencherCalendario(mesAtual, anoAtual);
+            } else {
+                atualizar(Number(calendarioAtual.dataset.mes), Number(calendarioAtual.dataset.ano));
+            }
+        }
+        eventTarget.addEventListener("check:tempo-alterado", function (evento) {
+            receberTempo(evento.detail);
+        });
+        receberTempo(obterEstadoTemporal());
     }
     var api = Object.freeze({
         configurarDependencias: configurarDependencias,
         prepararGrade: prepararGrade,
         inicializar: inicializar,
-        sincronizarData: sincronizarData,
         criarPlanoNaData: criarPlanoNaData
     });
     return api;
