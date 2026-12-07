@@ -75,19 +75,95 @@ function functionFactory(name, dependencies = []) {
     )(...dependencyValues);
 }
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+class FakeText {
+    constructor(text) {
+        this.nodeType = 3;
+        this.textContent = text;
+        this.parentElement = null;
+    }
+
+    cloneNode() { return new FakeText(this.textContent); }
+}
+
+// Only the well-formed, double-quoted SVG fragments used by this renderer.
+// Reject unsupported markup instead of silently pretending to parse HTML.
+function parseSvgFragment(markup) {
+    const root = new FakeElement('fragment');
+    const stack = [root];
+    const tokens = String(markup).match(/<[^>]*>|[^<]+/g) || [];
+    assert.equal(tokens.join(''), String(markup));
+    for (const token of tokens) {
+        const parent = stack[stack.length - 1];
+        if (!token.startsWith('<')) {
+            parent.appendChild(new FakeText(token));
+            continue;
+        }
+        const close = /^<\/([\w-]+)\s*>$/.exec(token);
+        if (close) {
+            assert.ok(stack.length > 1);
+            assert.equal(parent.tagName, close[1]);
+            stack.pop();
+            continue;
+        }
+        const open = /^<(svg|g|path|circle|ellipse|rect|title)\b([^>]*?)(\/?)>$/.exec(token);
+        assert.ok(open, `Unsupported SVG markup: ${token}`);
+        assert.ok(parent === root ? open[1] === 'svg' : parent.namespaceURI === SVG_NS);
+        const node = new FakeElement(open[1], '', '', SVG_NS);
+        const remainder = open[2].replace(/\s+([\w:-]+)="([^"]*)"/g, (_, name, value) => {
+            node.setAttribute(name, value);
+            return '';
+        });
+        assert.equal(remainder.trim(), '', `Unsupported SVG attributes: ${token}`);
+        parent.appendChild(node);
+        if (!open[3]) stack.push(node);
+    }
+    assert.equal(stack.length, 1, 'Unclosed SVG element');
+    return root.childNodes.slice();
+}
+
 class FakeElement {
-    constructor(tagName, className = '', textContent = '') {
+    constructor(tagName, className = '', textContent = '', namespaceURI = 'http://www.w3.org/1999/xhtml') {
+        this.nodeType = 1;
         this.tagName = tagName;
+        this.namespaceURI = namespaceURI;
         this.className = className;
-        this.children = [];
+        this.childNodes = [];
+        this.parentElement = null;
         this.attributes = Object.create(null);
         this.dataset = Object.create(null);
-        this._textContent = String(textContent);
+        this.textContent = textContent;
     }
 
     appendChild(child) {
-        this.children.push(child);
+        for (let ancestor = this; ancestor; ancestor = ancestor.parentElement) {
+            if (ancestor === child) throw new DOMException('Ancestor insertion', 'HierarchyRequestError');
+        }
+        if (child.parentElement) {
+            const siblings = child.parentElement.childNodes;
+            siblings.splice(siblings.indexOf(child), 1);
+        }
+        this.childNodes.push(child);
+        child.parentElement = this;
         return child;
+    }
+
+    get children() { return this.childNodes.filter(node => node.nodeType === 1); }
+
+    set innerHTML(markup) {
+        const nodes = parseSvgFragment(markup);
+        this.textContent = '';
+        nodes.forEach(node => this.appendChild(node));
+    }
+
+    insertAdjacentHTML(position, markup) {
+        // These are the only insertion positions supported by this test double.
+        assert.ok(['afterbegin', 'beforeend'].includes(position));
+        const nodes = parseSvgFragment(markup);
+        const previous = this.childNodes.slice();
+        nodes.forEach(node => this.appendChild(node));
+        if (position === 'afterbegin') this.childNodes = [...nodes, ...previous];
     }
 
     setAttribute(name, value) {
@@ -105,21 +181,21 @@ class FakeElement {
     }
 
     get textContent() {
-        return this._textContent +
-            this.children.map((child) => child.textContent).join('');
+        return this.childNodes.map(child => child.textContent).join('');
     }
 
     set textContent(value) {
-        this._textContent = String(value);
-        this.children = [];
+        this.childNodes.forEach(child => { child.parentElement = null; });
+        this.childNodes = [];
+        if (String(value)) this.appendChild(new FakeText(String(value)));
     }
 
     cloneNode(deep = false) {
-        const clone = new FakeElement(this.tagName, this.className, this._textContent);
+        const clone = new FakeElement(this.tagName, this.className, '', this.namespaceURI);
         clone.attributes = { ...this.attributes };
         clone.dataset = { ...this.dataset };
         if (deep) {
-            this.children.forEach((child) => clone.appendChild(child.cloneNode(true)));
+            this.childNodes.forEach((child) => clone.appendChild(child.cloneNode(true)));
         }
         return clone;
     }
@@ -136,6 +212,48 @@ function findByClass(root, className) {
 
 function hasClass(element, className) {
     return String(element.className).split(/\s+/).includes(className);
+}
+
+function assertSvg(element, shapeNames) {
+    assert.equal(element.tagName, 'svg');
+    assert.equal(element.namespaceURI, SVG_NS);
+    assert.equal(element.getAttribute('aria-hidden'), 'true');
+    assert.ok(element.getAttribute('viewBox'));
+    assert.ok(Number(element.getAttribute('width')) > 0);
+    assert.ok(Number(element.getAttribute('height')) > 0);
+    assert.deepEqual(element.children.map(child => child.tagName), shapeNames);
+    element.children.forEach(child => {
+        assert.equal(child.namespaceURI, SVG_NS);
+        assert.equal(child.parentElement, element);
+        if (child.tagName === 'path') assert.ok(child.getAttribute('d'));
+    });
+}
+
+function assertReceiptActions(card, paid) {
+    const actions = findByClass(card, 'check-record-actions');
+    assert.deepEqual(actions.children.map(button => [
+        button.getAttribute('aria-label') || button.textContent.trim(),
+        button.dataset.checkAction
+    ]), [
+        [paid ? 'Desfazer recebimento' : 'Marcar recebida', 'alternar-pagamento'],
+        ['Editar receita', 'editar'],
+        ['Excluir receita', 'excluir']
+    ]);
+    const [payment, edit, remove] = actions.children;
+    assert.equal(payment.textContent.trim(), paid ? 'Desfazer recebimento' : 'Marcar recebida');
+    assert.equal(payment.children.length, paid ? 1 : 0);
+    if (paid) assertSvg(payment.children[0], ['path', 'path']);
+    for (const [button, name, shapes] of [
+        [edit, 'Editar receita', ['path', 'path']],
+        [remove, 'Excluir receita', ['path', 'path', 'path', 'path', 'path']]
+    ]) {
+        assert.equal(button.tagName, 'button');
+        assert.equal(button.title, name);
+        assert.equal(button.getAttribute('aria-label'), name);
+        assert.equal(button.textContent.trim(), '');
+        assert.equal(button.children.length, 1);
+        assertSvg(button.children[0], shapes);
+    }
 }
 
 function criarRegistro(overrides = {}) {
@@ -217,6 +335,112 @@ function carregarRenderizadoresNaoConfigurados() {
     return isolatedModule.exports;
 }
 
+test('DOM simulado move nós entre pais, reordena sem duplicar e rejeita ciclos', () => {
+    const first = new FakeElement('div');
+    const second = new FakeElement('div');
+    const a = new FakeElement('span');
+    const b = new FakeElement('span');
+    first.appendChild(a);
+    first.appendChild(b);
+    assert.strictEqual(first.appendChild(a), a);
+    assert.deepEqual(first.children, [b, a]);
+    second.appendChild(a);
+    assert.deepEqual(first.children, [b]);
+    assert.deepEqual(second.children, [a]);
+    assert.strictEqual(a.parentElement, second);
+    assert.throws(() => a.appendChild(second), { name: 'HierarchyRequestError' });
+    assert.throws(() => second.appendChild(second), { name: 'HierarchyRequestError' });
+    assert.deepEqual(second.children, [a]);
+});
+
+test('DOM simulado insere SVG antes do texto e innerHTML substitui nós e preserva namespaces', () => {
+    const button = new FakeElement('button', '', 'Editar');
+    const oldText = button.childNodes[0];
+    button.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24"><path d="M1 2 L3 4"/></svg>');
+    const icon = button.children[0];
+    assert.deepEqual(button.childNodes, [icon, oldText]);
+    assert.equal(button.textContent, 'Editar');
+    assert.equal(icon.namespaceURI, SVG_NS);
+    assert.equal(icon.children[0].namespaceURI, SVG_NS);
+    assert.equal(icon.children[0].getAttribute('d'), 'M1 2 L3 4');
+    button.innerHTML = '\n<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4"/></svg>\n';
+    assert.equal(icon.parentElement, null);
+    assert.equal(oldText.parentElement, null);
+    assert.equal(button.textContent, '\n\n');
+    assert.equal(button.children.length, 1);
+    const replacement = button.children[0];
+    assert.equal(replacement.children[0].getAttribute('cx'), '8');
+    assert.equal(replacement.children[0].namespaceURI, SVG_NS);
+    const clone = button.cloneNode(true);
+    assert.notStrictEqual(clone.children[0], replacement);
+    assert.equal(clone.children[0].namespaceURI, SVG_NS);
+    assert.equal(clone.textContent, button.textContent);
+    button.textContent = 'Restaurado';
+    assert.equal(replacement.parentElement, null);
+    assert.equal(button.children.length, 0);
+    assert.equal(button.textContent, 'Restaurado');
+    button.innerHTML = '';
+    assert.equal(button.childNodes.length, 0);
+    assert.throws(() => { button.innerHTML = '<svg><path></svg>'; });
+    assert.throws(() => { button.innerHTML = '<unsupported/>'; });
+});
+
+for (const paid of [true, false]) for (const withReceipt of [true, false]) {
+    test(`receita ${paid ? 'recebida' : 'prevista'} ${withReceipt ? 'com' : 'sem'} comprovante preserva estrutura, SVGs e ações`, () => {
+        const registro = criarRegistro({
+            tipo: 'receita', pago: paid, descricao: '',
+            comprovante: withReceipt ? {
+                nome: 'receita:2026.pdf', dados: 'data:application/pdf;base64,AA=='
+            } : null
+        });
+        const card = criarRegistroFinanceiro(registro, {});
+        assert.equal(card.dataset.tipo, 'receita');
+        assert.equal(card.dataset.recordId, registro.id);
+        assert.deepEqual(card.children.map(child => child.className), [
+            'check-record-header', 'check-record-amount', 'check-record-meta', 'check-record-actions'
+        ]);
+        const meta = findByClass(card, 'check-record-meta');
+        const [type, date, receipt] = meta.children;
+        assert.deepEqual(meta.children.map(child => child.className), [
+            'check-receita-tipo', 'check-receita-data',
+            withReceipt ? 'check-record-receipt' : 'check-record-receipt-empty'
+        ]);
+        assert.equal(type.textContent.trim(), 'Receita');
+        assert.equal(date.textContent.trim(), formatarData(registro.data));
+        assertSvg(type.children[0], ['ellipse', 'path', 'path']);
+        assertSvg(date.children[0], ['rect', 'path', 'path', 'path']);
+        assertSvg(receipt.children[0], ['path', 'path', 'path', 'path']);
+        assert.strictEqual(receipt.parentElement, meta);
+        assert.equal(card.children.includes(receipt), false);
+        const allNodes = [];
+        const visit = node => { allNodes.push(node); node.childNodes?.forEach(visit); };
+        visit(card);
+        assert.equal(allNodes.filter(node => node === receipt).length, 1);
+        const state = findByClass(card, 'check-record-state');
+        assert.equal(state.textContent, paid ? 'Recebida' : 'Prevista');
+        assert.equal(state.children.length, paid ? 1 : 0);
+        if (paid) assertSvg(state.children[0], ['circle', 'path']);
+        if (withReceipt) {
+            assert.deepEqual(receipt.children.map(child => child.tagName), ['svg', 'a', 'button']);
+            const [, link, remove] = receipt.children;
+            assert.equal(link.textContent, 'Baixar comprovante');
+            assert.equal(link.href, registro.comprovante.dados);
+            assert.equal(link.download, 'receita_2026.pdf');
+            assert.equal(link.rel, 'noopener');
+            assert.equal(remove.textContent, 'Remover comprovante');
+            assert.equal(remove.dataset.checkAction, 'remover-comprovante');
+            assert.equal(findByClass(card, 'check-record-receipt-empty'), null);
+        } else {
+            assert.equal(receipt.textContent.trim(), 'Sem comprovante');
+            assert.equal(findByClass(card, 'check-receipt-link'), null);
+            assert.equal(findByClass(card, 'check-record-receipt'), null);
+        }
+        assert.equal(findByClass(card, 'check-record-amount').textContent, formatarMoeda(registro.valorCentavos));
+        assert.equal(findByClass(card, 'check-record-priority'), null);
+        assertReceiptActions(card, paid);
+    });
+}
+
 test('cartões financeiros distinguem receitas recebidas e previstas', () => {
     const recebida = criarRegistroFinanceiro(criarRegistro({
         tipo: 'receita',
@@ -234,17 +458,8 @@ test('cartões financeiros distinguem receitas recebidas e previstas', () => {
 
     assert.equal(findByClass(recebida, 'check-record-state').textContent, 'Recebida');
     assert.equal(findByClass(prevista, 'check-record-state').textContent, 'Prevista');
-    assert.deepEqual(
-        findByClass(recebida, 'check-record-actions').children.map((button) => [
-            button.textContent,
-            button.dataset.checkAction
-        ]),
-        [
-            ['Marcar não recebida', 'alternar-pagamento'],
-            ['Editar', 'editar'],
-            ['Excluir', 'excluir']
-        ]
-    );
+    assertReceiptActions(recebida, true);
+    assertReceiptActions(prevista, false);
     assert.equal(findByClass(recebida, 'check-record-priority'), null);
 });
 
@@ -283,6 +498,14 @@ test('cartões de despesas preservam estados, dados, prioridade e ações', () =
         assert.ok(hasClass(card, 'check-record'));
         assert.ok(hasClass(card, 'check-financial-record'));
         assert.equal(card.dataset.recordId, caso.registro.id);
+        assert.equal(card.dataset.tipo, 'despesa');
+        assert.deepEqual(card.children.map(child => child.className), [
+            'check-record-header', 'check-record-meta', 'check-record-amount',
+            'check-record-description',
+            ...(caso.registro.prioritaria ? ['check-record-priority'] : []),
+            'check-record-receipt-empty', 'check-record-actions'
+        ]);
+        assert.equal(findByClass(card, 'check-record-meta').tagName, 'p');
         assert.equal(cabecalho.children[0].textContent, caso.registro.titulo);
         assert.equal(findByClass(card, 'check-record-state').textContent, caso.estado);
         assert.equal(
@@ -469,25 +692,19 @@ test('cartões do módulo reproduzem receitas recebidas e previstas', () => {
             findByClass(card, 'check-record-state').textContent,
             registro.pago ? 'Recebida' : 'Prevista'
         );
-        assert.equal(
-            findByClass(card, 'check-record-meta').textContent,
-            `Receita · ${formatarData(registro.data)}`
-        );
+        const meta = findByClass(card, 'check-record-meta');
+        assert.equal(meta.tagName, 'div');
+        assert.deepEqual(meta.children.map(child => child.className), [
+            'check-receita-tipo', 'check-receita-data', 'check-record-receipt-empty'
+        ]);
+        assert.equal(meta.children[0].textContent.trim(), 'Receita');
+        assert.equal(meta.children[1].textContent.trim(), formatarData(registro.data));
+        assert.equal(meta.children[2].textContent.trim(), 'Sem comprovante');
         assert.equal(
             findByClass(card, 'check-record-amount').textContent,
             formatarMoeda(registro.valorCentavos)
         );
-        assert.deepEqual(
-            findByClass(card, 'check-record-actions').children.map((button) => [
-                button.textContent,
-                button.dataset.checkAction
-            ]),
-            [
-                [registro.pago ? 'Marcar não recebida' : 'Marcar recebida', 'alternar-pagamento'],
-                ['Editar', 'editar'],
-                ['Excluir', 'excluir']
-            ]
-        );
+        assertReceiptActions(card, registro.pago);
     });
 });
 
