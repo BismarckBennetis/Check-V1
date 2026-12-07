@@ -80,69 +80,7 @@ manager.financeiroLayout = elemento(
         "Financeiro"
     );
 
-    // AÇÕES DO CABEÇALHO
-    var acoesLayoutFinanceiro = elemento(
-        "div",
-        "financeiro-layout-novo__actions"
-    );
-
-        // SELETOR FUNCIONAL DE MÊS — REAPROVEITA O FILTRO EXISTENTE
-    var mesLayoutFinanceiro = elemento(
-        "div",
-        "financeiro-layout-novo__month"
-    );
-
-    var rotuloMesFinanceiro = elemento(
-        "span",
-        "financeiro-layout-novo__month-label"
-    );
-
-    var partesMesLayoutFinanceiro = manager.filter.split("-");
-
-    var dataMesLayoutFinanceiro = new Date(
-        Number(partesMesLayoutFinanceiro[0]),
-        Number(partesMesLayoutFinanceiro[1]) - 1,
-        1,
-        12
-    );
-
-    var nomeMesLayoutFinanceiro =
-        dataMesLayoutFinanceiro.toLocaleDateString(
-            "pt-BR",
-            { month: "long" }
-        );
-
-    rotuloMesFinanceiro.textContent =
-        nomeMesLayoutFinanceiro.charAt(0).toLocaleUpperCase("pt-BR") +
-        nomeMesLayoutFinanceiro.slice(1);
-
-    manager.financeiroMonthLabel = rotuloMesFinanceiro;
-
-    var setaMesFinanceiro = elemento(
-        "span",
-        "financeiro-layout-novo__month-chevron"
-    );
-
-    setaMesFinanceiro.setAttribute("aria-hidden", "true");
-
-    manager.filterSelect.classList.add(
-        "financeiro-layout-novo__month-select"
-    );
-
-    manager.filterSelect.setAttribute(
-        "aria-label",
-        "Selecionar mês do Financeiro"
-    );
-
-    mesLayoutFinanceiro.appendChild(rotuloMesFinanceiro);
-    mesLayoutFinanceiro.appendChild(setaMesFinanceiro);
-    mesLayoutFinanceiro.appendChild(manager.filterSelect);
-
-    acoesLayoutFinanceiro.appendChild(mesLayoutFinanceiro);
-
     cabecalhoFinanceiro.appendChild(tituloLayoutFinanceiro);
-    cabecalhoFinanceiro.appendChild(acoesLayoutFinanceiro);
-
     manager.financeiroLayout.appendChild(cabecalhoFinanceiro);
 
     // ÁREA INTERNA DO FORMULÁRIO
