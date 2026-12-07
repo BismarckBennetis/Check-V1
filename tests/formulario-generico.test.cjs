@@ -295,10 +295,41 @@ const camposFinanceiros = [
 
 // Integration boundary: real Estudo module, core panel/form/navigation and CheckData.
 // Only the DOM is represented by PanelNode; no study date rule is mocked.
-function setupStudyCalendar() {
+function setupStudyCalendar(initialDate = '2026-12-06') {
     const environment = createCheckDataEnvironment();
     const data = environment.CheckData;
     const events = new PanelNode('window');
+    let instant = Date.parse(initialDate + 'T12:00:00Z');
+    let nextTimer = 0;
+    const timers = new Map();
+    class LocalDate extends Date {
+        getFullYear() { return this.getUTCFullYear(); }
+        getMonth() { return this.getUTCMonth(); }
+        getDate() { return this.getUTCDate(); }
+        getHours() { return this.getUTCHours(); }
+        getMinutes() { return this.getUTCMinutes(); }
+        getTimezoneOffset() { return 0; }
+    }
+    const clockContext = {
+        Date: LocalDate,
+        CustomEvent: class { constructor(type, options) { this.type=type; this.detail=options.detail; } }
+    };
+    const clockStart = script.indexOf('function criarRelogioTemporal(deps) {');
+    const clockEnd = script.indexOf('\nvar relogioTemporal =', clockStart);
+    assert.ok(clockStart >= 0 && clockEnd > clockStart);
+    vm.runInNewContext(script.slice(clockStart, clockEnd), clockContext);
+    events.CheckClock = clockContext.criarRelogioTemporal({
+        obterAgora: () => instant,
+        agendar(fn, delay) { const id=++nextTimer; timers.set(id,{fn,delay}); return id; },
+        cancelar(id) { timers.delete(id); },
+        aoAtualizar(state) { assert.ok(Object.isFrozen(state)); },
+        eventTarget: {dispatchEvent(event) { events.dispatch(event.type,event); }}
+    });
+    events.CheckClock.iniciar();
+    const advance = (date, reason = 'visibilidade') => {
+        instant = Date.parse(date.includes('T') ? date : date + 'T12:00:00Z');
+        return events.CheckClock.atualizar(reason);
+    };
     environment.events.push = function (event) {
         Array.prototype.push.call(this, event);
         events.dispatch(event.type, event);
@@ -310,17 +341,23 @@ function setupStudyCalendar() {
         return context.module.exports;
     };
     let panel;
+    let homeRenders = 0;
+    const home = new PanelNode('section','card-estudo');
+    const homeList = home.appendChild(new PanelNode('div'));
+    home.appendChild(new PanelNode('div','check-study-featured-empty'));
+    const homeQuery = home.querySelector.bind(home);
+    home.querySelector = selector => selector === '#lista-estudo-atividades' ? homeList : homeQuery(selector);
     const app = {
         elemento: (tag, cls, text) => new PanelNode(tag, cls, text),
         criarBotao(text, cls, action) { const n=new PanelNode('button',cls,text); if(action)n.addEventListener('click',action); return n; },
         criarMetrica: (label,value) => new PanelNode('div','',label+value),
         dataISO: () => '2026-12-06', formatarData: value => value,
-        limpar(n) { n.children=[]; }, criarEstadoVazioMobile: () => new PanelNode('div'),
+        limpar(n) { if(n===homeList)homeRenders++; while(n.firstChild)n.removeChild(n.firstChild); }, criarEstadoVazioMobile: () => new PanelNode('div'),
         adicionarEstadoVazioMobile() {}, criarMesSelect: () => new PanelNode('select'),
         abrirModulo() {}, criarPainel(config) { panel=createRealPanel(config,data); return panel.manager; }
     };
     const study=load('estudo/painel.js');
-    study.configurarDependencias({app,CheckData:data,document:{querySelector:()=>null},eventTarget:events});
+    study.configurarDependencias({app,CheckData:data,document:{querySelector:()=>home},eventTarget:events});
     const manager=study.inicializar();
     const navigationDocument={body:new PanelNode('body'),querySelector:()=>new PanelNode('button')};
     const start=script.indexOf('function abrirPaginaMeusPlanos(');
@@ -347,7 +384,8 @@ function setupStudyCalendar() {
         status.children.find(n=>n.tagName==='LABEL').children.find(n=>n.tagName==='SELECT').value='estudo';
         status.children.find(n=>n.tagName==='BUTTON').click();
     };
-    return {app,data,manager,form,dates,type,edit,create,calendarPanel,events,modulos,config:panel.config};
+    return {app,data,manager,form,dates,type,edit,create,calendarPanel,events,modulos,config:panel.config,
+        study,advance,timers,environment,homeList,get homeRenders(){return homeRenders;}};
 }
 
 test('Calendário–Estudo: Atividade recebe prazo passado, presente e futuro sem mudar início', () => {
@@ -448,6 +486,160 @@ test('Calendário–Estudo: núcleo mantém opções dos outros módulos e só e
     h.app.abrirModulo('estudo',{abrirFormulario:true});assert.deepEqual(received,{data:'2026-12-06'});
     h.app.abrirModulo('estudo',{abrirFormulario:true,data:'2026-12-20',tipo:'assunto'});
     assert.deepEqual(received,{data:'2026-12-20',dataCalendario:'2026-12-20',tipo:'assunto'});
+});
+
+function addStudy(h, overrides = {}) {
+    return h.data.adicionar('estudo', {titulo:'Atividade',tipo:'atividade',assunto:'Matemática',
+        dataInicio:'2026-12-01',dataPrazo:'2026-12-06',horasDiarias:0,dias:[],concluida:false,prioritaria:false,...overrides});
+}
+
+function studyState(h, record) {
+    return h.manager.list.children.find(node => node.dataset.recordId === record.id)
+        .querySelector('.check-record-state').textContent;
+}
+
+function formState(h) {
+    return {hidden:h.form.hidden,editingId:h.manager.editingId,
+        fields:Object.fromEntries(Object.entries(h.form.elements).map(([name,node]) =>
+            [name,{value:node.value,checked:node.checked,disabled:node.disabled}]))};
+}
+
+test('Estudo temporal: inicialização posterior lê o snapshot e não duplica assinaturas ao reinicializar', () => {
+    const h=setupStudyCalendar('2027-01-02');
+    assert.equal(h.config.defaults().dataInicio,'2027-01-02');
+    h.manager.openForm();
+    assert.equal(h.dates().inicio,'2027-01-02');
+    const listeners=h.events.listeners['check:tempo-alterado'].length;
+    const homeRenders=h.homeRenders;
+    assert.strictEqual(h.study.inicializar(),h.manager);
+    assert.equal(h.events.listeners['check:tempo-alterado'].length,listeners);
+    assert.equal(h.homeRenders,homeRenders);
+    assert.equal(h.timers.size,1);
+});
+
+test('Estudo temporal: meia-noite reclassifica prazos estritos, preserva concluídas, disciplinas e progresso', () => {
+    const h=setupStudyCalendar();
+    const records=[addStudy(h,{dataPrazo:'2026-12-05'}),addStudy(h),
+        addStudy(h,{dataPrazo:'2026-12-07'}),addStudy(h,{concluida:true}),
+        addStudy(h,{tipo:'assunto'})];
+    h.manager.render();
+    assert.deepEqual(records.map(r=>studyState(h,r)),['Atrasada','Pendente','Pendente','Concluída','Disciplina']);
+    const summary=h.manager.summary.children.map(n=>n.textContent);
+    const storage=h.environment.snapshotStorage();
+    const writes=h.environment.operations.length;
+    h.advance('2026-12-06T23:59:00Z');
+    assert.equal(studyState(h,records[1]),'Pendente');
+    h.advance('2026-12-07T00:00:00Z','minuto');
+    assert.deepEqual(records.map(r=>studyState(h,r)),['Atrasada','Atrasada','Pendente','Concluída','Disciplina']);
+    assert.deepEqual(h.manager.summary.children.map(n=>n.textContent),summary);
+    const homeStates=h.homeList.children.map(node=>node.querySelector('.estudo-atividade-pendencias').querySelector('strong').textContent);
+    assert.deepEqual(homeStates,['Atrasada','Atrasada','Pendente','Concluída','Disciplina']);
+    assert.deepEqual(h.environment.snapshotStorage(),storage);
+    assert.equal(h.environment.operations.length,writes);
+});
+
+for (const [name,initial,next] of [
+    ['mês','2026-11-30','2026-12-01'],
+    ['ano','2026-12-31','2027-01-01'],
+    ['entrada no dia bissexto','2028-02-28','2028-02-29'],
+    ['saída do dia bissexto','2028-02-29','2028-03-01'],
+    ['salto de vários dias','2026-12-06','2027-02-10'],
+    ['retrocesso do dispositivo','2026-12-06','2026-12-03']
+]) test(`Estudo temporal: ${name} atualiza sem perder o filtro ou gravar dados`, () => {
+    const h=setupStudyCalendar(initial);
+    const record=addStudy(h,{dataInicio:initial,dataPrazo:initial});
+    h.manager.filter=initial.slice(0,7);h.manager.render();
+    const filter=h.manager.filter;
+    const storage=h.environment.snapshotStorage(), writes=h.environment.operations.length;
+    let renders=0;
+    const render=h.manager.render;
+    h.manager.render=()=>{renders++;return render();};
+    const homes=h.homeRenders;
+    h.advance(next);
+    assert.equal(studyState(h,record),next > initial ? 'Atrasada' : 'Pendente');
+    assert.equal(h.config.defaults().dataInicio,next);
+    assert.equal(h.manager.filter,filter);
+    assert.equal(h.manager.filterSelect.value,filter);
+    assert.equal(renders,1);assert.equal(h.homeRenders,homes+1);
+    assert.equal(h.timers.size,1);
+    assert.equal(h.environment.operations.length,writes);
+    assert.deepEqual(h.environment.snapshotStorage(),storage);
+});
+
+test('Estudo temporal: minutos e retomadas repetidas não renderizam; notificação diária duplicada é idempotente', () => {
+    const h=setupStudyCalendar();
+    let renders=0,notifications=0;
+    const render=h.manager.render;
+    h.manager.render=()=>{renders++;return render();};
+    h.events.addEventListener('check:tempo-alterado',()=>notifications++);
+    const homes=h.homeRenders, writes=h.environment.operations.length;
+    h.advance('2026-12-06T12:01:00Z','minuto');
+    for(let i=0;i<3;i++)h.advance('2026-12-06T12:01:00Z','pageshow');
+    assert.equal(notifications,1);assert.equal(renders,0);assert.equal(h.homeRenders,homes);
+    const state=h.advance('2026-12-09T09:00:00Z','visibilidade');
+    assert.equal(notifications,2);assert.equal(renders,1);assert.equal(h.homeRenders,homes+1);
+    h.events.dispatch('check:tempo-alterado',{detail:state});
+    for(let i=0;i<3;i++)h.advance('2026-12-09T09:00:00Z','pageshow');
+    assert.equal(notifications,3);assert.equal(renders,1);assert.equal(h.homeRenders,homes+1);
+    assert.equal(h.environment.operations.length,writes);assert.equal(h.timers.size,1);
+});
+
+test('Estudo temporal: cadastro aberto e datas manuais são preservados; cancelar e reabrir usa o novo dia', () => {
+    const h=setupStudyCalendar();
+    h.app.abrirModulo('estudo',{abrirFormulario:true});
+    h.edit('titulo','Rascunho');h.edit('dataPrazo','2026-12-20');
+    const before=formState(h);
+    h.advance('2026-12-07');
+    assert.deepEqual(formState(h),before);
+    h.manager.closeForm();h.app.abrirModulo('estudo',{abrirFormulario:true});
+    assert.deepEqual(h.dates(),{inicio:'2026-12-07',prazo:''});
+    assert.equal(h.form.elements.titulo.value,'');
+    h.type('assunto');h.type('atividade');
+    assert.deepEqual(h.dates(),{inicio:'2026-12-07',prazo:''});
+});
+
+test('Estudo temporal: edição aberta mantém identidade, campos e datas e persiste apenas no submit', async () => {
+    const h=setupStudyCalendar();
+    const record=addStudy(h);
+    h.manager.openForm(record);
+    h.edit('titulo','Edição em andamento');h.edit('dataInicio','2026-11-15');
+    const before=formState(h), writes=h.environment.operations.length;
+    h.advance('2026-12-07');
+    assert.deepEqual(formState(h),before);
+    assert.equal(h.environment.operations.length,writes);
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const saved=h.data.listar('estudo');
+    assert.equal(saved.length,1);assert.equal(saved[0].id,record.id);
+    assert.equal(saved[0].titulo,'Edição em andamento');
+    assert.equal(saved[0].dataInicio,'2026-11-15');assert.equal(saved[0].dataPrazo,record.dataPrazo);
+});
+
+test('Estudo temporal: contexto do Calendário atravessa a virada, alternância e cadastro sem adotar o dia real', async () => {
+    for(const tipo of ['atividade','assunto']) {
+        const h=setupStudyCalendar();h.create('2026-12-20');
+        const before=formState(h);
+        h.advance('2026-12-07');assert.deepEqual(formState(h),before);
+        h.type('assunto');assert.deepEqual(h.dates(),{inicio:'2026-12-20',prazo:''});
+        h.type('atividade');assert.deepEqual(h.dates(),{inicio:'2026-12-06',prazo:'2026-12-20'});
+        h.type(tipo);h.edit('titulo','Do Calendário');h.edit('assunto','Matemática');
+        await h.form.listeners.submit[0]({preventDefault(){}});
+        const saved=h.data.listar('estudo')[0];
+        assert.equal(saved[tipo==='assunto'?'dataInicio':'dataPrazo'],'2026-12-20');
+        assert.equal(Object.hasOwn(saved,'dataCalendario'),false);
+        h.manager.closeForm();h.app.abrirModulo('estudo',{abrirFormulario:true});
+        assert.deepEqual(h.dates(),{inicio:'2026-12-07',prazo:''});
+    }
+});
+
+test('Estudo temporal: datas manuais vazias ou iguais ao contexto não são restauradas após a virada', () => {
+    for(const value of ['', '2026-12-20', '2026-11-01']) {
+        const h=setupStudyCalendar();h.create('2026-12-20');
+        h.edit('dataPrazo',value);h.type('assunto');h.edit('dataInicio',value,'change');
+        h.advance('2026-12-07');
+        for(const tipo of ['atividade','assunto','atividade']) {
+            h.type(tipo);assert.deepEqual(h.dates(),{inicio:value,prazo:value});
+        }
+    }
 });
 
 for (const modulo of ['compromisso', 'rotina', 'lembrete']) {

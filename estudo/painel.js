@@ -11,6 +11,7 @@
     "use strict";
 
     var configuracao = null;
+    var instancia = null;
 
     function configurarDependencias(novasDependencias) {
         var metodosApp = [
@@ -79,6 +80,7 @@
 
     function inicializar() {
         exigirDependencias();
+        if (instancia) return instancia;
         var app = configuracao.app;
     var CheckData = configuracao.CheckData;
     var document = configuracao.document;
@@ -87,7 +89,12 @@
     var criarBotao = app.criarBotao;
     var criarMetrica = app.criarMetrica;
     var dias = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
-    var hoje = app.dataISO(new Date());
+    var relogio = eventTarget.CheckClock;
+    var estadoTemporal = relogio && relogio.obterEstado();
+    if (!estadoTemporal) {
+        throw new Error("Inicialize CheckClock antes do painel Estudo.");
+    }
+    var dataCivilAtual = estadoTemporal.dataLocal;
 
 
 
@@ -124,7 +131,7 @@
     function estadoAtividade(registro) {
         if (registro.tipo === "assunto") return "Disciplina";
         if (registro.concluida) return "Concluída";
-        if (registro.dataPrazo && registro.dataPrazo < hoje) return "Atrasada";
+        if (registro.dataPrazo && registro.dataPrazo < dataCivilAtual) return "Atrasada";
         return "Pendente";
     }
 
@@ -240,7 +247,7 @@
         defaults: function () {
             return {
                 tipo: "atividade",
-                dataInicio: hoje,
+                dataInicio: dataCivilAtual,
                 dataPrazo: "",
                 horario: "",
                 horasDiarias: 0,
@@ -607,8 +614,17 @@
     eventTarget.addEventListener("check:dados-alterados", function (evento) {
         if (evento.detail && evento.detail.modulo === "estudo") renderizarInicio();
     });
+    function atualizarTempo(evento) {
+        var estado = evento.detail;
+        if (!estado || estado.dataLocal === dataCivilAtual) return;
+        dataCivilAtual = estado.dataLocal;
+        estudo.render();
+        renderizarInicio();
+    }
+    eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
     renderizarInicio();
 
+    instancia = estudo;
     return estudo;
     }
 
