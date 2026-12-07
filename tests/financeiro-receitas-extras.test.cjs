@@ -197,6 +197,20 @@ test('cancel closes the dialog without opening the generic form', () => {
     assert.deepEqual(harness.calls, []);
 });
 
+test('receita extra usa o primeiro dia da consulta vigente ao confirmar, inclusive após reabrir', () => {
+    const harness = createHarness([], { filter: '2026-12' });
+    harness.abrir();
+    harness.manager.filter = '2027-01';
+    harness.click('Acrescentar');
+    assert.equal(harness.calls[0].opcoes.data, '2027-01-01');
+    assert.equal(harness.calls[0].opcoes.pago, true);
+    harness.manager.filter = '2028-02';
+    harness.abrir();
+    harness.click('Acrescentar');
+    assert.equal(harness.calls[1].opcoes.data, '2028-02-01');
+    assert.equal(harness.manager.financeiroReceitaEscolhaDialog.open, false);
+});
+
 test('reopening reuses the dialog, clears the list and restores the initial message', () => {
     const harness = createHarness([extra()]);
     harness.abrir();

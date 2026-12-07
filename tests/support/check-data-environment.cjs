@@ -22,7 +22,7 @@ class TestCustomEvent {
     }
 }
 
-function createCheckDataEnvironment() {
+function createCheckDataEnvironment(options = {}) {
     const store = new Map();
     const events = [];
     const operations = [];
@@ -63,7 +63,7 @@ function createCheckDataEnvironment() {
         window: windowMock,
         CustomEvent: TestCustomEvent,
         console,
-        Date,
+        Date: options.Date || Date,
         Math,
         JSON,
         Object,

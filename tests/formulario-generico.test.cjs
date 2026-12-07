@@ -170,7 +170,7 @@ function makePanelConfig(id, fields, defaults, fillForm) {
     };
 }
 
-function createRealPanel(config, checkData) {
+function createRealPanel(config, checkData, options = {}) {
     const panel = new PanelNode('section', 'meus-planos-painel');
     const document = {
         querySelector(selector) {
@@ -232,7 +232,7 @@ function createRealPanel(config, checkData) {
         elemento,
         '2026-12',
         criarBotao,
-        () => elemento('select'),
+        options.criarMesSelect || (() => elemento('select')),
         criarCampo,
         (manager, message) => { manager.status.textContent = message; },
         modulos,
@@ -1133,6 +1133,63 @@ for (const panelConfig of nonFinancialPanels) {
         assert.equal(manager.form.hidden, true);
     });
 }
+
+test('seletor mensal do cabeçalho financeiro filtra registros sem recriar seletor do cadastro', () => {
+    const extract = marker => {
+        const start = script.indexOf(marker);
+        assert.notEqual(start, -1);
+        const fn = script.indexOf('function', start);
+        const opening = script.indexOf('{', fn);
+        return script.slice(fn, matchingBrace(script, opening) + 1);
+    };
+    class FixedDate extends Date {
+        constructor(...args) { super(...(args.length ? args : [2026, 11, 6, 12])); }
+    }
+    const environment = createCheckDataEnvironment({ Date: FixedDate });
+    for (const data of ['2026-11-30', '2026-12-06']) {
+        environment.CheckData.adicionar('financeiro', {
+            titulo: data, tipo: 'despesa', data, valorCentavos: 100,
+            pago: false, prioritaria: false
+        });
+    }
+    const criarMesSelect = new Function('elemento', 'Date', 'periodoFinanceiro', `
+        ${extract('function dataISO(')}
+        return (${extract('function criarMesSelect(')});
+    `)((tag, css, text) => new PanelNode(tag, css, text), FixedDate, '2026-12');
+    const config = makePanelConfig('financeiro', [
+        { name: 'tipo', label: 'Tipo', type: 'select' },
+        { name: 'prioritaria', label: 'Prioritária', type: 'checkbox' }
+    ], {}, () => {});
+    config.titulo = 'Financeiro';
+    config.filtroMensal = true;
+    config.renderItem = record => new PanelNode('article', '', record.titulo);
+    config.filterRecords = new Function(`return (${extract('filterRecords:')});`)();
+    const { manager } = createRealPanel(config, environment.CheckData, { criarMesSelect });
+    const before = environment.snapshotStorage();
+    const month = manager.financeiroHeaderMonthSelect;
+    assert.equal(month.parentElement, manager.root.querySelector('.check-module-header'));
+    assert.equal(month.attributes['aria-label'], 'Consultar registros por mês');
+    assert.equal(month.children.length, 73);
+    assert.ok(month.children.some(n => n.value === '2026-11'));
+    assert.equal(manager.filterSelect, null);
+    assert.equal(month.listeners.change.length, 1);
+    month.value = '2026-11'; month.dispatch('change');
+    assert.equal(manager.filter, '2026-11');
+    assert.equal(manager.list.children.length, 1);
+    assert.equal(manager.list.children[0].textContent, '2026-11-30');
+    month.value = '2027-01'; month.dispatch('change');
+    assert.equal(manager.filter, '2027-01');
+    assert.equal(manager.list.children.length, 0);
+    assert.equal(manager.empty.hidden, false);
+    month.value = '2026-12'; month.dispatch('change');
+    assert.equal(manager.list.children.length, 1);
+    assert.equal(manager.list.children[0].textContent, '2026-12-06');
+    assert.equal(manager.root.querySelector('h2').textContent, 'Financeiro');
+    assert.deepEqual(environment.snapshotStorage(), before);
+    // Known defect, not an acceptance contract: sincronizarMesFinanceiro does not
+    // update financeiroHeaderMonthSelect when another selector changes the month.
+    // Do not assert stale header values; a future correction must remain possible.
+});
 
 test('criarPainel preserva o formulário genérico e o formulário especializado do Financeiro', () => {
     const financialConfig = makePanelConfig('financeiro', [
