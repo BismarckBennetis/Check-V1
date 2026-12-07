@@ -22,8 +22,84 @@
    O Check utiliza um único calendário: o mês atual, navegável
    pelas setas anterior e próximo.
 ========================================================== */
-var hoje = new Date();
-var temporizadorAtualizacao = null;
+var hoje = null;
+
+// A single scheduler; consumers receive primitives, never a shared Date.
+function criarRelogioTemporal(deps) {
+    var estado = null;
+    var anterior = null;
+    var timeout = null;
+    var geracao = 0;
+    var iniciado = false;
+
+    function atualizar(motivo) {
+        var instante = deps.obterAgora();
+        if (!Number.isFinite(instante)) throw new TypeError("Instante temporal inválido.");
+        var data = new Date(instante);
+        if (!Number.isFinite(data.getTime())) throw new TypeError("Data temporal inválida.");
+        var atual = Object.freeze({
+            instante: instante,
+            dataLocal: String(data.getFullYear()).padStart(4, "0") + "-" +
+                String(data.getMonth() + 1).padStart(2, "0") + "-" +
+                String(data.getDate()).padStart(2, "0"),
+            hora: data.getHours(),
+            minuto: data.getMinutes(),
+            mes: data.getMonth() + 1,
+            ano: data.getFullYear(),
+            offsetFuso: data.getTimezoneOffset()
+        });
+        var mudouAno = Boolean(anterior && atual.ano !== anterior.ano);
+        var mudouMes = Boolean(anterior && (mudouAno || atual.mes !== anterior.mes));
+        var mudouDia = Boolean(anterior && atual.dataLocal !== anterior.dataLocal);
+        var mudouFuso = Boolean(anterior && atual.offsetFuso !== anterior.offsetFuso);
+        var mudouMinuto = Boolean(anterior && (
+            Math.floor(atual.instante / 60000) !== Math.floor(anterior.instante / 60000) ||
+            mudouDia || atual.hora !== anterior.hora || atual.minuto !== anterior.minuto || mudouFuso
+        ));
+        estado = Object.freeze(Object.assign({}, atual, {
+            anterior: anterior,
+            motivo: motivo || "manual",
+            mudouDia: mudouDia,
+            mudouMes: mudouMes,
+            mudouAno: mudouAno,
+            mudouMinuto: mudouMinuto,
+            mudouFuso: mudouFuso
+        }));
+        // Retain only one previous value, not an unbounded snapshot history.
+        anterior = atual;
+        if (timeout !== null) deps.cancelar(timeout);
+        var versao = ++geracao;
+        timeout = deps.agendar(function () {
+            if (versao !== geracao) return;
+            timeout = null;
+            atualizar("minuto");
+        }, 60000 - data.getSeconds() * 1000 - data.getMilliseconds());
+        deps.aoAtualizar(estado);
+        if (!estado.anterior || mudouMinuto) {
+            deps.eventTarget.dispatchEvent(new CustomEvent("check:tempo-alterado", { detail: estado }));
+        }
+        return estado;
+    }
+
+    return Object.freeze({
+        obterEstado: function () { return estado; },
+        atualizar: atualizar,
+        iniciar: function () {
+            if (iniciado) return estado;
+            iniciado = true;
+            return atualizar("inicializacao");
+        }
+    });
+}
+
+var relogioTemporal = criarRelogioTemporal({
+    obterAgora: function () { return new Date().getTime(); },
+    agendar: function (callback, atraso) { return setTimeout(callback, atraso); },
+    cancelar: function (identificador) { clearTimeout(identificador); },
+    eventTarget: window,
+    aoAtualizar: atualizarApresentacaoTemporal
+});
+window.CheckClock = relogioTemporal;
 window.CheckCalendarioPainel.configurarDependencias({
     document: document,
     eventTarget: window,
@@ -34,7 +110,6 @@ window.CheckCalendarioPainel.configurarDependencias({
     salvarPaginaAtiva: function (pagina) { window.localStorage.setItem("check-pagina-ativa", pagina); },
     avisar: function (mensagem, erro) { console.warn(mensagem, erro); }
 });
-window.CheckCalendarioPainel.prepararGrade(hoje);
 
 /* ID: JAS-001 | FERIADOS NACIONAIS */
 function calcularPascoa(ano) {
@@ -77,8 +152,8 @@ function ehFeriadoNacional(data) {
 }
 
 /* Atualiza relógio, data e destaque do dia no calendário mobile. */
-function verificarDataEAgendarAtualizacao() {
-    var agora = new Date();
+function atualizarApresentacaoTemporal(estado) {
+    var agora = new Date(estado.instante);
     var horarioValor = document.querySelector(".horario-valor");
     var dataValor = document.querySelector(".data-valor");
 
@@ -100,30 +175,24 @@ function verificarDataEAgendarAtualizacao() {
         if (anoData) anoData.textContent = agora.getFullYear();
     }
 
-    var mudouMes = agora.getFullYear() !== hoje.getFullYear() ||
-        agora.getMonth() !== hoje.getMonth();
-    var mudouDia = mudouMes || agora.getDate() !== hoje.getDate();
-
-    if (mudouDia) {
-        hoje = agora;
-        window.CheckCalendarioPainel.sincronizarData(agora, mudouMes);
+    hoje = agora;
+    if (estado.mudouDia) {
+        window.CheckCalendarioPainel.sincronizarData(agora, estado.mudouMes);
     }
+}
 
-    clearTimeout(temporizadorAtualizacao);
-    var proximoMinuto = new Date(
-        agora.getFullYear(), agora.getMonth(), agora.getDate(),
-        agora.getHours(), agora.getMinutes() + 1
-    );
-    temporizadorAtualizacao = setTimeout(
-        verificarDataEAgendarAtualizacao,
-        proximoMinuto.getTime() - agora.getTime()
-    );
+function verificarDataEAgendarAtualizacao(motivo) {
+    return relogioTemporal.atualizar(motivo || "manual");
 }
 
 document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) verificarDataEAgendarAtualizacao();
+    if (!document.hidden) verificarDataEAgendarAtualizacao("visibilidade");
 });
-verificarDataEAgendarAtualizacao();
+window.addEventListener("pageshow", function () {
+    verificarDataEAgendarAtualizacao("pageshow");
+});
+relogioTemporal.iniciar();
+window.CheckCalendarioPainel.prepararGrade(hoje);
 
 /* Utilitário compartilhado pelos controladores de rolagem. */
 function limitarValor(valor, minimo, maximo) {

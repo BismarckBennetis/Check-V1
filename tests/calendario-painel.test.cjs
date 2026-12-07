@@ -39,6 +39,7 @@ class Element {
         for (const fn of [...(this.listeners[k] || [])]) fn(event);
         return event;
     }
+    dispatchEvent(event) { this.fire(event.type, event); return true; }
     click() { this.fire('click'); }
     focus() { this.focused = true; }
     select() { this.selected = true; }
@@ -59,6 +60,10 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
     const title = add('calendario-titulo'), year = add('calendario-ano'), week = add('calendario-dias-semana');
     const grid = add(partial ? 'missing-grid' : 'calendario-dias'), prev = add('seta-anterior'), next = add('seta-proxima');
     const clock = body.appendChild(new Element()); clock.className = 'horario-valor';
+    const dateHeader = body.appendChild(new Element()); dateHeader.className = 'data-valor';
+    for (const part of ['dia', 'mes', 'ano']) {
+        const node = dateHeader.appendChild(new Element()); node.className = 'data-' + part;
+    }
     const shortcuts = {}, navigation = [], saved = [], warnings = [], timers = [];
     const originalQuery = document.querySelector.bind(document);
     for (const name of ['Financeiro', 'Estudo', 'Rotina', 'Compromisso', 'Lembrete']) {
@@ -70,8 +75,13 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
     };
     const win = new Element('window');
     win.localStorage = { setItem(k, v) { if (storageError) throw new Error('storage indisponível'); saved.push([k, v]); } };
+    const activeTimers = new Map();
     const context = { window: win, document, Date: Clock, console: { warn: (...args) => warnings.push(args) },
-        setTimeout(fn, delay) { timers.push({fn, delay}); return timers.length; }, clearTimeout() {}, module: {exports:{}} };
+        CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
+        setTimeout(fn, delay) {
+            timers.push({fn, delay}); activeTimers.set(timers.length, {fn, delay}); return timers.length;
+        },
+        clearTimeout(id) { activeTimers.delete(id); }, module: {exports:{}} };
     vm.createContext(context);
     vm.runInContext(['dataISO', 'formatarData', 'elemento', 'limpar', 'criarBotao'].map(n => named(core, n)).join('\n'), context);
     const app = { ...Object.fromEntries(['dataISO', 'formatarData', 'elemento', 'limpar', 'criarBotao'].map(n => [n, context[n]])),
@@ -79,7 +89,7 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
     const data = { modulos: modules, listar(m) { reads++; if (m === errorModule) throw new Error('leitura ' + m); return records[m] || []; } };
     vm.runInContext(fs.readFileSync(modulePath, 'utf8'), context);
     win.CheckCalendarioPainel = context.module.exports;
-    vm.runInContext(core.slice(core.indexOf('var hoje = new Date();'), core.indexOf('function limitarValor')), context);
+    vm.runInContext(core.slice(core.indexOf('var hoje = null;'), core.indexOf('function limitarValor')), context);
     if (!earlyOnly) {
         // Execute the actual compatibility bridge and late bootstrap from the core.
         context.app = app; context.escopo = win;
@@ -89,13 +99,16 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
         win.CheckApp = fallback ? undefined : app; win.CheckData = data;
         vm.runInContext(core.slice(core.lastIndexOf('window.CheckCalendarioPainel.inicializar();')), context);
     }
-    return { win, document, panel, title, year, week, grid, prev, next, clock, timers, app, navigation, saved, warnings,
+    return { win, document, panel, title, year, week, grid, prev, next, clock, dateHeader, timers, activeTimers, app, navigation, saved, warnings,
         get reads() { return reads; }, get status() { return panel.querySelector('.check-calendario-status'); },
         day(date) { return grid.children.find(n => n.dataset.date === date); },
         select(date, key) { const target = this.day(date); assert.ok(target, date); return grid.fire(key ? 'keydown' : 'click', {target, key}); },
         setClock(value) { instant = value; }, setError(value) { errorModule = value; }, setRecords(value) { records = value; },
         event() { win.fire('check:dados-alterados', {detail:{modulo:'estudo'}}); },
-        tick() { timers.at(-1).fn(); },
+        tick() {
+            const [id, timer] = [...activeTimers].at(-1);
+            activeTimers.delete(id); timer.fn();
+        },
         setYear(value, event = 'change', key) { year.click(); const input = year.querySelector('input'); input.value = String(value); input.fire(event, {key}); return input; }
     };
 }
@@ -226,6 +239,39 @@ test('relógio: minuto não recalcula pendências; dia/visibilidade/mês sincron
 });
 test('ausência do calendário ou grade: não instala integração, relógio continua', () => {
     for (const options of [{missing:true},{partial:true}]) { const h=setup(options); assert.equal(h.win.CheckCalendar,undefined); assert.equal(h.reads,0); assert.equal(h.clock.textContent,'10:30'); }
+});
+
+test('infraestrutura temporal preserva calendário e não duplica timer/notificação na retomada', () => {
+    const h = setup();
+    const events = [];
+    h.win.addEventListener('check:tempo-alterado', event => events.push(event.detail));
+    assert.equal(h.win.CheckClock.obterEstado().dataLocal, '2026-12-09');
+    assert.equal(h.clock.textContent, '10:30');
+    assert.equal(h.dateHeader.querySelector('.data-dia').textContent, '09');
+    assert.equal(h.dateHeader.querySelector('.data-mes').textContent, '12');
+    assert.equal(h.dateHeader.querySelector('.data-ano').textContent, '2026');
+    assert.equal(h.activeTimers.size, 1);
+    const reads = h.reads;
+    h.document.hidden = true;
+    h.document.fire('visibilitychange');
+    assert.equal(events.length, 0);
+    h.setClock([2026, 11, 10, 0, 1]);
+    h.document.hidden = false;
+    h.document.fire('visibilitychange');
+    assert.equal(events.length, 1);
+    assert.equal(events[0].motivo, 'visibilidade');
+    assert.equal(events[0].mudouDia, true);
+    assert.ok(h.day('2026-12-10').classList.contains('hoje'));
+    assert.equal(h.clock.textContent, '00:01');
+    assert.equal(h.dateHeader.querySelector('.data-dia').textContent, '10');
+    const resumedReads = h.reads;
+    assert.ok(resumedReads > reads);
+    h.win.fire('pageshow');
+    h.document.fire('visibilitychange');
+    assert.equal(events.length, 1);
+    assert.equal(h.activeTimers.size, 1);
+    assert.equal(h.reads, resumedReads);
+    assert.deepEqual(h.saved, []);
 });
 
 test('UMD/CommonJS: contrato explícito e erro antes de configurar dependências', () => {
