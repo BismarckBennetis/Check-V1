@@ -9,6 +9,7 @@
 }(typeof window !== "undefined" ? window : this, function () {
     "use strict";
     var configuracao = null;
+    var inicializado = false;
     var document, eventTarget, calcularPascoa, ehFeriadoNacional;
     var estadoTemporal;
     var acompanharPeriodoAtual = true;
@@ -208,12 +209,14 @@
     }
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias do Calendario geral.");
+        if (inicializado) return;
 
         if (!calendarioAtual) return;
 
         var gradeDias = calendarioAtual.querySelector(".calendario-dias");
         var anoElemento = calendarioAtual.querySelector(".calendario-ano");
         if (!gradeDias || !anoElemento) return;
+        inicializado = true;
 
         var dataSelecionada = "";
         var avisoCalendario = document.createElement("div");

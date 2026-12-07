@@ -95,6 +95,7 @@
         throw new Error("Inicialize CheckClock antes do painel Estudo.");
     }
     var dataCivilAtual = estadoTemporal.dataLocal;
+    var competenciaOpcoes = dataCivilAtual.slice(0, 7);
 
 
 
@@ -336,10 +337,27 @@
             }
         },
         onFilterChange: function (manager) {
-            if (manager.filterSelect) seletorMesEstudo.value = manager.filter;
+            manager.intencaoConsultaMensal = "manual";
+            sincronizarMesEstudo();
             renderizarInicio();
         }
     });
+    estudo.filter = dataCivilAtual.slice(0, 7);
+    estudo.intencaoConsultaMensal = "automatica";
+
+    function sincronizarMesEstudo() {
+        var competenciaAtual = dataCivilAtual.slice(0, 7);
+        [estudo.filterSelect, seletorMesEstudo].forEach(function (seletor, indice) {
+            if (!seletor) return;
+            if (seletor.options && (competenciaOpcoes !== competenciaAtual ||
+                !Array.from(seletor.options).some(function (opcao) { return opcao.value === estudo.filter; }))) {
+                app.criarMesSelect(seletor.className, indice ? "Selecionar mês de estudo" : "Filtrar registros por mês",
+                    undefined, seletor, estudo.filter);
+            }
+            seletor.value = estudo.filter;
+        });
+        competenciaOpcoes = competenciaAtual;
+    }
 
     estudo.form.elements.tipo.addEventListener("change", function () {
         aplicarDataCalendario(estudo.form);
@@ -578,7 +596,8 @@
             seletorMesEstudo.value = estudo.filter;
             seletorMesEstudo.addEventListener("change", function () {
                 estudo.filter = seletorMesEstudo.value;
-                if (estudo.filterSelect) estudo.filterSelect.value = estudo.filter;
+                estudo.intencaoConsultaMensal = "manual";
+                sincronizarMesEstudo();
                 estudo.render();
                 renderizarInicio();
             });
@@ -618,10 +637,13 @@
         var estado = evento.detail;
         if (!estado || estado.dataLocal === dataCivilAtual) return;
         dataCivilAtual = estado.dataLocal;
+        if (estudo.intencaoConsultaMensal === "automatica") estudo.filter = dataCivilAtual.slice(0, 7);
+        sincronizarMesEstudo();
         estudo.render();
         renderizarInicio();
     }
     eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
+    sincronizarMesEstudo();
     renderizarInicio();
 
     instancia = estudo;

@@ -97,6 +97,7 @@ class PanelNode {
         return child;
     }
     get firstChild() { return this.children[0] || null; }
+    get options() { return this.tagName === 'SELECT' ? this.children : undefined; }
     set innerHTML(value) { assert.equal(value, ''); this.children = []; }
     contains(node) { return node === this || this.children.some(c => c.contains(node)); }
     closest(selector) { return this.matches(selector) ? this : this.parentElement?.closest(selector) || null; }
@@ -151,6 +152,21 @@ class PanelNode {
         }
         return result;
     }
+}
+
+function productionMonthSelect(obterDataCivilFinanceiro) {
+    const extract = name => {
+        const start = script.indexOf('function ' + name + '(');
+        assert.notEqual(start, -1);
+        return script.slice(start, matchingBrace(script, script.indexOf('{', start)) + 1);
+    };
+    return new Function('elemento', 'obterDataCivilFinanceiro', 'limpar', `
+        var financeiro;
+        var competenciaInicialPaineis = obterDataCivilFinanceiro().slice(0, 7);
+        ${extract('dataISO')}
+        return (${extract('criarMesSelect')});
+    `)((tag, cls, text) => new PanelNode(tag, cls, text), obterDataCivilFinanceiro,
+        node => { while (node.firstChild) node.removeChild(node.firstChild); });
 }
 
 function makePanelConfig(id, fields, defaults, fillForm) {
@@ -346,6 +362,7 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
     const home = new PanelNode('section','card-estudo');
     const homeList = home.appendChild(new PanelNode('div'));
     home.appendChild(new PanelNode('div','check-study-featured-empty'));
+    const homeMonth = home.appendChild(new PanelNode('div','estudo-mes-card'));
     const homeQuery = home.querySelector.bind(home);
     home.querySelector = selector => selector === '#lista-estudo-atividades' ? homeList : homeQuery(selector);
     const app = {
@@ -355,8 +372,9 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
         dataISO: () => '2026-12-06', formatarData: value => value,
         limpar(n) { if(n===homeList)homeRenders++; while(n.firstChild)n.removeChild(n.firstChild); }, criarEstadoVazioMobile: () => new PanelNode('div'),
         adicionarEstadoVazioMobile() {}, criarMesSelect: () => new PanelNode('select'),
-        abrirModulo() {}, criarPainel(config) { panel=createRealPanel(config,data); return panel.manager; }
+        abrirModulo() {}, criarPainel(config) { panel=createRealPanel(config,data,{criarMesSelect:app.criarMesSelect}); return panel.manager; }
     };
+    app.criarMesSelect = productionMonthSelect(() => events.CheckClock.obterEstado().dataLocal);
     const study=load('estudo/painel.js');
     study.configurarDependencias({app,CheckData:data,document:{querySelector:()=>home},eventTarget:events});
     const manager=study.inicializar();
@@ -386,7 +404,7 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
         status.children.find(n=>n.tagName==='BUTTON').click();
     };
     return {app,data,manager,form,dates,type,edit,create,calendarPanel,events,modulos,config:panel.config,
-        study,advance,timers,environment,homeList,get homeRenders(){return homeRenders;}};
+        study,advance,timers,environment,homeList,homeMonth,get homeRenders(){return homeRenders;}};
 }
 
 test('Calendário–Estudo: Atividade recebe prazo passado, presente e futuro sem mudar início', () => {
@@ -888,6 +906,70 @@ function addStudy(h, overrides = {}) {
         dataInicio:'2026-12-01',dataPrazo:'2026-12-06',horasDiarias:0,dias:[],concluida:false,prioritaria:false,...overrides});
 }
 
+for (const [name, setup] of [['Estudo', setupStudyCalendar], ['Lembrete', setupReminderCalendar], ['Rotina', setupRoutineCalendar]]) {
+    test(`regressão AT-01.9: ${name} renova competências após salto longo e preserva consulta manual e edição`, () => {
+        const h = setup();
+        const select = h.manager.filterSelect;
+        const record = name === 'Estudo' ? addStudy(h) : name === 'Lembrete' ? addReminder(h) : addRoutine(h);
+        const before = h.environment.snapshotStorage(), writes = h.environment.operations.length;
+        h.manager.openForm(record);
+        h.form.elements.titulo.value = 'Rascunho preservado';
+        const form = h.form, nodes = Array.from(form.children), state = formState(h);
+        h.advance('2035-05-10');
+        assert.equal(h.manager.filter, '2035-05');
+        assert.equal(select.value, '2035-05');
+        assert.equal(select.options.length, 73);
+        assert.ok(select.options.some(n => n.value === '2035-05'));
+        assert.equal(h.manager.filterSelect, select);
+        assert.equal(h.form, form);
+        assert.deepEqual(form.children, nodes);
+        assert.deepEqual(formState(h), state);
+        assert.equal(h.manager.editingId, record.id);
+        select.value = '2035-05'; select.dispatch('change');
+        assert.equal(h.manager.filter, '2035-05');
+        h.advance('2045-06-11');
+        assert.equal(h.manager.filter, '2035-05');
+        assert.equal(select.value, '2035-05');
+        assert.equal(select.options.length, 74);
+        assert.equal(select.options.filter(n => n.value === '2035-05').length, 1);
+        assert.equal(select.listeners.change.length, 1);
+        assert.deepEqual(formState(h), state);
+        assert.equal(h.environment.operations.length, writes);
+        assert.deepEqual(h.environment.snapshotStorage(), before);
+        assert.equal(h.timers.size, 1);
+        if (name === 'Estudo') {
+            const home = h.homeMonth.children[0];
+            assert.equal(home.value, select.value);
+            home.value = '2045-06'; home.dispatch('change');
+            assert.equal(select.value, '2045-06');
+            h.advance('2045-07-01');
+            assert.equal(select.value, '2045-06');
+        }
+    });
+}
+
+for (const [name, setup] of [['Estudo', setupStudyCalendar], ['Lembrete', setupReminderCalendar]]) {
+    test(`regressão AT-01.9: ${name} acompanha ano, bissexto e retrocesso somente enquanto automático`, () => {
+        const h = setup();
+        const select = h.manager.filterSelect;
+        const before = h.environment.snapshotStorage(), writes = h.environment.operations.length;
+        assert.equal(h.manager.intencaoConsultaMensal, 'automatica');
+        for (const date of ['2026-12-31', '2027-01-01', '2028-02-28', '2028-02-29', '2028-03-01', '2026-11-03']) {
+            h.advance(date);
+            assert.equal(h.manager.filter, date.slice(0, 7));
+            assert.equal(select.value, date.slice(0, 7));
+            assert.ok(select.options.some(n => n.value === select.value));
+        }
+        select.value = '2026-11'; select.dispatch('change');
+        assert.equal(h.manager.intencaoConsultaMensal, 'manual');
+        h.advance('2027-01-01');
+        assert.equal(select.value, '2026-11');
+        assert.equal(h.manager.filter, '2026-11');
+        assert.equal(h.environment.operations.length, writes);
+        assert.deepEqual(h.environment.snapshotStorage(), before);
+    });
+}
+
 function studyState(h, record) {
     return h.manager.list.children.find(node => node.dataset.recordId === record.id)
         .querySelector('.check-record-state').textContent;
@@ -943,7 +1025,7 @@ for (const [name,initial,next] of [
 ]) test(`Estudo temporal: ${name} atualiza sem perder o filtro ou gravar dados`, () => {
     const h=setupStudyCalendar(initial);
     const record=addStudy(h,{dataInicio:initial,dataPrazo:initial});
-    h.manager.filter=initial.slice(0,7);h.manager.render();
+    h.manager.filterSelect.value=initial.slice(0,7);h.manager.filterSelect.dispatch('change');
     const filter=h.manager.filter;
     const storage=h.environment.snapshotStorage(), writes=h.environment.operations.length;
     let renders=0;

@@ -44,6 +44,7 @@
         var estadoTemporal = eventTarget.CheckClock && eventTarget.CheckClock.obterEstado();
         if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do painel Lembrete.");
         var hoje = estadoTemporal.dataLocal;
+        var competenciaOpcoes = hoje.slice(0, 7);
         var dataExibida = hoje;
         var acompanharDataAtual = true;
         var visualizacaoLembrete = "hoje";
@@ -560,6 +561,8 @@
                 }
             },
             onFilterChange: function (manager) {
+                manager.intencaoConsultaMensal = "manual";
+                sincronizarMesLembrete();
                 acompanharDataAtual = false;
                 var partes = manager.filter.split("-");
                 dataExibida = app.dataISO(new Date(
@@ -572,6 +575,22 @@
                 renderizarInicio();
             }
         });
+
+        lembrete.filter = hoje.slice(0, 7);
+        lembrete.intencaoConsultaMensal = "automatica";
+
+        function sincronizarMesLembrete() {
+            var seletor = lembrete.filterSelect;
+            var competenciaAtual = hoje.slice(0, 7);
+            if (seletor) {
+                if (seletor.options && (competenciaOpcoes !== competenciaAtual ||
+                    !Array.from(seletor.options).some(function (opcao) { return opcao.value === lembrete.filter; }))) {
+                    app.criarMesSelect(seletor.className, "Filtrar registros por mês", undefined, seletor, lembrete.filter);
+                }
+                seletor.value = lembrete.filter;
+            }
+            competenciaOpcoes = competenciaAtual;
+        }
 
         if (painelInicio) {
             var cartaoMes = painelInicio.querySelector(".lembrete-mes-card");
@@ -694,6 +713,9 @@
             var mudouDia = anterior.dataLocal !== novo.dataLocal;
             estadoTemporal = novo;
             hoje = novo.dataLocal;
+            var mudouConsultaMensal = lembrete.intencaoConsultaMensal === "automatica" && lembrete.filter !== hoje.slice(0, 7);
+            if (mudouConsultaMensal) lembrete.filter = hoje.slice(0, 7);
+            if (mudouDia) sincronizarMesLembrete();
             if (acompanharDataAtual && mudouDia) dataExibida = hoje;
             if (!mudouDia && anterior.hora === novo.hora && anterior.minuto === novo.minuto) return;
             var mudouClassificacao;
@@ -718,7 +740,7 @@
                 renderizarInicio();
                 return;
             }
-            if (mudouClassificacao) lembrete.render();
+            if (mudouClassificacao || mudouConsultaMensal) lembrete.render();
             if ((mudouDia && acompanharDataAtual) || mudouClassificacao || mudouOntem) {
                 renderizarInicio();
             } else if (mudouDia && painelInicio && visualizacaoLembrete === "hoje") {
@@ -727,6 +749,7 @@
             }
         }
         eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
+        sincronizarMesLembrete();
         renderizarInicio();
         instancia = lembrete;
         return lembrete;

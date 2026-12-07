@@ -46,6 +46,7 @@
         var estadoTemporal = eventTarget.CheckClock && eventTarget.CheckClock.obterEstado();
         if (!estadoTemporal) throw new Error("Inicialize CheckClock antes do painel Rotina.");
         var hoje = estadoTemporal.dataLocal;
+        var competenciaOpcoes = hoje.slice(0, 7);
         var dataExibida = hoje;
         var acompanharDataAtual = true;
         var periodoSelecionado = "";
@@ -226,6 +227,20 @@
             }
         });
 
+        function sincronizarMesRotina() {
+            var competenciaAtual = hoje.slice(0, 7);
+            [rotina.filterSelect, seletorMesRotina].forEach(function (seletor, indice) {
+                if (!seletor) return;
+                if (seletor.options && (competenciaOpcoes !== competenciaAtual ||
+                    !Array.from(seletor.options).some(function (opcao) { return opcao.value === rotina.filter; }))) {
+                    app.criarMesSelect(seletor.className, indice ? "Selecionar mês da rotina" : "Filtrar registros por mês",
+                        undefined, seletor, rotina.filter);
+                }
+                seletor.value = rotina.filter;
+            });
+            competenciaOpcoes = competenciaAtual;
+        }
+
         function estaAtrasada(registro, tempo) {
             tempo = tempo || estadoTemporal;
             var minutoLocal = String(tempo.hora).padStart(2, "0") + ":" +
@@ -282,7 +297,7 @@
             acompanharDataAtual = false;
             dataExibida = data;
             rotina.filter = dataExibida.slice(0, 7);
-            if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
+            sincronizarMesRotina();
             if (seletorMesRotina) seletorMesRotina.value = rotina.filter;
             if (calendarioRotina) calendarioRotina.value = dataExibida;
             rotina.render();
@@ -435,7 +450,7 @@
             if (calendarioRotina) calendarioRotina.value = dataExibida;
             if (seletorMesRotina) seletorMesRotina.value = dataExibida.slice(0, 7);
             rotina.filter = dataExibida.slice(0, 7);
-            if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
+            sincronizarMesRotina();
 
             var resumo = calcularResumo(registros);
             var progresso = painel.querySelector(".rotina-progresso");
@@ -583,7 +598,7 @@
                         botao.classList.contains("rotina-agenda-seta-anterior") ? -1 : 1
                     );
                     rotina.filter = dataExibida.slice(0, 7);
-                    if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
+                    sincronizarMesRotina();
                     if (seletorMesRotina) seletorMesRotina.value = rotina.filter;
                     renderizarInicio();
                     rotina.render();
@@ -672,8 +687,9 @@
             if (mudouExibicao) {
                 dataExibida = hoje;
                 rotina.filter = dataExibida.slice(0, 7);
-                if (rotina.filterSelect) rotina.filterSelect.value = rotina.filter;
+                sincronizarMesRotina();
             }
+            if (!mudouExibicao && anterior.dataLocal !== hoje) sincronizarMesRotina();
             if (!mudouExibicao && anterior.dataLocal === hoje &&
                     anterior.hora === novo.hora && anterior.minuto === novo.minuto) return;
             var mudouClassificacao;

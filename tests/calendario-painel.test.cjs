@@ -119,6 +119,22 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
 const record = (titulo, extra = {}) => ({titulo, data:'2026-12-09', horario:'09:00', ...extra});
 const buttons = h => h.status.querySelectorAll('button');
 
+test('regressão AT-01.9: reinicializar Calendário preserva seleção, nós, assinantes e timer', () => {
+    const h = setup();
+    h.select('2026-12-09');
+    const status = h.status, nodes = [...h.grid.children], reads = h.reads;
+    const clockListeners = h.win.listeners['check:tempo-alterado'].length;
+    const dataListeners = h.win.listeners['check:dados-alterados'].length;
+    h.initialize(); h.initialize();
+    assert.equal(h.status, status);
+    assert.deepEqual(h.grid.children, nodes);
+    assert.equal(h.win.CheckCalendar.dataSelecionada(), '2026-12-09');
+    assert.equal(h.win.listeners['check:tempo-alterado'].length, clockListeners);
+    assert.equal(h.win.listeners['check:dados-alterados'].length, dataListeners);
+    assert.equal(h.reads, reads);
+    assert.equal(h.activeTimers.size, 1);
+});
+
 test('grade: início no domingo, dias, fevereiro bissexto e virada de ano', () => {
     const h = setup();
     assert.equal(h.title.textContent, 'Dezembro'); assert.equal(h.week.children.length, 7);

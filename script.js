@@ -1291,7 +1291,7 @@ function limitarValor(valor, minimo, maximo) {
         }
     }
 
-    function criarMesSelect(classe, label, formato, seletorExistente) {
+    function criarMesSelect(classe, label, formato, seletorExistente, competenciaSelecionada) {
     var seletor = seletorExistente || elemento("select", classe);
     if (seletorExistente) limpar(seletor);
     seletor.setAttribute("aria-label", label);
@@ -1333,7 +1333,7 @@ function limitarValor(valor, minimo, maximo) {
     for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
         adicionarOpcao(new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1, 12));
     }
-    var selecionado = financeiro ? financeiro.filter : competenciaInicialPaineis;
+    var selecionado = competenciaSelecionada || (financeiro ? financeiro.filter : competenciaInicialPaineis);
     if (seletorExistente && !Array.from(seletor.children).some(function (opcao) {
         return opcao.value === selecionado;
     })) {
