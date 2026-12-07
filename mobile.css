@@ -346,13 +346,49 @@
         font-size: 18px;
         }
 
+        /* MOBILE — ANIMAÇÃO DO ÍCONE MENU */
+
+        [data-menu-lateral-toggle] > .botao-icone > path {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition:
+                transform 250ms ease-in-out,
+                opacity 250ms ease-in-out;
+        }
+
+        /* LINHA SUPERIOR */
+        [data-menu-lateral-toggle][aria-expanded="true"]
+        > .botao-icone > path:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        /* LINHA CENTRAL */
+        [data-menu-lateral-toggle][aria-expanded="true"]
+        > .botao-icone > path:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        /* LINHA INFERIOR */
+        [data-menu-lateral-toggle][aria-expanded="true"]
+        > .botao-icone > path:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ACESSIBILIDADE — MOVIMENTO REDUZIDO */
+        @media (prefers-reduced-motion: reduce) {
+            [data-menu-lateral-toggle] > .botao-icone > path {
+                transition: none;
+            }
+        }
+
         /* ==========================================================
         ID: MOB-016
         REF: APP.NAVIGATION.REMINDER_BUTTON.ALIGNMENT
         FUNÇÃO: DESLOCAR ÍCONE E TEXTO DO BOTÃO LEMBRETE
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
-            body .menu-principal > .botao-menu:nth-child(6) > .botao-icone,
+        body .menu-principal > .botao-menu:nth-child(6) > .botao-icone,
         body .menu-principal > .botao-menu:nth-child(6) > .botao-texto {
             position: relative;
             left: 6px;
@@ -487,26 +523,66 @@
             ========================================================== */
 
         .painel-esquerdo.painel-abrindo {
-            transform-origin: top center;
-            animation: mob036-cascata 500ms cubic-bezier(0.4, 0, 0.2, 1) both;
-        }
+    transform-origin: top center;
+    animation: mob036-cascata 900ms cubic-bezier(.22, .8, .2, 1) both;
+}
 
-        @keyframes mob036-cascata {
-            from {
-                transform: translateY(-8px) scaleY(0.06);
-                opacity: 0.8;
-            }
-            to {
-                transform: translateY(0) scaleY(1);
-                opacity: 1;
-            }
-        }
+@keyframes mob036-cascata {
+    from {
+        transform: translateY(-18px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            .painel-esquerdo.painel-abrindo {
-                animation: none;
-            }
-        }
+/* ENTRADA SEQUENCIAL DOS BOTÕES */
+
+.painel-esquerdo.painel-abrindo
+.menu-lateral-botoes > .botao-menu-lateral {
+    animation: menu-item-cascata 800ms ease-out backwards;
+}
+
+@keyframes menu-item-cascata {
+    from {
+        translate: 0 -10px;
+        opacity: 0;
+    }
+    to {
+        translate: 0 0;
+        opacity: 1;
+    }
+}
+
+/* INTERVALO ENTRE OS BOTÕES */
+
+.painel-abrindo .botao-menu-lateral:nth-child(1) {
+    animation-delay: 40ms;
+}
+
+.painel-abrindo .botao-menu-lateral:nth-child(2) {
+    animation-delay: 85ms;
+}
+
+.painel-abrindo .botao-menu-lateral:nth-child(3) {
+    animation-delay: 130ms;
+}
+
+.painel-abrindo .botao-menu-lateral:nth-child(4) {
+    animation-delay: 175ms;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .painel-esquerdo.painel-abrindo,
+    .painel-esquerdo.painel-abrindo
+    .menu-lateral-botoes > .botao-menu-lateral {
+        animation: none;
+    }
+}
 
         /* ==========================================================
         ID: MOB-030
@@ -4606,6 +4682,7 @@ ESCOPO: SOMENTE MOBILE
     /* FINANCEIRO — CONTAINER DO VALOR DA RECEITA */
     .check-financial-record[data-tipo="receita"] .check-record-amount {
     margin-top: 6px;
+    margin-right: 120px;
     padding: 5px 12px;
 
     border: 1px solid #38794e;
