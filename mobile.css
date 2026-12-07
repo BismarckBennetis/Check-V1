@@ -5003,7 +5003,7 @@ ESCOPO: SOMENTE MOBILE
             #15221c 0%,
             #0d1612 55%,
             #101c15 100%
-        )
+        );
 
         box-shadow:
             inset 0 1px 2px rgba(145, 255, 185, 0.30),
@@ -5315,107 +5315,6 @@ ESCOPO: SOMENTE MOBILE
         white-space: nowrap;
     }
 
-    .financeiro-layout-novo__actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-shrink: 0;
-    }
-
-    /* SELETOR DE MÊS */
-
-    .financeiro-layout-novo__month {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-
-        min-width: 96px;
-        height: 20px;
-        min-height: 20px;
-        padding: 0 10px;
-
-        box-sizing: border-box;
-        border: 1px solid rgba(120, 190, 150, 0.45);
-        border-radius: 10px;
-        transform: translate(8px, -12px);
-
-        background: linear-gradient(
-            180deg,
-            #23352c 0%,
-            #14221a 55%,
-            #192d20 100%
-        );
-
-        box-shadow:
-            inset 0 1px 2px rgba(190, 255, 215, 0.15),
-            inset 0 -1px 2px rgba(90, 255, 145, 0.45),
-            0 0 6px rgba(65, 237, 134, 0.06),
-            0 3px 8px rgba(0, 0, 0, 0.25);
-
-        color: #edf5ef;
-    }
-
-    .financeiro-layout-novo__month-label {
-        font-family: "Segoe UI", sans-serif;
-        font-size: 12px;
-        font-weight: 500;
-        white-space: nowrap;
-    }
-
-    .financeiro-layout-novo__month-chevron {
-        width: 9px;
-        height: 9px;
-        flex-shrink: 0;
-
-        border-right: 2px solid #edf5ef;
-        border-bottom: 2px solid #edf5ef;
-
-        transform: rotate(45deg) translateY(-2px);
-    }
-
-            /* SELETOR FUNCIONAL — ÁREA CLICÁVEL DA CÁPSULA */
-
-    .financeiro-layout-novo__month {
-        position: relative;
-        cursor: pointer;
-    }
-
-    .financeiro-layout-novo__month-label,
-    .financeiro-layout-novo__month-chevron {
-        pointer-events: none;
-    }
-
-    .check-module-panel .financeiro-layout-novo__month-select {
-        appearance: none;
-        -webkit-appearance: none;
-
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-
-        display: block;
-        width: 100%;
-        height: 100%;
-
-        min-height: 0;
-        max-width: none;
-
-        margin: 0;
-        padding: 0;
-
-        border: 0;
-        border-radius: inherit;
-        background: transparent;
-
-        opacity: 0;
-        cursor: pointer;
-    }
-
-    .financeiro-layout-novo__month:focus-within {
-        outline: 2px solid var(--ci-green-bright, #41ed86);
-        outline-offset: 2px;
-    }
 
 }
 

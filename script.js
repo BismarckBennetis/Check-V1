@@ -1700,22 +1700,19 @@ function limitarValor(valor, minimo, maximo) {
 
         var barra = elemento("div", "check-module-toolbar");
         if (configuracao.filtroMensal) {
+            if (configuracao.id !== "financeiro") {
             manager.filterSelect = criarMesSelect(
                 "check-module-month",
                 "Filtrar registros por mês"
             );
             manager.filterSelect.addEventListener("change", function () {
                 manager.filter = manager.filterSelect.value;
-                if (configuracao.id === "financeiro") {
-                    periodoFinanceiro = manager.filter;
-                    sincronizarMesFinanceiro();
-                    renderizarFinanceiroInicio();
-                }
                 manager.render();
                 if (configuracao.onFilterChange) {
                     configuracao.onFilterChange(manager);
                 }
             });
+            }
             if (configuracao.id === "financeiro") {
 
         // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
@@ -2429,29 +2426,6 @@ var estadoFinanceiroGeral = null;
             seletorMesInicio.value = periodoFinanceiro;
         }
 
-        if (financeiro.filterSelect) {
-            financeiro.filterSelect.value = periodoFinanceiro;
-        }
-
-        if (financeiro.financeiroMonthLabel) {
-            var partes = periodoFinanceiro.split("-");
-
-            var data = new Date(
-                Number(partes[0]),
-                Number(partes[1]) - 1,
-                1,
-                12
-            );
-
-            var nomeMes = data.toLocaleDateString(
-                "pt-BR",
-                { month: "long" }
-            );
-
-            financeiro.financeiroMonthLabel.textContent =
-                nomeMes.charAt(0).toLocaleUpperCase("pt-BR") +
-                nomeMes.slice(1);
-        }
     }
 
     function instalarMesInicio() {
