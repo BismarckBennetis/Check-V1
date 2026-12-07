@@ -21,8 +21,6 @@
             "dataISO",
             "formatarData",
             "limpar",
-            "criarEstadoVazioMobile",
-            "adicionarEstadoVazioMobile",
             "criarMesSelect",
             "abrirModulo",
             "criarPainel"
@@ -47,6 +45,10 @@
             throw new Error("Configure as dependências antes de inicializar o painel Estudo.");
         }
     }
+    function temPendencia(registro) {
+        return registro.tipo === "atividade" && !registro.concluida;
+    }
+
     function atividades(registros) {
         return registros.filter(function (registro) {
             return registro.tipo === "atividade";
@@ -377,15 +379,18 @@
         if (no) no.textContent = texto;
     }
 
+    // Preserve the visual templates before the first empty render clears the list.
+    var cartaoModeloEstudo = document.querySelector(".card-estudo");
+    var modeloIconeAtividade = cartaoModeloEstudo && cartaoModeloEstudo.querySelector(".estudo-atividade-icone");
+    var modeloAlfineteAtividade = cartaoModeloEstudo && cartaoModeloEstudo.querySelector(".estudo-atividade-alfinete");
+
     function renderizarInicio() {
         var cartao = document.querySelector(".card-estudo");
         var lista = cartao && cartao.querySelector("#lista-estudo-atividades");
         if (!cartao || !lista) return;
         var registros;
-        var todosRegistros;
         try {
-            todosRegistros = CheckData.listar("estudo");
-            registros = filtrarMesEstudo(todosRegistros, estudo.filter);
+            registros = filtrarMesEstudo(CheckData.listar("estudo"), estudo.filter);
         } catch (erro) {
             app.limpar(lista);
             var aviso = elemento("p", "check-home-feedback", erro.message);
@@ -397,33 +402,12 @@
         app.limpar(lista);
         var resumo = resumoEstudo(registros);
         var atividadesEstudo = atividades(registros);
-        var semanaVazia = cartao.querySelector(".estudo-semana");
-        var estadoPrincipal = cartao.querySelector(".check-study-featured-empty");
-        if (!estadoPrincipal) {
-            estadoPrincipal = app.criarEstadoVazioMobile({
-                icon: "book",
-                title: "Nenhum assunto cadastrado",
-                description: "Cadastre um assunto, defina seus horários e organize seu cronograma de estudos.",
-                actionLabel: "Cadastrar Assunto",
-                onAction: function () {
-                    app.abrirModulo("estudo", {
-                        abrirFormulario: true,
-                        tipo: "assunto"
-                    });
-                }
-            });
-            estadoPrincipal.classList.add("check-study-featured-empty");
-            if (semanaVazia) semanaVazia.insertAdjacentElement("afterend", estadoPrincipal);
-        }
-        estadoPrincipal.hidden = todosRegistros.some(function (registro) {
-            return registro.tipo === "assunto";
-        });
         var diasAtivos = Object.create(null);
         var diasPendentes = Object.create(null);
         registros.forEach(function (registro) {
             registro.dias.forEach(function (dia) {
                 diasAtivos[dia] = true;
-                if (registro.tipo === "atividade" && !registro.concluida) {
+                if (temPendencia(registro)) {
                     diasPendentes[dia] = true;
                 }
             });
@@ -512,66 +496,44 @@
                 : "0 h"
         );
 
-        var iconeModelo = cartao.querySelector(".estudo-atividade-icone");
-        var alfineteModelo = cartao.querySelector(".estudo-atividade-alfinete");
-        registros.forEach(function (registro) {
+        function criarCartaoLista(registro) {
+            var modelo = !registro;
             var artigo = elemento("article", "estudo-atividade-card");
+            if (modelo) {
+                artigo.setAttribute("data-estudo-modelo", "true");
+                artigo.setAttribute("aria-hidden", "true");
+            }
             var cabecalho = elemento("header", "estudo-atividade-cabecalho");
-            if (iconeModelo) cabecalho.appendChild(iconeModelo.cloneNode(true));
-            cabecalho.appendChild(elemento("h3", "", registro.titulo));
-            if (registro.prioritaria && alfineteModelo) {
-                cabecalho.appendChild(alfineteModelo.cloneNode(true));
+            if (modeloIconeAtividade) cabecalho.appendChild(modeloIconeAtividade.cloneNode(true));
+            cabecalho.appendChild(elemento("h3", "", modelo ? "" : registro.titulo));
+            if ((modelo || registro.prioritaria) && modeloAlfineteAtividade) {
+                cabecalho.appendChild(modeloAlfineteAtividade.cloneNode(true));
             }
             artigo.appendChild(cabecalho);
-
             var dados = elemento("div", "estudo-atividade-dados");
             [
-                ["Tipo", registro.tipo === "assunto" ? "Disciplina" : "Atividade"],
-                ["Matéria", registro.assunto || "—"],
-                ["Prazo", registro.dataPrazo ? app.formatarData(registro.dataPrazo) : "Sem prazo"],
-                ["Início", registro.dataInicio ? app.formatarData(registro.dataInicio) : "—"],
-                ["Horário", registro.horario || "—"],
-                ["Horas diárias", registro.horasDiarias ? registro.horasDiarias + " h" : "—"],
-                ["Dias de estudo", registro.dias.length
-                    ? registro.dias.map(function (dia) { return dias[dia]; }).join(" / ")
-                    : "—"]
-            ].forEach(function (par) {
-                var dado = elemento("div", "estudo-atividade-dado");
+                ["Data de In\u00edcio", !modelo && registro.dataInicio ? app.formatarData(registro.dataInicio) : ""],
+                ["A Partir das", !modelo && registro.horario ? registro.horario : ""],
+                ["Horas Di\u00e1rias", !modelo && registro.horasDiarias ? registro.horasDiarias + " h" : ""],
+                ["Dias de Estudo", !modelo && registro.dias.length ? registro.dias.map(function (dia) { return dias[dia]; }).join(" / ") : ""],
+                ["Pend\u00eancias", !modelo && temPendencia(registro)
+                    ? registro.dias.map(function (dia) { return dias[dia]; }).join(" / ") : ""]
+            ].forEach(function (par, indice) {
+                var dado = elemento("div", "estudo-atividade-dado" + (indice === 4 ? " estudo-atividade-pendencias" : ""));
                 dado.appendChild(elemento("span", "", par[0]));
                 dado.appendChild(elemento("strong", "", par[1]));
                 dados.appendChild(dado);
             });
-            var status = elemento("div", "estudo-atividade-dado estudo-atividade-pendencias");
-            status.appendChild(elemento("span", "", "Status"));
-            status.appendChild(elemento("strong", "", estadoAtividade(registro)));
-            dados.appendChild(status);
             artigo.appendChild(dados);
-            if (registro.descricao) {
-                artigo.appendChild(elemento("p", "check-record-description", registro.descricao));
-            }
             lista.appendChild(artigo);
-        });
-        if (registros.length === 0) {
-            app.adicionarEstadoVazioMobile(
-                lista,
-                {
-                    icon: "books",
-                    title: todosRegistros.length
-                        ? "Nenhum registro neste mês"
-                        : "Lista de Assuntos",
-                    description: todosRegistros.length
-                        ? "Seus assuntos e atividades aparecerão aqui quando houver registros neste período."
-                        : "Seus assuntos de estudo aparecerão aqui após o cadastro.",
-                    actionLabel: "Adicionar Assunto",
-                    onAction: function () {
-                        app.abrirModulo("estudo", {
-                            abrirFormulario: true,
-                            tipo: "assunto"
-                        });
-                    }
-                },
-                "Cadastre uma disciplina ou atividade para acompanhar seus estudos."
-            );
+        }
+        if (registros.length) {
+            registros.forEach(criarCartaoLista);
+        } else {
+            var aviso = elemento("p", "estudo-lista-status", "Nenhum registro neste per\u00edodo. Tr\u00eas modelos visuais vazios, sem dados cadastrados.");
+            aviso.setAttribute("role", "status");
+            lista.appendChild(aviso);
+            for (var indiceModelo = 0; indiceModelo < 3; indiceModelo += 1) criarCartaoLista(null);
         }
     }
 
@@ -585,6 +547,10 @@
             ".estudo-semana-dia .estudo-dia-circulo.pendente svg"
         );
     if (cartaoEstudo) {
+        var areaLista = cartaoEstudo.querySelector(".estudo-area-direita");
+        if (areaLista) {
+            areaLista.setAttribute("aria-label", "Lista de Assuntos");
+        }
         var mesEstudoContainer = cartaoEstudo.querySelector(".estudo-mes-card");
         var seletorMesEstudo = app.criarMesSelect(
             "check-home-month-select",

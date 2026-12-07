@@ -86,6 +86,13 @@ class PanelNode {
         if (this.tagName === 'FORM') this.registerControls(child);
         return child;
     }
+    cloneNode(deep = false) {
+        const copy = new PanelNode(this.tagName, this.className, this.textContent);
+        for (const [name, value] of Object.entries(this.attributes)) copy.setAttribute(name, value);
+        Object.assign(copy.dataset, this.dataset);
+        if (deep) this.children.forEach(child => copy.appendChild(child.cloneNode(true)));
+        return copy;
+    }
     registerControls(node) {
         if (node.name) this.elements[node.name] = node;
         for (const child of node.children || []) this.registerControls(child);
@@ -361,7 +368,15 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
     let homeRenders = 0;
     const home = new PanelNode('section','card-estudo');
     const homeList = home.appendChild(new PanelNode('div'));
-    home.appendChild(new PanelNode('div','check-study-featured-empty'));
+    const template = homeList.appendChild(new PanelNode('article','estudo-atividade-card'));
+    const templateHeader = template.appendChild(new PanelNode('header','estudo-atividade-cabecalho'));
+    for (const cls of ['estudo-atividade-icone','estudo-atividade-alfinete']) {
+        const icon = templateHeader.appendChild(new PanelNode('span',cls));
+        icon.setAttribute('aria-hidden','true');
+        const svg = icon.appendChild(new PanelNode('svg'));
+        svg.setAttribute('viewBox','0 0 36 36');
+        svg.appendChild(new PanelNode('path')).setAttribute('d','M4 8 L18 10 L32 8');
+    }
     const homeMonth = home.appendChild(new PanelNode('div','estudo-mes-card'));
     const homeQuery = home.querySelector.bind(home);
     home.querySelector = selector => selector === '#lista-estudo-atividades' ? homeList : homeQuery(selector);
@@ -996,9 +1011,9 @@ test('Estudo temporal: inicialização posterior lê o snapshot e não duplica a
 
 test('Estudo temporal: meia-noite reclassifica prazos estritos, preserva concluídas, disciplinas e progresso', () => {
     const h=setupStudyCalendar();
-    const records=[addStudy(h,{dataPrazo:'2026-12-05'}),addStudy(h),
-        addStudy(h,{dataPrazo:'2026-12-07'}),addStudy(h,{concluida:true}),
-        addStudy(h,{tipo:'assunto'})];
+    const records=[addStudy(h,{dataPrazo:'2026-12-05',dias:[0]}),addStudy(h,{dias:[0]}),
+        addStudy(h,{dataPrazo:'2026-12-07',dias:[0]}),addStudy(h,{concluida:true,dias:[0]}),
+        addStudy(h,{tipo:'assunto',dias:[0]})];
     h.manager.render();
     assert.deepEqual(records.map(r=>studyState(h,r)),['Atrasada','Pendente','Pendente','Concluída','Disciplina']);
     const summary=h.manager.summary.children.map(n=>n.textContent);
@@ -1010,7 +1025,7 @@ test('Estudo temporal: meia-noite reclassifica prazos estritos, preserva conclu�
     assert.deepEqual(records.map(r=>studyState(h,r)),['Atrasada','Atrasada','Pendente','Concluída','Disciplina']);
     assert.deepEqual(h.manager.summary.children.map(n=>n.textContent),summary);
     const homeStates=h.homeList.children.map(node=>node.querySelector('.estudo-atividade-pendencias').querySelector('strong').textContent);
-    assert.deepEqual(homeStates,['Atrasada','Atrasada','Pendente','Concluída','Disciplina']);
+    assert.deepEqual(homeStates,['DOM','DOM','DOM','','']);
     assert.deepEqual(h.environment.snapshotStorage(),storage);
     assert.equal(h.environment.operations.length,writes);
 });
@@ -1310,4 +1325,103 @@ test('criarPainel preserva o formulário genérico e o formulário especializado
     manager.botaoNovoFinanceiro.click();
     assert.equal(financeiro.specializedDialog.open, true);
     assert.equal(manager.financeiroReceitaDialog.open, false);
+});
+
+
+test('Estudo: resumo de cinco campos e tres modelos vazios nao criam registros', () => {
+    const h = setupStudyCalendar();
+    const cards = () => h.homeList.children.filter(n => n.className === 'estudo-atividade-card');
+    const assertModels = () => {
+        assert.equal(cards().length, 3);
+        for (const card of cards()) {
+            assert.equal(card.getAttribute('data-estudo-modelo'), 'true');
+            assert.equal(card.getAttribute('aria-hidden'), 'true');
+            const fields = card.querySelectorAll('.estudo-atividade-dado');
+            assert.equal(fields.length, 5);
+            assert.ok(fields.every(n => n.querySelector('strong').textContent === ''));
+            assert.equal(card.querySelectorAll('button').length, 0);
+        }
+    };
+    assertModels();
+    assert.equal(h.data.listar('estudo').length, 0);
+    const writes = h.environment.operations.length;
+    h.advance('2026-12-07');
+    assertModels();
+    assert.equal(h.environment.operations.length, writes);
+    const record = addStudy(h, {tipo:'assunto',titulo:'Assunto real',descricao:'Detalhe preservado',horasDiarias:2});
+    assert.equal(cards().length, 1);
+    assert.equal(cards()[0].getAttribute('data-estudo-modelo'), null);
+    const fields = cards()[0].querySelectorAll('.estudo-atividade-dado');
+    assert.deepEqual(fields.map(n => n.querySelector('span').textContent),
+        ['Data de In\u00edcio','A Partir das','Horas Di\u00e1rias','Dias de Estudo','Pend\u00eancias']);
+    assert.equal(fields[4].querySelector('strong').textContent, '');
+    assert.equal(h.data.listar('estudo')[0].descricao, 'Detalhe preservado');
+    assert.equal(h.data.listar('estudo')[0].dataPrazo, record.dataPrazo);
+    h.data.remover('estudo', record.id);
+    assertModels();
+    assert.equal(h.data.listar('estudo').length, 0);
+});
+
+
+test('Estudo: icones e alfinetes sobrevivem ao vazio e a novas renderizacoes', () => {
+    const h = setupStudyCalendar();
+    const cards = () => h.homeList.children.filter(n => n.className === 'estudo-atividade-card');
+    function assertIcons() {
+        const icons = cards().map(card => card.querySelector('.estudo-atividade-icone'));
+        assert.ok(icons.every(Boolean));
+        assert.equal(new Set(icons).size, icons.length);
+        for (const icon of [...icons, ...cards().map(card => card.querySelector('.estudo-atividade-alfinete')).filter(Boolean)]) {
+            assert.equal(icon.getAttribute('aria-hidden'), 'true');
+            assert.equal(icon.querySelector('svg').getAttribute('viewBox'), '0 0 36 36');
+            assert.equal(icon.querySelector('path').getAttribute('d'), 'M4 8 L18 10 L32 8');
+        }
+    }
+    assert.equal(cards().length, 3);
+    assertIcons();
+    assert.ok(cards().every(card => card.querySelector('.estudo-atividade-alfinete')));
+    const oldIcon = cards()[0].querySelector('.estudo-atividade-icone');
+    const first = addStudy(h, {tipo:'assunto',titulo:'Prioritario',prioritaria:true});
+    addStudy(h, {tipo:'assunto',titulo:'Sem prioridade',prioritaria:false});
+    assert.equal(cards().length, 2);
+    assertIcons();
+    assert.notEqual(cards()[0].querySelector('.estudo-atividade-icone'), oldIcon);
+    assert.equal(cards()[0].querySelectorAll('.estudo-atividade-alfinete').length, 1);
+    assert.equal(cards()[1].querySelectorAll('.estudo-atividade-alfinete').length, 0);
+    const writes = h.environment.operations.length;
+    const storage = h.environment.snapshotStorage();
+    h.advance('2026-12-07');
+    assertIcons();
+    assert.equal(cards()[0].querySelectorAll('.estudo-atividade-alfinete').length, 1);
+    assert.equal(h.environment.operations.length, writes);
+    assert.deepEqual(h.environment.snapshotStorage(), storage);
+    h.data.remover('estudo', first.id);
+    h.data.remover('estudo', h.data.listar('estudo')[0].id);
+    assert.equal(cards().length, 3);
+    assertIcons();
+    assert.ok(cards().every(card => card.getAttribute('data-estudo-modelo') === 'true'));
+    assert.ok(cards().every(card => card.querySelector('.estudo-atividade-alfinete')));
+});
+
+test('Estudo: periodo vazio preserva registros de outro mes e nao grava ao navegar', () => {
+    const h = setupStudyCalendar();
+    const cards = () => h.homeList.children.filter(n => n.className === 'estudo-atividade-card');
+    const record = addStudy(h, {tipo:'assunto',dataInicio:'2026-11-01',dataPrazo:'2026-11-10'});
+    const writes = h.environment.operations.length;
+    const storage = h.environment.snapshotStorage();
+    assert.equal(h.data.listar('estudo').length, 1);
+    assert.equal(cards().length, 3);
+    assert.ok(cards().every(card => card.getAttribute('data-estudo-modelo') === 'true'));
+    const month = h.homeMonth.children[0];
+    month.value = '2026-11'; month.dispatch('change');
+    assert.equal(cards().length, 1);
+    assert.equal(cards()[0].getAttribute('data-estudo-modelo'), null);
+    assert.equal(cards()[0].querySelector('h3').textContent, record.titulo);
+    month.value = '2026-12'; month.dispatch('change');
+    h.advance('2026-12-07');
+    assert.equal(h.manager.filter, '2026-12');
+    assert.equal(cards().length, 3);
+    assert.ok(cards().every(card => card.getAttribute('aria-hidden') === 'true'));
+    assert.deepEqual(h.data.listar('estudo').map(r => r.id), [record.id]);
+    assert.equal(h.environment.operations.length, writes);
+    assert.deepEqual(h.environment.snapshotStorage(), storage);
 });
