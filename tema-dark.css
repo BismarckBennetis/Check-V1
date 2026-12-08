@@ -76,40 +76,55 @@ body {
 
 /* ID: DARK-005 | REF: APP.HEADER | SELETOR: .logo-nome */
 .logo-nome {
-  font-size: 4.6vw;
-  font-size: clamp(36px, 4.6vw, 65px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -2px;
-  font-family: "Exo 2", sans-serif;
+    font-size: 4.6vw;
+    font-size: clamp(36px, 4.6vw, 65px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -2px;
+    font-family: "Exo 2", sans-serif;
 
-/* ACABAMENTO METÁLICO — CHECK MOBILE */
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .65));
+}
 
-background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #ffffff 18%,
-    #e8f8ed 38%,
-    #ffffff 52%,
-    #cce5d4 72%,
-    #f3fff6 88%,
-    #ffffff 100%
-);
+/* ACABAMENTO COMPARTILHADO */
+.logo-nome-check,
+.logo-nome-ing {
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
 
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-color: transparent;
+/* CHECK — PLATINA POLIDA */
+.logo-nome-check {
+    background-image: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #ffffff 22%,
+        #f0f4f2 45%,
+        #b9c7c1 75%,
+        #e8f2ec 100%
+    );
 
--webkit-text-stroke: .35px rgba(220, 255, 232, .25);
+    -webkit-text-stroke: .25px rgba(255, 255, 255, .35);
+}
 
-text-shadow:
-    0 1px 0 rgba(255, 255, 255, .22),
-    0 2px 2px rgba(0, 0, 0, .38),
-    0 4px 9px rgba(0, 0, 0, .35),
-    0 0 8px rgba(45, 220, 115, .17),
-    0 0 17px rgba(25, 160, 75, .10);
+/* .ING — ESMERALDA METÁLICA POLIDA */
+.logo-nome-ing {
+    background-image: linear-gradient(
+        180deg,
+        #e0ffed 0%,
+        #a5ffcb 15%,
+        #65f4a3 30%,
+        #2cde7a 48%,
+        #08b951 70%,
+        #009b42 88%,
+        #35f58a 100%
+    );
 
+    -webkit-text-stroke: .25px rgba(185, 255, 211, .55);
+
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .65));
 }
 
 /* ID: DARK-006 | REF: APP.HEADER | SELETOR: .icone-sino path */
