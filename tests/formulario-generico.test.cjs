@@ -105,7 +105,33 @@ class PanelNode {
     }
     get firstChild() { return this.children[0] || null; }
     get options() { return this.tagName === 'SELECT' ? this.children : undefined; }
-    set innerHTML(value) { assert.equal(value, ''); this.children = []; }
+    set innerHTML(value) {
+        // The simulated DOM supports clearing and the static SVG of the routine reset button.
+        if (value === '') {
+            while (this.firstChild) this.removeChild(this.firstChild);
+            this.textContent = '';
+            return;
+        }
+        assert.equal(this.tagName, 'BUTTON');
+        assert.ok(this.classList.contains('rotina-agenda-retorno'));
+        const markup = value.match(/^<svg\s+([^>]+)>((?:<path\s+[^>]+\/>)+)<\/svg>$/);
+        assert.ok(markup, 'SVG de retorno da Rotina inválido');
+        const setAttributes = (node, attributes) => {
+            for (const match of attributes.matchAll(/([\w:-]+)="([^"]*)"/g)) {
+                if (match[1] === 'class') node.className = match[2];
+                node.setAttribute(match[1], match[2]);
+            }
+        };
+        const svg = new PanelNode('svg');
+        setAttributes(svg, markup[1]);
+        for (const match of markup[2].matchAll(/<path\s+([^>]+)\/>/g)) {
+            const path = svg.appendChild(new PanelNode('path'));
+            setAttributes(path, match[1]);
+        }
+        while (this.firstChild) this.removeChild(this.firstChild);
+        this.textContent = '';
+        this.appendChild(svg);
+    }
     contains(node) { return node === this || this.children.some(c => c.contains(node)); }
     closest(selector) { return this.matches(selector) ? this : this.parentElement?.closest(selector) || null; }
     setAttribute(name, value) { this.attributes[name] = String(value); }
@@ -768,10 +794,20 @@ function setupRoutineCalendar() {
     const shared=setupStudyCalendar();
     const context={module:{exports:{}}};
     vm.runInNewContext(fs.readFileSync(path.join(ROOT,'rotina/painel.js'),'utf8'),context);
-    const home=new PanelNode('section'), month=new PanelNode('div'), header=new PanelNode('header');
-    const today=new PanelNode('div'), yesterday=new PanelNode('div'), pending=new PanelNode('div');
-    const nodes={'.rotina-mes-card':month,'.rotina-agenda-hoje .rotina-agenda-cabecalho':header,
-        '#lista-agenda-hoje':today,'#lista-agenda-ontem':yesterday,'#lista-pendencias-rotina':pending};
+    const home=new PanelNode('section');
+    const header=new PanelNode('header','rotina-agenda-cabecalho');
+    const tomorrowHeader=new PanelNode('header','rotina-agenda-cabecalho');
+    const icon=header.appendChild(new PanelNode('span','rotina-agenda-icone'));
+    const tomorrowIcon=tomorrowHeader.appendChild(new PanelNode('span','rotina-agenda-icone'));
+    const title=header.appendChild(new PanelNode('h3'));
+    const tomorrowTitle=tomorrowHeader.appendChild(new PanelNode('h3'));
+    const today=new PanelNode('div'), tomorrow=new PanelNode('div'), pending=new PanelNode('div');
+    today.id='lista-agenda-hoje';tomorrow.id='lista-agenda-ontem';pending.id='lista-pendencias-rotina';
+    const nodes={'.rotina-agenda-hoje .rotina-agenda-cabecalho':header,
+        '.rotina-agenda-ontem .rotina-agenda-cabecalho':tomorrowHeader,
+        '.rotina-agenda-hoje .rotina-agenda-cabecalho h3':title,
+        '.rotina-agenda-ontem .rotina-agenda-cabecalho h3':tomorrowTitle,
+        '#lista-agenda-hoje':today,'#lista-agenda-ontem':tomorrow,'#lista-pendencias-rotina':pending};
     home.querySelector=selector=>nodes[selector] || null;
     const periods=['Manhã','Tarde','Noite'].map(text=>{
         const node=new PanelNode('div');node.appendChild(new PanelNode('h3','',text));return node;
@@ -788,9 +824,14 @@ function setupRoutineCalendar() {
         confirm(){assert.fail('Tempo não pode pedir confirmação diária.');}});
     const manager=routine.inicializar();shared.modulos.rotina=manager;
     for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
-    return {...shared,app,manager,form:manager.form,config:panel.config,periods,today,yesterday,pending,
+    return {...shared,app,manager,form:manager.form,config:panel.config,periods,today,tomorrow,pending,
         get focused(){return focused;},
-        select(date){header.children[0].value=date;header.children[0].dispatch('change');},
+        select(date){icon.children[0].value=date;icon.children[0].dispatch('change');},
+        selectTomorrow(date){tomorrowIcon.children[0].value=date;tomorrowIcon.children[0].dispatch('change');},
+        get todayDate(){return icon.children[0].value;},
+        get tomorrowDate(){return tomorrowIcon.children[0].value;},
+        todayReturn:header.querySelector('.rotina-agenda-retorno'),
+        tomorrowReturn:tomorrowHeader.querySelector('.rotina-agenda-retorno'),
         createRoutine(date){
             shared.app.criarPlanoNaData(date);
             const status=shared.calendarPanel.querySelector('.check-calendario-status');
@@ -805,16 +846,18 @@ test('Rotina integrada: abertura sem data após virada não herda fallback finan
     assert.equal(h.form.elements.data.value,'2026-12-07');
 });
 
-test('Rotina integrada: abertura normal preserva consulta manual, mês e período escolhido',()=>{
+test('Rotina integrada: abertura normal preserva consulta manual, mês e filtro, sem período no formulário',()=>{
     const h=setupRoutineCalendar();h.select('2026-11-15');h.periods[2].click();
     h.advance('2026-12-07T12:00:00Z');
     h.app.abrirModulo('rotina',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2026-11-15');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.form.elements.data.value,'2026-11-15');assert.equal(h.form.elements.periodo,undefined);
+    assert.equal(h.periods[2].getAttribute('aria-pressed'),'true');
     assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.concluida.checked,false);
     assert.equal(h.manager.filter,'2026-11');assert.equal(h.manager.filterSelect.value,'2026-11');
     h.manager.closeForm();h.manager.filterSelect.value='2026-10';h.manager.filterSelect.dispatch('change');
     h.advance('2027-01-01');h.app.abrirModulo('rotina',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2026-10-01');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.form.elements.data.value,'2026-10-01');assert.equal(h.form.elements.periodo,undefined);
+    assert.equal(h.periods[2].getAttribute('aria-pressed'),'true');
     assert.equal(h.manager.filter,'2026-10');
 });
 
@@ -828,7 +871,7 @@ test(`Rotina integrada: data explícita ${date} prevalece sobre default e fallba
 
 function addRoutine(h, overrides={}) {
     return h.data.adicionar('rotina',{titulo:'Caminhada',descricao:'Histórico',data:'2026-12-06',
-        horario:'23:59',periodo:'manha',concluida:false,...overrides});
+        horario:'23:59',concluida:false,...overrides});
 }
 
 test('Rotina integrada: confirmações, histórico e instâncias repetidas ficam intactos em notificações temporais',()=>{
@@ -849,50 +892,72 @@ test('Rotina integrada: confirmações, histórico e instâncias repetidas ficam
     }
 });
 
-test('Rotina integrada: cadastro aberto preserva campos, foco e período durante virada e retomadas',()=>{
+test('Rotina integrada: cadastro aberto preserva campos, foco e filtro durante virada e retomadas',()=>{
     const h=setupRoutineCalendar();addRoutine(h);h.periods[2].click();
     h.app.abrirModulo('rotina',{abrirFormulario:true});
     h.form.elements.titulo.value='Rascunho';h.form.elements.data.value='2026-12-20';
-    h.form.elements.horario.value='15:15';h.form.elements.periodo.value='tarde';h.form.elements.data.dispatch('input');
+    h.form.elements.horario.value='15:15';h.form.elements.data.dispatch('input');
+    assert.equal(h.form.elements.periodo,undefined);
     h.form.elements.titulo.focus();
     const before=formState(h), node=h.form.elements.titulo, focus=h.focused;
     const storage=h.environment.snapshotStorage(), writes=h.environment.operations.length;
     const count=h.pending.children[0];
-    assert.ok(count,'A lista de pendências contém a atividade antes da virada.');
+    assert.equal(h.pending.children.filter(n=>n.dataset.recordId).length,0,
+        'Uma tarefa futura não é pendência.');
+    assert.equal(count.getAttribute('data-rotina-modelo'),'true');
     let renders=0;const render=h.manager.render;
     h.manager.render=()=>{renders++;return render();};
     h.advance('2026-12-07T00:00:00Z','visibilidade');
     assert.deepEqual(formState(h),before);assert.strictEqual(h.form.elements.titulo,node);assert.strictEqual(h.focused,focus);
     assert.notStrictEqual(h.pending.children[0],count);
     const after=h.pending.children[0];
+    assert.equal(after.dataset.recordId,h.data.listar('rotina')[0].id);
+    assert.equal(h.periods[2].getAttribute('aria-pressed'),'true');
     h.advance('2026-12-07T00:01:00Z');h.advance('2026-12-07T00:01:00Z','pageshow');
     assert.strictEqual(h.pending.children[0],after);assert.equal(renders,0);
     assert.equal(h.timers.size,1);assert.equal(h.environment.operations.length,writes);assert.deepEqual(h.environment.snapshotStorage(),storage);
     h.manager.closeForm();h.app.abrirModulo('rotina',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2026-12-07');assert.equal(h.form.elements.periodo.value,'noite');
+    assert.equal(h.form.elements.data.value,'2026-12-07');assert.equal(h.form.elements.periodo,undefined);
+    assert.equal(h.periods[2].getAttribute('aria-pressed'),'true');
     assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.titulo.value,'');
 });
 
-test('Rotina integrada: novas aberturas usam período atualizado sem alterar o formulário que já está aberto',()=>{
+test('Rotina integrada: novas aberturas preservam horário padrão e classificação ocorre no submit',async()=>{
     const h=setupRoutineCalendar();
     h.advance('2026-12-06T11:59:00Z');h.app.abrirModulo('rotina',{abrirFormulario:true});
-    assert.equal(h.form.elements.periodo.value,'manha');
-    for(const [instant,period] of [['2026-12-06T12:00:00Z','tarde'],['2026-12-06T18:00:00Z','noite']]) {
+    assert.equal(h.form.elements.periodo,undefined);
+    h.form.elements.horario.value='08:45';
+    for(const instant of ['2026-12-06T12:00:00Z','2026-12-06T18:00:00Z']) {
         const before=formState(h);h.advance(instant);
-        assert.deepEqual(formState(h),before);assert.equal(h.config.defaults().periodo,period);
+        assert.deepEqual(formState(h),before);
+        assert.equal(h.config.defaults().periodo,undefined);
+        assert.equal(h.config.defaults().horario,'09:00');
         h.manager.closeForm();h.app.abrirModulo('rotina',{abrirFormulario:true});
-        assert.equal(h.form.elements.periodo.value,period);
+        assert.equal(h.form.elements.periodo,undefined);
+        assert.equal(h.form.elements.horario.value,'09:00');
     }
-    h.manager.openForm(null,{data:'2026-12-01',periodo:'tarde',horario:'14:45'});
+    h.periods[2].click();
+    h.form.elements.titulo.value='Horário padrão';
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const first=h.data.listar('rotina')[0];
+    assert.ok(first,h.manager.status.textContent);
+    assert.equal(first.horario,'09:00');assert.equal(first.periodo,'manha');
+    h.manager.openForm(null,{data:'2026-12-01',horario:'14:45'});
+    h.form.elements.titulo.value='Horário explícito';
     h.advance('2026-12-07');
-    assert.equal(h.form.elements.periodo.value,'tarde');assert.equal(h.form.elements.data.value,'2026-12-01');
+    assert.equal(h.form.elements.periodo,undefined);assert.equal(h.form.elements.data.value,'2026-12-01');
     assert.equal(h.form.elements.horario.value,'14:45');
+    await h.form.listeners.submit[0]({preventDefault(){}});
+    const records=h.data.listar('rotina');
+    assert.equal(records.length,2,h.manager.status.textContent);
+    assert.equal(records.find(r=>r.titulo==='Horário explícito').periodo,'tarde');
 });
 
 test('Rotina integrada: edição na virada mantém identidade e dados, e só salva por submit explícito',async()=>{
-    const h=setupRoutineCalendar();const record=addRoutine(h);h.manager.openForm(record);
+    const h=setupRoutineCalendar();const record=addRoutine(h,{horario:'09:00'});h.manager.openForm(record);
+    assert.equal(record.periodo,'manha');assert.equal(h.form.elements.periodo,undefined);
     h.form.elements.descricao.value='Editando';h.form.elements.data.value='2026-12-22';
-    h.form.elements.periodo.value='noite';h.form.elements.horario.value='20:00';h.form.elements.descricao.focus();
+    h.form.elements.horario.value='20:00';h.form.elements.descricao.focus();
     const before=formState(h), focus=h.focused, writes=h.environment.operations.length;
     h.advance('2026-12-07T00:00:00Z');
     assert.deepEqual(formState(h),before);assert.strictEqual(h.focused,focus);assert.equal(h.environment.operations.length,writes);
@@ -906,7 +971,9 @@ test('Rotina integrada: edição na virada mantém identidade e dados, e só sal
 
 test('Rotina integrada: Calendário real encaminha data explícita, preservada até o cadastro',async()=>{
     const h=setupRoutineCalendar();h.periods[1].click();h.createRoutine('2026-12-20');
-    assert.equal(h.form.elements.data.value,'2026-12-20');assert.equal(h.form.elements.periodo.value,'tarde');
+    assert.equal(h.form.elements.data.value,'2026-12-20');assert.equal(h.form.elements.periodo,undefined);
+    assert.equal(h.periods[1].getAttribute('aria-pressed'),'true');
+    h.form.elements.horario.value='14:00';
     h.form.elements.titulo.value='Calendário';h.advance('2026-12-07');
     assert.equal(h.form.elements.data.value,'2026-12-20');
     await h.form.listeners.submit[0]({preventDefault(){}});
@@ -1188,10 +1255,10 @@ const nonFinancialPanels = [
     },
     {
         id: 'rotina',
-        fields: [{ name: 'titulo', label: 'Atividade', type: 'text' }, { name: 'periodo', label: 'Período', type: 'select' }],
-        defaults: { titulo: '', periodo: 'manha' },
-        fill(form, data) { form.elements.titulo.value = data.titulo; form.elements.periodo.value = data.periodo; },
-        field: 'periodo', expected: 'manha'
+        fields: [{ name: 'titulo', label: 'Atividade', type: 'text' }, { name: 'horario', label: 'Horário', type: 'time' }],
+        defaults: { titulo: '', horario: '09:00' },
+        fill(form, data) { form.elements.titulo.value = data.titulo; form.elements.horario.value = data.horario; },
+        field: 'horario', expected: '09:00'
     },
     {
         id: 'lembrete',

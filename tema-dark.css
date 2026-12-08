@@ -1830,19 +1830,10 @@ header.cabecalho .logo-simbolo {
   border: 1px solid transparent;
 }
 
-/* ID: DARK-147 | REF: PANEL.ROUTINE.WEEKLY.STATUS | SELETOR: #card-rotina-semanal .rotina-dia-status | CORES POR DIA */
+/* ID: DARK-147 | REF: PANEL.ROUTINE.WEEKLY.STATUS | SELETOR: #card-rotina-semanal .rotina-dia-status | CORES PELO ESTADO REAL */
 
-/* DOMINGO — CINZA */
-#card-rotina-semanal .rotina-dia:nth-child(1) .rotina-dia-status,
-
-/* SEGUNDA — CINZA */
-#card-rotina-semanal .rotina-dia:nth-child(2) .rotina-dia-status,
-
-/* SEXTA — CINZA */
-#card-rotina-semanal .rotina-dia:nth-child(6) .rotina-dia-status,
-
-/* SÁBADO — CINZA */
-#card-rotina-semanal .rotina-dia:nth-child(7) .rotina-dia-status {
+/* NEUTRO — CINZA */
+#card-rotina-semanal .rotina-dia-status.neutro {
   background: linear-gradient(
     145deg,
     #718176 0%,
@@ -1853,10 +1844,8 @@ header.cabecalho .logo-simbolo {
   color: #ffffff;
 }
 
-/* TERÇA E QUARTA — VERMELHO */
-#card-rotina-semanal .rotina-dia:nth-child(3) .rotina-dia-status,
-
-#card-rotina-semanal .rotina-dia:nth-child(4) .rotina-dia-status {
+/* PENDENTE — VERMELHO */
+#card-rotina-semanal .rotina-dia-status.pendente {
   background: linear-gradient(
     145deg,
     #f16b74 0%,
@@ -1875,8 +1864,8 @@ header.cabecalho .logo-simbolo {
     0 1px 2px rgba(190,35,52,.13);
 }
 
-/* QUINTA — VERDE */
-#card-rotina-semanal .rotina-dia:nth-child(5) .rotina-dia-status {
+/* CONCLUÍDO — VERDE */
+#card-rotina-semanal .rotina-dia-status.concluido {
   background: linear-gradient(
     145deg,
     #62efa0 0%,

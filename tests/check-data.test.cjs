@@ -128,3 +128,107 @@ test('CheckData rejeita módulos e chaves de metadados desconhecidos', () => {
     assert.throws(() => CheckData.listar('desconhecido'), /não é reconhecido/);
     assert.throws(() => CheckData.obterMetadado('rotina', 'Chave Inválida'), /chave de metadados/);
 });
+
+test('Rotina: classificação automática nos limites dos períodos', () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const { periodo, ...dados } = exemplos.rotina;
+
+    const casos = [
+        ['00:00', 'noite'],
+        ['05:59', 'noite'],
+        ['06:00', 'manha'],
+        ['11:59', 'manha'],
+        ['12:00', 'tarde'],
+        ['17:59', 'tarde'],
+        ['18:00', 'noite'],
+        ['23:59', 'noite']
+    ];
+
+    for (const [horario, esperado] of casos) {
+        const tarefa = CheckData.adicionar('rotina', {
+            ...dados,
+            horario
+        });
+
+        assert.equal(tarefa.periodo, esperado);
+    }
+});
+
+test('Rotina: edição do horário reclassifica automaticamente', () => {
+    const { CheckData } = createCheckDataEnvironment();
+
+    const tarefa = CheckData.adicionar('rotina', {
+        ...exemplos.rotina,
+        horario: '08:00',
+        periodo: 'noite'
+    });
+
+    assert.equal(tarefa.periodo, 'manha');
+
+    const atualizada = CheckData.atualizar(
+        'rotina', tarefa.id, { horario: '14:00' }
+    );
+
+    assert.equal(atualizada.periodo, 'tarde');
+    assert.equal(atualizada.id, tarefa.id);
+    assert.equal(atualizada.criadoEm, tarefa.criadoEm);
+
+    CheckData.atualizar('rotina', tarefa.id, {
+        horario: '20:00'
+    });
+
+    assert.equal(CheckData.listar('rotina')[0].periodo, 'noite');
+});
+
+test('Rotina: registros antigos são reclassificados sem gravação na leitura', () => {
+    const env = createCheckDataEnvironment();
+    const { CheckData, store } = env;
+
+    CheckData.adicionar('rotina', {
+        ...exemplos.rotina,
+        horario: '14:00'
+    });
+
+    CheckData.adicionar('rotina', {
+        ...exemplos.rotina,
+        horario: '20:00'
+    });
+
+    const chave = 'check:dados:rotina';
+    const envelope = JSON.parse(store.get(chave));
+
+    envelope.registros[0].periodo = 'manha';
+    delete envelope.registros[1].periodo;
+
+    store.set(chave, JSON.stringify(envelope));
+
+    const antes = env.snapshotStorage();
+    const operacoes = env.operations.length;
+    const registros = CheckData.listar('rotina');
+
+    assert.equal(registros[0].periodo, 'tarde');
+    assert.equal(registros[1].periodo, 'noite');
+
+    assert.deepEqual(env.snapshotStorage(), antes);
+    assert.equal(env.operations.length, operacoes);
+});
+
+test('Rotina: horário inválido não altera os dados', () => {
+    const env = createCheckDataEnvironment();
+
+    const tarefa = env.CheckData.adicionar(
+        'rotina', exemplos.rotina
+    );
+
+    const antes = env.snapshotStorage();
+
+    for (const horario of ['24:00', '12:60', '']) {
+        assert.throws(() =>
+            env.CheckData.atualizar('rotina', tarefa.id, {
+                horario
+            })
+        );
+
+        assert.deepEqual(env.snapshotStorage(), antes);
+    }
+});

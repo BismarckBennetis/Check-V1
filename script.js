@@ -727,10 +727,13 @@ function limitarValor(valor, minimo, maximo) {
         } else if (modulo === "rotina") {
             resultado.data = dataValida(registro.data, "atividade", true);
             resultado.horario = horarioValido(registro.horario, "atividade", true);
-            if (["manha", "tarde", "noite"].indexOf(registro.periodo) === -1) {
-                erroDeValidacao("Selecione manhã, tarde ou noite.");
-            }
-            resultado.periodo = registro.periodo;
+            var horaRotina = Number(resultado.horario.split(":")[0]);
+            resultado.periodo =
+                horaRotina >= 6 && horaRotina < 12
+                    ? "manha"
+                    : horaRotina >= 12 && horaRotina < 18
+                        ? "tarde"
+                        : "noite";
             resultado.concluida = booleanoValido(registro.concluida, "conclusão");
         } else if (modulo === "compromisso") {
             resultado.data = dataValida(registro.data, "compromisso", true);

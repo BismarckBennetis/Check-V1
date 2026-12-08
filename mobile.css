@@ -1734,6 +1734,7 @@ body::before {
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
+        @media (max-width: 999px) {
         .card-central.card-painel-novo .rotina-cabecalho {
 
             grid-template-columns: minmax(0, 1fr) auto auto;
@@ -1743,6 +1744,7 @@ body::before {
                 "progresso progresso progresso";
 
             row-gap: 10px;
+        }
         }
 
         /* ==========================================================
@@ -1865,6 +1867,7 @@ body::before {
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
+        @media (max-width: 999px) {
             /* GRADE PRINCIPAL */
         .card-painel-novo .rotina-conteudo {
             display: grid;
@@ -2141,6 +2144,7 @@ body::before {
             transform: none;
 
             box-sizing: border-box;
+        }
         }
 
         /* ==========================================================
@@ -6190,12 +6194,12 @@ ESCOPO: SOMENTE MOBILE
     }
 
     /* ORG-01: bounded regions share the existing panel height and scrollbars. */
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) { overflow: hidden; }
-    #painel-rotina .rotina-conteudo, #painel-compromisso .compromisso-conteudo {
+    :is(#painel-compromisso, #painel-lembrete) { overflow: hidden; }
+    #painel-compromisso .compromisso-conteudo {
         position: relative; inset: auto; display: grid; flex: 1 1 0; grid-template-columns: minmax(0, 1fr);
         width: 100%; min-width: 0; min-height: 0; height: auto; max-height: none; margin: 0; gap: 10px; overflow: hidden; transform: none;
     }
-    #painel-rotina .rotina-coluna-semanal, #painel-compromisso .compromisso-coluna-lateral { display: contents; }
+    #painel-compromisso .compromisso-coluna-lateral { display: contents; }
     /* ORG-02.1: geometry from the extracted reference; current data contracts retained. */
     .area-conteudo > .grade-cards > .card-estudo { padding: 10px; gap: 14px; }
     @media (max-width: 375px) {
@@ -6245,14 +6249,6 @@ ESCOPO: SOMENTE MOBILE
         height: 24px;
         background-image: linear-gradient(145deg, #131d16, #0e1612);
     }
-    #painel-rotina .rotina-conteudo { grid-template-rows: 60px 42px 150px 150px minmax(0, 1fr); gap: 8px; }
-    #painel-rotina .rotina-coluna-periodos { grid-area: 2 / 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 0; }
-    #painel-rotina .rotina-periodo-card { grid-area: auto; width: 100%; min-width: 0; margin: 0; transform: none; }
-    #painel-rotina #card-rotina-semanal { grid-area: 1 / 1; width: 100%; margin: 0; transform: none; }
-    #painel-rotina #card-agenda-hoje { grid-area: 3 / 1; }
-    #painel-rotina #card-agenda-ontem { grid-area: 4 / 1; }
-    #painel-rotina #card-rotina-pendente { grid-area: 5 / 1; }
-    #painel-rotina :is(#card-agenda-hoje, #card-agenda-ontem, #card-rotina-pendente) { position: relative; display: flex; flex-direction: column; min-height: 0; height: auto; max-height: none; width: 100%; margin: 0; transform: none; }
     #painel-compromisso .compromisso-conteudo { grid-template-rows: 48px 52px minmax(0, 1fr) 160px; }
     #painel-compromisso .compromisso-prioridade-slot { grid-area: 1 / 1; position: relative; inset: auto; width: 100%; height: 48px; min-height: 0; margin: 0; transform: none; }
     #painel-compromisso .compromisso-prioridade { position: relative; inset: auto; width: 100%; min-width: 0; height: 48px; min-height: 0; margin: 0; transform: none; }
@@ -6273,34 +6269,25 @@ ESCOPO: SOMENTE MOBILE
     #painel-lembrete #card-lembrete-ontem { display: none; }
     #painel-lembrete .lembrete-proximos { position: relative; inset: auto; width: 100%; min-height: 0; height: auto; margin: 0; overflow: hidden; transform: none; }
     #painel-lembrete #lista-proximos-lembretes { width: 100%; min-width: 0; height: 64px; min-height: 0; max-height: 64px; overflow: auto; margin: 0; transform: none; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) :is(#lista-estudo-atividades, .rotina-lista-horarios, .rotina-lista-pendencias, .compromisso-lista-eventos, .compromisso-lista-pendentes, .lembrete-lista-tarefas) {
+    :is(#painel-compromisso, #painel-lembrete) :is(#lista-estudo-atividades, .rotina-lista-horarios, .rotina-lista-pendencias, .compromisso-lista-eventos, .compromisso-lista-pendentes, .lembrete-lista-tarefas) {
         position: relative; inset: auto; flex: 1 1 0; width: 100%; min-width: 0; min-height: 0; height: 100%; max-height: 100%; margin: 0; overflow: auto; transform: none; translate: none; grid-template-rows: none; grid-auto-rows: max-content; align-content: start;
     }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-state { min-height: max-content; height: max-content; width: 100%; max-width: 100%; padding: 8px; gap: 4px; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-icon { display: none; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-title { font-size: 14px; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-description { font-size: 12px; line-height: 1.2; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-action { min-height: 28px; padding: 3px 8px; font-size: 12px; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-state { min-height: max-content; height: max-content; width: 100%; max-width: 100%; padding: 8px; gap: 4px; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-icon { display: none; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-title { font-size: 14px; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-description { font-size: 12px; line-height: 1.2; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-action { min-height: 28px; padding: 3px 8px; font-size: 12px; }
     #painel-compromisso .check-mobile-priority-empty { display: flex; align-items: center; height: 48px; padding: 4px 8px; gap: 8px; }
     #painel-compromisso .check-mobile-priority-empty .check-mobile-empty-description { display: none; }
     #painel-lembrete .lembrete-proximos-item:has(.check-mobile-empty-state) { width: 100%; min-width: 100%; }
-    #painel-rotina #card-rotina-pendente { align-self: stretch; }
     #painel-lembrete .lembrete-proximos-item:has(.check-mobile-empty-state) { min-height: 0; height: auto; padding: 0; }
     #painel-lembrete .lembrete-proximos-item .check-mobile-empty-state { display: flex; align-items: center; flex-wrap: wrap; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) [role="scrollbar"] { display: block; flex-shrink: 0; }
+    :is(#painel-compromisso, #painel-lembrete) [role="scrollbar"] { display: block; flex-shrink: 0; }
     #painel-lembrete #barra-vertical-proximos-lembretes,
     #painel-compromisso #barra-vertical-compromisso-conteudo { display: none; }
-    #painel-rotina :is(#card-agenda-hoje, #card-agenda-ontem, #card-rotina-pendente),
     #painel-lembrete :is(#card-lembrete-hoje, #card-lembrete-pendencias) { inset: auto; translate: none; overflow: hidden; }
-    #painel-rotina .rotina-agenda-cabecalho { flex: 0 0 44px; gap: 4px; padding: 0 4px; }
-    #painel-rotina .rotina-agenda-cabecalho > * { position: relative; inset: auto; margin: 0; transform: none; translate: none; }
-    #painel-rotina .rotina-agenda-cabecalho h3 { flex: 1; min-width: 0; font-size: 12px; white-space: nowrap; }
-    #painel-rotina .rotina-agenda-cabecalho .rotina-agenda-seta { flex: 0 0 20px; width: 20px; }
-    #painel-rotina .rotina-agenda-cabecalho .rotina-agenda-icone { display: none; }
-    #painel-rotina .rotina-agenda-cabecalho .rotina-botao-adicionar { flex: 0 0 32px; width: 32px; height: 32px; }
-    #painel-rotina .rotina-agenda-cabecalho .check-routine-date-picker { flex: 0 0 100px; width: 100px; min-width: 0; font-size: 11px; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-state { flex: 0 0 auto; inset: auto; align-content: start; overflow: hidden; }
-    :is(#painel-rotina, #painel-compromisso, #painel-lembrete) .check-mobile-empty-state::before { display: none; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-state { flex: 0 0 auto; inset: auto; align-content: start; overflow: hidden; }
+    :is(#painel-compromisso, #painel-lembrete) .check-mobile-empty-state::before { display: none; }
     #painel-lembrete .lembrete-identificacao { min-width: 0; gap: 4px; }
     #painel-lembrete .lembrete-identificacao h2 { font-size: 18px; min-width: 0; }
     #painel-lembrete .lembrete-resumo-card > .estudo-campo-rotulo { position: relative; inset: auto; transform: none; margin: 0; min-height: 24px; flex-shrink: 0; }
@@ -6356,24 +6343,6 @@ ESCOPO: SOMENTE MOBILE
         align-content: start;
     }
 
-    #painel-rotina .rotina-card-agenda .rotina-agenda-cabecalho {
-        position: relative;
-        inset: auto;
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        height: auto;
-        margin: 0;
-        transform: none;
-    }
-
-    #painel-rotina #card-rotina-pendente {
-        height: auto;
-        min-height: 0;
-        max-height: none;
-        overflow: visible;
-    }
 
     #painel-compromisso #agenda-compromissos-hoje .compromisso-agenda-cabecalho {
         position: relative;
@@ -6420,8 +6389,7 @@ ESCOPO: SOMENTE MOBILE
     }
 
     @media (max-width: 375px) {
-        .card-financeiro .financeiro-cabecalho,
-        #painel-rotina .rotina-cabecalho {
+        .card-financeiro .financeiro-cabecalho {
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto;
             grid-template-rows: auto auto auto;
@@ -6432,15 +6400,13 @@ ESCOPO: SOMENTE MOBILE
             gap: 6px 8px;
         }
 
-        .card-financeiro .financeiro-identificacao,
-        #painel-rotina .rotina-identificacao {
+        .card-financeiro .financeiro-identificacao {
             grid-area: ident;
             width: auto;
             max-width: 100%;
         }
 
         .card-financeiro .financeiro-mes-card,
-        #painel-rotina .estudo-mes-card,
         #painel-rotina .rotina-mes-card {
             grid-area: month;
             justify-self: start;
@@ -6448,8 +6414,7 @@ ESCOPO: SOMENTE MOBILE
             max-width: 100%;
         }
 
-        .card-financeiro .financeiro-progresso,
-        #painel-rotina .rotina-progresso {
+        .card-financeiro .financeiro-progresso {
             grid-area: progress;
             position: relative;
             inset: auto;
@@ -6460,8 +6425,7 @@ ESCOPO: SOMENTE MOBILE
             transform: none;
         }
 
-        .card-financeiro .financeiro-cabecalho > .botao-detalhes,
-        #painel-rotina .rotina-cabecalho > .botao-detalhes {
+        .card-financeiro .financeiro-cabecalho > .botao-detalhes {
             grid-area: details;
             position: relative;
             inset: auto;
@@ -7374,4 +7338,522 @@ ESCOPO: SOMENTE MOBILE
 
 dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     display: none;
+}
+
+/* ORG-02.2: retain the original row composition and existing delegated actions. */
+
+/* ROTINA — RETORNO À DATA PADRÃO */
+#painel-rotina .rotina-agenda-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+
+  color: #4cf29a;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    filter 140ms ease;
+}
+
+#painel-rotina .rotina-agenda-retorno[hidden] {
+  display: none;
+}
+
+#painel-rotina .rotina-agenda-retorno-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  overflow: visible;
+}
+
+#painel-rotina .rotina-agenda-retorno-arco,
+#painel-rotina .rotina-agenda-retorno-seta {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#painel-rotina .rotina-agenda-retorno:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 3px rgba(76, 242, 154, 0.28));
+}
+
+#painel-rotina .rotina-agenda-retorno:active {
+  transform: scale(0.95);
+}
+
+#painel-rotina .rotina-agenda-retorno:focus-visible {
+  outline: 1px solid #39d879;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+#painel-rotina #card-agenda-hoje .rotina-agenda-seta {
+  display: none;
+}
+
+#painel-rotina .rotina-item-horario,
+#painel-rotina .rotina-pendencia-item {
+  position: relative;
+}
+#painel-rotina .rotina-linha-acao {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+#painel-rotina .rotina-linha-acao:focus-visible {
+  outline: 2px solid #41ed86;
+  outline-offset: -2px;
+}
+#painel-rotina .rotina-status-neutro {
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#painel-rotina .rotina-status-pendente {
+  background: #eaf3ec;
+  border-color: #89978f;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.45),
+    inset -2px -2px 3px rgba(50, 65, 55, 0.35);
+}
+#painel-rotina .rotina-status-pendente.check-routine-overdue {
+  background: #e50914;
+  border-color: #c80d16;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 3px rgba(75, 0, 0, 0.45);
+}
+#painel-rotina .rotina-pendencia-status.rotina-status {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #ff7b83;
+}
+
+@media (max-width: 600px) {
+  .area-conteudo > .grade-cards > #painel-rotina {
+    padding: 12px;
+    gap: 14px;
+  }
+  #painel-rotina .rotina-cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-rows: 34px 17px;
+    grid-template-areas:
+      "ident detalhes"
+      "progresso progresso";
+    height: 61px;
+    min-height: 61px;
+    gap: 10px 8px;
+  }
+
+  #painel-rotina .rotina-identificacao {
+    grid-area: ident;
+    gap: 6px;
+  }
+  #painel-rotina .rotina-identificacao h2 {
+    font-size: 22px;
+  }
+
+  #painel-rotina .rotina-cabecalho > .botao-detalhes {
+    grid-area: detalhes;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 22px 5px 9px;
+    font-size: 11px;
+    margin: 0;
+  }
+  #painel-rotina .rotina-progresso {
+    grid-area: progresso;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  #painel-rotina .rotina-conteudo {
+    display: grid;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 60px 42px 192px 197px minmax(100px, 1fr);
+    gap: 8px;
+    overflow: visible;
+    transform: none;
+  }
+  #painel-rotina .rotina-coluna-semanal {
+    display: contents;
+  }
+  #painel-rotina #card-rotina-semanal {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    transform: none;
+  }
+  #painel-rotina .rotina-coluna-periodos {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #painel-rotina .rotina-periodo-card {
+    grid-area: auto;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    height: 42px;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 8px;
+    inset: auto;
+    transform: none;
+  }
+  #painel-rotina .rotina-periodo-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  #painel-rotina #card-agenda-hoje {
+    grid-area: 3 / 1;
+  }
+  #painel-rotina #card-agenda-ontem {
+    grid-area: 4 / 1;
+  }
+  #painel-rotina :is(#card-agenda-hoje, #card-agenda-ontem) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    width: 100%;
+    min-width: 0;
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+    margin: 0;
+    padding: 9px;
+    overflow: visible;
+  }
+
+  /* ROTINA — CABEÇALHOS PADRONIZADOS */
+
+  #painel-rotina .rotina-card-agenda > .rotina-agenda-cabecalho {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: 100%;
+    height: 30px;
+    min-height: 30px;
+
+    display: grid;
+    grid-template-columns: 26px 100px 28px;
+    grid-template-rows: 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    padding: 0;
+    margin: 0;
+    transform: none;
+    translate: none;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    isolation: isolate;
+    box-sizing: border-box;
+  }
+
+  /* FUNDO NEUMÓRFICO FIXO */
+
+  #painel-rotina .rotina-card-agenda > .rotina-agenda-cabecalho::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+    right: auto;
+
+    width: 182px;
+    height: 30px;
+
+    transform: translateX(-50%);
+    border-radius: 7px;
+    background: transparent;
+
+    box-shadow:
+      -2px -2px 5px rgba(220, 255, 232, 0.055),
+      -1px -1px 2px rgba(220, 255, 232, 0.025),
+      2px 2px 5px rgba(0, 0, 0, 0.38),
+      1px 1px 2px rgba(0, 0, 0, 0.22);
+
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* CALENDÁRIO — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > .rotina-agenda-icone {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    margin: 0;
+    transform: none;
+    translate: none;
+  }
+
+  /* TÍTULO E DATA — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > h3 {
+    grid-area: 1 / 2;
+    position: static;
+    inset: auto;
+
+    width: 100px;
+    min-width: 100px;
+    margin: 0;
+    padding: 0;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center;
+    white-space: nowrap;
+
+    transform: none;
+    translate: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* RETORNO — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > .rotina-agenda-retorno {
+    grid-area: 1 / 3;
+    position: static;
+    justify-self: center;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* OCULTAR SETAS DE NAVEGAÇÃO ANTIGAS */
+
+  #painel-rotina .rotina-agenda-cabecalho .rotina-agenda-seta {
+    display: none;
+  }
+
+  /* PRESERVAR BOTÃO DE CADASTRO */
+
+  #painel-rotina .rotina-agenda-cabecalho .rotina-botao-adicionar {
+    position: absolute;
+    inset: calc(50% - 4px) 6px auto auto;
+    translate: 0 -50%;
+    flex: none;
+
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  #painel-rotina .rotina-pendencia-horario {
+    font-weight: 700;
+  }
+  #painel-rotina #card-rotina-pendente {
+    align-self: end;
+  }
+  /* The existing date input stays keyboard-accessible over its calendar icon. */
+  #painel-rotina .rotina-agenda-cabecalho .check-routine-date-picker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    min-width: 0;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  #painel-rotina .check-routine-date-picker::-webkit-calendar-picker-indicator {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #painel-rotina #card-rotina-pendente {
+    grid-area: 5 / 1;
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+
+    margin-top: 10px;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem, #lista-pendencias-rotina) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    align-content: start;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) {
+    height: 110px;
+    row-gap: 9px;
+  }
+  #painel-rotina #lista-pendencias-rotina {
+    height: 69px;
+    row-gap: 6px;
+    padding-top: 8px;
+    box-sizing: border-box;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    > .rotina-item-horario {
+    width: 110%;
+    min-width: 0;
+    max-width: none;
+    justify-self: stretch;
+    box-sizing: border-box;
+    height: 30px;
+    min-height: 30px;
+    grid-template-columns: 12px minmax(25px, max-content) max-content;
+    padding: 4px 7px;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) .rotina-horario,
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    .rotina-atividade {
+    transform: none;
+    margin-left: 0;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) .rotina-horario {
+    text-align: center;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    .rotina-atividade {
+    padding-left: 18px;
+    overflow: visible;
+  }
+  #painel-rotina #lista-pendencias-rotina > .rotina-pendencia-item {
+    width: calc(100% + 30px);
+    min-width: 0;
+    max-width: none;
+    justify-self: start;
+    box-sizing: border-box;
+    height: 26px;
+    min-height: 26px;
+    grid-template-columns: 13px 48px 69px minmax(100px, max-content);
+    text-indent: 0;
+  }
+  #painel-rotina #lista-pendencias-rotina > .rotina-pendencia-item > * {
+    transform: none;
+    text-indent: 0;
+  }
+  #painel-rotina
+    #lista-pendencias-rotina
+    > .rotina-pendencia-item
+    > .rotina-pendencia-dia {
+    padding-inline: 10px;
+  }
+  #painel-rotina #lista-pendencias-rotina .rotina-pendencia-status {
+    color: #ff7b83;
+  }
+  #painel-rotina .rotina-barra-horizontal {
+    display: block;
+    flex: none;
+    width: 100%;
+    margin: 8px 0 0;
+    transform: none;
+  }
+  #painel-rotina :is(#barra-agenda-hoje, #barra-agenda-ontem) {
+    height: 12px;
+    min-height: 12px;
+  }
+  #painel-rotina #barra-pendencias-rotina {
+    height: 6px;
+    min-height: 6px;
+    margin-top: 5px;
+  }
+  #painel-rotina
+    .rotina-barra-horizontal[aria-disabled="true"]
+    .rotina-barra-cursor {
+    visibility: hidden;
+  }
+  #painel-rotina [data-rotina-modelo] .rotina-status {
+    background: transparent;
+    box-shadow: none;
+    color: transparent;
+  }
+}
+@media (max-width: 375px) {
+  /* Keep the original type and icon; 8px padding clips Manhã at 360px. */
+  #painel-rotina .rotina-periodo-card {
+    padding-inline: 3px;
+  }
 }
