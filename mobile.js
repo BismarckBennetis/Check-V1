@@ -766,37 +766,10 @@ var caminho = [
    CONTORNO COMPLETO — UM ÚNICO TRAÇADO SVG
 ================================================== */
 
-/* CURVA INFERIOR QUE ABRAÇA O BOTÃO SELECIONADO. */
+/* CONTORNO INFERIOR RETO DA MOLDURA. */
 var caminhoInferior = [
-
     "M", arredondar(inicio), arredondar(yBase),
-
-    "L", arredondar(esquerda), arredondar(yBase),
-
-    /* DESCIDA. */
-    "C",
-    arredondar(esquerda + larguraEsquerda * 0.5),
-    arredondar(yBase),
-
-    arredondar(centro - larguraEsquerda * 0.6),
-    arredondar(profundidade),
-
-    arredondar(centro),
-    arredondar(profundidade),
-
-    /* SUBIDA. */
-    "C",
-    arredondar(centro + larguraDireita * 0.6),
-    arredondar(profundidade),
-
-    arredondar(direita - larguraDireita * 0.5),
-    arredondar(yBase),
-
-    arredondar(direita),
-    arredondar(yBase),
-
     "L", arredondar(fim), arredondar(yBase)
-
 ].join(" ");
 
 

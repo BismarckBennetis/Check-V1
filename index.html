@@ -6805,7 +6805,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
             x="-300" y="-200" width="1600" height="1000"
             color-interpolation-filters="sRGB"
             data-neu-raio="4"
-            data-neu-deslocamento="2"
+            data-neu-deslocamento="5.5"
             >
             <feComponentTransfer in="SourceAlpha" result="neuInverso">
                 <feFuncA type="table" tableValues="1 0"/>
@@ -6817,7 +6817,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
             <feComposite in="neuEscuroBruto" in2="SourceAlpha" operator="in" result="neuEscuro"/>
             <feGaussianBlur in="neuInverso" stdDeviation="5 5" result="neuBlurClaro" data-neu-blur/>
             <feOffset in="neuBlurClaro" dx="-4" dy="-4" result="neuOffClaro" data-neu-off="-1"/>
-            <feFlood flood-color="#4dffa8" flood-opacity="0.34" result="neuCorClaro"/>
+            <feFlood flood-color="#dcffe8" flood-opacity="0.14" result="neuCorClaro"/>
             <feComposite in="neuCorClaro" in2="neuOffClaro" operator="in" result="neuClaroBruto"/>
             <feComposite in="neuClaroBruto" in2="SourceAlpha" operator="in" result="neuClaro"/>
             <feMerge>
