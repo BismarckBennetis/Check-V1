@@ -570,7 +570,7 @@ function setupCommitmentCalendar() {
         return app.dataISO(new Date(y,m-1,d+days,12));
     };
     const commitment=context.module.exports;
-    commitment.configurarDependencias({app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
+        commitment.configurarDependencias({CheckAgenda:require("../compartilhado/agenda.js"),app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
     const manager=commitment.inicializar();
     shared.modulos.compromisso=manager;
     let focused=null;
@@ -692,12 +692,11 @@ test('navegação compartilhada: Compromisso, Lembrete e Rotina usam defaults pr
     }
 });
 
-function setupReminderCalendar() {
+function setupReminderCalendar({ mobile = false } = {}) {
     const shared=setupStudyCalendar();
     const context={module:{exports:{}}};
     vm.runInNewContext(fs.readFileSync(path.join(ROOT,'lembrete/painel.js'),'utf8'),context);
-    const home=new PanelNode('section'), month=new PanelNode('div');
-    home.querySelector=selector=>selector==='.lembrete-mes-card'?month:null;
+        const home=new PanelNode('section');
     let panel, focused=null;
     const app={...shared.app,
         dataISO(date) {return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');},
@@ -706,13 +705,16 @@ function setupReminderCalendar() {
     };
     app.dataMaisDias=(date,days)=>{const [y,m,d]=date.split('-').map(Number);return app.dataISO(new Date(y,m-1,d+days,12));};
     app.dataInicioSemana=date=>{const [y,m,d]=date.split('-').map(Number);return app.dataMaisDias(date,-new Date(y,m-1,d,12).getDay());};
+        shared.events.matchMedia = query => ({
+        matches: mobile && query === '(max-width: 999px)'
+    });
+
     const reminder=context.module.exports;
-    reminder.configurarDependencias({app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
+        reminder.configurarDependencias({CheckAgenda:require("../compartilhado/agenda.js"),app,CheckData:shared.data,document:{querySelector:()=>home},eventTarget:shared.events});
     const manager=reminder.inicializar();shared.modulos.lembrete=manager;
     for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
     return {...shared,app,manager,form:manager.form,config:panel.config,
-        get focused(){return focused;},
-        select(date){month.children[0].value=date;month.children[0].dispatch('change');},
+                get focused(){return focused;},
         createReminder(date){
             shared.app.criarPlanoNaData(date);
             const status=shared.calendarPanel.querySelector('.check-calendario-status');
@@ -727,16 +729,37 @@ test('Lembrete integrado: sem data explícita após virada não herda referênci
     assert.equal(h.form.elements.data.value,'2026-12-07');
 });
 
-test('Lembrete integrado: abertura normal respeita a data exibida manual e filtro mensal preservado',()=>{
-    const h=setupReminderCalendar();h.select('2026-11-15');h.advance('2026-12-07');
-    h.app.abrirModulo('lembrete',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2026-11-15');
-    assert.equal(h.form.elements.horario.value,'09:00');assert.equal(h.form.elements.concluido.checked,false);
-    h.manager.filterSelect.value='2026-11';h.manager.filterSelect.dispatch('change');
+test('Lembrete integrado: mobile preserva data atual e filtro mensal independente', () => {
+    const h = setupReminderCalendar({ mobile: true });
+
+    h.advance('2026-12-07');
+
+    h.app.abrirModulo('lembrete', {
+        abrirFormulario: true
+    });
+
+    assert.equal(h.form.elements.data.value, '2026-12-07');
+    assert.equal(h.form.elements.horario.value, '09:00');
+    assert.equal(h.form.elements.concluido.checked, false);
+
+    h.manager.filterSelect.value = '2026-11';
+    h.manager.filterSelect.dispatch('change');
+
     h.advance('2027-01-01');
-    assert.equal(h.manager.filter,'2026-11');assert.equal(h.manager.filterSelect.value,'2026-11');
-    h.manager.closeForm();h.app.abrirModulo('lembrete',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2026-11-01');
+
+    assert.equal(h.manager.filter, '2026-11');
+    assert.equal(h.manager.filterSelect.value, '2026-11');
+
+    assert.equal(h.form.elements.data.value, '2026-12-07');
+
+    h.manager.closeForm();
+
+    h.app.abrirModulo('lembrete', {
+        abrirFormulario: true
+    });
+
+    assert.equal(h.form.elements.data.value, '2027-01-01');
+    assert.equal(h.manager.filter, '2026-11');
 });
 
 for(const date of ['2026-12-06','2026-12-07','2026-12-20'])

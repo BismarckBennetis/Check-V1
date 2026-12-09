@@ -5048,11 +5048,6 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
               <div class="lembrete-categorias-wrapper">
 
-                <!-- CÓPIA DO CAMPO DE MÊS -->
-                <div class="lembrete-mes-card">
-                  <span class="lembrete-mes-texto">Novembro</span>
-                </div>
-
                 <nav class="lembrete-categorias" aria-label="Categorias de lembretes">
 
                   <!-- HOJE -->
@@ -5575,12 +5570,26 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
               </section>
 
 
-              <!-- CARD 3 — HOJE -->
+                            <!-- CARD 3 — HOJE -->
               <section
                 id="card-lembrete-hoje"
                 class="lembrete-resumo-card lembrete-resumo-hoje"
               >
-                <h3 class="estudo-campo-rotulo">Hoje</h3>
+                <header class="compromisso-agenda-cabecalho">
+
+                  <span class="compromisso-calendario-icone" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 512 512"
+                      width="20"
+                      height="20"
+                      fill="none">
+                      <use href="#icone-calendario-confirmacao"/>
+                    </svg>
+                  </span>
+
+                  <h3><strong>HOJE</strong></h3>
+
+                </header>
 
                 <!-- ID: HT-148 | REF: PANEL.REMINDER.TODAY.LIST | LISTA ÚNICA DE HOJE -->
                 <div id="lista-lembrete-hoje-1" class="lembrete-lista-tarefas">
@@ -6072,66 +6081,8 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
                   <span class="lembrete-proximo-data">Amanhã - Qui, 14 de Dezembro</span>
 
-                  <span class="lembrete-proximo-acao editar" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 36 36"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 30.8
-           L8.1 22.8
-           L21.8 9.1
-           L24.1 6.8
-           Q26.4 4.5 28.7 6.8
-           L29.6 7.7
-           Q31.9 10 29.6 12.3
-           L27.4 14.5
-           L13.5 28.2
-           L5 30.8Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M8.1 22.8L13.5 28.2"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M21.8 9.1L27.4 14.5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao excluir" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      xmlns="http://www.w3.org/2000/svg"
-                      preserveAspectRatio="xMidYMid meet"
-                    >
-                      <use href="#icone-lixeira-reutilizavel" />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao expandir" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                  </span>
                 </li>
 
                 <!-- LEMBRETE VISUAL 2 -->
@@ -6215,66 +6166,8 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
                   <span class="lembrete-proximo-data">Segunda - 17 de Agosto</span>
 
-                  <span class="lembrete-proximo-acao editar" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 36 36"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 30.8
-           L8.1 22.8
-           L21.8 9.1
-           L24.1 6.8
-           Q26.4 4.5 28.7 6.8
-           L29.6 7.7
-           Q31.9 10 29.6 12.3
-           L27.4 14.5
-           L13.5 28.2
-           L5 30.8Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M8.1 22.8L13.5 28.2"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M21.8 9.1L27.4 14.5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao excluir" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      xmlns="http://www.w3.org/2000/svg"
-                      preserveAspectRatio="xMidYMid meet"
-                    >
-                      <use href="#icone-lixeira-reutilizavel" />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao expandir" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                  </span>
                 </li>
 
                 <!-- LEMBRETE VISUAL 3 -->
@@ -6358,66 +6251,8 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
                   <span class="lembrete-proximo-data">Terça - 25 de Agosto</span>
 
-                  <span class="lembrete-proximo-acao editar" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 36 36"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 30.8
-           L8.1 22.8
-           L21.8 9.1
-           L24.1 6.8
-           Q26.4 4.5 28.7 6.8
-           L29.6 7.7
-           Q31.9 10 29.6 12.3
-           L27.4 14.5
-           L13.5 28.2
-           L5 30.8Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M8.1 22.8L13.5 28.2"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M21.8 9.1L27.4 14.5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao excluir" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      xmlns="http://www.w3.org/2000/svg"
-                      preserveAspectRatio="xMidYMid meet"
-                    >
-                      <use href="#icone-lixeira-reutilizavel" />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao expandir" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                  </span>
                 </li>
 
                 <!-- LEMBRETE VISUAL 4 -->
@@ -6501,66 +6336,8 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
                   <span class="lembrete-proximo-data">Sexta - 4 de Setembro</span>
 
-                  <span class="lembrete-proximo-acao editar" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 36 36"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M5 30.8
-           L8.1 22.8
-           L21.8 9.1
-           L24.1 6.8
-           Q26.4 4.5 28.7 6.8
-           L29.6 7.7
-           Q31.9 10 29.6 12.3
-           L27.4 14.5
-           L13.5 28.2
-           L5 30.8Z"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M8.1 22.8L13.5 28.2"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
 
-                      <path
-                        d="M21.8 9.1L27.4 14.5"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao excluir" aria-hidden="true">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      xmlns="http://www.w3.org/2000/svg"
-                      preserveAspectRatio="xMidYMid meet"
-                    >
-                      <use href="#icone-lixeira-reutilizavel" />
-                    </svg>
-                  </span>
-
-                  <span class="lembrete-proximo-acao expandir" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                  </span>
                 </li>
 
               </ul>
@@ -7254,6 +7031,103 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
   </div>
 </dialog>
 
+    <!-- LEMBRETE — VISUALIZAÇÃO DAS AGENDAS -->
+    <dialog
+      id="lembrete-hoje-dialog"
+      aria-labelledby="lembrete-hoje-titulo"
+    >
+      <div class="compromisso-hoje-puxador"></div>
+
+      <header class="compromisso-hoje-cabecalho">
+        <h2 id="lembrete-hoje-titulo">Hoje</h2>
+
+        <div class="compromisso-agenda-navegacao">
+          <button
+            id="lembrete-mensal-anterior"
+            class="compromisso-mensal-seta"
+            type="button"
+            aria-label="Mês anterior"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5L8 12L15 19"/>
+            </svg>
+          </button>
+
+          <p id="lembrete-hoje-data"></p>
+
+          <button
+            id="lembrete-mensal-proximo"
+            class="compromisso-mensal-seta"
+            type="button"
+            aria-label="Próximo mês"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 5L16 12L9 19"/>
+            </svg>
+          </button>
+        </div>
+
+        <form method="dialog">
+          <button
+            type="submit"
+            class="compromisso-hoje-fechar"
+            aria-label="Fechar"
+          >×</button>
+        </form>
+      </header>
+
+      <div
+        id="lembrete-semanal-dias"
+        class="compromisso-semanal-dias"
+        role="group"
+        aria-label="Dias da semana"
+        hidden
+      ></div>
+
+      <div class="compromisso-hoje-conteudo">
+        <div
+          id="lembrete-hoje-lista"
+          data-scrollbar-vertical="green"
+        ></div>
+
+        <div
+          id="barra-vertical-lembrete-hoje-dialog"
+          class="ci-scrollbar-vertical ci-scrollbar-compromisso-agenda"
+          data-scrollbar-for="lembrete-hoje-lista"
+          role="scrollbar"
+          aria-label="Rolagem da agenda de lembretes"
+          aria-controls="lembrete-hoje-lista"
+          aria-orientation="vertical"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          tabindex="0"
+        >
+          <div class="ci-scrollbar-trilho">
+            <div class="ci-scrollbar-cursor"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <!-- ID: HT-155 | REF: PANEL.CALENDAR.SCRIPT | CARREGAMENTO DO JAVASCRIPT -->
     <script src="financeiro-agenda.js"></script>
     <script src="financeiro/resumo.js"></script>
@@ -7261,6 +7135,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
     <script src="financeiro/formulario.js"></script>
     <script src="financeiro/receitas-extras.js"></script>
     <script src="estudo/painel.js"></script>
+    <script src="compartilhado/agenda.js"></script>
     <script src="compromisso/painel.js"></script>
     <script src="rotina/painel.js"></script>
     <script src="lembrete/painel.js"></script>

@@ -21,14 +21,15 @@
         }) || !deps.CheckData || typeof deps.CheckData.listar !== "function" ||
             typeof deps.CheckData.atualizar !== "function" || !deps.document ||
             typeof deps.document.querySelector !== "function" || !deps.eventTarget ||
-            typeof deps.eventTarget.addEventListener !== "function") {
+                        typeof deps.eventTarget.addEventListener !== "function" ||
+            !deps.CheckAgenda || typeof deps.CheckAgenda.criar !== "function") {
             throw new TypeError("Configure app, CheckData, document e eventTarget do Lembrete.");
         }
         configuracao = deps;
         return api;
     }
     // Ontem é a data do registro, não da conclusão.
-    // Categorias dependem do texto; erro de leitura mantém progresso/indicadores.
+    // Categorias dependem do texto; erro de leitura preserva os indicadores semanais.
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias antes de inicializar o Lembrete.");
         if (instancia) return instancia;
@@ -47,8 +48,10 @@
         var competenciaOpcoes = hoje.slice(0, 7);
         var dataExibida = hoje;
         var acompanharDataAtual = true;
-        var visualizacaoLembrete = "hoje";
-        var seletorData = null;
+                var visualizacaoLembrete = "hoje";
+        var consultaMobile = typeof eventTarget.matchMedia === "function"
+            ? eventTarget.matchMedia("(max-width: 999px)")
+            : null;
         var painelInicio = document.querySelector("#painel-lembrete");
         var modeloIndicadorConcluido = painelInicio && painelInicio.querySelector(
             ".lembrete-compromissos-semana .compromisso-dia-status " +
@@ -58,36 +61,15 @@
             ".lembrete-compromissos-semana .compromisso-dia-status " +
             ".rotina-status-svg--alerta"
         );
-        var progressoMobile = null;
-        var progressoMobilePreenchimento = null;
-        var progressoMobilePercentual = null;
-        if (painelInicio) {
-            progressoMobile = elemento("div", "check-mobile-reminder-progress");
-            progressoMobile.setAttribute("role", "progressbar");
-            progressoMobile.setAttribute("aria-label", "Progresso dos lembretes");
-            progressoMobile.setAttribute("aria-valuemin", "0");
-            progressoMobile.setAttribute("aria-valuemax", "100");
-            progressoMobile.setAttribute("aria-valuenow", "0");
-            var trilhoProgresso = elemento("span", "check-mobile-reminder-progress-track");
-            progressoMobilePreenchimento = elemento(
-                "span",
-                "check-mobile-reminder-progress-fill"
-            );
-            trilhoProgresso.appendChild(progressoMobilePreenchimento);
-            progressoMobile.appendChild(trilhoProgresso);
-            progressoMobilePercentual = elemento(
-                "strong",
-                "check-mobile-reminder-progress-value",
-                "0%"
-            );
-            progressoMobile.appendChild(progressoMobilePercentual);
-            var proximosPainel = painelInicio.querySelector(".lembrete-proximos");
-            if (proximosPainel) {
-                proximosPainel.insertAdjacentElement("afterend", progressoMobile);
-            } else {
-                painelInicio.appendChild(progressoMobile);
-            }
-        }
+                        var modeloIconeLembrete = painelInicio && painelInicio.querySelector(
+            ".lembrete-tarefa-icone svg"
+        );
+        var modeloIconeProximo = painelInicio && painelInicio.querySelector(
+            ".lembrete-proximo-icone svg"
+        );
+        var modeloIconeFixar = painelInicio && painelInicio.querySelector(
+            ".lembrete-tarefa-fixar svg"
+        );
 
         function faixaVisualizacao() {
             return app.obterFaixaVisualizacao(
@@ -178,12 +160,6 @@
             return artigo;
         }
 
-        function mudarData(dias) {
-            acompanharDataAtual = false;
-            dataExibida = dataMaisDias(dataExibida, dias);
-            renderizarInicio();
-        }
-
         function nomeMes(valor) {
             var partes = valor.split("-");
             return new Date(
@@ -201,7 +177,7 @@
             var artigo = elemento("article", "lembrete-tarefa");
             artigo.dataset.recordId = registro.id;
             var cabecalho = elemento("header", "lembrete-tarefa-cabecalho");
-            var icone = painelInicio.querySelector(".lembrete-tarefa-icone svg");
+            var icone = modeloIconeLembrete;
             if (icone) {
                 var iconeItem = elemento("span", "lembrete-tarefa-icone");
                 iconeItem.setAttribute("aria-hidden", "true");
@@ -214,26 +190,61 @@
                 "check-record-state",
                 estadoLembrete(registro)
             ));
+                        if (modeloIconeFixar) {
+                var iconeFixar = elemento("span", "lembrete-tarefa-fixar");
+                iconeFixar.setAttribute("aria-hidden", "true");
+                iconeFixar.appendChild(modeloIconeFixar.cloneNode(true));
+                cabecalho.appendChild(iconeFixar);
+            }
+
             artigo.appendChild(cabecalho);
 
-            var dados = elemento("div", "lembrete-tarefa-dados");
+                        var dados = elemento("div", "lembrete-tarefa-dados");
             [
+                ["Local", registro.local || "—"],
                 ["Data", app.formatarData(registro.data)],
-                ["Horário", registro.horario]
+                ["Horário", registro.horario + "h"]
             ].forEach(function (par) {
                 var dado = elemento("div", "lembrete-tarefa-dado");
                 dado.appendChild(elemento("span", "", par[0]));
                 dado.appendChild(elemento("strong", "", par[1]));
                 dados.appendChild(dado);
             });
+
+            var aviso = elemento(
+                "div",
+                "lembrete-tarefa-dado lembrete-tarefa-aviso"
+            );
+
+            aviso.appendChild(elemento(
+                "span",
+                "lembrete-aviso-rotulo",
+                "Me Avise:"
+            ));
+
+            var valoresAviso = elemento("div", "lembrete-aviso-valores");
+
+            valoresAviso.appendChild(elemento(
+                "strong",
+                "lembrete-aviso-data",
+                registro.dataAviso ? app.formatarData(registro.dataAviso) : "—"
+            ));
+
+            valoresAviso.appendChild(elemento(
+                "span",
+                "lembrete-aviso-as",
+                "às:"
+            ));
+
+            valoresAviso.appendChild(elemento(
+                "strong",
+                "lembrete-aviso-horario",
+                registro.horarioAviso ? registro.horarioAviso + "h" : "—"
+            ));
+
+            aviso.appendChild(valoresAviso);
+            dados.appendChild(aviso);
             artigo.appendChild(dados);
-            if (registro.descricao) {
-                artigo.appendChild(elemento(
-                    "p",
-                    "check-record-description",
-                    registro.descricao
-                ));
-            }
 
             var acoes = elemento("div", "check-dashboard-actions");
             var concluir = criarBotao(
@@ -263,44 +274,59 @@
             });
         }
 
-        function renderizarProximos(container, registros) {
+                function formatarDataProximoLembrete(valor) {
+            var data = new Date(valor + "T12:00:00");
+
+            var diaSemana = data.toLocaleDateString("pt-BR", {
+                weekday: "long"
+            }).replace(/-feira$/i, "").toUpperCase();
+
+            var mes = data.toLocaleDateString("pt-BR", {
+                month: "long"
+            });
+
+            mes = mes.charAt(0).toUpperCase() + mes.slice(1);
+
+            return diaSemana + " - " + data.getDate() + " de " + mes;
+        }
+
+                    function renderizarProximos(container, registros) {
             if (!container) return;
             app.limpar(container);
-            if (!registros.length) {
-                var vazio = elemento("li", "lembrete-proximos-item");
-                vazio.appendChild(app.criarEstadoVazioMobile({
-                    icon: "calendar",
-                    title: "Nenhum lembrete programado",
-                    description: "Seus próximos lembretes aparecerão aqui."
-                }));
-                var fallbackVazio = elemento(
-                    "strong",
-                    "check-mobile-empty-fallback",
-                    "Nenhum próximo lembrete."
-                );
-                fallbackVazio.setAttribute("role", "status");
-                vazio.appendChild(fallbackVazio);
-                container.appendChild(vazio);
-                return;
-            }
-            registros.forEach(function (registro) {
+
+            var linhas = registros.length ? registros : [
+                { titulo: "", data: "" },
+                { titulo: "", data: "" }
+            ];
+
+            linhas.forEach(function (registro) {
                 var item = elemento("li", "lembrete-proximos-item");
-                item.dataset.recordId = registro.id;
+
+                if (registro.id) {
+                    item.dataset.recordId = registro.id;
+                } else {
+                    item.setAttribute("aria-hidden", "true");
+                }
+
                 var identificacao = elemento("span", "lembrete-proximo-identificacao");
-                var icone = painelInicio.querySelector(".lembrete-proximo-icone svg");
+                var icone = modeloIconeProximo;
+
                 if (icone) {
                     var iconeItem = elemento("span", "lembrete-proximo-icone");
                     iconeItem.setAttribute("aria-hidden", "true");
                     iconeItem.appendChild(icone.cloneNode(true));
                     identificacao.appendChild(iconeItem);
                 }
+
                 identificacao.appendChild(elemento("strong", "", registro.titulo));
                 item.appendChild(identificacao);
+
                 item.appendChild(elemento(
                     "span",
                     "lembrete-proximo-data",
-                    app.formatarData(registro.data) + " · " + registro.horario
+                    registro.data ? formatarDataProximoLembrete(registro.data) : ""
                 ));
+
                 container.appendChild(item);
             });
         }
@@ -341,7 +367,71 @@
             });
         }
 
-        function renderizarInicio() {
+                function atualizarCabecalhoAgenda(faixa) {
+            if (!painelInicio) return;
+
+            var tituloAgenda = painelInicio.querySelector(
+                "#card-lembrete-hoje .compromisso-agenda-cabecalho h3"
+            );
+
+            if (!tituloAgenda) return;
+
+            if (visualizacaoLembrete === "hoje" && dataExibida === hoje) {
+                var diaCivil = new Date(hoje + "T12:00:00");
+
+                var nomeCivil = diaCivil.toLocaleDateString("pt-BR", {
+                    weekday: "long"
+                }).slice(0, 3);
+
+                var mesCivil = diaCivil.toLocaleDateString("pt-BR", {
+                    month: "long"
+                });
+
+                nomeCivil = nomeCivil.charAt(0).toUpperCase() + nomeCivil.slice(1);
+                mesCivil = mesCivil.charAt(0).toUpperCase() + mesCivil.slice(1);
+
+                app.limpar(tituloAgenda);
+
+                tituloAgenda.appendChild(elemento("strong", "", "HOJE"));
+
+                var textoData = elemento("span", "compromisso-agenda-data-texto");
+
+                textoData.appendChild(elemento("span", "", " - "));
+
+                textoData.appendChild(elemento(
+                    "em",
+                    "",
+                    nomeCivil + ", " +
+                    String(diaCivil.getDate()).padStart(2, "0") +
+                    " de " + mesCivil
+                ));
+
+                textoData.appendChild(elemento(
+                    "span",
+                    "",
+                    " - " + diaCivil.getFullYear()
+                ));
+
+                tituloAgenda.appendChild(textoData);
+            } else if (visualizacaoLembrete === "hoje") {
+                tituloAgenda.textContent = app.formatarData(dataExibida);
+            } else if (visualizacaoLembrete === "semanal") {
+                tituloAgenda.textContent = "Semana de " +
+                    app.formatarData(faixa.inicio) + " a " +
+                    app.formatarData(faixa.fim);
+            } else {
+                tituloAgenda.textContent = nomeMes(dataExibida);
+            }
+        }
+
+                        var abrirAgendaHoje = configuracao.CheckAgenda.criar({
+            app: app,
+            CheckData: CheckData,
+            document: document,
+            modulo: "lembrete",
+            obterDataHoje: function () { return hoje; }
+        });
+function renderizarInicio() {
             if (!painelInicio) return;
             var registros;
             try {
@@ -399,9 +489,9 @@
                     registrosOntem.map(function (registro) { return registro.id; })
                 )
             );
-            var proximos = registros.filter(function (registro) {
+                var proximos = registros.filter(function (registro) {
                 return !registro.concluido &&
-                    !estaVencido(registro) &&
+                    registro.data > hoje &&
                     !idsExibidos.has(registro.id);
             });
 
@@ -452,39 +542,8 @@
                 proximos
             );
             atualizarIndicadoresSemanais(registros);
-            if (progressoMobile) {
-                var totalConcluidos = registros.filter(function (registro) {
-                    return registro.concluido;
-                }).length;
-                var percentualLembretes = registros.length
-                    ? Math.round(totalConcluidos / registros.length * 100)
-                    : 0;
-                progressoMobile.setAttribute(
-                    "aria-valuenow",
-                    String(percentualLembretes)
-                );
-                progressoMobilePreenchimento.style.width =
-                    percentualLembretes + "%";
-                progressoMobilePercentual.textContent = percentualLembretes + "%";
-            }
 
-            var tituloHoje = painelInicio.querySelector("#card-lembrete-hoje > h3");
-            if (tituloHoje) {
-                if (visualizacaoLembrete === "hoje") {
-                    tituloHoje.textContent = dataExibida === hoje
-                        ? "Hoje"
-                        : app.formatarData(dataExibida);
-                } else if (visualizacaoLembrete === "semanal") {
-                    tituloHoje.textContent = "Semana de " +
-                        app.formatarData(faixa.inicio) + " a " +
-                        app.formatarData(faixa.fim);
-                } else {
-                    tituloHoje.textContent = nomeMes(dataExibida);
-                }
-            }
-            var textoMes = painelInicio.querySelector(".lembrete-mes-texto");
-            if (textoMes) textoMes.textContent = nomeMes(dataExibida);
-            if (seletorData) seletorData.value = dataExibida;
+            atualizarCabecalhoAgenda(faixa);
 
             painelInicio.querySelectorAll(".lembrete-categorias .lembrete-categoria")
                 .forEach(function (categoria) {
@@ -505,17 +564,23 @@
             descricao: "Lembretes organizados por data e horário.",
             emptyText: "Nenhum lembrete cadastrado neste período.",
             filtroMensal: true,
-            fields: [
+                        fields: [
                 { name: "titulo", label: "Título", type: "text", required: true, maxLength: 160 },
                 { name: "descricao", label: "Descrição", type: "textarea", maxLength: 2000 },
                 { name: "data", label: "Data", type: "date", required: true },
                 { name: "horario", label: "Horário", type: "time", required: true },
+                { name: "local", label: "Localização", type: "text", maxLength: 240 },
+                { name: "dataAviso", label: "Me Avise:", type: "date" },
+                { name: "horarioAviso", label: "às:", type: "time" },
                 { name: "concluido", label: "Lembrete concluído", type: "checkbox" }
             ],
             defaults: function () {
                 return {
                     data: dataExibida,
                     horario: "09:00",
+                    local: "",
+                    dataAviso: "",
+                    horarioAviso: "",
                     concluido: false
                 };
             },
@@ -524,6 +589,9 @@
                 form.elements.descricao.value = dados.descricao || "";
                 form.elements.data.value = dados.data || dataExibida;
                 form.elements.horario.value = dados.horario || "09:00";
+                form.elements.local.value = dados.local || "";
+                form.elements.dataAviso.value = dados.dataAviso || "";
+                form.elements.horarioAviso.value = dados.horarioAviso || "";
                 form.elements.concluido.checked = Boolean(dados.concluido);
             },
             prepareForm: function (form) {
@@ -532,6 +600,9 @@
                     descricao: form.elements.descricao.value,
                     data: form.elements.data.value,
                     horario: form.elements.horario.value,
+                    local: form.elements.local.value,
+                    dataAviso: form.elements.dataAviso.value,
+                    horarioAviso: form.elements.horarioAviso.value,
                     concluido: form.elements.concluido.checked
                 };
             },
@@ -560,9 +631,14 @@
                     });
                 }
             },
-            onFilterChange: function (manager) {
+                        onFilterChange: function (manager) {
                 manager.intencaoConsultaMensal = "manual";
                 sincronizarMesLembrete();
+
+                if (consultaMobile && consultaMobile.matches) {
+                    return;
+                }
+
                 acompanharDataAtual = false;
                 var partes = manager.filter.split("-");
                 dataExibida = app.dataISO(new Date(
@@ -593,38 +669,6 @@
         }
 
         if (painelInicio) {
-            var cartaoMes = painelInicio.querySelector(".lembrete-mes-card");
-            if (cartaoMes) {
-                seletorData = elemento("input", "check-reminder-date-picker");
-                seletorData.type = "date";
-                seletorData.setAttribute("aria-label", "Selecionar data dos lembretes");
-                cartaoMes.appendChild(seletorData);
-                seletorData.addEventListener("change", function () {
-                    if (!seletorData.value) return;
-                    acompanharDataAtual = false;
-                    dataExibida = seletorData.value;
-                    visualizacaoLembrete = "hoje";
-                    renderizarInicio();
-                });
-            }
-
-            var cardHoje = painelInicio.querySelector("#card-lembrete-hoje");
-            if (cardHoje) {
-                [
-                    ["-1", "Dia anterior", "‹"],
-                    ["1", "Próximo dia", "›"]
-                ].forEach(function (controle) {
-                    var botao = criarBotao(
-                        controle[2],
-                        "check-reminder-day-arrow " +
-                            (controle[0] === "-1" ? "check-reminder-day-previous" :
-                                "check-reminder-day-next"),
-                        function () { mudarData(Number(controle[0])); }
-                    );
-                    botao.setAttribute("aria-label", controle[1]);
-                    cardHoje.appendChild(botao);
-                });
-            }
 
             painelInicio.querySelectorAll(".lembrete-categorias .lembrete-categoria")
                 .forEach(function (categoria) {
@@ -658,11 +702,19 @@
                 var categoria = evento.target.closest(
                     ".lembrete-categorias .lembrete-categoria"
                 );
-                if (categoria && painelInicio.contains(categoria)) {
+                                if (categoria && painelInicio.contains(categoria)) {
                     var textoCategoria = categoria.textContent.toLowerCase();
-                    visualizacaoLembrete = textoCategoria.indexOf("semanal") !== -1
+
+                    var modo = textoCategoria.indexOf("semanal") !== -1
                         ? "semanal"
                         : (textoCategoria.indexOf("mensal") !== -1 ? "mensal" : "hoje");
+
+                    if (consultaMobile && consultaMobile.matches) {
+                        abrirAgendaHoje(modo);
+                        return;
+                    }
+
+                    visualizacaoLembrete = modo;
                     renderizarInicio();
                     return;
                 }
@@ -743,11 +795,23 @@
             if (mudouClassificacao || mudouConsultaMensal) lembrete.render();
             if ((mudouDia && acompanharDataAtual) || mudouClassificacao || mudouOntem) {
                 renderizarInicio();
-            } else if (mudouDia && painelInicio && visualizacaoLembrete === "hoje") {
-                var titulo = painelInicio.querySelector("#card-lembrete-hoje > h3");
-                if (titulo) titulo.textContent = dataExibida === hoje ? "Hoje" : app.formatarData(dataExibida);
+                        } else if (mudouDia && painelInicio && visualizacaoLembrete === "hoje") {
+                atualizarCabecalhoAgenda(faixaVisualizacao());
             }
         }
+                if (consultaMobile && typeof consultaMobile.addEventListener === "function") {
+            consultaMobile.addEventListener("change", function (evento) {
+                if (!evento.matches) return;
+
+                if (visualizacaoLembrete === "hoje" && acompanharDataAtual && dataExibida === hoje) return;
+
+                visualizacaoLembrete = "hoje";
+                acompanharDataAtual = true;
+                dataExibida = hoje;
+                renderizarInicio();
+            });
+        }
+
         eventTarget.addEventListener("check:tempo-alterado", atualizarTempo);
         sincronizarMesLembrete();
         renderizarInicio();

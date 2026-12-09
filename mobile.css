@@ -311,10 +311,13 @@
 
     /* IDENTIDADE VISUAL COMPARTILHADA — MENU E COMPROMISSO */
 
-    body .menu-principal > .botao-menu[data-menu-lateral-toggle],
+        body .menu-principal > .botao-menu[data-menu-lateral-toggle],
     #painel-compromisso .compromisso-categorias .compromisso-categoria,
     #painel-compromisso .compromisso-cabecalho > .botao-detalhes,
-    #painel-compromisso .compromisso-conteudo .compromisso-prioridade-adicionar {
+    #painel-compromisso .compromisso-conteudo .compromisso-prioridade-adicionar,
+    #painel-lembrete .lembrete-cabecalho > .botao-detalhes,
+    #painel-lembrete .lembrete-categorias .lembrete-categoria,
+    #painel-lembrete .lembrete-semanal-adicionar {
       border: 1px solid #49df79;
       border-top-color: #9bffbd;
       border-bottom-color: #239d48;
@@ -716,7 +719,7 @@
         ESCOPO: SOMENTE MOBILE
             ========================================================== */
 
-    .card-financeiro .financeiro-cabecalho {
+        .card-financeiro .financeiro-cabecalho {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
       grid-template-areas:
@@ -1208,9 +1211,9 @@
     /* ==========================================================
         ID: MOB-054
         REF: PANEL.REMINDER.HEADER
-        FUNÇÃO: ORGANIZAR TÍTULO, MÊS, DETALHES E CATEGORIAS
+        FUNÇÃO: ORGANIZAR TÍTULO, DETALHES E CATEGORIAS
         ESCOPO: SOMENTE MOBILE
-            ========================================================== */
+    ========================================================== */
 
     #painel-lembrete .lembrete-cabecalho {
       display: grid;
@@ -1245,21 +1248,11 @@
       display: contents;
     }
 
-    /* MÊS — AO LADO DO TÍTULO */
-    #painel-lembrete .lembrete-mes-card {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: end;
-      width: 95px;
-      max-width: 95px;
-      margin: 0;
-      transform: none;
-    }
-
     /* VER DETALHES — CANTO DIREITO */
-    #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
-      position: static;
-      grid-column: 3;
+        #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
+      position: relative;
+      inset: auto;
+      grid-column: 2;
       grid-row: 1;
       justify-self: end;
       align-self: center;
@@ -1288,34 +1281,6 @@
       width: 100%;
       min-width: 0;
       box-sizing: border-box;
-    }
-
-    @media (max-width: 380px) {
-      #painel-lembrete .lembrete-cabecalho {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: 34px 26px 30px;
-      }
-
-      #painel-lembrete .lembrete-identificacao {
-        grid-column: 1 / -1;
-        grid-row: 1;
-      }
-
-      #painel-lembrete .lembrete-mes-card {
-        grid-column: 1;
-        grid-row: 2;
-        justify-self: start;
-      }
-
-      #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
-        grid-column: 2;
-        grid-row: 2;
-      }
-
-      #painel-lembrete .lembrete-categorias {
-        grid-column: 1 / -1;
-        grid-row: 3;
-      }
     }
 
     /* ==========================================================
@@ -2140,8 +2105,11 @@
     }
 
     /* ID: MOB-081 | DESLOCAR SOMENTE O RÓTULO PENDENTES */
-    #painel-compromisso
+        #painel-compromisso
       .compromisso-pendencias
+      > .compromisso-pendencias-rotulo,
+    #painel-lembrete
+      #card-lembrete-pendencias
       > .compromisso-pendencias-rotulo {
       top: -20px;
       left: 55%;
@@ -2212,12 +2180,28 @@
     }
 
     /* 3 — LINHAS: AMPLIAÇÃO HORIZONTAL */
-    #painel-lembrete .lembrete-proximos-lista > li.lembrete-proximos-item {
-      width: calc(100% + 200px);
-      min-width: calc(100% + 200px);
+         #painel-lembrete .lembrete-proximos-lista > li.lembrete-proximos-item {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      column-gap: normal;
+      width: auto;
+      min-width: 0;
       max-width: none;
-      flex: 0 0 auto;
       box-sizing: border-box;
+    }
+
+    #painel-lembrete .lembrete-proximos-item .lembrete-proximo-data {
+      justify-self: stretch;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    #painel-lembrete .lembrete-proximos-item .lembrete-proximo-identificacao strong {
+      flex: 0 0 auto;
+      width: max-content;
+      max-width: none;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     /* MOBILE — OCULTAR BARRA VERTICAL DOS PRÓXIMOS LEMBRETES */
@@ -2313,22 +2297,20 @@
       }
     }
 
-    /* CENTRALIZAÇÃO DOS TRÊS TÍTULOS */
-    #painel-lembrete #card-lembrete-hoje > h3.estudo-campo-rotulo,
+       /* CENTRALIZAÇÃO DOS TÍTULOS ONTEM E PENDÊNCIAS */
     #painel-lembrete #card-lembrete-ontem > h3.estudo-campo-rotulo,
     #painel-lembrete #card-lembrete-pendencias > h3.estudo-campo-rotulo {
-      left: 50%;
-      transform: translateX(-50%);
+      left: auto;
+      transform: none;
+      align-self: center;
+      width: fit-content;
+      min-height: 0;
+      padding: 0 5px;
     }
 
     /* DESLOCAMENTO SOMENTE DAS LISTAS */
     #painel-lembrete #lista-lembrete-ontem-1 {
       transform: translateX(7px);
-    }
-
-    #painel-lembrete #lista-lembrete-pendencias-1 {
-      transform: translateX(7px);
-      gap: 12px;
     }
 
     /* RESUMO SEMANAL NO TOPO DO LEMBRETE */
@@ -3979,7 +3961,7 @@ ESCOPO: SOMENTE MOBILE
         }
 
         /* RESUMO SEMANAL */
-        #painel-lembrete
+                #painel-lembrete
           .lembrete-semanal-linha
           > .lembrete-compromissos-semana {
           display: flex;
@@ -3992,10 +3974,11 @@ ESCOPO: SOMENTE MOBILE
           align-self: center;
           margin: 6px 0 12px;
           position: relative;
+          top: 7px;
           left: -2px;
-        }
-
-        /* BOTÃO + — ACABAMENTO NEUMÓRFICO */
+        }        
+        
+        /* BOTÃO + — ESTRUTURA CIRCULAR */
 
         #painel-lembrete .lembrete-semanal-adicionar {
           display: flex;
@@ -4011,53 +3994,9 @@ ESCOPO: SOMENTE MOBILE
 
           padding: 0;
           box-sizing: border-box;
-
-          border: 1px solid rgba(91, 231, 139, 0.34);
           border-radius: 50%;
 
-          background:
-            linear-gradient(
-              225deg,
-              rgba(255, 255, 255, 0.012) 0%,
-              rgba(255, 255, 255, 0.005) 14%,
-              transparent 32%,
-              transparent 48%,
-              rgba(0, 25, 8, 0.01) 76%,
-              rgba(0, 20, 5, 0.025) 100%
-            ),
-            radial-gradient(
-              ellipse 65% 110% at 5% 0%,
-              rgba(115, 255, 155, 0.045) 0%,
-              rgba(45, 215, 85, 0.015) 45%,
-              transparent 78%
-            ),
-            radial-gradient(
-              ellipse 52% 120% at 100% 0%,
-              rgba(95, 255, 130, 0.04) 0%,
-              rgba(35, 190, 70, 0.012) 48%,
-              transparent 82%
-            ),
-            linear-gradient(
-              180deg,
-              rgba(255, 255, 255, 0.006) 0%,
-              transparent 55%
-            ),
-            linear-gradient(
-              110deg,
-              rgba(6, 71, 25, 0.38) 0%,
-              rgba(7, 91, 33, 0.38) 35%,
-              rgba(11, 125, 43, 0.38) 68%,
-              rgba(27, 162, 71, 0.38) 100%
-            );
-
           color: #ffffff;
-
-          box-shadow:
-            -8px -8px 16px rgba(200, 200, 200, 0.05),
-            9px 9px 19px rgba(0, 0, 0, 0.78),
-            0 0 10px rgba(35, 180, 85, 0.1),
-            inset 2px 2px 4px rgba(255, 255, 255, 0.28),
-            inset -3px -4px 7px rgba(0, 35, 15, 0.35);
 
           font-family: "Segoe UI", Arial, sans-serif;
           font-size: 30px;
@@ -4082,14 +4021,7 @@ ESCOPO: SOMENTE MOBILE
         /* HOVER */
         #painel-lembrete .lembrete-semanal-adicionar:hover {
           filter: brightness(1.07);
-
-          box-shadow:
-            inset 2px 2px 4px rgba(255, 255, 255, 0.32),
-            inset -3px -4px 7px rgba(0, 35, 15, 0.3),
-            5px 8px 14px rgba(0, 75, 35, 0.3),
-            0 0 12px rgba(43, 219, 103, 0.28);
         }
-
         /* ACTIVE */
         #painel-lembrete .lembrete-semanal-adicionar:active {
           transform: scale(0.95);
@@ -4101,52 +4033,12 @@ ESCOPO: SOMENTE MOBILE
           outline-offset: 3px;
         }
 
-        /* ==========================================================
-   MOB-109 | REF: PANEL.REMINDER.TODAY.TITLE.ARROWS
-   FUNÇÃO: SETAS VISUAIS AO LADO DO TÍTULO HOJE
-   ESCOPO: SOMENTE MOBILE
-========================================================== */
-
         @media all {
-          /* BASE DAS DUAS SETAS */
-          #painel-lembrete #card-lembrete-hoje > h3.estudo-campo-rotulo::before,
-          #painel-lembrete #card-lembrete-hoje > h3.estudo-campo-rotulo::after {
-            position: absolute;
-            top: calc(50% - 8px);
-            z-index: 3;
-
-            display: block;
-
-            color: #39d879;
-
-            font-family: "Segoe UI", Arial, sans-serif;
-            font-size: 40px;
-            font-weight: 700;
-            line-height: 1;
-
-            transform: translateY(-50%);
-
-            pointer-events: none;
-          }
-
-          /* SETA ESQUERDA */
-          #painel-lembrete
-            #card-lembrete-hoje
-            > h3.estudo-campo-rotulo::before {
-            content: "‹";
-            right: calc(100% + 70px);
-          }
-
-          /* SETA DIREITA */
-          #painel-lembrete #card-lembrete-hoje > h3.estudo-campo-rotulo::after {
-            content: "›";
-            left: calc(100% + 70px);
-          }
 
           /* ==========================================================
-   MOB-112 — ÁREA INTERNA MEUS PLANOS
-   FUNÇÃO: OCULTAR CONTEÚDO INICIAL E PRESERVAR O LAYOUT
-========================================================== */
+          MOB-112 — ÁREA INTERNA MEUS PLANOS
+          FUNÇÃO: OCULTAR CONTEÚDO INICIAL E PRESERVAR O LAYOUT
+          ========================================================== */
 
           @media all {
             /* OCULTAR CALENDÁRIO E PAINÉIS */
@@ -4860,56 +4752,12 @@ ESCOPO: SOMENTE MOBILE
     z-index: 2;
   }
 
-  #painel-lembrete .lembrete-mes-card {
-    position: relative;
-  }
-
-  #painel-lembrete .check-reminder-date-picker {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100%, 44px);
-    height: 44px;
-    opacity: 0;
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-    z-index: 2;
-  }
-
-  #painel-lembrete .check-reminder-day-arrow {
-    position: absolute;
-    top: 2px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 3;
-  }
-
-  #painel-lembrete .check-reminder-day-previous {
-    left: 2px;
-  }
-
-  #painel-lembrete .check-reminder-day-next {
-    right: 2px;
-  }
-
   #painel-lembrete .lembrete-categoria[aria-pressed="true"] {
     outline: 1px solid var(--ci-green-bright, #41ed86);
     outline-offset: -2px;
   }
 
-  #painel-lembrete .lembrete-categoria:focus-visible,
-  #painel-lembrete .check-reminder-day-arrow:focus-visible {
+    #painel-lembrete .lembrete-categoria:focus-visible {
     outline: 2px solid var(--ci-green-bright, #41ed86);
     outline-offset: 2px;
   }
@@ -5820,8 +5668,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
 @media (min-width: 1000px) {
-  .check-mobile-empty-state,
-  .check-mobile-reminder-progress {
+  .check-mobile-empty-state {
     display: none;
   }
 }
@@ -6242,13 +6089,10 @@ ESCOPO: SOMENTE MOBILE
   
   .area-conteudo > .grade-cards > #painel-lembrete {
     display: grid;
-    grid-template-rows: auto 60px minmax(0, 1fr) 100px 48px;
+    grid-template-rows: auto 60px minmax(0, 1fr) 100px;
     gap: 12px;
-  }
-  #painel-lembrete .lembrete-semanal-linha {
-    display: flex;
-    width: 100%;
-    min-width: 0;
+}
+    #painel-lembrete .lembrete-semanal-linha {
     height: 60px;
     min-height: 0;
     max-height: 60px;
@@ -6262,26 +6106,23 @@ ESCOPO: SOMENTE MOBILE
     width: auto;
     margin: 0;
     transform: none;
-  }
-  #painel-lembrete .lembrete-semanal-adicionar {
-    flex: 0 0 44px;
-    width: 44px;
-    height: 44px;
+  }    
+    #painel-lembrete .lembrete-semanal-adicionar {
     margin: 0;
-  }
-  #painel-lembrete .lembrete-resumo-grade {
-    position: relative;
-    inset: auto;
-    display: grid;
-    grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 14px;
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    margin: 0;
-    overflow: hidden;
-    transform: none;
-  }
+}
+        #painel-lembrete .lembrete-resumo-grade {
+        position: relative;
+        inset: auto;
+        display: grid;
+        grid-template-rows: minmax(0, 48fr) minmax(0,50fr);
+gap: 4px;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        margin: 0;
+        overflow: hidden;
+        transform: none;
+    }
   #painel-lembrete :is(#card-lembrete-hoje, #card-lembrete-pendencias) {
     position: relative;
     inset: auto;
@@ -6295,26 +6136,50 @@ ESCOPO: SOMENTE MOBILE
     overflow: hidden;
     transform: none;
   }
-  #painel-lembrete #card-lembrete-hoje {
+    #painel-lembrete #card-lembrete-hoje {
     grid-area: 1 / 1;
+  }
+
+  #painel-lembrete #card-lembrete-hoje > .compromisso-agenda-cabecalho {
+    position: relative;
+    inset: auto;
+    top: -4px;
+    align-self: center;
+    flex: 0 0 30px;
+    width: 95%;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    transform: none;
+    box-sizing: border-box;
   }
   #painel-lembrete #card-lembrete-pendencias {
     grid-area: 2 / 1;
   }
-  #painel-lembrete #card-lembrete-ontem {
+    #painel-lembrete #card-lembrete-ontem {
     display: none;
   }
-  #painel-lembrete .lembrete-proximos {
+
+  #painel-lembrete .lembrete-tarefa-cabecalho > .check-record-state,
+  #painel-lembrete .lembrete-tarefa > .check-dashboard-actions {
+    display: none;
+  }
+    #painel-lembrete .lembrete-proximos {
     position: relative;
     inset: auto;
     width: 100%;
     min-height: 0;
     height: auto;
     margin: 0;
-    overflow: hidden;
+    overflow: visible;
     transform: none;
   }
-  #painel-lembrete #lista-proximos-lembretes {
+    #painel-lembrete #lista-proximos-lembretes {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) max-content;
+    column-gap: 80px;
+    grid-auto-rows: max-content;
+    align-content: start;
     width: 100%;
     min-width: 0;
     height: 64px;
@@ -6349,6 +6214,10 @@ ESCOPO: SOMENTE MOBILE
     grid-auto-rows: max-content;
     align-content: start;
   }
+  #painel-lembrete #lista-lembrete-pendencias-1 {
+    margin-top: -15px;
+    gap: 12px;
+}
   #painel-lembrete .check-mobile-empty-state {
     min-height: max-content;
     height: max-content;
@@ -6372,11 +6241,10 @@ ESCOPO: SOMENTE MOBILE
     padding: 3px 8px;
     font-size: 12px;
   }
-  #painel-lembrete .lembrete-proximos-item:has(.check-mobile-empty-state) {
+    #painel-lembrete .lembrete-proximos-lista > li.lembrete-proximos-item:has(.check-mobile-empty-state) {
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    min-width: 100%;
-  }
-  #painel-lembrete .lembrete-proximos-item:has(.check-mobile-empty-state) {
+    min-width: 0;
     min-height: 0;
     height: auto;
     padding: 0;
@@ -6412,8 +6280,8 @@ ESCOPO: SOMENTE MOBILE
     min-width: 0;
     gap: 4px;
   }
-  #painel-lembrete .lembrete-identificacao h2 {
-    font-size: 18px;
+    #painel-lembrete .lembrete-identificacao h2 {
+    font-size: clamp(18px, 5.4vw, 22px);
     min-width: 0;
   }
   #painel-lembrete .lembrete-resumo-card > .estudo-campo-rotulo {
@@ -6423,45 +6291,6 @@ ESCOPO: SOMENTE MOBILE
     margin: 0;
     min-height: 24px;
     flex-shrink: 0;
-  }
-  .check-mobile-reminder-progress {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 48px;
-    padding: 8px 12px;
-    border: 1px solid rgba(61, 226, 122, 0.2);
-    border-radius: 14px;
-    background: rgba(4, 19, 10, 0.78);
-    box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.42);
-  }
-
-  .check-mobile-reminder-progress-track {
-    display: block;
-    flex: 1 1 auto;
-    height: 12px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: rgba(175, 198, 180, 0.2);
-  }
-
-  .check-mobile-reminder-progress-fill {
-    display: block;
-    width: 0;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #178f47, #43e67b);
-    transition: width 250ms ease;
-  }
-
-  .check-mobile-reminder-progress-value {
-    flex: 0 0 auto;
-    min-width: 34px;
-    color: #f0fff4;
-    font-size: 17px;
-    text-align: right;
   }
   .financeiro-vencidas-viewport,
   #lista-financeiro-vencidas,
@@ -6473,14 +6302,6 @@ ESCOPO: SOMENTE MOBILE
     grid-template-rows: auto;
     grid-auto-rows: auto;
     align-content: start;
-  }
-  #painel-lembrete .lembrete-cabecalho {
-    grid-template-columns: minmax(0, 1fr) 138px auto;
-  }
-
-  #painel-lembrete .lembrete-mes-card {
-    width: 138px;
-    max-width: 138px;
   }
 
   @media (max-width: 375px) {
@@ -6601,12 +6422,12 @@ ESCOPO: SOMENTE MOBILE
   }
 
   @media (max-width: 420px) {
-    #painel-lembrete .lembrete-cabecalho {
-      grid-template-columns: minmax(0, 1fr) 88px 80px;
+        #painel-lembrete .lembrete-cabecalho {
+      grid-template-columns: minmax(0, 1fr) auto;
       grid-template-rows: auto auto;
       grid-template-areas:
-        "ident month details"
-        "categories categories categories";
+        "ident details"
+        "categories categories";
       gap: 8px;
     }
 
@@ -6616,33 +6437,8 @@ ESCOPO: SOMENTE MOBILE
       max-width: 100%;
     }
 
-    #painel-lembrete .lembrete-mes-card {
-      grid-area: month;
-      justify-self: start;
-      width: 88px;
-      max-width: 100%;
-    }
-
-    #painel-lembrete .lembrete-categorias {
+        #painel-lembrete .lembrete-categorias {
       grid-area: categories;
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-    }
-
-    #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
-      grid-area: details;
-      position: relative;
-      inset: auto;
-      justify-self: end;
-      align-self: center;
-      width: 80px;
-      min-width: 64px;
-      max-width: 80px;
-      min-height: 44px;
-      margin: 0;
-      gap: 3px;
-      padding: 4px 5px;
     }
   }
 }
@@ -7928,9 +7724,10 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     overflow: visible;
   }
 
-      #painel-compromisso .compromisso-agenda-data-texto {
-      font-weight: 400;
-    }
+      #painel-compromisso .compromisso-agenda-data-texto,
+  #painel-lembrete .compromisso-agenda-data-texto {
+    font-weight: 400;
+  }
   #painel-compromisso .compromisso-coluna-lateral {
     display: contents;
   }
@@ -8048,7 +7845,8 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
   #painel-compromisso .check-mobile-empty-description {
     font-size: 12px;
   }
-  #painel-compromisso .compromisso-agenda-cabecalho h3 strong {
+    #painel-compromisso .compromisso-agenda-cabecalho h3 strong,
+  #painel-lembrete .compromisso-agenda-cabecalho h3 strong {
     color: #39d879;
     font-weight: 900;
   }
@@ -8114,7 +7912,8 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     text-align: left;
     overflow-wrap: anywhere;
   }
-  #painel-compromisso .compromisso-pendencias > h3 {
+    #painel-compromisso .compromisso-pendencias > h3,
+  #painel-lembrete #card-lembrete-pendencias > h3.compromisso-pendencias-rotulo {
     position: relative;
     inset: auto;
     transform: none;
@@ -8128,6 +7927,10 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     font-weight: 700;
     color: #ff8791;
   }
+  #painel-lembrete #card-lembrete-pendencias > h3.compromisso-pendencias-rotulo {
+    translate: 0 -10px;
+    margin: 0 auto 8px;
+}
   #painel-compromisso [role="scrollbar"] {
     flex-shrink: 0;
   }
@@ -8238,13 +8041,13 @@ svg[aria-label="Sem horário"] {
 
 /* COMPROMISSO — TELA DE VISUALIZAÇÃO DIÁRIA */
 
-#compromisso-hoje-dialog:not([open]) {
+:is(#compromisso-hoje-dialog, #lembrete-hoje-dialog):not([open]) {
   display: none;
 }
 
 @media (max-width: 999px) {
 
-  #compromisso-hoje-dialog[open] {
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[open] {
     position: fixed;
     inset: auto 0 15px;
 
@@ -8280,7 +8083,7 @@ svg[aria-label="Sem horário"] {
     animation: compromisso-hoje-subir 280ms ease-out;
   }
 
-  #compromisso-hoje-dialog::backdrop {
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)::backdrop {
     background: rgba(0, 0, 0, .60);
   }
 
@@ -8320,7 +8123,7 @@ svg[aria-label="Sem horário"] {
     text-align: center;
   }
 
-  #compromisso-hoje-titulo {
+  :is(#compromisso-hoje-titulo, #lembrete-hoje-titulo) {
     margin: 0;
 
     font-size: 26px;
@@ -8329,7 +8132,7 @@ svg[aria-label="Sem horário"] {
     color: #64efa0;
   }
 
-  #compromisso-hoje-data {
+  :is(#compromisso-hoje-data, #lembrete-hoje-data) {
     margin: 6px 0 0;
 
     font-size: 14px;
@@ -8370,7 +8173,7 @@ svg[aria-label="Sem horário"] {
     overflow: hidden;
   }
 
-  #compromisso-hoje-lista {
+  :is(#compromisso-hoje-lista, #lembrete-hoje-lista) {
     flex: 1;
 
     min-width: 0;
@@ -8521,7 +8324,7 @@ svg[aria-label="Sem horário"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #compromisso-hoje-dialog[open] {
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[open] {
     animation: none;
   }
 }
@@ -8635,8 +8438,8 @@ svg[aria-label="Sem horário"] {
 
   /* CABEÇALHO MENSAL */
 
-  #compromisso-hoje-dialog[data-modo="mensal"]
-    #compromisso-hoje-data {
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    :is(#compromisso-hoje-data, #lembrete-hoje-data) {
     min-width: 145px;
     margin: 0;
 
@@ -8647,7 +8450,7 @@ svg[aria-label="Sem horário"] {
     color: #edf5ef;
   }
 
-  #compromisso-hoje-dialog[data-modo="mensal"]
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
     .compromisso-agenda-navegacao {
     margin-top: 8px;
     padding-bottom: 14px;
@@ -8657,7 +8460,7 @@ svg[aria-label="Sem horário"] {
 
   /* CABEÇALHO DOS DIAS */
 
-  #compromisso-hoje-dialog[data-modo="mensal"]
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
     .compromisso-hoje-periodo-titulo {
     gap: 10px;
     padding: 6px 10px;
@@ -8690,12 +8493,12 @@ svg[aria-label="Sem horário"] {
 
   /* ESPAÇAMENTO ENTRE OS DIAS */
 
-  #compromisso-hoje-dialog[data-modo="mensal"]
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
     .compromisso-hoje-periodo {
     margin-bottom: 10px;
   }
 
-  #compromisso-hoje-dialog[data-modo="mensal"]
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
     .compromisso-hoje-atividades {
     padding: 8px 16px;
   }

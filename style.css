@@ -6500,12 +6500,7 @@ box-sizing: border-box;
 /* LINHA INDIVIDUAL */
 #painel-lembrete .lembrete-proximos-item {
     display: grid;
-    grid-template-columns:
-    minmax(0, .9fr)
-    minmax(150px, 1.45fr)
-    22px
-    22px
-    30px;
+    grid-template-columns: minmax(0, 1fr) auto;
 
     align-items: center;
     gap: 8px;
@@ -6611,106 +6606,19 @@ box-sizing: border-box;
     font-weight: 400;
     line-height: 1.1;
 
-    width: 180px;
-    max-width: none;
+    width: auto;
+    max-width: 100%;
+    justify-self: end;
 
-    overflow: visible;
-    text-overflow: clip;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-/* ÍCONES DECORATIVOS DE AÇÃO */
-#painel-lembrete .lembrete-proximo-acao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 22px;
-    height: 22px;
-
-    justify-self: center;
-}
-
-#painel-lembrete .lembrete-proximo-acao svg {
-    display: block;
-    width: 15px;
-    height: 15px;
-
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* AUMENTA SOMENTE O ÍCONE DA LIXEIRA */
-#painel-lembrete .lembrete-proximo-acao.excluir svg {
-    width: 20px;
-    height: 18px;
-}
-
-/* AUMENTA SOMENTE O ÍCONE DE EDITAR */
-#painel-lembrete .lembrete-proximo-acao.editar svg {
-    width: 20px;
-    height: 20px;
-}
-
-#painel-lembrete .lembrete-proximo-acao.editar {
-    color: #087b3e;
-}
-
-#painel-lembrete .lembrete-proximo-acao.excluir {
-    color: #e50914;
-}
-
-#painel-lembrete .lembrete-proximo-acao.expandir {
-    width: 30px;
-    color: #032602;
-}
-
-/* AUMENTA SOMENTE A SETA DE EXPANDIR */
-#painel-lembrete .lembrete-proximo-acao.expandir svg {
-    width: 22px;
-    height: 22px;
-}
-
-/* BARRA DE ROLAGEM DECORATIVA */
-#painel-lembrete .lembrete-proximos-scrollbar {
-    position: absolute;
-    top: 13px;
-    right: 7px;
-    bottom: 8px;
-
-    width: 6px;
-    border-radius: 999px;
-
-    background: rgba(100, 130, 110, .20);
-}
-
-#painel-lembrete .lembrete-proximos-scrollbar span {
-    display: block;
-    width: 100%;
-    height: 32px;
-
-    border-radius: inherit;
-
-    background: linear-gradient(
-        180deg,
-        #6bda91,
-        #087b3e
-    );
 }
 
 /* ADAPTAÇÃO PARA TELAS ESTREITAS */
 
 @media (max-width: 652px) {
-    #painel-lembrete .lembrete-proximos-item {
-        grid-template-columns:
-          minmax(0, .8fr)
-          minmax(150px, 1.5fr)
-          18px
-          18px
-          24px;
-
+        #painel-lembrete .lembrete-proximos-item {
         gap: 4px;
         padding: 2px 5px;
     }
@@ -6722,20 +6630,6 @@ box-sizing: border-box;
 
     #painel-lembrete .lembrete-proximo-data {
         font-size: 9px;
-    }
-
-    #painel-lembrete .lembrete-proximo-acao {
-        width: 18px;
-        height: 20px;
-    }
-
-    #painel-lembrete .lembrete-proximo-acao.expandir {
-        width: 24px;
-    }
-
-    #painel-lembrete .lembrete-proximo-acao svg {
-        width: 13px;
-        height: 13px;
     }
 }
 

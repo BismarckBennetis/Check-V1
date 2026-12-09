@@ -268,3 +268,146 @@ test('Rotina: horário inválido não altera os dados', () => {
         assert.deepEqual(env.snapshotStorage(), antes);
     }
 });
+
+test('Lembrete: cadastro, edição, recarga e limpeza dos campos opcionais', () => {
+    const env = createCheckDataEnvironment();
+    const api = env.CheckData;
+
+    const item = api.adicionar('lembrete', {
+        ...exemplos.lembrete,
+        local: 'Casa',
+        dataAviso: '2026-12-02',
+        horarioAviso: '08:15'
+    });
+
+    assert.equal(item.local, 'Casa');
+    assert.equal(item.dataAviso, '2026-12-02');
+    assert.equal(item.horarioAviso, '08:15');
+
+    api.atualizar('lembrete', item.id, {
+        local: 'Escritório'
+    });
+
+    const atualizado = api.listar('lembrete')[0];
+
+    assert.equal(atualizado.local, 'Escritório');
+    assert.equal(atualizado.dataAviso, '2026-12-02');
+    assert.equal(atualizado.horarioAviso, '08:15');
+
+    api.atualizar('lembrete', item.id, {
+        dataAviso: '2026-12-01',
+        horarioAviso: '18:30'
+    });
+
+    const reload = createCheckDataEnvironment();
+
+    for (const [key, value] of env.store) {
+        reload.store.set(key, value);
+    }
+
+    const loaded = reload.CheckData.listar('lembrete')[0];
+
+    assert.equal(loaded.id, item.id);
+    assert.equal(loaded.local, 'Escritório');
+    assert.equal(loaded.dataAviso, '2026-12-01');
+    assert.equal(loaded.horarioAviso, '18:30');
+
+    reload.CheckData.atualizar('lembrete', item.id, {
+        local: '',
+        dataAviso: '',
+        horarioAviso: ''
+    });
+
+    const limpo = reload.CheckData.listar('lembrete')[0];
+
+    assert.equal(limpo.local, '');
+    assert.equal(limpo.dataAviso, '');
+    assert.equal(limpo.horarioAviso, '');
+});
+
+test('Lembrete: registros antigos permanecem compatíveis sem migração', () => {
+    const env = createCheckDataEnvironment();
+    const api = env.CheckData;
+
+    const old = api.adicionar('lembrete', exemplos.lembrete);
+    const before = env.snapshotStorage();
+    const writes = env.operations.length;
+
+    const item = api.listar('lembrete')[0];
+
+    assert.equal(item.id, old.id);
+    assert.equal(item.local, undefined);
+    assert.equal(item.dataAviso, undefined);
+    assert.equal(item.horarioAviso, undefined);
+
+    assert.deepEqual(env.snapshotStorage(), before);
+    assert.equal(env.operations.length, writes);
+
+    api.atualizar('lembrete', item.id, {
+        horarioAviso: '09:00'
+    });
+
+    const atualizado = api.listar('lembrete')[0];
+
+    assert.equal(atualizado.local, undefined);
+    assert.equal(atualizado.dataAviso, undefined);
+    assert.equal(atualizado.horarioAviso, '09:00');
+});
+
+test('Lembrete: campos opcionais inválidos não alteram armazenamento', () => {
+    const env = createCheckDataEnvironment();
+    const api = env.CheckData;
+
+    const item = api.adicionar('lembrete', exemplos.lembrete);
+    const before = env.snapshotStorage();
+    const writes = env.operations.length;
+    const events = env.events.length;
+
+        const invalidos = [
+        { local: 'a'.repeat(241) },
+        { dataAviso: '2026-02-30' },
+        { horarioAviso: '24:00' },
+        { horarioAviso: '12:60' }
+    ];
+
+    for (const campos of invalidos) {
+        assert.throws(() => {
+            api.atualizar('lembrete', item.id, campos);
+        });
+
+        assert.throws(() => {
+            api.adicionar('lembrete', {
+                ...exemplos.lembrete,
+                ...campos
+            });
+        });
+
+        assert.deepEqual(env.snapshotStorage(), before);
+        assert.equal(env.operations.length, writes);
+        assert.equal(env.events.length, events);
+    }
+});
+
+test('Lembrete: local não textual segue a normalização do Compromisso', () => {
+    const env = createCheckDataEnvironment();
+    const api = env.CheckData;
+
+    const item = api.adicionar('lembrete', {
+        ...exemplos.lembrete,
+        local: 123
+    });
+
+    assert.equal(item.local, '');
+
+    api.atualizar('lembrete', item.id, {
+        local: 'Casa'
+    });
+
+    assert.equal(api.listar('lembrete')[0].local, 'Casa');
+
+    api.atualizar('lembrete', item.id, {
+        local: 456
+    });
+
+    assert.equal(api.listar('lembrete')[0].local, '');
+});

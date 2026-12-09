@@ -70,7 +70,8 @@ function configurar(initial = '2026-12-07', records = []) {
         listar() { return records.slice(); },
         atualizar(...args) { atualizacoes.push(args); }
     };
-    painel.configurarDependencias({
+        painel.configurarDependencias({
+        CheckAgenda: require("../compartilhado/agenda.js"),
         app,
         CheckData,
         document: { querySelector() { return home; } },

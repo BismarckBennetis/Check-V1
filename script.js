@@ -752,11 +752,29 @@ function limitarValor(valor, minimo, maximo) {
             );
             resultado.concluido = booleanoValido(registro.concluido, "conclusão");
             resultado.prioritario = booleanoValido(registro.prioritario, "prioridade");
-        } else if (modulo === "lembrete") {
+                } else if (modulo === "lembrete") {
             resultado.data = dataValida(registro.data, "lembrete", true);
             resultado.horario = horarioValido(registro.horario, "lembrete", true);
+
+            if (Object.prototype.hasOwnProperty.call(registro, "local")) {
+                resultado.local = textoValido(
+                    typeof registro.local === "string" ? registro.local : "",
+                    "local",
+                    false,
+                    240
+                );
+            }
+
+            if (Object.prototype.hasOwnProperty.call(registro, "dataAviso")) {
+                resultado.dataAviso = dataValida(registro.dataAviso, "data do aviso", false);
+            }
+
+            if (Object.prototype.hasOwnProperty.call(registro, "horarioAviso")) {
+                resultado.horarioAviso = horarioValido(registro.horarioAviso, "horario do aviso", false);
+            }
+
             resultado.concluido = booleanoValido(registro.concluido, "conclusão");
-        } else {
+        }  else {
             erroDeValidacao("O módulo solicitado não é reconhecido.");
         }
 
@@ -3168,7 +3186,8 @@ function renderizarListaDiaFinanceiro() {
 ========================================================== */
 (function configurarModuloCompromisso(escopo) {
     "use strict";
-    escopo.CheckCompromissoPainel.configurarDependencias({
+        escopo.CheckCompromissoPainel.configurarDependencias({
+        CheckAgenda: escopo.CheckAgenda,
         app: escopo.CheckApp,
         CheckData: escopo.CheckData,
         document: document,
@@ -3182,7 +3201,8 @@ function renderizarListaDiaFinanceiro() {
 ========================================================== */
 (function configurarModuloLembrete(escopo) {
     "use strict";
-    escopo.CheckLembretePainel.configurarDependencias({
+        escopo.CheckLembretePainel.configurarDependencias({
+        CheckAgenda: escopo.CheckAgenda,
         app: escopo.CheckApp,
         CheckData: escopo.CheckData,
         document: document,

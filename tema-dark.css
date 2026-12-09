@@ -2640,7 +2640,8 @@ header.cabecalho .logo-simbolo {
 }
 
 /* CABEÇALHO DAS AGENDAS */
-#painel-compromisso .compromisso-agenda-cabecalho {
+#painel-compromisso .compromisso-agenda-cabecalho,
+#painel-lembrete #card-lembrete-hoje > .compromisso-agenda-cabecalho {
   display: flex;
   position: absolute;
   top: -40px;
@@ -2690,7 +2691,8 @@ header.cabecalho .logo-simbolo {
 
 /* ÍCONE DE CALENDÁRIO — CABEÇALHOS INFERIORES */
 
-#painel-compromisso .compromisso-calendario-icone {
+#painel-compromisso .compromisso-calendario-icone,
+#painel-lembrete .compromisso-calendario-icone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2702,14 +2704,16 @@ header.cabecalho .logo-simbolo {
   color: #39d879;
 }
 
-#painel-compromisso .compromisso-calendario-icone svg {
+#painel-compromisso .compromisso-calendario-icone svg,
+#painel-lembrete .compromisso-calendario-icone svg {
   display: block;
   width: 25px;
   height: 25px;
   color: #39d879;
 }
 
-#painel-compromisso .compromisso-agenda-cabecalho h3 {
+#painel-compromisso .compromisso-agenda-cabecalho h3,
+#painel-lembrete .compromisso-agenda-cabecalho h3 {
   margin: 0;
   align-self: center;
 
@@ -3194,12 +3198,16 @@ header.cabecalho .logo-simbolo {
     grid-area: ident;
   }
 
-  #painel-compromisso .compromisso-cabecalho > :last-child {
+    #painel-compromisso .compromisso-cabecalho > :last-child {
     grid-area: detalhes;
+  }
+
+  #painel-compromisso .compromisso-cabecalho > .botao-detalhes,
+  #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
     scale: 0.75;
     transform-origin: right center;
     translate: 5px 0;
-}
+  }
 
   #painel-compromisso .compromisso-categorias {
     grid-area: categorias;
@@ -3963,7 +3971,8 @@ header.cabecalho::after {
 /* ID: DARK-199 | REF: PANEL.COMMITMENT.AGENDA.HEADER
    TIPOGRAFIA BASEADA NO CABEÇALHO FACULDADE */
 
-#painel-compromisso .compromisso-agenda-cabecalho h3 {
+#painel-compromisso .compromisso-agenda-cabecalho h3,
+#painel-lembrete .compromisso-agenda-cabecalho h3 {
     color: #eff8f1;
 
     text-shadow:
@@ -3971,7 +3980,8 @@ header.cabecalho::after {
 }
 
 /* DIA DA SEMANA — DESTAQUE VERDE */
-#painel-compromisso .compromisso-agenda-cabecalho h3 strong {
+#painel-compromisso .compromisso-agenda-cabecalho h3 strong,
+#painel-lembrete .compromisso-agenda-cabecalho h3 strong {
     color: #39d879;
 }
 
@@ -5129,34 +5139,6 @@ left: -15px;
     box-shadow: none;
 }
 
-/* AÇÕES DECORATIVAS */
-#painel-lembrete .lembrete-proximo-acao.editar {
-    color: #49d77e;
-}
-
-#painel-lembrete .lembrete-proximo-acao.excluir {
-    color: #ff6973;
-}
-
-#painel-lembrete .lembrete-proximo-acao.expandir {
-    color: #b2ebc2;
-}
-
-/* TRILHO E CURSOR DECORATIVOS */
-#painel-lembrete .lembrete-proximos-scrollbar {
-    background: rgba(120, 145, 127, .18);
-}
-
-#painel-lembrete .lembrete-proximos-scrollbar span {
-    background: linear-gradient(
-        180deg,
-        #72efa0,
-        #087b3e
-    );
-
-    box-shadow: 0 0 6px rgba(32, 206, 104, .22);
-}
-
 /* ID: DARK-216 | REF: PANEL.REMINDER.UPCOMING
    LINHAS DOS PRÓXIMOS LEMBRETES — HOVER VERDE */
 #painel-lembrete .lembrete-proximos-item {
@@ -5228,10 +5210,6 @@ left: -15px;
 /* FUNDO DAS DATAS */
 #painel-lembrete .lembrete-proximo-data {
     display: inline-block;
-
-    width: max-content;
-    min-width: 0;
-    max-width: none;
 
     box-sizing: border-box;
     padding: 1px 7px;
@@ -5369,7 +5347,6 @@ left: -15px;
 
 /* EFEITO AO PASSAR O MOUSE */
 #painel-lembrete .lembrete-categoria:hover {
-    filter: brightness(1.07);
 
     box-shadow:
         inset 2px 2px 4px rgba(255,255,255,.32),
@@ -6457,7 +6434,8 @@ left: -15px;
 
 /* ID: DARK-223 | TIPOGRAFIA DOS CABEÇALHOS — PADRÃO ROTINA */
 
-#painel-compromisso .compromisso-agenda-cabecalho h3 {
+#painel-compromisso .compromisso-agenda-cabecalho h3,
+#painel-lembrete .compromisso-agenda-cabecalho h3 {
   font-family: "Segoe UI", Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;
@@ -6465,7 +6443,8 @@ left: -15px;
 }
 
 /* DESTAQUE DO DIA DA SEMANA */
-#painel-compromisso .compromisso-agenda-cabecalho h3 strong {
+#painel-compromisso .compromisso-agenda-cabecalho h3 strong,
+#painel-lembrete .compromisso-agenda-cabecalho h3 strong {
   font-weight: 700;
 }
 
@@ -6842,10 +6821,6 @@ letter-spacing: -0.3px;
 
 /* LEMBRETE — DESLOCAMENTO INTERNO DE PENDÊNCIAS */
 
-#painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa {
-    transform: translateX(-7px);
-}
-
 #painel-lembrete .lembrete-resumo-pendencias .lembrete-tarefa,
 #painel-lembrete .lembrete-resumo-ontem .lembrete-tarefa {
     transform: translateX(-7px);
@@ -6879,19 +6854,10 @@ letter-spacing: -0.3px;
 /* DESLOCAMENTO DO CONTAINER PRÓXIMOS LEMBRETES */
 
 #painel-lembrete .lembrete-proximos {
-    position: relative;
     left: -43px;
 }
 
-/* TÍTULOS DOS PRÓXIMOS LEMBRETES — REGRAS CONSOLIDADAS */
-#painel-lembrete #card-lembrete-pendencias > h3 {
-    border: 1px solid rgba(255, 120, 130, .75);
-    border-radius: 4px;
-    transform: translate(-90px, 0px);
-}
-
-#painel-lembrete #card-lembrete-ontem > h3,
-#painel-lembrete #card-lembrete-hoje > h3 {
+#painel-lembrete #card-lembrete-ontem > h3 {
     border: 1px solid rgba(126, 214, 103, .55);
     border-radius: 4px;
     transform: translate(-90px, 0px);
@@ -7104,10 +7070,6 @@ letter-spacing: -0.3px;
 
 /* VER DETALHES — CANTO SUPERIOR DIREITO */
 
-#painel-lembrete .lembrete-cabecalho {
-    position: relative;
-}
-
 #painel-lembrete .lembrete-cabecalho > .botao-detalhes {
     position: absolute;
 
@@ -7119,7 +7081,7 @@ letter-spacing: -0.3px;
     z-index: 5;
 }
 
-/* GRUPO NOVEMBRO + BOTÕES */
+/* GRUPO DE CATEGORIAS */
 #painel-lembrete .lembrete-categorias-wrapper {
     grid-column: 2;
     grid-row: 1;
@@ -7139,62 +7101,6 @@ letter-spacing: -0.3px;
     left: auto;
 
     justify-self: start;
-}
-
-/* CAMPO NOVEMBRO */
-#painel-lembrete .lembrete-mes-card {
-    display: flex;
-    flex: 0 0 95px;
-    align-items: center;
-    justify-content: space-between;
-
-    width: 95px;
-    height: 20px;
-    padding: 0 5px;
-    box-sizing: border-box;
-    transform: translateX(110px);
-
-    background: linear-gradient(
-        145deg,
-        #1b3024,
-        #12251a
-    );
-
-    border: 1px solid rgba(65, 170, 105, .42);
-    border-radius: 6px;
-
-    box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.08),
-        inset 0 -1px 2px rgba(0,0,0,.32),
-        0 2px 5px rgba(0,0,0,.25);
-}
-
-/* TEXTO */
-#painel-lembrete .lembrete-mes-texto {
-    flex: 1;
-    min-width: 0;
-    color: #f4f6f7;
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-/* SETA */
-#painel-lembrete .lembrete-mes-card::after {
-    content: "";
-    display: block;
-    flex: 0 0 6px;
-
-    width: 6px;
-    height: 6px;
-    margin-left: 5px;
-    margin-top: -3px;
-
-    border-right: 1.5px solid rgba(255,255,255,.92);
-    border-bottom: 1.5px solid rgba(255,255,255,.92);
-
-    transform: rotate(45deg);
 }
 
 @media (max-width: 640px) {

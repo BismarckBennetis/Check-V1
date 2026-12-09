@@ -187,7 +187,7 @@ test('os controladores dependem da camada compartilhada e reagem ao evento de da
     assert.match(calendario, /eventTarget\.addEventListener\("check:dados-alterados"/);
     assert.match(js, /CheckLembretePainel\.configurarDependencias/);
     assert.match(lembrete, /eventTarget\.addEventListener\("check:dados-alterados"/);
-    assert.match(js, /CheckLembretePainel\.configurarDependencias\(\{\s*app: escopo\.CheckApp,\s*CheckData: escopo\.CheckData,\s*document: document,\s*eventTarget: escopo\s*\}\);\s*escopo\.CheckLembretePainel\.inicializar\(\)/);
+        assert.match(js, /CheckLembretePainel\.configurarDependencias\(\{\s*CheckAgenda: escopo\.CheckAgenda,\s*app: escopo\.CheckApp,\s*CheckData: escopo\.CheckData,\s*document: document,\s*eventTarget: escopo\s*\}\);\s*escopo\.CheckLembretePainel\.inicializar\(\)/);
     assert.match(lembrete, /evento\.detail && evento\.detail\.modulo === "lembrete"/);
     const controladores = [
         'configurarModuloFinanceiro',
