@@ -738,6 +738,12 @@ function limitarValor(valor, minimo, maximo) {
         } else if (modulo === "compromisso") {
             resultado.data = dataValida(registro.data, "compromisso", true);
             resultado.horario = horarioValido(registro.horario, "compromisso", true);
+            if (Object.prototype.hasOwnProperty.call(registro, "dataAviso")) {
+                resultado.dataAviso = dataValida(registro.dataAviso, "data do aviso", false);
+            }
+            if (Object.prototype.hasOwnProperty.call(registro, "horarioAviso")) {
+                resultado.horarioAviso = horarioValido(registro.horarioAviso, "horario do aviso", false);
+            }
             resultado.local = textoValido(
                 typeof registro.local === "string" ? registro.local : "",
                 "local",

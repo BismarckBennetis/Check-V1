@@ -129,6 +129,42 @@ test('CheckData rejeita módulos e chaves de metadados desconhecidos', () => {
     assert.throws(() => CheckData.obterMetadado('rotina', 'Chave Inválida'), /chave de metadados/);
 });
 
+
+test('aviso Compromisso: cadastro, edicao, recarga e limpeza persistem pelos contratos existentes',()=>{
+ const env=createCheckDataEnvironment(),api=env.CheckData;
+ const item=api.adicionar('compromisso',{...exemplos.compromisso,dataAviso:'2026-12-02',horarioAviso:'08:15'});
+ assert.equal(api.listar('compromisso')[0].dataAviso,'2026-12-02');
+ api.atualizar('compromisso',item.id,{local:'Outro local'});
+ assert.equal(api.listar('compromisso')[0].horarioAviso,'08:15');
+ api.atualizar('compromisso',item.id,{dataAviso:'2026-12-01',horarioAviso:'18:30'});
+ const reload=createCheckDataEnvironment();for(const [key,value]of env.store)reload.store.set(key,value);
+ const loaded=reload.CheckData.listar('compromisso')[0];
+ assert.equal(loaded.dataAviso,'2026-12-01');assert.equal(loaded.horarioAviso,'18:30');
+ reload.CheckData.atualizar('compromisso',item.id,{dataAviso:'',horarioAviso:''});
+ assert.equal(reload.CheckData.listar('compromisso')[0].dataAviso,'');
+ assert.equal(reload.CheckData.listar('compromisso')[0].horarioAviso,'');
+});
+
+test('aviso Compromisso: legado sem campos continua legivel sem gravacoes de migracao',()=>{
+ const env=createCheckDataEnvironment();const old=env.CheckData.adicionar('compromisso',exemplos.compromisso);
+ const before=env.snapshotStorage(),writes=env.operations.length;
+ const item=env.CheckData.listar('compromisso')[0];
+ assert.equal(item.dataAviso,undefined);assert.equal(item.horarioAviso,undefined);
+ assert.equal(item.id,old.id);assert.deepEqual(env.snapshotStorage(),before);assert.equal(env.operations.length,writes);
+ env.CheckData.atualizar('compromisso',item.id,{horarioAviso:'09:00'});
+ assert.equal(env.CheckData.listar('compromisso')[0].horarioAviso,'09:00');
+ assert.equal(env.CheckData.listar('compromisso')[0].dataAviso,undefined);
+});
+
+test('aviso Compromisso: rejeita data e horario invalidos sem alterar armazenamento',()=>{
+ const env=createCheckDataEnvironment();const old=env.CheckData.adicionar('compromisso',exemplos.compromisso);
+ const before=env.snapshotStorage();
+ for(const aviso of [{dataAviso:'2026-02-30'},{horarioAviso:'24:00'}]){
+ assert.throws(()=>env.CheckData.atualizar('compromisso',old.id,aviso));
+ assert.deepEqual(env.snapshotStorage(),before);
+ }
+});
+
 test('Rotina: classificação automática nos limites dos períodos', () => {
     const { CheckData } = createCheckDataEnvironment();
     const { periodo, ...dados } = exemplos.rotina;

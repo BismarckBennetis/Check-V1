@@ -3196,7 +3196,10 @@ header.cabecalho .logo-simbolo {
 
   #painel-compromisso .compromisso-cabecalho > :last-child {
     grid-area: detalhes;
-  }
+    scale: 0.75;
+    transform-origin: right center;
+    translate: 5px 0;
+}
 
   #painel-compromisso .compromisso-categorias {
     grid-area: categorias;
@@ -6537,7 +6540,7 @@ left: -15px;
 #painel-compromisso #lista-compromissos-ontem
 > .compromisso-evento .compromisso-evento-dados > .compromisso-evento-dado,
 #painel-compromisso #lista-compromissos-hoje
-> .compromisso-evento .compromisso-evento-dados > .compromisso-evento-dado {
+> .compromisso-evento .compromisso-evento-dados .compromisso-evento-dado {
     position: relative;
     isolation: isolate;
 }
@@ -6546,8 +6549,9 @@ left: -15px;
 > .compromisso-pendencia-item .compromisso-evento-dado::after,
 #painel-compromisso #lista-compromissos-ontem
 > .compromisso-evento .compromisso-evento-dados > .compromisso-evento-dado::after,
+
 #painel-compromisso #lista-compromissos-hoje
-> .compromisso-evento .compromisso-evento-dados > .compromisso-evento-dado::after {
+> .compromisso-evento .compromisso-evento-dados .compromisso-evento-dado::after {
     content: "";
     position: absolute;
     top: 0;
@@ -6561,22 +6565,22 @@ left: -15px;
     pointer-events: none;
 
     clip-path: polygon(
-        97% 0%,
-        100% 0%,
-        100% 100%,
-        65% 100%,
-        77.5% 94%,
-        79% 88%,
-        81.5% 80%,
-        85% 72%,
-        88.8% 63%,
-        91.2% 54%,
-        93% 45%,
-        94.5% 36%,
-        95.7% 27%,
-        96.5% 18%,
-        97.2% 9%,
-        97.5% 0%
+    97% 0%,
+    100% 0%,
+    100% 100%,
+    76% 100%,
+    77.5% 94%,
+    79% 88%,
+    81.5% 80%,
+    85% 72%,
+    88.8% 63%,
+    91.2% 54%,
+    93% 45%,
+    94.5% 36%,
+    95.7% 27%,
+    96.5% 18%,
+    97.2% 9%,
+    97.5% 0%
     );
 
     background: radial-gradient(

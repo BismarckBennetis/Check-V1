@@ -90,15 +90,15 @@ test('configuração do formulário preserva defaults, campos, preenchimento e p
     assert.equal(config.id, 'compromisso');
     assert.deepEqual(config.defaults(), {
         data: '2026-12-07',
-        horario: '09:00', local: '', concluido: false, prioritario: false
+        horario: '09:00', local: '', dataAviso: '', horarioAviso: '', concluido: false, prioritario: false
     });
     const form = { elements: Object.fromEntries(
-        ['titulo', 'descricao', 'data', 'horario', 'local', 'concluido', 'prioritario']
+        ['titulo', 'descricao', 'data', 'horario', 'local', 'dataAviso', 'horarioAviso', 'concluido', 'prioritario']
             .map((name) => [name, { value: '', checked: false }])
     ) };
     const record = {
         titulo: 'Consulta', descricao: 'Levar exames', data: '2026-12-07',
-        horario: '10:30', local: 'Clínica', concluido: true, prioritario: true
+        horario: '10:30', local: 'Clínica', dataAviso: '2026-12-06', horarioAviso: '18:00', concluido: true, prioritario: true
     };
     config.fillForm(form, record);
     assert.deepEqual(config.prepareForm(form), record);
@@ -158,7 +158,17 @@ const classificacao = (h,record) => h.config.renderItem(record).children[0].chil
 
 test('tempo: inicialização tardia usa snapshot e repetição não duplica listeners nem renderizações', () => {
     const h=configurar('2028-02-29');
-    assert.equal(h.config.defaults().data,'2028-02-29');assert.equal(h.picker.value,'2028-02-29');
+    assert.equal(h.config.defaults().data, '2028-02-29');
+assert.equal(h.picker, undefined);
+assert.equal(h.dateTitle.children[0].textContent, 'HOJE');
+assert.equal(
+    h.dateTitle.children[1].children[1].textContent,
+    'Ter, 29 de Fevereiro'
+);
+assert.equal(
+    h.dateTitle.children[1].children[2].textContent,
+    ' - 2028'
+);
     const count=h.clears.get(h.today);
     assert.strictEqual(h.painel.inicializar(),h.manager);
     assert.deepEqual(h.registrations,{'check:dados-alterados':1,'check:tempo-alterado':1});
@@ -192,7 +202,21 @@ for(const [initial,next] of [
     const h=configurar(initial,[record]);
     const count=h.clears.get(h.today);
     h.advance(next,0,0);
-    assert.equal(h.picker.value,next);assert.equal(h.config.defaults().data,next);
+    assert.equal(h.picker, undefined);
+assert.equal(h.config.defaults().data, next);
+
+const data = new Date(next + 'T12:00:00');
+const dia = data.toLocaleDateString('pt-BR', { weekday: 'long' }).slice(0, 3);
+const mes = data.toLocaleDateString('pt-BR', { month: 'long' });
+
+const textoEsperado =
+    dia.charAt(0).toUpperCase() + dia.slice(1) + ', ' +
+    String(data.getDate()).padStart(2, '0') + ' de ' +
+    mes.charAt(0).toUpperCase() + mes.slice(1);
+
+assert.equal(h.dateTitle.children[0].textContent, 'HOJE');
+assert.equal(h.dateTitle.children[1].children[1].textContent, textoEsperado);
+assert.equal(h.dateTitle.children[1].children[2].textContent, ' - ' + data.getFullYear());
     assert.equal(classificacao(h,record),next>initial?'Passado':'Próximo');
     assert.equal(h.clears.get(h.today),count+1);
     assert.equal(h.renders,next>initial?1:0);
@@ -200,27 +224,68 @@ for(const [initial,next] of [
     assert.deepEqual(h.atualizacoes,[]);
 });
 
-test('tempo: ontem é relativo à consulta manual, inclusive seleção igual a hoje',()=>{
-    const records=[compromisso('ontem','2026-12-06'),compromisso('hoje')];
-    const h=configurar('2026-12-07',records);
-    h.select('2026-12-07');h.advance('2026-12-09');
-    assert.equal(h.picker.value,'2026-12-07');assert.equal(h.yesterdayTitle.textContent,'2026-12-06');
-    assert.deepEqual(h.yesterday.children.map(n=>n.dataset.recordId),['ontem']);
-    h.select('2026-12-06');h.advance('2026-12-10');assert.equal(h.picker.value,'2026-12-06');
-    assert.equal(h.yesterdayTitle.textContent,'2026-12-05');
+test('tempo: ontem acompanha automaticamente a data civil', () => {
+    const records = [
+        compromisso('ontem', '2026-12-06'),
+        compromisso('hoje', '2026-12-07'),
+        compromisso('amanha', '2026-12-08')
+    ];
+
+    const h = configurar('2026-12-07', records);
+
+    assert.equal(h.picker, undefined);
+    assert.equal(h.yesterdayTitle.textContent, '2026-12-06');
+
+    assert.deepEqual(
+        h.yesterday.children.map(n => n.dataset.recordId),
+        ['ontem']
+    );
+
+    h.advance('2026-12-08');
+
+    assert.equal(h.yesterdayTitle.textContent, '2026-12-07');
+
+    assert.deepEqual(
+        h.yesterday.children.map(n => n.dataset.recordId),
+        ['hoje']
+    );
+
+    assert.equal(h.config.defaults().data, '2026-12-08');
+    assert.deepEqual(h.atualizacoes, []);
 });
 
-for(const mode of [0,1,2])test(`tempo: consulta manual preserva modo ${mode} e período; setas fixam consulta`,()=>{
-    const h=configurar('2026-12-07',[compromisso('no período'),compromisso('fora','2027-01-01')]);
-    h.select('2026-12-07');h.mode(mode);
-    const title=h.dateTitle.textContent;
-    const ids=h.today.children.map(n=>n.dataset.recordId);
-    h.advance('2027-01-01');
-    assert.equal(h.dateTitle.textContent,title);assert.equal(h.picker.value,'2026-12-07');
-    assert.deepEqual(h.today.children.map(n=>n.dataset.recordId),ids);
-    h.move(1);const date=h.picker.value;
-    h.advance('2027-01-02');assert.equal(h.picker.value,date);
-});
+for (const mode of [0, 1, 2]) test(
+    `tempo: acompanhamento automatico preserva modo ${mode}`,
+    () => {
+        const records = [
+            compromisso('anterior', '2026-12-07'),
+            compromisso('hoje', '2027-01-01'),
+            compromisso('semana', '2027-01-02'),
+            compromisso('mes', '2027-01-10')
+        ];
+
+        const h = configurar('2026-12-07', records);
+
+        h.mode(mode);
+        h.advance('2027-01-01');
+
+        const esperados = [
+            ['hoje'],
+            ['hoje', 'semana'],
+            ['hoje', 'semana', 'mes']
+        ];
+
+        assert.equal(h.picker, undefined);
+        assert.equal(h.config.defaults().data, '2027-01-01');
+
+        assert.deepEqual(
+            h.today.children.map(n => n.dataset.recordId),
+            esperados[mode]
+        );
+
+        assert.deepEqual(h.atualizacoes, []);
+    }
+);
 
 test('tempo: modo semanal automático continua semanal na virada e preserva a regra de ontem',()=>{
     const h=configurar('2026-12-12');h.mode(1);
@@ -232,16 +297,31 @@ test('tempo: modo semanal automático continua semanal na virada e preserva a re
 test('tempo: modo mensal automático acompanha a virada sem retornar à visualização diária',()=>{
     const h=configurar('2026-12-31',[compromisso('janeiro','2027-01-05')]);h.mode(2);
     h.advance('2027-01-01');
-    assert.equal(h.picker.value,'2027-01-01');
+    assert.equal(h.picker, undefined);
+assert.equal(h.config.defaults().data, '2027-01-01');
     assert.deepEqual(h.today.children.map(n=>n.dataset.recordId),['janeiro']);
     assert.equal(h.yesterdayTitle.textContent,'2026-12-31');
     assert.equal(h.dateTitle.textContent,'2027-01-01'.slice(3));
 });
 
-test('tempo: navegar por setas de volta ao dia atual continua sendo seleção manual',()=>{
-    const h=configurar();h.move(1);h.move(0);
-    assert.equal(h.picker.value,'2026-12-07');
-    h.advance('2026-12-08');assert.equal(h.picker.value,'2026-12-07');
+test('tempo: cabecalho acompanha a data atual sem seletor manual', () => {
+    const h = configurar('2026-12-07');
+
+    assert.equal(h.picker, undefined);
+    assert.equal(h.config.defaults().data, '2026-12-07');
+
+    h.advance('2026-12-08');
+
+    assert.equal(h.picker, undefined);
+    assert.equal(h.config.defaults().data, '2026-12-08');
+
+    assert.equal(h.dateTitle.children[0].textContent, 'HOJE');
+    assert.equal(
+        h.dateTitle.children[1].children[1].textContent,
+        'Ter, 08 de Dezembro'
+    );
+
+    assert.deepEqual(h.atualizacoes, []);
 });
 
 test('tempo: retomadas e minutos sem mudanças relevantes mantêm nós, inclusive concluídos',()=>{
@@ -250,4 +330,58 @@ test('tempo: retomadas e minutos sem mudanças relevantes mantêm nós, inclusiv
     for(const minute of [30,31,35,35])h.advance('2026-12-07',10,minute);
     assert.strictEqual(h.today.children[0],node);assert.equal(h.clears.get(h.today),count);assert.equal(h.renders,0);
     assert.deepEqual(h.atualizacoes,[]);
+});
+
+test('rotulo visual: HOJE em negrito, data em italico e ano normal', () => {
+    const h = configurar('2026-12-07');
+
+    const [hoje, data] = h.dateTitle.children;
+
+    assert.equal(hoje.tag, 'strong');
+    assert.equal(hoje.textContent, 'HOJE');
+
+    assert.equal(data.className, 'compromisso-agenda-data-texto');
+
+    assert.equal(data.children[0].textContent, ' - ');
+
+    assert.equal(data.children[1].tag, 'em');
+    assert.equal(data.children[1].textContent, 'Seg, 07 de Dezembro');
+
+    assert.equal(data.children[2].tag, 'span');
+    assert.equal(data.children[2].textContent, ' - 2026');
+
+    assert.equal(h.picker, undefined);
+    assert.deepEqual(h.atualizacoes, []);
+});
+
+
+test('aviso opcional: formulario antigo, preenchimento e limpeza independentes',()=>{
+ const {config}=configurar();
+ const form={elements:Object.fromEntries(config.fields.map(f=>[f.name,{value:'',checked:false}]))};
+ assert.equal(config.fields.find(f=>f.name==='dataAviso').required,undefined);
+ assert.equal(config.fields.find(f=>f.name==='horarioAviso').type,'time');
+ config.fillForm(form,{titulo:'Antigo',data:'2026-12-07',horario:'10:00'});
+ assert.equal(form.elements.dataAviso.value,'');assert.equal(form.elements.horarioAviso.value,'');
+ form.elements.dataAviso.value='2026-12-06';
+ assert.equal(config.prepareForm(form).dataAviso,'2026-12-06');
+ assert.equal(config.prepareForm(form).horarioAviso,'');
+ form.elements.dataAviso.value='';form.elements.horarioAviso.value='08:15';
+ assert.equal(config.prepareForm(form).dataAviso,'');assert.equal(config.prepareForm(form).horarioAviso,'08:15');
+});
+
+test('aviso nos cards: estrutura antiga, dados opcionais e remocoes manuais preservadas',()=>{
+ for(const aviso of [{},{dataAviso:'2026-12-06',horarioAviso:'08:15'}]){
+ const h=configurar('2026-12-07',[{id:'aviso',titulo:'Consulta',data:'2026-12-07',horario:'12:00',local:'Clinica',concluido:false,...aviso}]);
+ for(const lista of [h.today,h.pending]){
+ const card=lista.children[0],dados=card.children.find(n=>n.className==='compromisso-evento-dados');
+ const campo=dados.children.at(-1);
+ assert.equal(campo.className,'compromisso-evento-aviso');assert.equal(campo.children.length,2);
+ assert.equal(campo.children[0].children[0].textContent,'Me Avise:');
+ assert.equal(campo.children[0].children[1].textContent,aviso.dataAviso||'');
+ assert.equal(campo.children[1].children[1].textContent,aviso.horarioAviso||'');
+ assert.ok(!card.children.some(n=>n.className==='check-dashboard-actions'));
+ assert.ok(!card.children[0].children.some(n=>n.className==='check-record-state'));
+ }
+ assert.deepEqual(h.atualizacoes,[]);
+ }
 });

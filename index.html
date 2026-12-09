@@ -3694,7 +3694,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
     <div class="estudo-prioridade compromisso-prioridade">
 
         <span class="estudo-prioridade-rotulo">
-            Compromisso Prioritário 
+            Compromisso Prioritário
         </span>
 
         <svg
@@ -3883,7 +3883,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                             </div>
 
 
-                          
+
 
                           <div class="compromisso-evento-dado">
                             <span>Data </span>
@@ -3961,7 +3961,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
                           <h4>Teste 03</h4>
 
-                          
+
 
                           <span class="compromisso-fixar compromisso-lixeira-icone" aria-hidden="true">
                             <svg
@@ -4490,9 +4490,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
               <section id="agenda-compromissos-hoje" class="compromisso-agenda">
 
-                <header class="compromisso-agenda-cabecalho">
-
-                  <span class="compromisso-agenda-seta" aria-hidden="true">‹</span>
+                                <header class="compromisso-agenda-cabecalho">
 
                   <span class="compromisso-calendario-icone" aria-hidden="true">
                     <svg
@@ -4504,9 +4502,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                     </svg>
                   </span>
 
-                  <h3>Hoje - <strong>QUINTA</strong></h3>
-
-                  <span class="compromisso-agenda-seta" aria-hidden="true">›</span>
+                  <h3><strong>HOJE</strong></h3>
 
                 </header>
 
@@ -7154,6 +7150,109 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
     </footer>
 
     <!-- Carrega o JavaScript responsável pelo funcionamento dos calendários -->
+
+    <!-- COMPROMISSO — VISUALIZAÇÃO DIÁRIA -->
+<dialog
+  id="compromisso-hoje-dialog"
+  aria-labelledby="compromisso-hoje-titulo"
+>
+  <div class="compromisso-hoje-puxador"></div>
+
+  <header class="compromisso-hoje-cabecalho">
+
+    <h2 id="compromisso-hoje-titulo">Hoje</h2>
+
+    <div class="compromisso-agenda-navegacao">
+
+  <button
+    id="compromisso-mensal-anterior"
+    class="compromisso-mensal-seta"
+    type="button"
+    aria-label="Mês anterior"
+    hidden
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M15 5L8 12L15 19"/>
+    </svg>
+  </button>
+
+  <p id="compromisso-hoje-data"></p>
+
+  <button
+    id="compromisso-mensal-proximo"
+    class="compromisso-mensal-seta"
+    type="button"
+    aria-label="Próximo mês"
+    hidden
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 5L16 12L9 19"/>
+    </svg>
+  </button>
+
+</div>
+
+    <form method="dialog">
+      <button
+        type="submit"
+        class="compromisso-hoje-fechar"
+        aria-label="Fechar"
+      >×</button>
+    </form>
+
+  </header>
+
+  <div
+    id="compromisso-semanal-dias"
+    class="compromisso-semanal-dias"
+    role="group"
+    aria-label="Dias da semana"
+    hidden
+  ></div>
+
+  <div class="compromisso-hoje-conteudo">
+
+    <div
+      id="compromisso-hoje-lista"
+      data-scrollbar-vertical="green"
+    ></div>
+
+    <div
+      id="barra-vertical-compromisso-hoje-dialog"
+      class="ci-scrollbar-vertical ci-scrollbar-compromisso-agenda"
+      data-scrollbar-for="compromisso-hoje-lista"
+      role="scrollbar"
+      aria-label="Rolagem da agenda diária"
+      aria-controls="compromisso-hoje-lista"
+      aria-orientation="vertical"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      tabindex="0"
+    >
+      <div class="ci-scrollbar-trilho">
+        <div class="ci-scrollbar-cursor"></div>
+      </div>
+    </div>
+
+  </div>
+</dialog>
 
     <!-- ID: HT-155 | REF: PANEL.CALENDAR.SCRIPT | CARREGAMENTO DO JAVASCRIPT -->
     <script src="financeiro-agenda.js"></script>

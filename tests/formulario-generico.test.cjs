@@ -577,7 +577,7 @@ function setupCommitmentCalendar() {
     for(const control of Object.values(manager.form.elements))control.focus=()=>{focused=control;};
     return {...shared,app,manager,form:manager.form,config:panel.config,commitment,today,
         get focused(){return focused;},
-        select(date) { icon.children[0].value=date;icon.children[0].dispatch('change'); },
+        get picker() { return icon.children[0]; },
         createCommitment(date) {
             shared.app.criarPlanoNaData(date);
             const status=shared.calendarPanel.querySelector('.check-calendario-status');
@@ -594,18 +594,22 @@ test('Compromisso integrado: abertura sem data após meia-noite não herda refer
     assert.equal(h.form.elements.horario.value,'09:00');
 });
 
-test('Compromisso integrado: fallback próprio ignora referência financeira antiga e consulta manual',()=>{
-    const h=setupCommitmentCalendar();
-    h.select('2026-11-15');h.advance('2027-01-10');
-    h.app.abrirModulo('compromisso',{abrirFormulario:true});
-    assert.equal(h.form.elements.data.value,'2027-01-10');
-    assert.equal(h.config.defaults().data,'2027-01-10');
-    assert.equal(h.form.elements.horario.value,'09:00');
-    assert.equal(h.form.elements.local.value,'');
-    assert.equal(h.form.elements.concluido.checked,false);
-    assert.equal(h.form.elements.prioritario.checked,false);
-});
+test('Compromisso integrado: fallback próprio usa data civil e ignora referência financeira antiga', () => {
+    const h = setupCommitmentCalendar();
 
+    assert.equal(h.picker, undefined);
+
+    h.advance('2027-01-10');
+
+    h.app.abrirModulo('compromisso', { abrirFormulario: true });
+
+    assert.equal(h.form.elements.data.value, '2027-01-10');
+    assert.equal(h.config.defaults().data, '2027-01-10');
+    assert.equal(h.form.elements.horario.value, '09:00');
+    assert.equal(h.form.elements.local.value, '');
+    assert.equal(h.form.elements.concluido.checked, false);
+    assert.equal(h.form.elements.prioritario.checked, false);
+});
 for(const date of ['2026-12-06','2026-12-07','2026-12-20'])
 test(`Compromisso integrado: data explícita ${date} prevalece sobre o default e a referência financeira`,()=>{
     const h=setupCommitmentCalendar();h.advance('2026-12-07');
