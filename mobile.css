@@ -7296,8 +7296,8 @@ gap: 4px;
     inset: 0;
     margin: auto;
 
-    width: min(320px, calc(100% - 32px));
-    max-width: 320px;
+    width: min(360px, calc(100% - 32px));
+    max-width: 360px;
     height: fit-content;
     box-sizing: border-box;
 
@@ -7343,6 +7343,11 @@ gap: 4px;
     box-shadow: none;
     text-align: center;
   }
+
+  .financeiro-receita-dialog--escolha
+.check-module-form-actions {
+  justify-content: center;
+}
 
   .financeiro-receita-dialog--escolha h2,
   .financeiro-receita-dialog--escolha h3 {
