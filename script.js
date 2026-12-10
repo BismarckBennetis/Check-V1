@@ -1182,6 +1182,30 @@ function limitarValor(valor, minimo, maximo) {
     });
 
     var iconesVazios = {
+
+        financeiroComprovantes: [
+            "M14 7H49V34",
+            "M14 7V56L21 50L28 56L35 50",
+            "M22 17H41",
+            "M22 26H41",
+            "M22 35H32",
+            "M46 36a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z",
+            "M40 47L44 51L52 43"
+        ],
+
+        financeiroExtrato: [
+            "M18 8H53Q57 8 57 12V52Q57 56 53 56H18Q14 56 14 52V12Q14 8 18 8Z",
+            "M9 18H20",
+            "M9 32H20",
+            "M9 46H20",
+            "M27 23H48",
+            "M27 42H48",
+            "M37 16V49",
+            "M27 32H32",
+            "M42 32H48"
+        ],
+
+
         wallet: [
             "M12 22V18a5 5 0 0 1 5-5h31v39H17a5 5 0 0 1-5-5V22Z",
             "M12 22V15a5 5 0 0 1 5-5h27",
@@ -1731,9 +1755,30 @@ function limitarValor(valor, minimo, maximo) {
                 manager.financeiroReceitasExtras.abrir();
             });
 
+
         } else {
-            campo.appendChild(valor);
+            var linhaValor = elemento(
+                "div",
+                "financeiro-campo-personalizado__linha-valor"
+            );
+
+            var botaoDuvida = criarBotao(
+                "?",
+                "financeiro-campo-personalizado__edit financeiro-campo-personalizado__duvida"
+            );
+
+            botaoDuvida.setAttribute(
+                "aria-label",
+                "Sobre " + rotulosCamposFinanceiros[numero - 1]
+            );
+
+            botaoDuvida.disabled = true;
+
+            linhaValor.appendChild(valor);
+            linhaValor.appendChild(botaoDuvida);
+            campo.appendChild(linhaValor);
         }
+
 
         manager.blocoCamposFinanceiros.appendChild(campo);
 
@@ -1809,7 +1854,33 @@ function limitarValor(valor, minimo, maximo) {
                 }
             );
             manager.receiptsButton.setAttribute("aria-pressed", "false");
+
             barra.appendChild(manager.receiptsButton);
+
+            // BOTÃO EXTRATO
+            barra.classList.add("check-finance-toolbar");
+
+            manager.statementButton = criarBotao(
+                "Extrato",
+                "check-module-statement"
+            );
+
+            manager.statementButton.disabled = true;
+            barra.appendChild(manager.statementButton);
+
+            // FIN-05 — ÍCONES DAS AÇÕES FINANCEIRAS
+
+            manager.receiptsButton.insertBefore(
+                criarIconeVazio("financeiroComprovantes"),
+                manager.receiptsButton.firstChild
+            );
+
+            manager.statementButton.insertBefore(
+                criarIconeVazio("financeiroExtrato"),
+                manager.statementButton.firstChild
+            );
+
+
         }
         if (configuracao.id !== "financeiro") {
             var adicionar = criarBotao(
@@ -1822,8 +1893,26 @@ function limitarValor(valor, minimo, maximo) {
             );
             barra.appendChild(adicionar);
         }
-        raiz.appendChild(manager.summary);
-        raiz.appendChild(barra);
+
+        if (configuracao.id === "financeiro") {
+            var resumoVisualFinanceiro = elemento(
+                "section",
+                "financeiro-resumo-visual"
+            );
+
+            resumoVisualFinanceiro.appendChild(
+                manager.blocoCamposFinanceiros
+            );
+
+            resumoVisualFinanceiro.appendChild(barra);
+
+            raiz.appendChild(resumoVisualFinanceiro);
+            raiz.appendChild(manager.summary);
+        } else {
+            raiz.appendChild(manager.summary);
+            raiz.appendChild(barra);
+        }
+
 
         manager.formTitle.id = "check-titulo-formulario-" + configuracao.id;
         manager.form.setAttribute(
@@ -2233,14 +2322,6 @@ if (barraFinanceira) {
         percentual.textContent = resumo.progresso + "%";
     }
     }
-        if (resumo.atrasadas.length) {
-            container.appendChild(elemento(
-                "p",
-                "check-module-overdue",
-                resumo.atrasadas.length + " conta(s) atrasada(s) em " +
-                    resumo.totalSaidas + " — " + formatarMoeda(resumo.valorAtrasado)
-            ));
-        }
     }
 
     function criarRegistroFinanceiro(registro, manager) {

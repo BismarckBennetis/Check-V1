@@ -3416,11 +3416,11 @@ ESCOPO: SOMENTE MOBILE
     }
 
     /* ==========================================================
-ID: MOB-099
-REF: PANEL.FINANCIAL.NEW_EXPENSE
-FUNÇÃO: POSICIONAR COMPROVANTES E NOVA DESPESA LADO A LADO
-ESCOPO: SOMENTE MOBILE
-========================================================== */
+    ID: MOB-099
+    REF: PANEL.FINANCIAL.NEW_EXPENSE
+    FUNÇÃO: POSICIONAR COMPROVANTES E NOVA DESPESA LADO A LADO
+    ESCOPO: SOMENTE MOBILE
+    ========================================================== */
 
     @media all {
       /* ÁREA DE AÇÕES FINANCEIRAS */
@@ -3434,13 +3434,41 @@ ESCOPO: SOMENTE MOBILE
         min-width: 0;
       }
 
-      /* BOTÃO COMPROVANTES */
-      .card-financeiro .financeiro-acoes > .botao-comprovantes {
-        flex: 0 1 60%;
-        width: 60%;
-        max-width: 60%;
-        min-width: 0;
-      }
+
+/* BOTÕES COMPROVANTES E EXTRATO */
+.card-financeiro .financeiro-acoes > .botao-comprovantes {
+  flex: 1.5 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 6px;
+  transform: none;
+}
+
+.card-financeiro .financeiro-acoes > .botao-extrato {
+  flex: 1 1 0;
+  cursor: default;
+  opacity: 1;
+}
+
+/* ALINHAMENTO INTERNO */
+.card-financeiro .financeiro-acoes .icone-comprovantes {
+  width: 18px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.card-financeiro .financeiro-acoes
+.botao-comprovantes > span:not(.comprovantes-reflexo) {
+  font-size: 14px;
+  transform: none;
+  white-space: nowrap;
+}
+
 
       /* BOTÃO NOVA DESPESA */
       .card-financeiro .botao-nova-despesa {
@@ -4191,9 +4219,52 @@ ESCOPO: SOMENTE MOBILE
     gap: 8px;
   }
 
+
   .check-module-toolbar {
     justify-content: space-between;
   }
+
+  /* FINANCEIRO — COMPROVANTES E EXTRATO */
+  .check-module-panel .check-finance-toolbar {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+
+  .check-module-panel .check-finance-toolbar > button {
+    width: 120px;
+    min-height: 44px;
+    border-radius: 8px;
+
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+
+    background: linear-gradient(
+      180deg,
+      #145629 0%,
+      #092b17 45%,
+      #071b0e 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(91, 255, 137, 0.25),
+      inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+      0 0 8px rgba(39, 216, 91, 0.22),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+
+    color: #f1f7f3;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+
+  .check-finance-toolbar .check-module-statement:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
 
   .check-module-panel button,
   .check-module-panel select,
@@ -4240,6 +4311,14 @@ ESCOPO: SOMENTE MOBILE
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+
+
+  /* FINANCEIRO — ELIMINAR ESPAÇO DO RESUMO VAZIO */
+  .check-module-panel[aria-labelledby="check-titulo-financeiro"]
+    > .check-module-summary:empty {
+    display: none;
+  }
+
 
   .check-module-metric,
   .check-module-progress,
@@ -7004,7 +7083,213 @@ gap: 4px;
       box-shadow: none;
       color: #41ed86;
     }
+
+
+    /* FINANCEIRO — BOTÕES DE DÚVIDA */
+    .check-module-panel button.financeiro-campo-personalizado__duvida {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      opacity: 1;
+      cursor: default;
+    }
+
   }
+
+
+  /* FIN-02 — ESTRUTURA DO RESUMO FINANCEIRO */
+  @media (max-width: 652px) {
+    .financeiro-resumo-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      align-items: stretch;
+      gap: 8px;
+
+      width: 100%;
+      min-width: 0;
+      padding: 8px;
+      box-sizing: border-box;
+
+      border: 1px solid rgba(73, 223, 121, 0.35);
+      border-radius: 12px;
+    }
+
+    .financeiro-resumo-visual
+    .financeiro-campos-personalizados {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 6px;
+      row-gap: 10px;
+      margin: 0;
+    }
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado__label {
+      font-size: 10px;
+    }
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado__linha-valor {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado__value {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+      min-height: 28px;
+      padding: 0 4px;
+      font-size: clamp(10px, 3vw, 12px);
+    }
+
+    .check-module-panel .financeiro-resumo-visual
+    button.financeiro-campo-personalizado__edit {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+    }
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado__edit svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .check-module-panel .financeiro-resumo-visual
+    .check-finance-toolbar {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+
+      padding-left: 7px;
+      border-left: 1px solid rgba(73, 223, 121, 0.35);
+    }
+
+    .check-module-panel .financeiro-resumo-visual
+    .check-finance-toolbar > button {
+      flex: 0 0 auto;
+      width: 100%;
+      height: 36px;
+      min-width: 0;
+      min-height: 36px;
+      padding: 4px 2px;
+      font-size: 10px;
+    }
+
+
+    /* FIN-03 — CORES DOS INDICADORES FINANCEIROS */
+
+    /* SALDO MENSAL — VERDE */
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado:first-child
+    .financeiro-campo-personalizado__label,
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado:first-child
+    .financeiro-campo-personalizado__value {
+      color: #41ed86;
+    }
+
+    /* DESPESAS, PAGO E PENDENTE — VERMELHO */
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado:not(:first-child)
+    .financeiro-campo-personalizado__label,
+
+    .financeiro-resumo-visual
+    .financeiro-campo-personalizado:not(:first-child)
+    .financeiro-campo-personalizado__value {
+      color: #ff454f;
+    }
+
+
+    /* FIN-04 — BOTÕES CIRCULARES DOS INDICADORES */
+
+    /* LÁPIS — IDENTIDADE VERDE DO MENU */
+    .check-module-panel .financeiro-resumo-visual
+    button.financeiro-campo-personalizado__edit {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      min-height: 20px;
+      padding: 0;
+      border-radius: 50%;
+
+      border: 1px solid #49df79;
+      border-top-color: #9bffbd;
+      border-bottom-color: #239d48;
+
+      background: linear-gradient(
+        180deg,
+        #145629 0%,
+        #092b17 45%,
+        #071b0e 100%
+      );
+
+      box-shadow:
+        inset 0 2px 7px rgba(91, 255, 137, 0.25),
+        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+        0 0 6px rgba(39, 216, 91, 0.22);
+
+      color: #9bffbd;
+    }
+
+    /* INTERROGAÇÕES — IDENTIDADE VERMELHA */
+    .check-module-panel .financeiro-resumo-visual
+    button.financeiro-campo-personalizado__duvida {
+      border: 1px solid #ff454f;
+      border-top-color: #ff9ba2;
+      border-bottom-color: #a91d29;
+
+      background: linear-gradient(
+        180deg,
+        #601b24 0%,
+        #310e14 45%,
+        #1b080c 100%
+      );
+
+      box-shadow:
+        inset 0 2px 7px rgba(255, 91, 104, 0.25),
+        inset 0 -2px 6px rgba(216, 39, 55, 0.15),
+        0 0 6px rgba(216, 39, 55, 0.22);
+
+      color: #ff7b84;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      opacity: 1;
+    }
+
+
+    /* FIN-05 — ÍCONES DAS AÇÕES FINANCEIRAS */
+
+    .check-module-panel .financeiro-resumo-visual
+    .check-finance-toolbar > button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0px;
+    }
+
+    .financeiro-resumo-visual
+    .check-finance-toolbar > button > svg {
+      display: block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #9bffbd;
+    }
+
+
+  }
+
 
   /* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
 

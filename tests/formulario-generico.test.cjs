@@ -270,11 +270,36 @@ function createRealPanel(config, checkData, options = {}) {
             }
         }
     };
+
+    const inicioMapa = script.indexOf('var iconesVazios = {');
+    const inicioIcone = script.indexOf('function criarIconeVazio(');
+
+    assert.notEqual(inicioMapa, -1);
+    assert.notEqual(inicioIcone, -1);
+
+    const mapaIcones = script.slice(
+        inicioMapa,
+        matchingBrace(script, script.indexOf('{', inicioMapa)) + 1
+    );
+
+    const funcaoIcone = script.slice(
+        inicioIcone,
+        matchingBrace(script, script.indexOf('{', inicioIcone)) + 1
+    );
+
+
     const createPanel = new Function(
         'document', 'limpar', 'elemento', 'competenciaInicialPaineis', 'criarBotao',
         'criarMesSelect', 'criarCampo', 'atribuirStatus', 'modulos', 'escopo',
         'referenciaNavegacaoFinanceiro', 'sincronizarMesFinanceiro', 'renderizarFinanceiroInicio',
-        `var financeiro; return (${createPanelImplementation});`
+
+        `
+        ${mapaIcones};
+        ${funcaoIcone}
+        var financeiro;
+        return (${createPanelImplementation});
+        `
+
     )(
         document,
         limpar,
