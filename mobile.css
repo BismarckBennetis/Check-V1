@@ -7394,6 +7394,15 @@ gap: 4px;
     font-weight: 600;
   }
 
+  /* FIN-12.11 — AJUSTE PARA TELAS ESTREITAS */
+  @media (max-width: 359px) {
+    .financeiro-receita-dialog--escolha
+    .financeiro-receita-escolha button {
+      padding: 0 8px;
+      font-size: 12px;
+    }
+  }
+
 
   /* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
 
