@@ -116,7 +116,7 @@ test('creates and opens the choice dialog with its three actions', () => {
 
     const dialog = harness.manager.financeiroReceitaEscolhaDialog;
     assert.equal(harness.raiz.children.length, 1);
-    assert.equal(dialog.className, 'financeiro-receita-dialog');
+    assert.equal(dialog.className, 'financeiro-receita-dialog financeiro-receita-dialog--escolha');
     assert.equal(dialog.open, true);
     assert.equal(harness.findByText(dialog, 'Receita Mensal').tagName, 'h3');
     assert.ok(harness.findByText(dialog, 'Editar'));

@@ -47,9 +47,10 @@
 
         function abrir() {
             if (!manager.financeiroReceitaEscolhaDialog) {
+
                 var dialog = dependencias.elemento(
                     "dialog",
-                    "financeiro-receita-dialog"
+                    "financeiro-receita-dialog financeiro-receita-dialog--escolha"
                 );
 
                 var conteudo = dependencias.elemento(
