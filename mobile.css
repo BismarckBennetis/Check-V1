@@ -4133,16 +4133,19 @@ ESCOPO: SOMENTE MOBILE
     color: var(--ci-text, #edf5ef);
   }
 
-    /* FIN-15 — RECUO INTERNO E RECORTE DO PAINEL FINANCEIRO */
-  .meus-planos-painel[data-painel="financeiro"] {
+    /* PAD-UI-03 — RECUO E RECORTE PADRONIZADO DOS CINCO PAINÉIS */
+  .pagina-meus-planos > .meus-planos-painel {
     height: 100%;
     box-sizing: border-box;
     padding: 10px 0;
   }
 
-  .meus-planos-painel[data-painel="financeiro"] > .check-module-panel {
+  .pagina-meus-planos > .meus-planos-painel > .check-module-panel {
     max-height: 100%;
     border-radius: 18px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] > .check-module-panel {
     overscroll-behavior-y: auto;
   }
 
