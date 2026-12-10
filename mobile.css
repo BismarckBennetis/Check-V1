@@ -7399,6 +7399,499 @@ gap: 4px;
     font-weight: 600;
   }
 
+    /* FIN-13.2 — DIMENSÕES E CENTRALIZAÇÃO DA RECEITA EXTRA */
+
+  .financeiro-receita-dialog[open]:has(
+    .check-module-form[data-receita-extra="true"]
+  ) {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(360px, calc(100% - 32px));
+    max-width: 360px;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+
+    transform: none;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+    /* FIN-13.3 — ACABAMENTO VISUAL DA RECEITA EXTRA */
+
+  .financeiro-receita-dialog[open]:has(
+    .check-module-form[data-receita-extra="true"]
+  ) {
+     border: 1px solid #41ffac;
+    border-top-color: #b5ffdf;
+    border-bottom-color: #25cf87;
+    border-radius: 14px;
+
+    background: linear-gradient(
+      180deg,
+      #15271c,
+      #09150e
+    );
+
+    box-shadow:
+      inset 0 2px 8px rgba(91, 255, 137, 0.15),
+      0 0 12px rgba(39, 216, 91, 0.18),
+      0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .financeiro-receita-dialog
+  .check-module-form[data-receita-extra="true"] {
+    padding: 14px 12px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .financeiro-receita-dialog:has(
+    .check-module-form[data-receita-extra="true"]
+  )::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+  }
+
+    /* FIN-13.4 — TÍTULO E TIPOGRAFIA DA RECEITA EXTRA */
+
+  .financeiro-receita-dialog
+  .check-module-form[data-receita-extra="true"] {
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .financeiro-receita-dialog
+  .check-module-form[data-receita-extra="true"] h3 {
+    margin: 0 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid transparent;
+
+border-image: linear-gradient(
+  90deg,
+  transparent 0%,
+  #238d56 20%,
+  #72ffc0 50%,
+  #238d56 80%,
+  transparent 100%
+) 1;
+
+    color: #41ed86;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-field-label {
+    color: #edf5ef;
+font-size: 14px;
+font-weight: 600;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  :is(input, button, textarea) {
+    font-family: "Segoe UI", sans-serif;
+  }
+
+    /* FIN-13.5 — ACABAMENTO DOS CAMPOS DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  input:is([type="text"], [type="date"], [name="valor"]) {
+    min-height: 44px;
+    border: 1px solid rgba(73, 223, 121, 0.30);
+    border-radius: 10px;
+    background: #09110d;
+    color: #f1f7f3;
+    font-size: 14px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  input:is([type="text"], [type="date"], [name="valor"]):focus {
+    border-color: #49df79;
+    outline: none;
+    box-shadow: 0 0 6px rgba(73, 223, 121, 0.30);
+  }
+
+    /* FIN-13.6 — ÍCONES DOS CAMPOS DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-field-label::before {
+    content: "";
+    display: inline-block;
+   width: 19px;
+height: 19px;
+margin-right: 8px;
+vertical-align: -4px;
+
+    background-color: #41ed86;
+    mask: var(--icone-campo) center / contain no-repeat;
+  }
+
+  /* Descrição */
+  .check-module-form[data-receita-extra="true"]
+  [data-field="titulo"] {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 12V3h9l9 9-9 9z'/%3E%3Ccircle cx='8' cy='8' r='1'/%3E%3C/svg%3E");
+  }
+
+  /* Valor */
+  .check-module-form[data-receita-extra="true"]
+  [data-field="valor"] {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0'/%3E%3C/svg%3E");
+  }
+
+  /* Data */
+  .check-module-form[data-receita-extra="true"]
+  [data-field="data"] {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 2v6M17 2v6M3 10h18'/%3E%3C/svg%3E");
+  }
+
+  /* Comprovante */
+  .check-module-form[data-receita-extra="true"]
+  [data-field="arquivoComprovante"] {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M21 11L11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6'/%3E%3C/svg%3E");
+  }
+
+    /* FIN-13.7 — ACABAMENTO DO COMPROVANTE DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 6px;
+    border: 1px solid rgba(73, 223, 121, 0.30);
+    border-radius: 10px;
+    background: #09110d;
+    color: #c4d4c9;
+    font-size: 11px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  input[type="file"]::file-selector-button {
+    height: 30px;
+    padding: 0 10px;
+    margin-right: 8px;
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+    border-radius: 8px;
+
+    background: linear-gradient(
+      180deg,
+      #145629 0%,
+      #092b17 45%,
+      #071b0e 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(91, 255, 137, 0.25),
+      0 0 6px rgba(39, 216, 91, 0.22);
+
+    color: #f1f7f3;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+    /* FIN-13.8 — BOTÕES DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions button {
+    width: 140px;
+    min-height: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-save {
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+
+    background: linear-gradient(
+      180deg,
+      #145629 0%,
+      #092b17 45%,
+      #071b0e 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(91, 255, 137, 0.25),
+      inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+      0 0 8px rgba(39, 216, 91, 0.22);
+
+    color: #f1f7f3;
+  }
+
+    /* FIN-13.9.2 — ÍCONE DO CABEÇALHO DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"] h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .check-module-form[data-receita-extra="true"] h3::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 34px;
+    height: 24px;
+
+    border-right: 1px solid #49df79;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.7'%3E%3Cellipse cx='15' cy='5' rx='7' ry='3'/%3E%3Cpath d='M8 5v5M22 5v10c0 2-3 3-6 3M22 10c0 2-3 3-6 3'/%3E%3Cellipse cx='8' cy='13' rx='6' ry='3'/%3E%3Cpath d='M2 13v7c0 4 12 4 12 0v-7M2 16.5c0 4 12 4 12 0'/%3E%3C/svg%3E")
+      left center / 25px 24px no-repeat;
+  }
+
+    /* FIN-13.9.5 — TEXTO DE EXEMPLO DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  input[name="titulo"]::placeholder {
+    color: #82948a;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+    /* FIN-13.9.6 — ÁREA DE ANEXO DA RECEITA EXTRA */
+
+  .fin13-anexo-linha,
+  .fin13-anexo-info {
+    display: none;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  [data-field="arquivoComprovante"] {
+    position: relative;
+  }
+
+    .check-module-form[data-receita-extra="true"]
+  input[name="arquivoComprovante"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid #315d46;
+    border-radius: 10px;
+    background: #09170f;
+  }
+
+    .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-coluna {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    padding-left: 10px;
+    border-left: 1px solid #38664d;
+  }
+
+      /* FIN-13.10.3 — BOTÃO DE REMOÇÃO DO ANEXO */
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover {
+    position: relative;
+    align-self: flex-end;
+
+    width: 20px;
+    min-width: 20px;
+    max-width: 20px;
+
+    height: 20px;
+    min-height: 20px;
+    max-height: 20px;
+
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 4px;
+    padding: 0;
+
+    border: 1px solid #ff6b6b;
+    border-top-color: #ffb0b0;
+    border-bottom-color: #c83c3c;
+    border-radius: 50%;
+
+    background: linear-gradient(
+      180deg,
+      #6e1e1e 0%,
+      #491212 45%,
+      #2a0909 100%
+    );
+
+    box-shadow:
+      inset 0 1px 4px rgba(255, 170, 170, 0.18),
+      0 0 6px rgba(255, 70, 70, 0.28);
+
+    color: #ffffff;
+    font-size: 0;
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover::before,
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 1.5px;
+    background: #ffffff;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-remover[hidden] {
+    display: none;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+    padding: 9px 10px;
+
+    border: 1px solid #49df79;
+    border-radius: 8px;
+    background: linear-gradient(
+      180deg, #237e42, #124b28, #082014
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(91, 255, 137, 0.25),
+      0 0 6px rgba(39, 216, 91, 0.22);
+
+    color: #f1f7f3;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-botao::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3M7 8l5-5 5 5M4 15v6h16v-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+.fin13-anexo-nome {
+    flex: 1;
+    min-width: 0;
+    color: #c4d4c9;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+  .check-module-form[data-receita-extra="true"]
+  .fin13-anexo-info {
+    display: block;
+    padding: 4px;
+    color: #a8bdb0;
+    font-size: 11px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  [data-field="arquivoComprovante"]:focus-within
+  .fin13-anexo-linha {
+    outline: 1px solid #49df79;
+  }
+
+    /* FIN-13.9.7 — ÍCONES DOS BOTÕES DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions button::before {
+    content: "";
+    width: 16px;
+height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icone-acao) center / contain no-repeat;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-save {
+    --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M7 3v7h10V3M7 21v-7h10v7'/%3E%3C/svg%3E");
+  }
+
+      .check-module-form[data-receita-extra="true"]
+  .check-module-cancel {
+    border: 1px solid #687b70;
+    border-top-color: #aebfb5;
+    border-bottom-color: #35483d;
+
+    background: linear-gradient(
+      180deg,
+      #394940 0%,
+      #202e26 45%,
+      #0b1510 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(190, 215, 200, 0.25),
+      inset 0 -2px 6px rgba(80, 110, 92, 0.15),
+      0 0 8px rgba(130, 160, 142, 0.15),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+
+    color: #f1f7f3;
+
+    --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E");
+  }
+
   /* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
 
   @media (max-width: 999px) {

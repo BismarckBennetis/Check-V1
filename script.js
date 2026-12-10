@@ -1461,6 +1461,52 @@ function limitarValor(valor, minimo, maximo) {
             wrapper.appendChild(elemento("span", "check-module-field-label", descritor.label));
             wrapper.appendChild(controle);
         }
+
+                        if (descritor.name === "arquivoComprovante" && descritor.type === "file") {
+            var linhaAnexo = elemento("span", "fin13-anexo-linha");
+            var botaoAnexo = elemento("span", "fin13-anexo-botao", "Anexar comprovante");
+            var colunaAnexo = elemento("span", "fin13-anexo-coluna");
+            var removerAnexo = elemento("button", "fin13-anexo-remover", "×");
+            var nomeAnexo = elemento("span", "fin13-anexo-nome", "Nenhum arquivo selecionado");
+            var infoAnexo = elemento("span", "fin13-anexo-info", "PDF, JPG, PNG ou WebP · Até 1 MB");
+
+            removerAnexo.type = "button";
+            removerAnexo.hidden = true;
+            removerAnexo.setAttribute("aria-label", "Remover arquivo selecionado");
+
+            colunaAnexo.appendChild(removerAnexo);
+            colunaAnexo.appendChild(nomeAnexo);
+
+            linhaAnexo.appendChild(botaoAnexo);
+            linhaAnexo.appendChild(colunaAnexo);
+
+            wrapper.appendChild(linhaAnexo);
+            wrapper.appendChild(infoAnexo);
+
+            botaoAnexo.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    controle.click();
+});
+
+            removerAnexo.addEventListener("click", function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                controle.value = "";
+                nomeAnexo.textContent = "Nenhum arquivo selecionado";
+                removerAnexo.hidden = true;
+            });
+
+            controle.addEventListener("change", function () {
+                nomeAnexo.textContent = controle.files.length
+                    ? controle.files[0].name
+                    : "Nenhum arquivo selecionado";
+
+                removerAnexo.hidden = !controle.files.length;
+            });
+        }
+
         wrapper.dataset.field = descritor.name;
         return wrapper;
     }
@@ -2078,7 +2124,27 @@ manager.editingId = null;
 
             if (campoDescricao) campoDescricao.hidden = receitaExtra;
             if (campoPrioridade) campoPrioridade.hidden = receitaExtra;
-            if (campoComprovante) campoComprovante.hidden = receitaExtra;
+            if (campoComprovante) campoComprovante.hidden = false;
+                        if (campoComprovante) {
+                var nomeAnexo = campoComprovante.querySelector(".fin13-anexo-nome");
+                var rotuloAnexo = campoComprovante.querySelector(".check-module-field-label");
+
+                if (nomeAnexo) {
+                    nomeAnexo.textContent = "Nenhum arquivo selecionado";
+                }
+
+                                var removerAnexo = campoComprovante.querySelector(".fin13-anexo-remover");
+
+                if (removerAnexo) {
+                    removerAnexo.hidden = true;
+                }
+
+                if (rotuloAnexo) {
+                    rotuloAnexo.textContent = receitaExtra
+                        ? "Comprovante"
+                        : "Comprovante (opcional, até 1 MB)";
+                }
+            }
             if (campoPago) campoPago.hidden = receitaExtra;
 
             // Receita extra já é considerada recebida.
@@ -2094,6 +2160,13 @@ manager.editingId = null;
                 rotuloTitulo.textContent = receitaExtra
                     ? "Descrição da receita"
                     : "Título";
+            }
+
+                        // FIN-13.9.5 — Exemplo de descrição da receita extra.
+            if (configuracao.id === "financeiro" && manager.form.elements.titulo) {
+                manager.form.elements.titulo.placeholder = receitaExtra
+                    ? "Ex.: Venda, freela, comissão..."
+                    : "";
             }
 
             // Ajusta o rótulo da data.
