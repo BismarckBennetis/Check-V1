@@ -4133,7 +4133,16 @@ ESCOPO: SOMENTE MOBILE
     color: var(--ci-text, #edf5ef);
   }
 
+    /* FIN-15 — RECUO INTERNO E RECORTE DO PAINEL FINANCEIRO */
+  .meus-planos-painel[data-painel="financeiro"] {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 10px 0;
+  }
+
   .meus-planos-painel[data-painel="financeiro"] > .check-module-panel {
+    max-height: 100%;
+    border-radius: 18px;
     overscroll-behavior-y: auto;
   }
 
