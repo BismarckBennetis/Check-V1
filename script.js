@@ -1882,6 +1882,139 @@ function limitarValor(valor, minimo, maximo) {
             manager.botaoNovoFinanceiro
         );
 
+                // FIN-19.3 — CALENDARIO MENSAL NATIVO
+
+        var calendarioMensal = elemento(
+            "label",
+            "check-finance-header-month financeiro-calendario-mensal"
+        );
+
+        var rotuloCalendarioMensal = elemento(
+            "span",
+            "financeiro-calendario-mensal__rotulo"
+        );
+
+        var inputCalendarioMensal = elemento(
+            "input",
+            "financeiro-calendario-mensal__input"
+        );
+
+        inputCalendarioMensal.type = "date";
+
+        inputCalendarioMensal.setAttribute(
+            "aria-label",
+            "Selecionar mês financeiro"
+        );
+
+        manager.atualizarCalendarioMensal = function () {
+
+            var partes = manager.filter.split("-");
+
+            var data = new Date(
+                Number(partes[0]),
+                Number(partes[1]) - 1,
+                1,
+                12
+            );
+
+            var mes = data.toLocaleDateString("pt-BR", {
+                month: "long"
+            });
+
+            rotuloCalendarioMensal.textContent =
+                mes.charAt(0).toUpperCase() +
+                mes.slice(1) +
+                "/" +
+                partes[0].slice(-2);
+
+            if (
+                inputCalendarioMensal.value.slice(0, 7) !==
+                manager.filter
+            ) {
+                inputCalendarioMensal.value =
+                    manager.filter + "-01";
+            }
+
+            var opcoes = Array.from(
+                manager.financeiroHeaderMonthSelect.children
+            ).map(function (opcao) {
+                return opcao.value;
+            }).sort();
+
+            if (opcoes.length) {
+
+                inputCalendarioMensal.min =
+                    opcoes[0] + "-01";
+
+                var ultimoMes = opcoes[
+                    opcoes.length - 1
+                ].split("-");
+
+                var ultimoDia = new Date(
+                    Number(ultimoMes[0]),
+                    Number(ultimoMes[1]),
+                    0,
+                    12
+                );
+
+                inputCalendarioMensal.max =
+                    dataISO(ultimoDia);
+            }
+        };
+
+        inputCalendarioMensal.addEventListener(
+            "click",
+            function (evento) {
+
+                if (
+                    typeof inputCalendarioMensal.showPicker ===
+                    "function"
+                ) {
+                    try {
+                        inputCalendarioMensal.showPicker();
+                        evento.preventDefault();
+                    } catch (erro) {
+                        // Preserva o comportamento nativo.
+                    }
+                }
+            }
+        );
+
+        inputCalendarioMensal.addEventListener(
+            "change",
+            function () {
+
+                if (!inputCalendarioMensal.value) {
+                    manager.atualizarCalendarioMensal();
+                    return;
+                }
+
+                manager.filter =
+                    inputCalendarioMensal.value.slice(0, 7);
+
+                manager.intencaoConsultaMensal = "manual";
+
+                sincronizarMesFinanceiro();
+                manager.render();
+                renderizarFinanceiroInicio();
+            }
+        );
+
+        calendarioMensal.appendChild(
+            rotuloCalendarioMensal
+        );
+
+        calendarioMensal.appendChild(
+            inputCalendarioMensal
+        );
+
+        cabecalho.insertBefore(
+            calendarioMensal,
+            manager.botaoNovoFinanceiro
+        );
+
+        manager.atualizarCalendarioMensal();
+
         } else {
             barra.appendChild(manager.filterSelect);
         }
@@ -2007,6 +2140,371 @@ function limitarValor(valor, minimo, maximo) {
             raiz.appendChild(manager.form);
         }
 
+                // FIN-18.3 — CONSOLIDACAO MENSAL DE DESPESAS (SOMENTE LEITURA)
+        if (configuracao.id === "financeiro") {
+            var graficoFinanceiro = elemento("section", "financeiro-grafico");
+            graficoFinanceiro.setAttribute("aria-label", "Gráfico mensal de despesas");
+
+            var cabecalhoGrafico = elemento("div", "financeiro-grafico__cabecalho");
+            var totalGrafico = elemento("div", "financeiro-grafico__total");
+            totalGrafico.appendChild(elemento("span", "", "TOTAL:"));
+            var valorGrafico = elemento("strong", "financeiro-grafico__valor", "—");
+            totalGrafico.appendChild(valorGrafico);
+
+            var vencimentoGrafico = elemento("div", "financeiro-grafico__vencimento");
+            var rotuloDataGrafico = elemento("span", "", "Mês:");
+            var dataGrafico = elemento("strong", "financeiro-grafico__data", "—");
+            vencimentoGrafico.appendChild(rotuloDataGrafico);
+            vencimentoGrafico.appendChild(dataGrafico);
+
+            var separadorGrafico = elemento("div", "financeiro-grafico__separador");
+            var areaGrafico = elemento("div", "financeiro-grafico__area");
+            var eixoValores = elemento("div", "financeiro-grafico__eixo-valores");
+            var eixoMeses = elemento("div", "financeiro-grafico__eixo-meses");
+            var rolagemGrafico = elemento("div", "financeiro-grafico__rolagem");
+            var mesesGrafico = [];
+            var colunasGrafico = [];
+            var marcasEscala = [];
+            var mesSelecionadoGrafico = null;
+            var posicaoPendenteGrafico = null;
+            var dadosGraficoDisponiveis = false;
+            var nomesMesesGrafico = [
+                "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+                "Jul", "Ago", "Set", "Out", "Nov", "Dez"
+            ];
+
+            for (var i = 0; i < 4; i++) {
+                var marca = elemento("span", "", "R$ 0");
+                marcasEscala.push(marca);
+                eixoValores.appendChild(marca);
+            }
+
+            function atualizarEscalaGrafico() {
+
+                if (!dadosGraficoDisponiveis) return;
+                if (posicaoPendenteGrafico !== null && rolagemGrafico.clientWidth > 0) {
+                    var colunaPendente = colunasGrafico[posicaoPendenteGrafico];
+                    if (colunaPendente) {
+                        rolagemGrafico.scrollLeft = Math.max(0,
+                            colunaPendente.offsetLeft - rolagemGrafico.clientWidth / 2 +
+                            colunaPendente.offsetWidth / 2);
+                    }
+                    posicaoPendenteGrafico = null;
+                }
+                var inicio = rolagemGrafico.scrollLeft;
+                var largura = rolagemGrafico.clientWidth;
+                var fim = inicio + largura;
+
+                var maiorValor = 0;
+                var menorValor = Infinity;
+
+                // IDENTIFICAR OS VALORES VISIVEIS
+
+                colunasGrafico.forEach(function (coluna, indice) {
+
+                    var visivel = largura > 0
+                        ? coluna.offsetLeft < fim &&
+                          coluna.offsetLeft + coluna.offsetWidth > inicio
+                        : indice < 7;
+
+                    if (visivel) {
+
+                        var valor = mesesGrafico[indice].valor;
+
+                        maiorValor = Math.max(
+                            maiorValor,
+                            valor
+                        );
+
+                        if (valor > 0) {
+                            menorValor = Math.min(
+                                menorValor,
+                                valor
+                            );
+                        }
+                    }
+                });
+
+                // ESCALA LINEAR PADRAO
+
+                var base = Math.max(1, maiorValor / 3);
+
+                var potencia = Math.pow(
+                    10,
+                    Math.floor(Math.log10(base))
+                );
+
+                var passo = [
+                    1, 2, 2.5, 3, 4, 5, 6, 7.5, 10
+                ].find(function (numero) {
+                    return numero * potencia >= base;
+                }) * potencia;
+
+                var limite = passo * 3;
+
+                var escala = [
+                    0,
+                    passo,
+                    passo * 2,
+                    limite
+                ];
+
+                // ESCALA HIBRIDA ADAPTATIVA
+
+                var escalaHibrida = false;
+
+                if (
+                    Number.isFinite(menorValor) &&
+                    menorValor > 0 &&
+                    maiorValor / menorValor >= 8
+                ) {
+
+                    var potenciaMenor = Math.pow(
+                        10,
+                        Math.floor(Math.log10(menorValor))
+                    );
+
+                    var referenciaMenor = [
+                        1, 2, 2.5, 5
+                    ].filter(function (numero) {
+
+                        return numero * potenciaMenor <= menorValor;
+
+                    }).pop() * potenciaMenor;
+
+                    if (
+                        referenciaMenor > 0 &&
+                        referenciaMenor < passo
+                    ) {
+
+                        escala[1] = referenciaMenor;
+
+                        escala[2] = Math.min(
+                            referenciaMenor * 2,
+                            passo * 2
+                        );
+
+                        escalaHibrida = true;
+                    }
+                }
+
+                // ATUALIZAR AS QUATRO MARCACOES
+
+                marcasEscala.forEach(function (marca, indice) {
+
+                    var valor = escala[3 - indice];
+
+                    marca.textContent =
+                        "R$ " + valor.toLocaleString("pt-BR", {
+                            maximumFractionDigits: 2
+                        });
+                });
+
+                // CALCULAR ALTURA POR FAIXAS
+
+                function calcularAlturaBarra(valor) {
+
+                    if (valor <= 0) {
+                        return 0;
+                    }
+
+                    if (valor >= escala[3]) {
+                        return 100;
+                    }
+
+                    for (var faixa = 0; faixa < 3; faixa++) {
+
+                        var inferior = escala[faixa];
+                        var superior = escala[faixa + 1];
+
+                        if (valor <= superior) {
+
+                            var proporcao =
+                                (valor - inferior) /
+                                (superior - inferior);
+
+                            return (
+                                (faixa + proporcao) / 3
+                            ) * 100;
+                        }
+                    }
+
+                    return 100;
+                }
+
+                // ATUALIZAR AS BARRAS
+
+                colunasGrafico.forEach(function (coluna, indice) {
+
+                    var barra = coluna.querySelector(
+                        ".financeiro-grafico__barra"
+                    );
+
+                    barra.style.height =
+                        calcularAlturaBarra(
+                            mesesGrafico[indice].valor
+                        ) + "%";
+                });
+
+                // IDENTIFICAR O TIPO DE ESCALA
+
+                var previaGrafico = graficoFinanceiro.querySelector(
+                    ".financeiro-grafico__previa"
+                );
+
+                if (previaGrafico) {
+
+                    previaGrafico.textContent = escalaHibrida
+                        ? "Escala não linear"
+                        : "Escala linear";
+                }
+            }
+
+            function selecionarMesGrafico(indice) {
+                var item = mesesGrafico[indice];
+                if (!item || !dadosGraficoDisponiveis) return;
+                mesSelecionadoGrafico = item.numero;
+
+                colunasGrafico.forEach(function (coluna, posicao) {
+                    coluna.classList.toggle("selecionado", posicao === indice);
+                    coluna.setAttribute("aria-pressed", String(posicao === indice));
+                });
+
+                valorGrafico.textContent = formatarMoeda(item.centavos);
+                // Uma data só quando todos os registros têm o mesmo vencimento.
+                rotuloDataGrafico.textContent = item.dia !== null ? "Vencimento:" : "Mês:";
+                dataGrafico.textContent = (item.dia !== null ? item.dia + ", " : "") +
+                    item.mes + " - " + item.ano;
+            }
+
+            function numeroMesGrafico(data) {
+                return Number(data.slice(0, 4)) * 12 + Number(data.slice(5, 7)) - 1;
+            }
+
+            function criarColunasGrafico() {
+                limpar(eixoMeses);
+                colunasGrafico = [];
+                mesesGrafico.forEach(function (item, indice) {
+                    var coluna = elemento("button", "financeiro-grafico__coluna");
+                    coluna.type = "button";
+                    var trilho = elemento("span", "financeiro-grafico__trilho");
+                    var barra = elemento("span", "financeiro-grafico__barra");
+                    barra.style.height = "0%";
+                    trilho.appendChild(barra);
+                    coluna.appendChild(trilho);
+                    coluna.appendChild(elemento("span", "financeiro-grafico__mes", item.mes));
+                    coluna.addEventListener("click", function () {
+                        selecionarMesGrafico(indice);
+                    });
+                    colunasGrafico.push(coluna);
+                    eixoMeses.appendChild(coluna);
+                });
+                eixoMeses.style.width = (mesesGrafico.length / 7 * 100) + "%";
+            }
+
+            manager.atualizarGraficoFinanceiro = function (registros) {
+                if (!Array.isArray(registros)) {
+                    dadosGraficoDisponiveis = false;
+                    valorGrafico.textContent = "—";
+                    rotuloDataGrafico.textContent = "Mês:";
+                    dataGrafico.textContent = "—";
+                    marcasEscala.forEach(function (marca) { marca.textContent = "—"; });
+                    colunasGrafico.forEach(function (coluna) {
+                        coluna.querySelector(".financeiro-grafico__barra").style.height = "0%";
+                        coluna.classList.remove("selecionado");
+                        coluna.setAttribute("aria-pressed", "false");
+                        coluna.setAttribute("aria-label", "Dados indisponíveis");
+                        coluna.disabled = true;
+                    });
+                    graficoFinanceiro.querySelector(".financeiro-grafico__previa").textContent =
+                        "Dados indisponíveis";
+                    return;
+                }
+
+                var atual = numeroMesGrafico(obterDataCivilFinanceiro());
+                var totais = Object.create(null);
+                var primeiro = atual - 12;
+                var ultimo = atual + 12;
+                // Mantém o intervalo já consultado durante a sessão.
+                var primeiroAnterior = mesesGrafico.length ? mesesGrafico[0].numero : null;
+                var ultimoAnterior = mesesGrafico.length ? mesesGrafico[mesesGrafico.length - 1].numero : null;
+                if (primeiroAnterior !== null) {
+                    primeiro = Math.min(primeiro, primeiroAnterior);
+                    ultimo = Math.max(ultimo, ultimoAnterior);
+                }
+
+                registros.forEach(function (registro) {
+                    if (registro.tipo !== "despesa" && registro.tipo !== "conta") return;
+                    if (registro.pago) return;
+                    var numero = numeroMesGrafico(registro.data);
+                    var dia = Number(registro.data.slice(8, 10));
+                    if (!totais[numero]) {
+                        totais[numero] = { centavos: 0, dia: dia };
+                    }
+                    totais[numero].centavos += registro.valorCentavos;
+                    if (totais[numero].dia !== dia) totais[numero].dia = null;
+                    primeiro = Math.min(primeiro, numero);
+                    ultimo = Math.max(ultimo, numero);
+                });
+
+                var mudouIntervalo = primeiro !== primeiroAnterior || ultimo !== ultimoAnterior;
+                var deslocamento = rolagemGrafico.scrollLeft;
+                var larguraAnterior = mesesGrafico.length ? eixoMeses.offsetWidth / mesesGrafico.length : 0;
+                mesesGrafico = [];
+                for (var numero = primeiro; numero <= ultimo; numero++) {
+                    var total = totais[numero];
+                    var centavos = total ? total.centavos : 0;
+                    mesesGrafico.push({
+                        numero: numero,
+                        mes: nomesMesesGrafico[numero % 12],
+                        ano: Math.floor(numero / 12),
+                        centavos: centavos,
+                        valor: centavos / 100,
+                        dia: total ? total.dia : null
+                    });
+                }
+
+                if (mudouIntervalo) {
+                    criarColunasGrafico();
+                    if (primeiroAnterior !== null && larguraAnterior > 0) {
+                        rolagemGrafico.scrollLeft = deslocamento +
+                            (primeiroAnterior - primeiro) * larguraAnterior;
+                    } else {
+                        posicaoPendenteGrafico = (mesSelecionadoGrafico === null ? atual : mesSelecionadoGrafico) - primeiro;
+                    }
+                }
+
+                dadosGraficoDisponiveis = true;
+                colunasGrafico.forEach(function (coluna, indice) {
+                    var item = mesesGrafico[indice];
+                    coluna.disabled = false;
+                    coluna.setAttribute("aria-label", item.mes + " de " + item.ano +
+                        ": " + formatarMoeda(item.centavos));
+                });
+                selecionarMesGrafico((mesSelecionadoGrafico === null ? atual : mesSelecionadoGrafico) - primeiro);
+                atualizarEscalaGrafico();
+            };
+
+            rolagemGrafico.appendChild(eixoMeses);
+            areaGrafico.appendChild(eixoValores);
+            areaGrafico.appendChild(rolagemGrafico);
+            cabecalhoGrafico.appendChild(totalGrafico);
+            cabecalhoGrafico.appendChild(vencimentoGrafico);
+            graficoFinanceiro.appendChild(separadorGrafico);
+            graficoFinanceiro.appendChild(cabecalhoGrafico);
+            graficoFinanceiro.appendChild(areaGrafico);
+            graficoFinanceiro.appendChild(elemento("span", "financeiro-grafico__previa", "Escala linear"));
+            raiz.appendChild(graficoFinanceiro);
+
+            rolagemGrafico.addEventListener("scroll", atualizarEscalaGrafico, { passive: true });
+            if (typeof ResizeObserver === "function") {
+                var observadorGrafico = new ResizeObserver(atualizarEscalaGrafico);
+                observadorGrafico.observe(rolagemGrafico);
+            }
+        }
+
+
+
         raiz.appendChild(manager.list);
         raiz.appendChild(manager.empty);
 
@@ -2025,13 +2523,18 @@ function limitarValor(valor, minimo, maximo) {
     var registros;
     try {
         registros = escopo.CheckData.listar(configuracao.id);
-    } catch (erro) {
+        } catch (erro) {
+        if (manager.atualizarGraficoFinanceiro)
+            manager.atualizarGraficoFinanceiro(null);
+
         limpar(manager.list);
         manager.empty.hidden = true;
         configuracao.renderSummary(manager.summary, [], manager.filter, erro);
         atribuirStatus(manager, erro.message, "erro");
         return;
     }
+    if (manager.atualizarGraficoFinanceiro)
+    manager.atualizarGraficoFinanceiro(registros);
     if (manager.filterSelect) manager.filterSelect.value = manager.filter;
     var filtrados = configuracao.filterRecords(
         registros,
@@ -2638,6 +3141,9 @@ var estadoFinanceiroGeral = null;
         sincronizar(financeiro.financeiroHeaderMonthSelect, "mes-completo-ano", "Consultar registros por mês");
         sincronizar(seletorMesInicio, "mes-completo", "Selecionar mês financeiro");
         competenciaOpcoesFinanceiro = competenciaAtual;
+                if (financeiro.atualizarCalendarioMensal) {
+            financeiro.atualizarCalendarioMensal();
+        }
     }
 
     function instalarMesInicio() {
@@ -3130,6 +3636,9 @@ function renderizarListaDiaFinanceiro() {
         } else {
             try {
                 var registros = escopo.CheckData.listar("financeiro");
+                if (typeof financeiro.atualizarGraficoFinanceiro === "function") {
+    financeiro.atualizarGraficoFinanceiro(registros);
+}
                 escopo.CheckFinanceiroRenderizadores.atualizarEstadosTemporais(financeiro.list, registros);
                 renderizarResumoFinanceiro(financeiro.summary, registros, financeiro.filter, null);
             } catch (erro) {

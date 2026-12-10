@@ -255,7 +255,12 @@ function createRealPanel(config, checkData, options = {}) {
         createCalls: 0
     };
     const escopo = {
-        CheckData: checkData || { listar: () => [] },
+    CheckClock: {
+        obterEstado: () => ({
+            dataLocal: '2026-12-06'
+        })
+    },
+    CheckData: checkData || { listar: () => [] },
         CheckFinanceiroReceitasExtras: {
             criarDialogo() { return { abrir() {} }; }
         },
@@ -287,6 +292,18 @@ function createRealPanel(config, checkData, options = {}) {
         matchingBrace(script, script.indexOf('{', inicioIcone)) + 1
     );
 
+        const extrairDependencia = nome => {
+        const inicio = script.indexOf('function ' + nome + '(');
+        assert.notEqual(inicio, -1);
+
+        return script.slice(
+            inicio,
+            matchingBrace(
+                script,
+                script.indexOf('{', inicio)
+            ) + 1
+        );
+    };
 
     const createPanel = new Function(
         'document', 'limpar', 'elemento', 'competenciaInicialPaineis', 'criarBotao',
@@ -296,7 +313,10 @@ function createRealPanel(config, checkData, options = {}) {
         `
         ${mapaIcones};
         ${funcaoIcone}
-        var financeiro;
+${extrairDependencia('dataISO')}
+${extrairDependencia('obterDataCivilFinanceiro')}
+${extrairDependencia('formatarMoeda')}
+var financeiro;
         return (${createPanelImplementation});
         `
 

@@ -8057,8 +8057,8 @@ height: 16px;
       max-width: 110px;
       min-width: 110px;
 
-      height: 26px;
-      min-height: 26px;
+      height: 22px;
+      min-height: 22px;
 
       margin: 0;
       padding: 0 8px 0 0;
@@ -10152,4 +10152,434 @@ svg[aria-label="Sem horário"] {
 
 .financeiro-parcelas-dialog__cancel {
   --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E");
+}
+
+/* FIN-18.1 — GRAFICO FINANCEIRO MENSAL */
+
+@media (max-width: 652px) {
+
+  .financeiro-grafico {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 6px 4px;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    font-family: "Segoe UI", sans-serif;
+  }
+
+    /* CABECALHO COMPACTO DO GRAFICO */
+
+    .financeiro-grafico__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+
+    width: 100%;
+    white-space: nowrap;
+
+    padding: 6px 0;
+    box-sizing: border-box;
+  }
+
+    .financeiro-grafico__total,
+  .financeiro-grafico__vencimento {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .financeiro-grafico__valor {
+    color: #ff525c;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .financeiro-grafico__data {
+    color: #41ed86;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* SEPARADOR — PAD-UI-02 */
+
+      .financeiro-grafico__separador {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 6px 0 0;
+
+    transform: translateY(4px);
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #238d56 20%,
+      #72ffc0 50%,
+      #238d56 80%,
+      transparent 100%
+    );
+  }
+
+  /* AREA DO GRAFICO — SEM MOLDURA INTERNA */
+
+    .financeiro-grafico__area {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+
+    --altura-grafico: 100px;
+  }
+  .financeiro-grafico__area {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+
+    --altura-grafico: 100px;
+  }
+
+  /* EIXO VERTICAL */
+
+  .financeiro-grafico__eixo-valores {
+    position: relative;
+    height: var(--altura-grafico);
+
+    color: #aebfb5;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .financeiro-grafico__eixo-valores span {
+    position: absolute;
+    right: 7px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+
+    .financeiro-grafico__eixo-valores span:nth-child(1) {
+    top: 0;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(2) {
+    top: 33.3333%;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(3) {
+    top: 66.6667%;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(4) {
+    top: 100%;
+  }
+
+  /* EIXO HORIZONTAL */
+
+  .financeiro-grafico__eixo-meses {
+    position: relative;
+    display: flex;
+    gap: 5px;
+
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .financeiro-grafico__eixo-meses::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--altura-grafico);
+
+    box-sizing: border-box;
+
+    border-top: 1px dashed #456457;
+    border-left: 1px solid #849f90;
+    border-bottom: 1px solid #849f90;
+
+    pointer-events: none;
+  }
+
+    .financeiro-grafico__eixo-meses::after {
+    content: "";
+    position: absolute;
+
+    top: calc(var(--altura-grafico) / 3);
+    height: calc(var(--altura-grafico) / 3);
+
+    left: 0;
+    right: 0;
+
+    border-top: 1px dashed #456457;
+    border-bottom: 1px dashed #456457;
+
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* COLUNAS MENSAIS */
+
+  .financeiro-grafico__coluna {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .financeiro-grafico__trilho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: var(--altura-grafico);
+  }
+
+  /* BARRAS ESMERALDA */
+
+  .financeiro-grafico__barra {
+  width: 62%;
+  max-width: 20px;
+  border-radius: 6px 6px 0 0;
+
+  background: linear-gradient(
+    180deg,
+    #00e998 0%,
+    #08a769 48%,
+    #06583b 100%
+  );
+
+  box-shadow:
+    inset 0 1px 2px rgba(160, 255, 210, 0.25);
+}
+
+  .financeiro-grafico__coluna.selecionado
+  .financeiro-grafico__barra {
+    background: linear-gradient(
+      180deg,
+      #54ffc0 0%,
+      #00cb7d 48%,
+      #08794e 100%
+    );
+  }
+
+  /* ROTULOS DOS MESES */
+
+  .financeiro-grafico__mes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 20px;
+    border-radius: 10px;
+
+    color: #b5c7bd;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .financeiro-grafico__coluna.selecionado
+  .financeiro-grafico__mes {
+    background: #086343;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* IDENTIFICACAO TEMPORARIA DO PROTOTIPO */
+
+  .financeiro-grafico__previa {
+    color: #82948a;
+    font-size: 10px;
+    text-align: center;
+  }
+}
+
+/* FIN-18.2 — ROLAGEM E INTERATIVIDADE DO GRAFICO */
+
+@media (max-width: 652px) {
+
+  /* ROLAGEM HORIZONTAL INDEPENDENTE */
+
+  .financeiro-grafico__rolagem {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .financeiro-grafico__rolagem::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* EIXO VERTICAL FIXO */
+
+  .financeiro-grafico__eixo-valores {
+    box-sizing: border-box;
+    border-right: 1px solid #849f90;
+  }
+
+  .financeiro-grafico__eixo-meses {
+    box-sizing: border-box;
+  }
+
+  .financeiro-grafico__eixo-meses::before {
+    border-left: none;
+  }
+
+  /* COLUNAS INTERATIVAS */
+
+  .check-module-panel button.financeiro-grafico__coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+  }
+
+  .check-module-panel button.financeiro-grafico__coluna:hover {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .check-module-panel button.financeiro-grafico__coluna:focus-visible {
+    outline: 1px solid #41ed86;
+    outline-offset: -1px;
+    border-radius: 5px;
+  }
+}
+
+/* FIN-19.1 — INDICADORES FINANCEIROS VERDE GRAFITE */
+@media (max-width: 652px) {
+
+  .financeiro-resumo-visual
+  .financeiro-campo-personalizado__value {
+
+    background: linear-gradient(
+      180deg,
+      #303b35 0%,
+      #232e28 100%
+    );
+
+    border-color: #47564d;
+
+    box-shadow: none;
+  }
+
+}
+
+/* FIN-19.3 — CALENDARIO MENSAL NATIVO */
+
+.financeiro-calendario-mensal {
+  display: none;
+}
+
+@media (max-width: 652px) {
+
+  .meus-planos-painel[data-painel="financeiro"]
+  .check-module-header
+  > select.check-finance-header-month {
+    display: none;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"]
+  .check-module-header
+  > .financeiro-calendario-mensal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 22px;
+    min-height: 22px;
+
+    padding: 0 15px 0 4px;
+    cursor: pointer;
+  }
+
+  .financeiro-calendario-mensal__rotulo {
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .financeiro-calendario-mensal::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    border-right: 1.5px solid #edf5ef;
+    border-bottom: 1.5px solid #edf5ef;
+
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .financeiro-calendario-mensal__input {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+
+    cursor: pointer;
+  }
+
+  .financeiro-calendario-mensal__input
+  ::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+
+  .financeiro-calendario-mensal:focus-within {
+    outline: 1px solid #41ed86;
+    outline-offset: 1px;
+  }
+
 }
