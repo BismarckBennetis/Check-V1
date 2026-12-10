@@ -7377,14 +7377,44 @@ gap: 4px;
   justify-content: center;
 }
 
+    /* FIN-16.1 — CABEÇALHO E SEPARADOR DA RECEITA MENSAL */
+
   .financeiro-receita-dialog--escolha h2,
   .financeiro-receita-dialog--escolha h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
     margin: 0 0 10px;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(73, 223, 121, 0.25);
+
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #238d56 20%,
+      #72ffc0 50%,
+      #238d56 80%,
+      transparent 100%
+    ) 1;
+
     color: #41ed86;
     font-size: 20px;
     font-weight: 700;
+  }
+
+  .financeiro-receita-dialog--escolha h3::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2341ed86' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='21' cy='6' rx='8' ry='4'/%3E%3Cpath d='M13 6v8M29 6v12M13 11c0 4 16 4 16 0M29 16c0 2-2 3-5 4'/%3E%3Cellipse cx='10' cy='17' rx='8' ry='4'/%3E%3Cpath d='M2 17v9c0 3 8 5 14 2M2 22c0 3 8 5 14 2'/%3E%3Ccircle cx='23' cy='24' r='7' fill='%230b1b11'/%3E%3Cpath d='M23 28V20M19 24l4-4 4 4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+
+    filter: drop-shadow(0 0 3px rgba(65, 237, 134, 0.4));
   }
 
   .financeiro-receita-dialog--escolha p {
@@ -7896,7 +7926,8 @@ height: 16px;
     --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M7 3v7h10V3M7 21v-7h10v7'/%3E%3C/svg%3E");
   }
 
-      .check-module-form[data-receita-extra="true"]
+  .financeiro-receita-dialog--escolha .check-module-cancel,
+  .check-module-form[data-receita-extra="true"]
   .check-module-cancel {
     border: 1px solid #687b70;
     border-top-color: #aebfb5;
@@ -7918,6 +7949,25 @@ height: 16px;
     color: #f1f7f3;
 
     --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E");
+  }
+
+    /* FIN-16.2 — ICONE DO BOTAO CANCELAR */
+
+  .financeiro-receita-dialog--escolha .check-module-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .financeiro-receita-dialog--escolha .check-module-cancel::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icone-acao) center / contain no-repeat;
   }
 
   /* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
