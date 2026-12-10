@@ -146,7 +146,15 @@
         if (registro.prioritaria) {
             artigo.appendChild(dependencias.elemento("span", "check-record-priority", "Conta Prioritária"));
         }
-        if (registro.comprovante) {
+               if (registro.comprovante && registro.tipo === "receita") {
+            var linkComprovante = criarLinkComprovante(registro.comprovante);
+
+            linkComprovante.textContent = "1 COMPROVANTE";
+            linkComprovante.title = "Baixar comprovante";
+
+            artigo.appendChild(linkComprovante);
+
+        } else if (registro.comprovante) {
             var recibo = dependencias.elemento("div", "check-record-receipt");
             recibo.appendChild(criarLinkComprovante(registro.comprovante));
             var removerComprovante = dependencias.criarBotao(

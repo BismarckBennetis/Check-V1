@@ -458,7 +458,7 @@ for (const paid of [true, false]) for (const withReceipt of [true, false]) {
         const [type, date, receipt] = meta.children;
         assert.deepEqual(meta.children.map(child => child.className), [
             'check-receita-tipo', 'check-receita-data',
-            withReceipt ? 'check-record-receipt' : 'check-record-receipt-empty'
+           withReceipt ? 'check-receipt-link' : 'check-record-receipt-empty'
         ]);
         assert.equal(type.textContent.trim(), 'Receita');
         assert.equal(date.textContent.trim(), formatarData(registro.data));
@@ -475,15 +475,16 @@ for (const paid of [true, false]) for (const withReceipt of [true, false]) {
         assert.equal(state.textContent, paid ? 'Recebida' : 'Prevista');
         assert.equal(state.children.length, paid ? 1 : 0);
         if (paid) assertSvg(state.children[0], ['circle', 'path']);
-        if (withReceipt) {
-            assert.deepEqual(receipt.children.map(child => child.tagName), ['svg', 'a', 'button']);
-            const [, link, remove] = receipt.children;
-            assert.equal(link.textContent, 'Baixar comprovante');
-            assert.equal(link.href, registro.comprovante.dados);
-            assert.equal(link.download, 'receita_2026.pdf');
-            assert.equal(link.rel, 'noopener');
-            assert.equal(remove.textContent, 'Remover comprovante');
-            assert.equal(remove.dataset.checkAction, 'remover-comprovante');
+                if (withReceipt) {
+            assert.equal(receipt.tagName, 'a');
+            assert.deepEqual(receipt.children.map(child => child.tagName), ['svg']);
+            assert.equal(receipt.textContent.trim(), '1 COMPROVANTE');
+            assert.equal(receipt.href, registro.comprovante.dados);
+            assert.equal(receipt.download, 'receita_2026.pdf');
+            assert.equal(receipt.rel, 'noopener');
+            assert.equal(receipt.title, 'Baixar comprovante');
+            assert.equal(allNodes.some(node => node.dataset?.checkAction === 'remover-comprovante'), false);
+            assert.equal(findByClass(card, 'check-record-receipt'), null);
             assert.equal(findByClass(card, 'check-record-receipt-empty'), null);
         } else {
             assert.equal(receipt.textContent.trim(), 'Sem comprovante');

@@ -4600,6 +4600,22 @@ ESCOPO: SOMENTE MOBILE
     gap: 5px;
   }
 
+    /* FIN-14 — DOWNLOAD DIRETO DO COMPROVANTE */
+  .check-financial-record[data-tipo="receita"]
+  .check-record-meta .check-receipt-link {
+    color: #65ef96;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .check-financial-record[data-tipo="receita"]
+  .check-receipt-link:hover {
+    color: #a2ffc4;
+  }
+
   /* FINANCEIRO — DIVISÓRIAS DAS INFORMAÇÕES DA RECEITA */
   .check-financial-record[data-tipo="receita"] .check-record-meta > * + * {
     border-left: 1px solid rgba(104, 255, 161, 0.25);
