@@ -74,10 +74,10 @@ manager.financeiroLayout = elemento(
         "financeiro-layout-novo__header"
     );
 
-    var tituloLayoutFinanceiro = elemento(
+        var tituloLayoutFinanceiro = elemento(
         "h2",
         "financeiro-layout-novo__title",
-        "Financeiro"
+        "Cadastrar conta"
     );
 
     cabecalhoFinanceiro.appendChild(tituloLayoutFinanceiro);
@@ -203,7 +203,8 @@ seletorTipo.value = "mensal";
 var quantidadeParcelasFinanceiro = null;
 var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
-    // DIÁLOGO PERSONALIZADO — QUANTIDADE DE PARCELAS
+        // FIN-17.5 — DIÁLOGO PERSONALIZADO DE PARCELAS
+
     var dialogoQuantidadeParcelas = elemento(
         "dialog",
         "financeiro-parcelas-dialog"
@@ -214,66 +215,39 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         "Quantidade de parcelas"
     );
 
-    dialogoQuantidadeParcelas.style.cssText = [
-        "position:fixed",
-        "top:50%",
-        "left:50%",
-        "transform:translate(-50%,-50%)",
-        "margin:0",
-        "box-sizing:border-box",
-        "width:min(320px,calc(100vw - 36px))",
-        "max-width:calc(100vw - 36px)",
-        "padding:20px",
-        "border:1px solid #424653",
-        "border-radius:14px",
-        "background:#242730",
-        "color:#f5f6f8",
-        "box-shadow:0 18px 55px rgba(0,0,0,.45)",
-        "font-family:inherit"
-    ].join(";");
-
     var formularioQuantidadeParcelas = elemento(
         "form",
         "financeiro-parcelas-dialog__form"
     );
+
     formularioQuantidadeParcelas.noValidate = true;
-    formularioQuantidadeParcelas.style.cssText =
-        "display:flex;flex-direction:column;gap:14px;margin:0";
+
+    var tituloQuantidadeParcelas = elemento(
+        "h3",
+        "financeiro-parcelas-dialog__title",
+        "Quantidade de parcelas"
+    );
 
     var labelQuantidadeParcelas = elemento(
         "label",
         "financeiro-parcelas-dialog__label",
         "Quantidade:"
     );
-    labelQuantidadeParcelas.style.cssText =
-        "display:block;margin:0;color:inherit;font-size:14px;font-weight:600;line-height:1.4";
 
     var inputQuantidadeParcelas = document.createElement("input");
+
     inputQuantidadeParcelas.type = "number";
     inputQuantidadeParcelas.min = "2";
     inputQuantidadeParcelas.step = "1";
     inputQuantidadeParcelas.inputMode = "numeric";
     inputQuantidadeParcelas.required = true;
     inputQuantidadeParcelas.id = "financeiro-quantidade-parcelas";
+    inputQuantidadeParcelas.placeholder = "Ex.: 12";
+
     inputQuantidadeParcelas.setAttribute(
         "aria-label",
         "Quantidade de parcelas"
     );
-    inputQuantidadeParcelas.style.cssText = [
-        "display:block",
-        "box-sizing:border-box",
-        "width:100%",
-        "height:44px",
-        "margin-top:8px",
-        "padding:0 12px",
-        "border:1px solid #555b69",
-        "border-radius:8px",
-        "outline:none",
-        "background:#171a21",
-        "color:#ffffff",
-        "font:inherit",
-        "font-size:16px"
-    ].join(";");
 
     labelQuantidadeParcelas.appendChild(inputQuantidadeParcelas);
 
@@ -282,72 +256,41 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         "financeiro-parcelas-dialog__error",
         "Informe um número inteiro a partir de 2."
     );
+
     erroQuantidadeParcelas.hidden = true;
     erroQuantidadeParcelas.setAttribute("role", "alert");
-    erroQuantidadeParcelas.style.cssText =
-        "margin: -5px 0 0;color:#ff7777;font-size:12px;line-height:1.4";
 
     var acoesQuantidadeParcelas = elemento(
         "div",
         "financeiro-parcelas-dialog__actions"
     );
-    acoesQuantidadeParcelas.style.cssText =
-        "display:flex;justify-content:flex-end;gap:8px;margin-top:2px";
 
     var botaoCancelarParcelas = elemento(
         "button",
         "financeiro-parcelas-dialog__cancel",
         "Cancelar"
     );
+
     botaoCancelarParcelas.type = "button";
-    botaoCancelarParcelas.style.cssText = [
-        "min-width:92px",
-        "height:40px",
-        "padding:0 14px",
-        "border:1px solid #555b69",
-        "border-radius:8px",
-        "background:#343946",
-        "color:#f5f6f8",
-        "font:inherit",
-        "font-size:14px",
-        "font-weight:600",
-        "cursor:pointer"
-    ].join(";");
 
     var botaoConfirmarParcelas = elemento(
         "button",
         "financeiro-parcelas-dialog__confirm",
-        "OK"
+        "Confirmar"
     );
-    botaoConfirmarParcelas.type = "submit";
-    botaoConfirmarParcelas.style.cssText = [
-        "min-width:76px",
-        "height:40px",
-        "padding:0 18px",
-        "border:0",
-        "border-radius:8px",
-        "background:#4778e8",
-        "color:#ffffff",
-        "font:inherit",
-        "font-size:14px",
-        "font-weight:700",
-        "cursor:pointer"
-    ].join(";");
 
-    acoesQuantidadeParcelas.appendChild(botaoCancelarParcelas);
+    botaoConfirmarParcelas.type = "submit";
+
     acoesQuantidadeParcelas.appendChild(botaoConfirmarParcelas);
+    acoesQuantidadeParcelas.appendChild(botaoCancelarParcelas);
+
+    formularioQuantidadeParcelas.appendChild(tituloQuantidadeParcelas);
     formularioQuantidadeParcelas.appendChild(labelQuantidadeParcelas);
     formularioQuantidadeParcelas.appendChild(erroQuantidadeParcelas);
     formularioQuantidadeParcelas.appendChild(acoesQuantidadeParcelas);
+
     dialogoQuantidadeParcelas.appendChild(formularioQuantidadeParcelas);
     document.body.appendChild(dialogoQuantidadeParcelas);
-
-    var estiloDialogoQuantidadeParcelas = document.createElement("style");
-    estiloDialogoQuantidadeParcelas.textContent =
-        ".financeiro-parcelas-dialog::backdrop{background:rgba(0,0,0,.62)}" +
-        ".financeiro-parcelas-dialog__cancel:hover{background:#424856!important}" +
-        ".financeiro-parcelas-dialog__confirm:hover{background:#3769d8!important}";
-    document.head.appendChild(estiloDialogoQuantidadeParcelas);
 
     function abrirDialogoQuantidadeParcelas() {
         inputQuantidadeParcelas.value = quantidadeParcelasFinanceiro !== null
@@ -455,8 +398,6 @@ inputQuantidadeParcelasVisual.setAttribute(
     "Quantidade de parcelas"
 );
 
-inputQuantidadeParcelasVisual.style.transform = "translateY(-20px)";
-
 labelQuantidadeParcelasVisual.htmlFor =
     inputQuantidadeParcelasVisual.id;
 
@@ -480,16 +421,12 @@ var labelVencimento = elemento(
     "Vencimento"
 );
 
-labelVencimento.style.marginLeft = "22px";
-
 var dataWrap = elemento(
     "div",
     "financeiro-layout-novo__date-wrap"
 );
 
 dataWrap.style.position = "relative";
-dataWrap.style.width = "120px";
-dataWrap.style.marginLeft = "11px";
 dataWrap.style.maxWidth = "100%";
 dataWrap.style.boxSizing = "border-box";
 
@@ -505,7 +442,6 @@ textoDataVencimento.style.left = "10px";
 textoDataVencimento.style.top = "50%";
 textoDataVencimento.style.transform = "translateY(-50%)";
 textoDataVencimento.style.color = "#edf5ef";
-textoDataVencimento.style.fontSize = "15px";
 textoDataVencimento.style.pointerEvents = "none";
 textoDataVencimento.style.zIndex = "1";
 
@@ -588,10 +524,8 @@ campoTipoParcelas.style.display = "flex";
 campoTipoParcelas.style.flexDirection = "column";
 campoTipoParcelas.style.alignItems = "stretch";
 
-labelTipo.style.display = "block";
 labelTipo.style.width = "100%";
 labelTipo.style.textAlign = "left";
-labelTipo.style.transform = "translateY(-20px)";
 
 // Organiza o seletor e a quantidade lado a lado
 linhaCamposTipoParcelas.style.display = "grid";
@@ -900,6 +834,8 @@ manager.financeiroNovoDialog.appendChild(
 // ABRIR O NOVO CADASTRO DIRETAMENTE NO PAINEL FINANCEIRO
 manager.abrirNovoRegistroFinanceiro = function (data) {
 
+        tituloLayoutFinanceiro.textContent = "Cadastrar conta";
+
     manager.onlyReceipts = false;
     manager.financeiroEditingId = null;
 
@@ -937,6 +873,7 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
 
 raiz.appendChild(manager.financeiroNovoDialog);
     function editarDespesaFinanceira(registro) {
+            tituloLayoutFinanceiro.textContent = "Editar conta";
         manager.financeiroEditingId = registro.id;
         inputDespesaVisual.value = registro.titulo || "";
         inputValorVisual.value = typeof registro.valorCentavos === "number"

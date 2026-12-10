@@ -645,7 +645,7 @@ test('cadastro financeiro usa data explícita ou referência e mantém título s
     h.cancel();
     h.manager.abrirNovoRegistroFinanceiro();
     assert.equal(h.fields.inputVencimento.value, '2026-12-06');
-    assert.equal(h.byClass('financeiro-layout-novo__title').textContent, 'Financeiro');
+    assert.equal(h.byClass('financeiro-layout-novo__title').textContent, 'Cadastrar conta');
     for (const name of ['actions', 'month', 'month-label', 'month-chevron', 'month-select']) {
         assert.equal(h.byClass('financeiro-layout-novo__' + name), null);
     }
