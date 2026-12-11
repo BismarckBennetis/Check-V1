@@ -7128,19 +7128,29 @@ gap: 4px;
   /* FIN-02 — ESTRUTURA DO RESUMO FINANCEIRO */
   @media (max-width: 652px) {
     .financeiro-resumo-visual {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 82px;
-      align-items: stretch;
-      gap: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px;
+  align-items: stretch;
+  gap: 8px;
 
-      width: 100%;
-      min-width: 0;
-      padding: 8px;
-      box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  box-sizing: border-box;
 
-      border: 1px solid rgba(73, 223, 121, 0.35);
-      border-radius: 12px;
-    }
+  border: 1px solid #397b57;
+  border-top-color: #63977b;
+  border-left-color: #417456;
+  border-bottom-color: #244b35;
+  border-right-color: #244b35;
+  border-radius: 12px;
+
+  box-shadow:
+    inset 4px 4px 9px rgba(0, 0, 0, 0.85),
+    inset -4px -4px 9px rgba(100, 200, 145, 0.18),
+    4px 4px 9px rgba(0, 0, 0, 0.55),
+    -3px -3px 7px rgba(100, 200, 145, 0.12);
+  }
 
     .financeiro-resumo-visual
     .financeiro-campos-personalizados {
@@ -10159,6 +10169,8 @@ svg[aria-label="Sem horário"] {
 @media (max-width: 652px) {
 
   .financeiro-grafico {
+    transform: translateY(-10px);
+
     display: flex;
     flex-direction: column;
     gap: 5px;
