@@ -1345,7 +1345,7 @@ text-align: center;
 
 /* ==========================================================
    CHECK — LOGO MOBILE
-   Uma imagem única; sem máscaras ou camadas animadas.
+   Símbolo original com camada independente de reflexos.
 ========================================================== */
 
 /* ID: DARK-115 | REF: APP.HEADER | SELETOR: header.cabecalho */
@@ -1373,7 +1373,8 @@ header.cabecalho .logo {
 
 /* ID: DARK-117 | REF: APP.HEADER | SELETOR: header.cabecalho .logo-simbolo */
 header.cabecalho .logo-simbolo {
-    display: block;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     position: static;
     width: 126px;
     height: 126px;
@@ -1394,6 +1395,59 @@ header.cabecalho .logo-simbolo {
     max-height: 78px;
     flex-basis: 78px;
 }
+}
+
+/* LOGO — REFLEXOS HORÁRIOS | REF: APP.HEADER.LOGO */
+.logo-simbolo-original,
+.logo-reflexos {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.logo-simbolo-original {
+    display: block;
+    object-fit: contain;
+}
+
+.logo-reflexos {
+    display: none;
+    pointer-events: none;
+}
+
+@supports (mask-image: url("imagens/logo-checkin-mascara.webp")) {
+    @media (prefers-reduced-motion: no-preference) {
+        header.cabecalho .logo-simbolo {
+            background: url("imagens/logo-checkin-base.webp") center / contain no-repeat;
+        }
+
+        .logo-simbolo-original {
+            opacity: 0;
+        }
+
+        .logo-reflexos {
+            display: block;
+            overflow: hidden;
+            mask: url("imagens/logo-checkin-mascara.webp") center / 100% 100% no-repeat;
+            mask-mode: alpha;
+        }
+
+        .logo-reflexos-giro {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: url("imagens/logo-checkin-reflexos.webp") center / contain no-repeat;
+            transform-origin: 49.6% 50%;
+            animation: check-logo-reflexos 8s linear infinite;
+        }
+    }
+}
+
+@keyframes check-logo-reflexos {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 /* NEUMORFISMO EXTERNO — BOTÕES DO PAINEL ESQUERDO */
