@@ -1440,7 +1440,7 @@ header.cabecalho .logo-simbolo {
             height: 100%;
             background: url("imagens/logo-checkin-reflexos.webp") center / contain no-repeat;
             transform-origin: 49.6% 50%;
-            animation: check-logo-reflexos 8s linear infinite;
+            animation: check-logo-reflexos 10s linear infinite;
         }
     }
 }
