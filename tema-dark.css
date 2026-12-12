@@ -64,14 +64,27 @@ body {
         rgba(5, 9, 7, .99)
     );
 
-    border: 1px solid rgba(67, 132, 91, .30);
+    /* Borda — vidro esmeralda polido */
+    border: 0.5px solid rgba(54, 189, 133, .48);
 
     box-shadow:
         -7px -7px 16px rgba(210, 255, 225, .10),
          7px  7px 18px rgba(0, 0, 0, .28),
-        inset 8px 8px 16px rgba(0, 0, 0, .78),
-        inset -6px -6px 14px rgba(35, 125, 69, .12),
-        inset 0 1px 0 rgba(211, 255, 225, .06);
+
+        /* Reflexo superior */
+        inset 0 1px 1px rgba(220, 255, 240, .55),
+        inset 0 3px 4px rgba(85, 230, 160, .24),
+
+        /* Acabamento inferior */
+        inset 0 -1px 1px rgba(62, 220, 155, .45),
+        inset 0 -3px 4px rgba(18, 135, 85, .28),
+
+        /* Curvatura lateral */
+        inset 3px 0 5px rgba(35, 180, 115, .18),
+        inset -3px 0 5px rgba(35, 180, 115, .18),
+
+        /* Profundidade interna suave */
+        inset 0 0 8px rgba(0, 0, 0, .25);
 }
 
 /* ID: DARK-005 | REF: APP.HEADER | SELETOR: .logo-nome */
@@ -100,26 +113,26 @@ body {
     background-image: linear-gradient(
         180deg,
         #ffffff 0%,
-        #ffffff 22%,
-        #f0f4f2 45%,
-        #b9c7c1 75%,
-        #e8f2ec 100%
+        #f8fffc 20%,
+        #dce5e1 43%,
+        #a0ada7 68%,
+        #c8d5cf 85%,
+        #f2faf6 100%
     );
 
-    -webkit-text-stroke: .25px rgba(255, 255, 255, .35);
+    -webkit-text-stroke: .25px rgba(255, 255, 255, .45);
 }
 
 /* .ING — ESMERALDA METÁLICA POLIDA */
 .logo-nome-ing {
     background-image: linear-gradient(
         180deg,
-        #e0ffed 0%,
-        #a5ffcb 15%,
-        #65f4a3 30%,
-        #2cde7a 48%,
-        #08b951 70%,
-        #009b42 88%,
-        #35f58a 100%
+        #d5ffe7 0%,
+        #8af5b8 20%,
+        #39dc83 40%,
+        #14b961 55%,
+        #007c38 80%,
+        #25d979 100%
     );
 
     -webkit-text-stroke: .25px rgba(185, 255, 211, .55);
@@ -182,16 +195,18 @@ body {
 
     background: linear-gradient(
         145deg,
-        #ffffff 8%,
-        #eef7f3 37%,
-        #c0d3cc 76%,
-        #f3fff9 100%
+        #ffffff 0%,
+        #ffffff 25%,
+        #f2f7f5 45%,
+        #c5d5ce 80%,
+        #e6f0eb 100%
     );
 
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, .9),
-        inset 0 -1px 1px rgba(43, 89, 65, .16),
-        0 1px 2px rgba(0, 28, 13, .32);
+        inset 0 1px 1px rgba(255, 255, 255, .95),
+        inset 0 -1px 1px rgba(0, 45, 25, .25),
+        0 1px 2px rgba(0, 20, 10, .55),
+        0 2px 3px rgba(0, 0, 0, .25);
 }
 
 /* Navegação superior */
@@ -1435,20 +1450,98 @@ header.cabecalho .logo-simbolo {
         }
 
         .logo-reflexos-giro {
-            display: block;
-            width: 100%;
-            height: 100%;
-            background: url("imagens/logo-checkin-reflexos.webp") center / contain no-repeat;
-            transform-origin: 49.6% 50%;
-            animation: check-logo-reflexos 10s linear infinite;
-        }
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url("imagens/logo-checkin-reflexos.webp") center / contain no-repeat;
+}
+
+    .logo-reflexos-giro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        conic-gradient(
+            from 0deg at 49.6% 50%,
+            rgba(255, 255, 255, 0) 0deg,
+            rgba(255, 255, 255, 0) 300deg,
+
+            rgba(180, 255, 210, 0.18) 320deg,
+            rgba(120, 255, 170, 0.45) 332deg,
+            rgba(0, 255, 115, 0.95) 344deg,
+            rgba(235, 255, 245, 1) 352deg,
+            rgba(255, 255, 255, 0.92) 356deg,
+            rgba(255, 255, 255, 0) 360deg
+        );
+
+    mask: radial-gradient(
+        circle closest-side at 49.6% 50%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.2) 56%,
+        #000 59% 64%,
+        rgba(0, 0, 0, 0.25) 67%,
+        transparent 72%
+    );
+
+    -webkit-mask: radial-gradient(
+        circle closest-side at 49.6% 50%,
+        transparent 52%,
+        rgba(0, 0, 0, 0.2) 56%,
+        #000 59% 64%,
+        rgba(0, 0, 0, 0.25) 67%,
+        transparent 72%
+    );
+
+    transform-origin: 49.6% 50%;
+    opacity: 0;
+
+    filter:
+        brightness(2.3)
+        saturate(2.1)
+        contrast(1.15)
+        drop-shadow(0 0 4px rgba(80, 255, 160, 0.65))
+        drop-shadow(0 0 14px rgba(0, 255, 110, 0.5))
+        drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+
+    mix-blend-mode: screen;
+
+    animation: check-logo-corrente 5.5s linear infinite;
+}
+
     }
 }
 
-@keyframes check-logo-reflexos {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+@keyframes check-logo-corrente {
+    0%, 90.909% {
+        transform: rotate(0deg);
+        opacity: 0;
+    }
+
+    91.5% {
+        opacity: 0.35;
+    }
+
+    92.5% {
+        opacity: 0.9;
+    }
+
+    94.5% {
+        opacity: 1;
+    }
+
+    97.5% {
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: rotate(360deg);
+        opacity: 0;
+    }
 }
+
 
 /* NEUMORFISMO EXTERNO — BOTÕES DO PAINEL ESQUERDO */
 /* ID: DARK-119 | REF: APP.SIDEBAR | SELETOR: .painel-esquerdo .menu-lateral .botao-menu-lateral */
@@ -1509,6 +1602,7 @@ header.cabecalho .logo-simbolo {
     stroke: url(#sino-contorno);
     stroke-width: 1px;
     stroke-linejoin: round;
+    filter: saturate(1.15) contrast(1.12);
 }
 
 /* Reflexo superior */
@@ -1516,7 +1610,7 @@ header.cabecalho .logo-simbolo {
 .acoes-cabecalho .notificacoes .sino-reflexo {
     fill: none;
     stroke: url(#sino-reflexo);
-    stroke-width: 1.25px;
+    stroke-width: 1.4px;
     stroke-linecap: round;
 }
 
@@ -1524,8 +1618,8 @@ header.cabecalho .logo-simbolo {
 /* ID: DARK-124 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-reflexo-lateral */
 .acoes-cabecalho .notificacoes .sino-reflexo-lateral {
     fill: none;
-    stroke: rgba(186, 255, 208, .48);
-    stroke-width: .85px;
+    stroke: rgba(205, 255, 225, .65);
+    stroke-width: .95px;
     stroke-linecap: round;
 }
 
@@ -1533,7 +1627,7 @@ header.cabecalho .logo-simbolo {
 /* ID: DARK-125 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .sino-base */
 .acoes-cabecalho .notificacoes .sino-base {
     fill: none;
-    stroke: #8bffb3;
+    stroke: #a8ffca;
     stroke-width: 1.7px;
     stroke-linecap: round;
 }
@@ -1585,10 +1679,9 @@ header.cabecalho .logo-simbolo {
 /* ID: DARK-129 | REF: APP.HEADER | SELETOR: .acoes-cabecalho .notificacoes .icone-sino */
 .acoes-cabecalho .notificacoes .icone-sino {
     filter:
-        drop-shadow(-6px -6px 13px rgba(210, 255, 225, .09))
-        drop-shadow(7px 7px 15px rgba(0, 0, 0, .75))
-        drop-shadow(0 0 8px rgba(38, 170, 85, .08))
-       ;
+        drop-shadow(0 -1px 1px rgba(210, 255, 225, .18))
+        drop-shadow(2px 3px 4px rgba(0, 0, 0, .65))
+        drop-shadow(0 0 3px rgba(38, 170, 85, .12));
 }
 
 /* ==========================================
@@ -3793,11 +3886,18 @@ header.cabecalho::after {
     overflow: hidden;
     background-color: transparent;
 
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzM4IiBoZWlnaHQ9IjEzMyIgdmlld0JveD0iMCAwIDEzMzggMTMzIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dGaXJzdCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItMjgwIiB5PSItNTAiIHdpZHRoPSIxNzAwIiBoZWlnaHQ9IjI0MCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSI5My4zMzMgMi44IiByZXN1bHQ9InNvZnRCbHVyIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjMjdlODZiIiBmbG9vZC1vcGFjaXR5PSIwLjM1IiByZXN1bHQ9Imdsb3dDb2xvciIvPgogICAgICA8ZmVDb21wb3NpdGUgaW49Imdsb3dDb2xvciIgaW4yPSJzb2Z0Qmx1ciIgb3BlcmF0b3I9ImluIiByZXN1bHQ9Imdsb3ciLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvd1NlY29uZCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItMjgwIiB5PSItNTAiIHdpZHRoPSIxNzAwIiBoZWlnaHQ9IjI0MCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSI5My4zMzMgMi44IiByZXN1bHQ9InNvZnRCbHVyIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjMDY0YjJkIiBmbG9vZC1vcGFjaXR5PSIwLjU1IiByZXN1bHQ9Imdsb3dDb2xvciIvPgogICAgICA8ZmVDb21wb3NpdGUgaW49Imdsb3dDb2xvciIgaW4yPSJzb2Z0Qmx1ciIgb3BlcmF0b3I9ImluIiByZXN1bHQ9Imdsb3ciLz4KICAgIDwvZmlsdGVyPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwRmlyc3QiIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTAgLTUwIEg4MjAgVjAgQzc3NSAwIDc0NSAxMCA3MDAgMzcgQzYyMCA4NSA1NjAgMTE2IDQ1NSAxMjYgQzQyMy4yNzQgMTI5LjQxNyAzOTIuNzM5IDEzMS4xNjYgMzU3IDEzMi4wNjEgTDAgMTMzIFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBTZWNvbmQiIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTAgLTUwIEgxMTE1IFYwIEMxMDg1IDIuNiAxMDYwIDExLjYgMTA0NSAyMSBDMTAwNSA0Ni4zIDk1MCA5Mi4yIDg5NSAxMDkuNiBDODU1IDEyMi4yIDgxMCAxMjYuMSA3MzAgMTMzIEwwIDEzMyBaIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTM1NyAxMzIuMDYxIEMzOTIuNzM5IDEzMS4xNjYgNDIzLjI3NCAxMjkuNDE3IDQ1NSAxMjYgQzU2MCAxMTYgNjIwIDg1IDcwMCAzNyBDNzQ1IDEwIDc3NSAwIDgyMCAwIiBzdHJva2U9IiMyN2U4NmIiIHN0cm9rZS13aWR0aD0iMzIiIGZpbHRlcj0idXJsKCNnbG93Rmlyc3QpIiBjbGlwLXBhdGg9InVybCgjY2xpcEZpcnN0KSIvPgogICAgPHBhdGggZD0iTTczMCAxMzMgQzgxMCAxMjYuMSA4NTUgMTIyLjIgODk1IDEwOS42IEM5NTAgOTIuMiAxMDA1IDQ2LjMgMTA0NSAyMSBDMTA2MCAxMS42IDEwODUgMi42IDExMTUgMCIgc3Ryb2tlPSIjMDY0YjJkIiBzdHJva2Utd2lkdGg9IjMyIiBmaWx0ZXI9InVybCgjZ2xvd1NlY29uZCkiIGNsaXAtcGF0aD0idXJsKCNjbGlwU2Vjb25kKSIvPgogIDwvZz4KPC9zdmc+");
+    background-image:
+    radial-gradient(
+        ellipse at 30% 0%,
+        rgba(35, 175, 100, .10),
+        transparent 65%
+    ),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMzM4IiBoZWlnaHQ9IjEzMyIgdmlld0JveD0iMCAwIDEzMzggMTMzIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dGaXJzdCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItMjgwIiB5PSItNTAiIHdpZHRoPSIxNzAwIiBoZWlnaHQ9IjI0MCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSI5My4zMzMgMi44IiByZXN1bHQ9InNvZnRCbHVyIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjMjdlODZiIiBmbG9vZC1vcGFjaXR5PSIwLjM1IiByZXN1bHQ9Imdsb3dDb2xvciIvPgogICAgICA8ZmVDb21wb3NpdGUgaW49Imdsb3dDb2xvciIgaW4yPSJzb2Z0Qmx1ciIgb3BlcmF0b3I9ImluIiByZXN1bHQ9Imdsb3ciLz4KICAgIDwvZmlsdGVyPgogICAgPGZpbHRlciBpZD0iZ2xvd1NlY29uZCIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSItMjgwIiB5PSItNTAiIHdpZHRoPSIxNzAwIiBoZWlnaHQ9IjI0MCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIGluPSJTb3VyY2VBbHBoYSIgc3RkRGV2aWF0aW9uPSI5My4zMzMgMi44IiByZXN1bHQ9InNvZnRCbHVyIi8+CiAgICAgIDxmZUZsb29kIGZsb29kLWNvbG9yPSIjMDY0YjJkIiBmbG9vZC1vcGFjaXR5PSIwLjU1IiByZXN1bHQ9Imdsb3dDb2xvciIvPgogICAgICA8ZmVDb21wb3NpdGUgaW49Imdsb3dDb2xvciIgaW4yPSJzb2Z0Qmx1ciIgb3BlcmF0b3I9ImluIiByZXN1bHQ9Imdsb3ciLz4KICAgIDwvZmlsdGVyPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwRmlyc3QiIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTAgLTUwIEg4MjAgVjAgQzc3NSAwIDc0NSAxMCA3MDAgMzcgQzYyMCA4NSA1NjAgMTE2IDQ1NSAxMjYgQzQyMy4yNzQgMTI5LjQxNyAzOTIuNzM5IDEzMS4xNjYgMzU3IDEzMi4wNjEgTDAgMTMzIFoiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBTZWNvbmQiIGNsaXBQYXRoVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHBhdGggZD0iTTAgLTUwIEgxMTE1IFYwIEMxMDg1IDIuNiAxMDYwIDExLjYgMTA0NSAyMSBDMTAwNSA0Ni4zIDk1MCA5Mi4yIDg5NSAxMDkuNiBDODU1IDEyMi4yIDgxMCAxMjYuMSA3MzAgMTMzIEwwIDEzMyBaIi8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTM1NyAxMzIuMDYxIEMzOTIuNzM5IDEzMS4xNjYgNDIzLjI3NCAxMjkuNDE3IDQ1NSAxMjYgQzU2MCAxMTYgNjIwIDg1IDcwMCAzNyBDNzQ1IDEwIDc3NSAwIDgyMCAwIiBzdHJva2U9IiMyN2U4NmIiIHN0cm9rZS13aWR0aD0iMzIiIGZpbHRlcj0idXJsKCNnbG93Rmlyc3QpIiBjbGlwLXBhdGg9InVybCgjY2xpcEZpcnN0KSIvPgogICAgPHBhdGggZD0iTTczMCAxMzMgQzgxMCAxMjYuMSA4NTUgMTIyLjIgODk1IDEwOS42IEM5NTAgOTIuMiAxMDA1IDQ2LjMgMTA0NSAyMSBDMTA2MCAxMS42IDEwODUgMi42IDExMTUgMCIgc3Ryb2tlPSIjMDY0YjJkIiBzdHJva2Utd2lkdGg9IjMyIiBmaWx0ZXI9InVybCgjZ2xvd1NlY29uZCkiIGNsaXAtcGF0aD0idXJsKCNjbGlwU2Vjb25kKSIvPgogIDwvZz4KPC9zdmc+");
 
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% 100%;
+    filter: blur(.6px);
 }
 
 /* RESPONSIVO */
