@@ -130,6 +130,30 @@ if (paginaMeusPlanos) {
    ID: JAM-006 | RETORNAR À PÁGINA INICIAL PELO LOGO OU NOME
 ========================================================== */
 
+function retornarPaginaInicial() {
+
+    document.body.classList.remove(
+        "pagina-meus-planos-ativa"
+    );
+
+    document.documentElement.classList.remove(
+        "check-restaurar-meus-planos"
+    );
+
+    try {
+        localStorage.removeItem(CHAVE_PAGINA_ATIVA);
+    } catch (erro) {
+        console.warn(
+            "Não foi possível limpar a página salva.",
+            erro
+        );
+    }
+
+    if (typeof atualizarEstado === "function") {
+        atualizarEstado(false, false);
+    }
+}
+
 var logoInicio = document.querySelector(
     "header.cabecalho a.logo"
 );
@@ -137,28 +161,7 @@ var logoInicio = document.querySelector(
 if (logoInicio) {
     logoInicio.addEventListener("click", function (evento) {
         evento.preventDefault();
-
-        // Ativar a página inicial
-        document.body.classList.remove(
-            "pagina-meus-planos-ativa"
-        );
-
-        // Remover estado antecipado de restauração
-        document.documentElement.classList.remove(
-            "check-restaurar-meus-planos"
-        );
-
-        // Limpar a página salva no navegador
-        try {
-            localStorage.removeItem("check-pagina-ativa");
-        } catch (erro) {
-            console.warn("Não foi possível limpar a página salva.", erro);
-        }
-
-        // Fechar menu lateral, se estiver aberto
-        if (typeof atualizarEstado === "function") {
-            atualizarEstado(false, false);
-        }
+        retornarPaginaInicial();
     });
 }
 
@@ -1156,6 +1159,68 @@ animarCaminho(
 
         }
 
+        /* NAVEGAÇÃO DIRETA PELOS BOTÕES SUPERIORES */
+
+function navegarPainelInicial(modulo) {
+
+    var destinos = {
+        financeiro: ".card-financeiro",
+        estudo: ".card-estudo",
+        rotina: "#painel-rotina",
+        compromisso: "#painel-compromisso",
+        lembrete: "#painel-lembrete"
+    };
+
+    if (!destinos[modulo]) return;
+
+    var destino = faixaCarrossel.querySelector(
+        destinos[modulo]
+    );
+
+    var indice = paineis.indexOf(destino);
+
+    if (indice === -1) return;
+
+    retornarPaginaInicial();
+
+    if (
+        window.getComputedStyle(faixaCarrossel)
+            .flexDirection === "row"
+    ) {
+
+        var passo = obterPassoPainel();
+
+        var comportamentoOriginal =
+            faixaCarrossel.style.scrollBehavior;
+
+        faixaCarrossel.style.scrollBehavior = "auto";
+
+        faixaCarrossel.scrollLeft = indice * passo;
+
+        faixaCarrossel.style.scrollBehavior =
+            comportamentoOriginal;
+
+        indiceSalvo = indice;
+        bloquearGravacao = false;
+
+        salvarPainelAtivo();
+        liberarCarrossel();
+
+    } else {
+
+        destino.scrollIntoView({
+            behavior: "auto",
+            block: "start",
+            inline: "nearest"
+        });
+
+    }
+}
+
+if (window.CheckApp) {
+    window.CheckApp.navegarPainelInicial =
+        navegarPainelInicial;
+}
 
         /* ESCUTAR NAVEGAÇÃO ENTRE OS PAINÉIS */
 

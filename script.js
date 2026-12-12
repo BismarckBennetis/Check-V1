@@ -3785,25 +3785,28 @@ function renderizarListaDiaFinanceiro() {
             });
         });
 
-    document.querySelector("#navegacao-global")
-        .addEventListener("click", function (evento) {
-            var botao = evento.target.closest(".botao-menu");
-            if (!botao || botao.hasAttribute("data-menu-lateral-toggle")) return;
-            var rotulo = botao.querySelector(".botao-texto");
-            var modulo = rotulo && Object.keys(nomes).find(function (nome) {
-                return nomes[nome] === rotulo.textContent.trim();
-            });
-            if (!modulo || !modulos[modulo]) return;
-            try {
-                var registros = escopo.CheckData.listar(modulo);
-                abrirPaginaMeusPlanos(modulo, {
-                    abrirFormulario: registros.length === 0
-                });
-            } catch (erro) {
-                abrirPaginaMeusPlanos(modulo);
-                atribuirStatus(modulos[modulo], erro.message, "erro");
-            }
+    /* NAVEGAÇÃO DIRETA ENTRE OS PAINÉIS PRINCIPAIS */
+
+document.querySelector("#navegacao-global")
+    .addEventListener("click", function (evento) {
+
+        var botao = evento.target.closest(".botao-menu");
+
+        if (!botao || botao.hasAttribute("data-menu-lateral-toggle")) return;
+
+        var rotulo = botao.querySelector(".botao-texto");
+
+        var modulo = rotulo && Object.keys(nomes).find(function (nome) {
+            return nomes[nome] === rotulo.textContent.trim();
         });
+
+        if (!modulo || !modulos[modulo]) return;
+
+        if (typeof app.navegarPainelInicial === "function") {
+            app.navegarPainelInicial(modulo);
+        }
+
+    });
 
     escopo.addEventListener("check:dados-alterados", function (evento) {
         var modulo = evento.detail && evento.detail.modulo;
