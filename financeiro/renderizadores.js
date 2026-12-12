@@ -43,11 +43,52 @@
         }
     }
 
-    function criarLinkComprovante(comprovante) {
-        var link = dependencias.elemento("a", "check-receipt-link", "Baixar comprovante");
+       function criarLinkComprovante(comprovante) {
+
+        var partes = typeof comprovante.dados === "string"
+            ? /^data:(application\/pdf|image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/.exec(comprovante.dados)
+            : null;
+
+        var permitido =
+            partes &&
+            partes[0] === comprovante.dados &&
+            partes[2].length % 4 === 0 &&
+            typeof comprovante.nome === "string" &&
+            (
+                typeof comprovante.tipo === "undefined" ||
+                comprovante.tipo === partes[1]
+            );
+
+        if (!permitido) {
+
+            var aviso = dependencias.elemento(
+                "span",
+                "check-receipt-link",
+                "Comprovante indisponível"
+            );
+
+            aviso.setAttribute("aria-disabled", "true");
+
+            aviso.title =
+                "Formato incompatível. Remova ou substitua o comprovante.";
+
+            return aviso;
+        }
+
+        var link = dependencias.elemento(
+            "a",
+            "check-receipt-link",
+            "Baixar comprovante"
+        );
+
         link.href = comprovante.dados;
-        link.download = comprovante.nome.replace(/[\\/:*?"<>|]/g, "_");
+
+        link.download = comprovante.nome.replace(
+            /[\\/:*?"<>|]/g, "_"
+        );
+
         link.rel = "noopener";
+
         return link;
     }
 
@@ -149,8 +190,10 @@
                if (registro.comprovante && registro.tipo === "receita") {
             var linkComprovante = criarLinkComprovante(registro.comprovante);
 
-            linkComprovante.textContent = "1 COMPROVANTE";
-            linkComprovante.title = "Baixar comprovante";
+            if (linkComprovante.href) {
+    linkComprovante.textContent = "1 COMPROVANTE";
+    linkComprovante.title = "Baixar comprovante";
+}
 
             artigo.appendChild(linkComprovante);
 

@@ -37,22 +37,26 @@
         return itens;
     }
 
-    function renderizar(lista, checkData, dataFiltro, criarDespesa, criarVazio) {
-        var registros = checkData.listar("financeiro");
-        var itens = planejar(registros, dataFiltro);
+    function renderizar(lista, checkData, dataFiltro, criarDespesa, criarVazio, limite) {
+    var registros = checkData.listar("financeiro");
+    var itens = planejar(registros, dataFiltro);
 
-        while (lista.firstChild) {
-            lista.removeChild(lista.firstChild);
-        }
+    var itensVisiveis = Number.isInteger(limite) && limite > 0
+        ? itens.slice(0, limite)
+        : itens;
 
-        itens.forEach(function (item) {
-            lista.appendChild(item.tipo === "vazio"
-                ? criarVazio(item.slot)
-                : criarDespesa(item.registro));
-        });
-
-        return itens;
+    while (lista.firstChild) {
+        lista.removeChild(lista.firstChild);
     }
+
+    itensVisiveis.forEach(function (item) {
+        lista.appendChild(item.tipo === "vazio"
+            ? criarVazio(item.slot)
+            : criarDespesa(item.registro));
+    });
+
+    return itens;
+}
 
     return Object.freeze({
         planejar: planejar,

@@ -613,6 +613,49 @@ function limitarValor(valor, minimo, maximo) {
         return { nome: nome, tipo: tipo, dados: dados };
     }
 
+        function validarNovoRecibo(recibo) {
+
+        if (!recibo) return;
+
+        var tiposPermitidos = [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (tiposPermitidos.indexOf(recibo.tipo) === -1) {
+            erroDeValidacao("Tipo de comprovante não permitido.");
+        }
+
+        var prefixo = "data:" + recibo.tipo + ";base64,";
+
+        if (!recibo.dados.startsWith(prefixo)) {
+            erroDeValidacao("O formato do comprovante é inválido.");
+        }
+
+        var conteudo = recibo.dados.slice(prefixo.length);
+
+        if (
+            !conteudo ||
+            conteudo.length % 4 !== 0 ||
+            !/^[A-Za-z0-9+/]+={0,2}$/.test(conteudo)
+        ) {
+            erroDeValidacao("O conteúdo do comprovante é inválido.");
+        }
+
+        var preenchimento = conteudo.endsWith("==")
+            ? 2
+            : conteudo.endsWith("=") ? 1 : 0;
+
+        var tamanhoBytes =
+            (conteudo.length / 4) * 3 - preenchimento;
+
+        if (tamanhoBytes > 1024 * 1024) {
+            erroDeValidacao("O comprovante excede o limite de 1 MB.");
+        }
+    }
+
     function normalizarRegistro(modulo, entrada, existente) {
         if (!entrada || typeof entrada !== "object" || Array.isArray(entrada)) {
             erroDeValidacao("O registro informado é inválido.");
@@ -900,6 +943,10 @@ function limitarValor(valor, minimo, maximo) {
             atualizadoEm: agora
         });
         var novo = normalizarRegistro(modulo, entrada);
+
+        if (modulo === "financeiro") {
+            validarNovoRecibo(novo.comprovante);
+        }
         if (registros.some(function (item) { return item.id === novo.id; })) {
             erroDeValidacao("Não foi possível criar um identificador único.");
         }
@@ -916,7 +963,27 @@ function limitarValor(valor, minimo, maximo) {
             criadoEm: registros[indice].criadoEm,
             atualizadoEm: new Date().toISOString()
         });
-        var atualizado = normalizarRegistro(modulo, mesclado, registros[indice]);
+                var atualizado = normalizarRegistro(
+            modulo, mesclado, registros[indice]
+        );
+
+        if (modulo === "financeiro") {
+
+            var anterior = registros[indice].comprovante;
+            var atual = atualizado.comprovante;
+
+            if (
+                atual &&
+                (
+                    !anterior ||
+                    anterior.nome !== atual.nome ||
+                    anterior.tipo !== atual.tipo ||
+                    anterior.dados !== atual.dados
+                )
+            ) {
+                validarNovoRecibo(atual);
+            }
+        }
         registros[indice] = atualizado;
         salvarColecao(modulo, registros);
         return atualizado;
@@ -3475,13 +3542,14 @@ function renderizarListaDiaFinanceiro() {
         });
 
     try {
-        escopo.CheckFinanceiroAgenda.renderizar(
-            listaDia,
-            escopo.CheckData,
-            dataFiltro,
-            criarDespesaDoDia,
-            criarDespesaVaziaDoDia
-        );
+    escopo.CheckFinanceiroAgenda.renderizar(
+    listaDia,
+    escopo.CheckData,
+    dataFiltro,
+    criarDespesaDoDia,
+    criarDespesaVaziaDoDia,
+    10
+);
     } catch (erro) {
         limpar(listaDia);
         criarEstadoVazio(listaDia, erro.message);
@@ -3591,17 +3659,18 @@ function renderizarListaDiaFinanceiro() {
         }
 
         if (listaVencidas) {
-            limpar(listaVencidas);
-            resumo.atrasadas
-                .slice()
-                .sort(function (a, b) {
-                    return a.data.localeCompare(b.data);
-                })
-                .forEach(function (registro) {
-                    listaVencidas.appendChild(
-                        criarLinhaConta(registro)
-                    );
-                });
+    limpar(listaVencidas);
+    resumo.atrasadas
+        .slice()
+        .sort(function (a, b) {
+            return a.data.localeCompare(b.data);
+        })
+        .slice(0, 10)
+        .forEach(function (registro) {
+            listaVencidas.appendChild(
+                criarLinhaConta(registro)
+            );
+        });
             criarEstadoVazio(listaVencidas, "Nenhuma conta vencida.", {
                 icon: "calendar",
                 title: "Nenhuma conta vencida",

@@ -13,3 +13,8 @@ Desktop.ini
 *.log
 *.tmp
 *.swp
+
+# Relatórios de testes Playwright
+test-results/
+playwright-report/
+playwright/.cache/
