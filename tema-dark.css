@@ -1770,6 +1770,50 @@ header.cabecalho .logo-simbolo {
     );
 }
 
+/* NAVEGAÇÃO PRINCIPAL — VIDRO METÁLICO ESMERALDA */
+
+.menu-principal > .botao-menu:not([data-menu-lateral-toggle]) {
+
+    background: linear-gradient(
+    165deg,
+    #30443a 0%,
+    #24382c 25%,
+    #182b20 55%,
+    #111e16 85%,
+    #1c3024 100%
+);
+
+    box-shadow:
+    inset 0 1px 0 rgba(225, 235, 230, .45),
+    inset 1px 0 1px rgba(190, 205, 195, .15),
+    inset -1px 0 1px rgba(190, 205, 195, .15),
+    inset 0 -1px 0 rgba(145, 170, 155, .18),
+    inset 0 -3px 6px rgba(0, 0, 0, .45),
+    0 4px 8px rgba(0, 0, 0, .55);
+
+    color: #f2faf5;
+
+    transition:
+    filter 250ms ease-in-out,
+    box-shadow 250ms ease-in-out;
+}
+
+/* NAVEGAÇÃO PRINCIPAL — HOVER CONTROLADO */
+
+.menu-principal > .botao-menu:not([data-menu-lateral-toggle]):hover {
+    filter: brightness(1.30) saturate(1.20);
+
+    box-shadow:
+        inset 0 1px 2px rgba(210, 255, 230, .85),
+        inset 1px 0 2px rgba(100, 240, 155, .55),
+        inset -1px 0 2px rgba(100, 240, 155, .55),
+        inset 0 -1px 2px rgba(50, 220, 115, .65),
+        inset 0 3px 8px rgba(70, 220, 130, .18),
+        inset 0 -3px 6px rgba(0, 0, 0, .35),
+        0 0 10px rgba(40, 220, 110, .28),
+        0 4px 8px rgba(0, 0, 0, .55);
+}
+
 /* REDUÇÃO DOS ÍCONES DO PAINEL ESQUERDO */
 
 /* ID: DARK-136 | REF: APP.SIDEBAR | ÁREA AZUL | CAIXAS DOS ÍCONES */
