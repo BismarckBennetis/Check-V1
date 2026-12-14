@@ -1380,6 +1380,23 @@
       transform: none;
     }
 
+    /* TEST-08.8.2.1 - Deslocamento dentro da caixa dos valores. */
+    .card-financeiro .financeiro-renda .financeiro-renda-texto {
+      left: calc(50% + 16px);
+      right: auto;
+      width: max-content;
+      transform: translate(-50%, calc(-50% + 3px));
+    }
+
+    .card-financeiro .financeiro-indicador-pago .financeiro-indicador-valor strong {
+      width: max-content;
+    }
+
+    .card-financeiro .financeiro-indicador-valor-atrasado .financeiro-indicador-valor strong {
+      width: max-content;
+      margin-inline: auto;
+    }
+
     /* CONTAS ATRASADAS — ESQUERDA */
     .card-financeiro .financeiro-indicador-atrasadas {
       grid-column: 1;
@@ -4131,6 +4148,7 @@ ESCOPO: SOMENTE MOBILE
     padding: 14px 12px 18px;
     box-sizing: border-box;
     color: var(--ci-text, #edf5ef);
+    font-family: "Segoe UI", Arial, sans-serif;
   }
 
     /* PAD-UI-03 — RECUO E RECORTE PADRONIZADO DOS CINCO PAINÉIS */
@@ -4182,6 +4200,15 @@ ESCOPO: SOMENTE MOBILE
     line-height: 1.15;
     white-space: nowrap;
   }
+
+  /* FINANCEIRO — AJUSTE DO TÍTULO EM TELAS ESTREITAS */
+@media (max-width: 375px) {
+    .check-module-panel[aria-labelledby="check-titulo-financeiro"]
+        > .check-module-header
+        .financeiro-titulo-principal {
+        font-size: 25px;
+    }
+}
 
   /* FINANCEIRO — BOTÃO NOVO — NEON VERDE */
   .check-module-panel[aria-labelledby="check-titulo-financeiro"]
@@ -4561,6 +4588,11 @@ ESCOPO: SOMENTE MOBILE
     color: var(--ci-green-bright, #41ed86);
     font-size: 12px;
   }
+
+  /* FINANCEIRO — STATUS DE DESPESA ATRASADA */
+.check-financial-record[data-estado="Atrasada"] .check-record-state {
+    color: var(--ci-red, #ff6973);
+}
 
   /* FINANCEIRO — STATUS DO CONTAINER DE RECEITAS */
   .check-financial-record[data-tipo="receita"] .check-record-state {
@@ -6478,54 +6510,6 @@ gap: 4px;
       white-space: nowrap;
     }
 
-    #agenda-financeiro-hoje .compromisso-agenda-cabecalho {
-      display: grid;
-      grid-template-columns: 32px minmax(0, 1fr) 32px;
-      grid-template-rows: 44px 32px;
-      grid-template-areas:
-        "previous title next"
-        "date date date";
-      gap: 4px;
-      width: 100%;
-      min-height: 80px;
-      height: auto;
-      padding: 0 4px;
-    }
-
-    #agenda-financeiro-hoje .compromisso-agenda-seta:first-child {
-      grid-area: previous;
-    }
-
-    #agenda-financeiro-hoje .compromisso-agenda-seta:last-of-type {
-      grid-area: next;
-    }
-
-    #agenda-financeiro-hoje .compromisso-agenda-seta {
-      position: relative;
-      inset: auto;
-      justify-self: center;
-      align-self: center;
-    }
-
-    #agenda-financeiro-hoje .compromisso-calendario-icone {
-      display: none;
-    }
-
-    #agenda-financeiro-hoje .compromisso-agenda-cabecalho h3 {
-      grid-area: title;
-      min-width: 0;
-      margin: 0;
-      text-align: center;
-      overflow-wrap: anywhere;
-    }
-
-    #agenda-financeiro-hoje .check-finance-date-picker {
-      grid-area: date;
-      justify-self: center;
-      width: 125px;
-      max-width: 100%;
-      min-height: 28px;
-    }
   }
 
   @media (max-width: 420px) {
@@ -7922,7 +7906,8 @@ vertical-align: -4px;
   }
 
   .check-module-form[data-receita-extra="true"]
-  .check-module-form-actions button::before {
+  .check-module-form-actions button::before,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save::before {
     content: "";
     width: 16px;
 height: 16px;
@@ -7932,7 +7917,8 @@ height: 16px;
   }
 
   .check-module-form[data-receita-extra="true"]
-  .check-module-save {
+  .check-module-save,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save {
     --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M7 3v7h10V3M7 21v-7h10v7'/%3E%3C/svg%3E");
   }
 
@@ -9483,7 +9469,8 @@ svg[aria-label="Sem horário"] {
 
 @media (max-width: 652px) {
 
-  .financeiro-novo-dialog[open] {
+  .financeiro-novo-dialog[open],
+.check-module-dialog[open] {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -9516,12 +9503,14 @@ svg[aria-label="Sem horário"] {
     overflow-y: auto;
   }
 
-  .financeiro-novo-dialog::backdrop {
+  .financeiro-novo-dialog::backdrop,
+.check-module-dialog::backdrop {
     background: rgba(0, 0, 0, 0.65);
     backdrop-filter: blur(2px);
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo {
+  .financeiro-novo-dialog .financeiro-layout-novo,
+.check-module-dialog > .check-module-form {
     width: 100%;
     min-height: 0;
     padding: 14px 12px;
@@ -9544,7 +9533,28 @@ svg[aria-label="Sem horário"] {
     box-shadow: none;
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo__header {
+  .check-module-dialog {
+    color: var(--ci-text, #edf5ef);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #38794e transparent;
+}
+
+.check-module-dialog > .check-module-form {
+    box-sizing: border-box;
+}
+
+.check-module-dialog > .check-module-feedback {
+    margin: 0;
+    padding: 0 12px 14px;
+}
+
+.check-module-dialog > .check-module-feedback:empty {
+    display: none;
+}
+
+ .financeiro-novo-dialog .financeiro-layout-novo__header,
+.check-module-dialog > .check-module-form > h3 {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9565,7 +9575,8 @@ svg[aria-label="Sem horário"] {
     ) 1;
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo__title {
+  .financeiro-novo-dialog .financeiro-layout-novo__title,
+.check-module-dialog > .check-module-form > h3 {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9580,6 +9591,29 @@ svg[aria-label="Sem horário"] {
     font-weight: 700;
     line-height: 1.2;
   }
+
+  /* PAD-FORM-01.2 — CABEÇALHO COMPARTILHADO */
+
+.check-module-dialog > .check-module-form > h3 {
+    color: #41ed86;
+    margin: 0 0 4px;
+}
+
+/* ÍCONE DO FORMULÁRIO ESTUDO */
+
+.check-module-dialog > .check-module-form > h3::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 26px;
+
+    border-right: 1px solid currentColor;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7C9 4 5 4 2 5v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 2zM12 7v14M5 9h3M5 13h3M16 9h3M16 13h3'/%3E%3C/svg%3E")
+        left center / 28px 26px no-repeat;
+}
 
   .financeiro-novo-dialog .financeiro-layout-novo__title::before {
     content: "";
@@ -9613,12 +9647,14 @@ svg[aria-label="Sem horário"] {
     transform: none;
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo__field {
+  .financeiro-novo-dialog .financeiro-layout-novo__field,
+.check-module-dialog .check-module-field {
     min-width: 0;
     gap: 6px;
-  }
+}
 
-  .financeiro-novo-dialog .financeiro-layout-novo__label {
+  .financeiro-novo-dialog .financeiro-layout-novo__label,
+.check-module-dialog .check-module-field-label {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -9635,10 +9671,15 @@ svg[aria-label="Sem horário"] {
   /* CAMPOS DE PREENCHIMENTO */
 
   .financeiro-novo-dialog
-  .financeiro-layout-novo__field input[type="text"],
-  .financeiro-novo-dialog .financeiro-layout-novo__select,
-  .financeiro-novo-dialog .financeiro-layout-novo__date-wrap,
-  .financeiro-novo-dialog .financeiro-layout-novo__textarea {
+.financeiro-layout-novo__field input[type="text"],
+.financeiro-novo-dialog .financeiro-layout-novo__select,
+.financeiro-novo-dialog .financeiro-layout-novo__date-wrap,
+.financeiro-novo-dialog .financeiro-layout-novo__textarea,
+.check-module-dialog .check-module-field > :is(
+    input:not([type="checkbox"]),
+    select,
+    textarea
+) {
     width: 100%;
     min-width: 0;
     min-height: 44px;
@@ -9722,12 +9763,38 @@ svg[aria-label="Sem horário"] {
     margin: 0;
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo__textarea {
+ .financeiro-novo-dialog .financeiro-layout-novo__textarea,
+.check-module-dialog .check-module-field[data-field="descricao"] > textarea {
     min-height: 85px;
     height: 85px;
     padding: 12px 10px;
     line-height: 1.4;
-  }
+}
+
+/* PAD-FORM-01.3.1 — ORGANIZAÇÃO COMPARTILHADA DOS CAMPOS */
+
+.check-module-dialog .check-module-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+}
+
+/* CAMPOS COM LARGURA INTEGRAL */
+
+.check-module-dialog .check-module-fields > .check-module-field {
+    grid-column: 1 / -1;
+}
+
+/* ESTUDO — DATAS, HORÁRIO E HORAS DIÁRIAS */
+
+.meus-planos-painel[data-painel="estudo"]
+.check-module-dialog .check-module-fields > :is(
+    [data-field="dataInicio"],
+    [data-field="dataPrazo"],
+    [data-field="horario"],
+    [data-field="horasDiarias"]
+) {
+    grid-column: auto;
+}
 
   /* PRIORIDADE */
 
@@ -9846,7 +9913,8 @@ svg[aria-label="Sem horário"] {
 
 @media (max-width: 652px) {
 
-  .financeiro-novo-dialog .financeiro-layout-novo__footer-actions {
+  .financeiro-novo-dialog .financeiro-layout-novo__footer-actions,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-form-actions {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9855,7 +9923,9 @@ svg[aria-label="Sem horário"] {
   }
 
   .financeiro-novo-dialog .financeiro-layout-novo__save,
-  .financeiro-novo-dialog .financeiro-layout-novo__cancel {
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save,
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -9879,7 +9949,8 @@ svg[aria-label="Sem horário"] {
 
   /* SALVAR — METALICO VERDE */
 
-  .financeiro-novo-dialog .financeiro-layout-novo__save {
+  .financeiro-novo-dialog .financeiro-layout-novo__save,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save {
     border: 1px solid #49df79;
     border-top-color: #9bffbd;
     border-bottom-color: #239d48;
@@ -9900,7 +9971,8 @@ svg[aria-label="Sem horário"] {
 
   /* CANCELAR — METALICO ESCURO */
 
-  .financeiro-novo-dialog .financeiro-layout-novo__cancel {
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel {
     border: 1px solid #687b70;
     border-top-color: #aebfb5;
     border-bottom-color: #35483d;
@@ -9927,7 +9999,8 @@ svg[aria-label="Sem horário"] {
     flex: 0 0 16px;
   }
 
-  .financeiro-novo-dialog .financeiro-layout-novo__cancel::before {
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel::before,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel::before {
     content: "";
     width: 16px;
     height: 16px;
@@ -9937,6 +10010,70 @@ svg[aria-label="Sem horário"] {
 
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E")
       center / contain no-repeat;
+  }
+}
+
+/* PAD-FORM-01.4 - DIAS DE ESTUDO E CAIXAS DE SELECAO */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-field-weekdays {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 6px 4px;
+  }
+
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-weekday,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-field-checkbox {
+    box-sizing: border-box;
+    border: 1px solid var(--ci-border, rgba(100, 145, 116, 0.22));
+    cursor: pointer;
+  }
+
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-weekday {
+    align-content: center;
+    gap: 6px;
+    min-height: 58px;
+    color: var(--ci-text, #edf5ef);
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin: 0;
+    accent-color: var(--ci-green-bright, #41ed86);
+    cursor: pointer;
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog :is(.check-module-weekday, .check-module-field-checkbox):has(input:checked) {
+    border-color: var(--ci-green-bright, #41ed86);
+    background: #092b17;
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog :is(button, input[type="checkbox"]):focus-visible {
+    outline: 2px solid var(--ci-green-bright, #41ed86);
+    outline-offset: 3px;
+  }
+}
+
+/* PAD-FORM-01.7.1 - ROTINA: ICONE E CAMPOS DE DATA/HORARIO */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="rotina"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="compromisso"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="lembrete"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9M10 21h4'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="rotina"] .check-module-dialog .check-module-fields > :is([data-field="data"], [data-field="horario"]),
+  .meus-planos-painel:is([data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-fields > :is([data-field="data"], [data-field="horario"], [data-field="dataAviso"], [data-field="horarioAviso"]) {
+    grid-column: auto;
   }
 }
 
@@ -10594,4 +10731,13 @@ svg[aria-label="Sem horário"] {
     outline-offset: 1px;
   }
 
+}
+/* TEST-08.8.4.1 - Espacamento dos controles de comprovante nas despesas. */
+@media (max-width: 652px) {
+  .check-financial-record:not([data-tipo="receita"]) .check-record-receipt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
 }

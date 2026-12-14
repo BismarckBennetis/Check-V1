@@ -111,7 +111,14 @@ test("Rotina: cadastrar atividade", async ({ page }) => {
 
 test("Rotina: editar atividade e horário", async ({ page }) => {
 
+    await page.evaluate(() => {
+        window.__gravacoesRotina = 0;
+        window.addEventListener("check:dados-alterados", evento => {
+            if (evento.detail.modulo === "rotina") window.__gravacoesRotina++;
+        });
+    });
     await cadastrarAtividade(page);
+    expect(await page.evaluate(() => window.__gravacoesRotina)).toBe(1);
 
     const anterior = (await consultarRegistros(page))[0];
 
@@ -141,6 +148,9 @@ test("Rotina: editar atividade e horário", async ({ page }) => {
         horario: "14:30",
         periodo: "tarde"
     });
+    expect(await page.evaluate(() => window.__gravacoesRotina)).toBe(2);
+    await page.reload();
+    expect(await consultarRegistros(page)).toEqual(registros);
 
 });
 
@@ -178,20 +188,68 @@ test("Rotina: concluir e reabrir atividade", async ({ page }) => {
 
 /* TESTE 04 — CANCELAMENTO */
 
-test("Rotina: cancelar cadastro", async ({ page }) => {
+test("Rotina: cancelar cadastro, fechar com Escape e reabrir sem residuos", async ({ page }) => {
+    const modal = painel(page).locator(".check-module-dialog");
+    const form = formulario(page);
+    await preencherAtividade(page, "15:30");
+    await expect(modal).toHaveJSProperty("open", true);
+    const data = await form.locator('[name="data"]').inputValue();
+    await form.locator('[name="concluida"]').check();
+    await form.locator(".check-module-cancel").click();
+    await expect(modal).toHaveJSProperty("open", false);
 
+    const verificarReabertura = async () => {
+        await painel(page).locator(".check-module-add").click();
+        await expect(modal).toHaveJSProperty("open", true);
+        await expect(form.locator('[name="titulo"]')).toHaveValue("");
+        await expect(form.locator('[name="descricao"]')).toHaveValue("");
+        await expect(form.locator('[name="data"]')).toHaveValue(data);
+        await expect(form.locator('[name="horario"]')).toHaveValue("09:00");
+        await expect(form.locator('[name="concluida"]')).not.toBeChecked();
+    };
+    await verificarReabertura();
+    await form.locator('[name="titulo"]').fill("Descartar com Escape");
+    await form.locator('[name="data"]').fill("2026-01-01");
+    await page.keyboard.press("Escape");
+    await expect(modal).toHaveJSProperty("open", false);
+    await expect(form).toBeHidden();
+    await verificarReabertura();
+    expect(await consultarRegistros(page)).toHaveLength(0);
+});
+
+test("Rotina: obrigatorios bloqueiam cadastro e erro de gravacao aparece no modal", async ({ page }) => {
     await preencherAtividade(page);
+    const modal = painel(page).locator(".check-module-dialog");
+    const form = formulario(page);
+    const salvar = form.locator(".check-module-save");
+    for (const nome of ["titulo", "data", "horario"]) {
+        const campo = form.locator('[name="' + nome + '"]');
+        const original = await campo.inputValue();
+        await campo.fill("");
+        await salvar.click();
+        await expect(campo).toBeFocused();
+        expect(await campo.evaluate(el => el.validity.valueMissing && !!el.validationMessage)).toBe(true);
+        await expect(modal).toHaveJSProperty("open", true);
+        await campo.fill(original);
+    }
+    expect(await consultarRegistros(page)).toHaveLength(0);
 
-    await formulario(page)
-        .locator(".check-module-cancel")
-        .click();
-
-    await expect(formulario(page)).toBeHidden();
-
-    expect(
-        await consultarRegistros(page)
-    ).toHaveLength(0);
-
+    await page.evaluate(() => {
+        const setItem = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (chave, valor) {
+            if (this === localStorage && chave.endsWith("rotina")) {
+                throw new DOMException("Espaco insuficiente", "QuotaExceededError");
+            }
+            return setItem.call(this, chave, valor);
+        };
+    });
+    await salvar.click();
+    await expect(modal.locator(".check-module-feedback.erro"))
+        .toBeInViewport();
+    await expect(modal.locator(".check-module-feedback.erro"))
+        .toContainText("salvar em rotina");
+    await expect(salvar).toBeEnabled();
+    expect(await consultarRegistros(page)).toHaveLength(0);
 });
 
 /* TESTE 05 — EXCLUSÃO */

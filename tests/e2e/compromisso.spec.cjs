@@ -115,10 +115,17 @@ test("Compromisso: cadastrar registro", async ({ page }) => {
 /* TESTE 02 — EDIÇÃO */
 
 test("Compromisso: editar registro", async ({ page }) => {
+    await page.evaluate(() => {
+        window.__gravacoesCompromisso = 0;
+        window.addEventListener("check:dados-alterados", evento => {
+            if (evento.detail.modulo === "compromisso") window.__gravacoesCompromisso++;
+        });
+    });
 
     await cadastrarCompromisso(page);
 
     const anterior = (await consultarRegistros(page))[0];
+    expect(await page.evaluate(() => window.__gravacoesCompromisso)).toBe(1);
 
     await cartao(page)
         .locator('[data-check-action="editar"]')
@@ -149,6 +156,9 @@ test("Compromisso: editar registro", async ({ page }) => {
         horario: "16:45",
         local: "Novo local E2E"
     });
+    expect(await page.evaluate(() => window.__gravacoesCompromisso)).toBe(2);
+    await page.reload();
+    expect(await consultarRegistros(page)).toEqual(registros);
 
 });
 
@@ -178,20 +188,58 @@ test("Compromisso: concluir e reabrir", async ({ page }) => {
 
 /* TESTE 04 — CANCELAMENTO */
 
-test("Compromisso: cancelar cadastro", async ({ page }) => {
-
+test("Compromisso: cancelar cadastro e reabrir apos Escape", async ({ page }) => {
+    const modal = painel(page).locator(".check-module-dialog");
+    const form = formulario(page);
     await preencherCompromisso(page);
+    await expect(modal).toHaveJSProperty("open", true);
+    await form.locator('[name="dataAviso"]').fill(await form.locator('[name="data"]').inputValue());
+    await form.locator('[name="horarioAviso"]').fill("13:30");
+    await form.locator('[name="prioritario"]').check();
+    await form.locator(".check-module-cancel").click();
+    await expect(modal).toHaveJSProperty("open", false);
 
-    await formulario(page)
-        .locator(".check-module-cancel")
-        .click();
+    async function reabrirLimpo() {
+        await painel(page).locator(".check-module-add").click();
+        await expect(modal).toHaveJSProperty("open", true);
+        for (const nome of ["titulo", "descricao", "local", "dataAviso", "horarioAviso"]) {
+            await expect(form.locator('[name="' + nome + '"]')).toHaveValue("");
+        }
+        await expect(form.locator('[name="prioritario"]')).not.toBeChecked();
+    }
 
-    await expect(formulario(page)).toBeHidden();
+    await reabrirLimpo();
+    await form.locator('[name="titulo"]').fill("Descartar com Escape");
+    await form.locator('[name="horarioAviso"]').fill("11:00");
+    await page.keyboard.press("Escape");
+    await expect(modal).toHaveJSProperty("open", false);
+    await expect(form).toBeHidden();
+    await reabrirLimpo();
+    expect(await consultarRegistros(page)).toHaveLength(0);
+});
 
-    expect(
-        await consultarRegistros(page)
-    ).toHaveLength(0);
-
+test("Compromisso: obrigatorios bloqueiam cadastro e erro aparece no modal", async ({ page }) => {
+    await preencherCompromisso(page);
+    const modal = painel(page).locator(".check-module-dialog");
+    const form = formulario(page);
+    const salvar = form.locator(".check-module-save");
+    for (const nome of ["titulo", "data", "horario"]) {
+        const campo = form.locator('[name="' + nome + '"]');
+        const valor = await campo.inputValue();
+        await campo.fill("");
+        await salvar.click();
+        await expect(campo).toBeFocused();
+        expect(await campo.evaluate(el => el.validity.valueMissing && !!el.validationMessage)).toBe(true);
+        await expect(modal).toHaveJSProperty("open", true);
+        await campo.fill(valor);
+    }
+    await form.locator('[name="titulo"]').fill("   ");
+    await salvar.click();
+    const erro = modal.locator(".check-module-feedback.erro");
+    await expect(erro).toHaveText("Preencha o campo título.");
+    await expect(erro).toBeInViewport();
+    await expect(salvar).toBeEnabled();
+    expect(await consultarRegistros(page)).toHaveLength(0);
 });
 
 /* TESTE 05 — EXCLUSÃO */
@@ -276,5 +324,16 @@ test("Compromisso: salvar aviso personalizado", async ({ page }) => {
     await expect(
         formulario(page).locator('[name="horarioAviso"]')
     ).toHaveValue("13:30");
+    await formulario(page).locator('[name="local"]').fill("Local atualizado");
+    await salvarCompromisso(page);
+    await page.reload();
+    expect(await consultarRegistros(page)).toEqual([
+        expect.objectContaining({
+            id: registros[0].id,
+            local: "Local atualizado",
+            dataAviso: data,
+            horarioAviso: "13:30"
+        })
+    ]);
 
 });

@@ -246,3 +246,81 @@ test("Estudo: confirmar exclusão", async ({ page }) => {
     ).toHaveLength(0);
 
 });
+
+/* PAD-FORM-01.6 - ciclo do modal e persistencia */
+
+test("Estudo: modal reabre limpo, Escape cancela e cada salvamento grava uma vez", async ({ page }) => {
+    const dialog = painel(page).locator(".check-module-dialog");
+    const form = formulario(page);
+    await page.evaluate(() => {
+        window.__gravacoesEstudo = 0;
+        window.addEventListener("check:dados-alterados", evento => {
+            if (evento.detail.modulo === "estudo") window.__gravacoesEstudo++;
+        });
+    });
+
+    await preencherRegistro(page);
+    await expect(dialog).toHaveJSProperty("open", true);
+    await form.locator('[name="dias"]').first().check();
+    await form.locator('[name="prioritaria"]').check();
+    await form.locator(".check-module-cancel").click();
+    await expect(dialog).not.toHaveAttribute("open", "");
+
+    await painel(page).locator(".check-module-add").click();
+    await expect(form.locator('[name="titulo"]')).toHaveValue("");
+    await expect(form.locator('[name="descricao"]')).toHaveValue("");
+    await expect(form.locator('[name="prioritaria"]')).not.toBeChecked();
+    await form.locator('[name="titulo"]').fill("Descartar com Escape");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveJSProperty("open", false);
+    await expect(form).toBeHidden();
+    expect(await consultarRegistros(page)).toHaveLength(0);
+    expect(await page.evaluate(() => window.__gravacoesEstudo)).toBe(0);
+
+    await painel(page).locator(".check-module-add").click();
+    await expect(form.locator('[name="titulo"]')).toHaveValue("");
+    await expect(form.locator('[name="assunto"]')).toHaveValue("");
+    await expect(form.locator('[name="descricao"]')).toHaveValue("");
+    await form.locator(".check-module-cancel").click();
+    await cadastrarAtividade(page);
+    expect(await page.evaluate(() => window.__gravacoesEstudo)).toBe(1);
+    const original = (await consultarRegistros(page))[0];
+
+    await cartao(page).locator('[data-check-action="editar"]').click();
+    await form.locator('[name="titulo"]').fill("Edicao descartada");
+    await form.locator(".check-module-cancel").click();
+    expect((await consultarRegistros(page))[0]).toEqual(original);
+    await cartao(page).locator('[data-check-action="editar"]').click();
+    await expect(form.locator('[name="titulo"]')).toHaveValue(TITULO);
+    await form.locator('[name="titulo"]').fill("Registro persistido editado");
+    await salvarRegistro(page);
+    expect(await page.evaluate(() => window.__gravacoesEstudo)).toBe(2);
+    expect(await consultarRegistros(page)).toHaveLength(1);
+    await page.reload();
+    expect(await consultarRegistros(page)).toEqual([
+        expect.objectContaining({ id: original.id, titulo: "Registro persistido editado" })
+    ]);
+});
+
+test("Estudo: obrigatorios bloqueiam cadastro e erro de disciplina fica no modal", async ({ page }) => {
+    await painel(page).locator(".check-module-add").click();
+    const form = formulario(page);
+    const dialog = painel(page).locator(".check-module-dialog");
+    await form.locator(".check-module-save").click();
+    expect(await form.locator('[name="titulo"]').evaluate(el => el.validity.valueMissing)).toBe(true);
+    await expect(dialog).toHaveJSProperty("open", true);
+    expect(await consultarRegistros(page)).toHaveLength(0);
+    await form.locator('[name="titulo"]').fill("Atividade sem disciplina");
+    await form.locator(".check-module-save").click();
+    const erro = dialog.locator(".check-module-feedback.erro");
+    await expect(erro).toContainText("Informe a disciplina relacionada");
+    await erro.scrollIntoViewIfNeeded();
+    await expect(erro).toBeInViewport();
+    expect(await consultarRegistros(page)).toHaveLength(0);
+    await expect(form.locator(".check-module-save")).toBeEnabled();
+    await form.locator('[name="assunto"]').fill(DISCIPLINA);
+    await salvarRegistro(page);
+    expect(await consultarRegistros(page)).toHaveLength(1);
+    await painel(page).locator(".check-module-add").click();
+    await expect(dialog.locator(".check-module-feedback")).toBeEmpty();
+});

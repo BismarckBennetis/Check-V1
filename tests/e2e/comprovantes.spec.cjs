@@ -357,3 +357,115 @@ test("Comprovantes: editar e remover pela interface", async ({ page }) => {
     expect(persistido.comprovante).toBeNull();
 
 });
+
+/* TEST-08.8.4 - Estados visuais sem baixar ou modificar anexos. */
+test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => {
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00-04:00"));
+    await page.goto("/");
+    let painel = await abrirFinanceiro(page);
+    let filtro = painel.locator(".check-module-receipts");
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
+    await filtro.click();
+    await expect(filtro).toHaveAttribute("aria-pressed", "true");
+    await expect(painel.locator(".check-financial-record")).toHaveCount(0);
+    const evidencias = [];
+
+    async function capturar(alvo, estado) {
+        await alvo.scrollIntoViewIfNeeded();
+        await page.evaluate(() => document.fonts.ready);
+        if (estado === "lista-vazia-filtro-ativo") {
+            await alvo.evaluate(el => {
+                el.scrollTop = 0;
+                el.querySelector(".check-module-panel").scrollTop = 0;
+            });
+        }
+        await alvo.screenshot({
+            path: info.outputPath("comprovantes-" + info.project.name + "-" + estado + ".png"),
+            animations: "disabled", scale: "css"
+        });
+        // Os paineis gerais ja possuem referencias; registrar os estados especificos.
+        if (estado !== "filtro-ativo" && estado !== "filtro-desativado") {
+            await expect.soft(alvo).toHaveScreenshot("comprovantes-" + estado + ".png", {
+                animations: "disabled", scale: "css", maxDiffPixels: 0
+            });
+        }
+        const problemas = await alvo.evaluate(raiz => {
+            const achados = [];
+            const limite = raiz.getBoundingClientRect();
+            if (raiz.scrollWidth > raiz.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1) {
+                achados.push("Overflow horizontal");
+            }
+            const itens = [...raiz.querySelectorAll(".check-receipt-link,.check-record-actions button,.check-record-state,.check-module-receipts")];
+            const caixas = [];
+            for (const item of itens) {
+                const r = item.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                const range = document.createRange();
+                range.selectNodeContents(item);
+                const t = range.getBoundingClientRect();
+                if (r.left < limite.left - 1 || r.right > limite.right + 1 ||
+                    t.left < limite.left - 1 || t.right > limite.right + 1) {
+                    achados.push("Controle ou texto excede o bloco: " + item.textContent.trim());
+                }
+                for (const anterior of caixas) {
+                    if (Math.min(r.right, anterior.r.right) - Math.max(r.left, anterior.r.left) > 1 &&
+                        Math.min(r.bottom, anterior.r.bottom) - Math.max(r.top, anterior.r.top) > 1) {
+                        achados.push("Sobreposicao: " + anterior.texto + " / " + item.textContent.trim());
+                    }
+                }
+                caixas.push({ r, texto: item.textContent.trim() });
+            }
+            return achados;
+        });
+        evidencias.push({ estado, problemas });
+    }
+
+    await capturar(painel, "lista-vazia-filtro-ativo");
+    await filtro.click();
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
+
+    const registros = await prepararRegistros(page, "despesa",
+        [comprovanteValido, invalidos[0], null], true);
+    const receita = await page.evaluate(comprovante => window.CheckData.adicionar("financeiro", {
+        titulo: "Receita com comprovante", tipo: "receita", tipoLancamento: "avista",
+        valorCentavos: 25000, data: "2026-12-12", pago: true,
+        prioritaria: false, comprovante
+    }), comprovanteValido);
+    await page.reload();
+    const antes = await page.evaluate(chave => localStorage.getItem(chave), CHAVE);
+    painel = await abrirFinanceiro(page);
+    filtro = painel.locator(".check-module-receipts");
+    await expect(painel.locator(".check-financial-record")).toHaveCount(4);
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
+    await capturar(painel, "filtro-desativado");
+    await filtro.click();
+    await expect(filtro).toHaveAttribute("aria-pressed", "true");
+    await expect(painel.locator(".check-financial-record")).toHaveCount(3);
+    await expect(localizarCartao(painel, registros[2])).toHaveCount(0);
+    await capturar(painel, "filtro-ativo");
+
+    for (const [registro, estado] of [
+        [registros[0], "despesa-disponivel"],
+        [registros[1], "despesa-indisponivel"],
+        [receita, "receita-disponivel"]
+    ]) {
+        const cartao = localizarCartao(painel, registro);
+        if (estado.includes("indisponivel")) {
+            await expect(cartao.locator("span.check-receipt-link")).toHaveAttribute("aria-disabled", "true");
+            await expect(cartao.locator("a.check-receipt-link")).toHaveCount(0);
+        } else {
+            await expect(cartao.locator("a.check-receipt-link")).toHaveAttribute("href", comprovanteValido.dados);
+            await expect(cartao.locator("a.check-receipt-link")).toHaveAttribute("download", comprovanteValido.nome);
+        }
+        await capturar(cartao, estado);
+    }
+    await filtro.click();
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
+    await expect(painel.locator(".check-financial-record")).toHaveCount(4);
+    expect(await page.evaluate(chave => localStorage.getItem(chave), CHAVE)).toBe(antes);
+    console.log(JSON.stringify({ projeto: info.project.name, evidencias }));
+    await info.attach("evidencias-comprovantes.json", {
+        body: JSON.stringify(evidencias, null, 2), contentType: "application/json"
+    });
+    expect.soft(evidencias.flatMap(item => item.problemas)).toEqual([]);
+});

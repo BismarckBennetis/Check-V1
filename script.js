@@ -2165,7 +2165,7 @@ function limitarValor(valor, minimo, maximo) {
             "aria-labelledby",
             manager.formTitle.id
         );
-        manager.form.hidden = true;
+                manager.form.hidden = true;
         manager.form.noValidate = false;
         manager.form.appendChild(manager.formTitle);
         var campos = elemento("div", "check-module-fields");
@@ -2204,8 +2204,30 @@ function limitarValor(valor, minimo, maximo) {
             manager.financeiroReceitaDialog.appendChild(manager.form);
             raiz.appendChild(manager.financeiroReceitaDialog);
         } else {
-            raiz.appendChild(manager.form);
-        }
+    raiz.appendChild(manager.form);
+
+    if (["estudo", "rotina", "compromisso", "lembrete"].includes(configuracao.id)) {
+        manager.formDialog = elemento(
+            "dialog",
+            "check-module-dialog"
+        );
+
+        manager.formDialog.setAttribute(
+            "aria-labelledby",
+            manager.formTitle.id
+        );
+
+        manager.formDialog.addEventListener(
+            "cancel",
+            function (evento) {
+                evento.preventDefault();
+                manager.closeForm();
+            }
+        );
+
+        raiz.appendChild(manager.formDialog);
+    }
+}
 
                 // FIN-18.3 — CONSOLIDACAO MENSAL DE DESPESAS (SOMENTE LEITURA)
         if (configuracao.id === "financeiro") {
@@ -2361,8 +2383,12 @@ function limitarValor(valor, minimo, maximo) {
 
                     var valor = escala[3 - indice];
 
-                    marca.textContent =
-                        "R$ " + valor.toLocaleString("pt-BR", {
+                    // A coluna estreita preserva os valores menores e compacta os elevados.
+                    var abreviar = valor >= 10000;
+                    marca.textContent = (abreviar ? "" : "R$ ") +
+                        valor.toLocaleString("pt-BR", {
+                            notation: abreviar ? "compact" : "standard",
+                            compactDisplay: "short",
                             maximumFractionDigits: 2
                         });
                 });
@@ -2629,25 +2655,39 @@ function limitarValor(valor, minimo, maximo) {
             );
         };
 
-        manager.closeForm = function () {
+                manager.closeForm = function () {
             manager.form.reset();
-manager.form.hidden = true;
+            manager.form.hidden = true;
 
-if (
-    manager.financeiroReceitaDialog &&
-    manager.financeiroReceitaDialog.open
-) {
-    manager.financeiroReceitaDialog.close();
-}
+            if (manager.formDialog && manager.formDialog.open) {
+                manager.formDialog.close();
 
-manager.editingId = null;
+                raiz.insertBefore(
+                    manager.form,
+                    manager.formDialog
+                );
+
+                raiz.appendChild(manager.status);
+            }
+
+            if (
+                manager.financeiroReceitaDialog &&
+                manager.financeiroReceitaDialog.open
+            ) {
+                manager.financeiroReceitaDialog.close();
+            }
+
+            manager.editingId = null;
+
             if (manager.removeReceiptField) {
                 manager.removeReceiptField.hidden = true;
             }
+
             if (manager.receiptCurrent) {
                 manager.receiptCurrent.hidden = true;
                 manager.receiptCurrent.textContent = "";
             }
+
             atribuirStatus(manager, "", "");
         };
 
@@ -2767,6 +2807,20 @@ manager.editingId = null;
                 configuracao.updateForm(manager.form, registro);
             }
             manager.form.hidden = false;
+            if (
+    manager.formDialog &&
+    typeof escopo.matchMedia === "function" &&
+    typeof manager.formDialog.showModal === "function" &&
+    escopo.matchMedia("(max-width: 652px)").matches &&
+    !manager.formDialog.open
+) {
+    manager.formDialog.appendChild(manager.form);
+manager.formDialog.appendChild(manager.status);
+
+manager.formTitle.textContent = (registro ? "Editar " : "Cadastrar ") + configuracao.id;
+
+manager.formDialog.showModal();
+}
             if (
                 manager.financeiroReceitaDialog &&
                 !manager.financeiroReceitaDialog.open
@@ -3156,6 +3210,70 @@ if (barraFinanceira) {
     }
 
     var dashboardFinanceiro = document.querySelector(".card-financeiro");
+
+    function ajustarValoresDosIndicadores() {
+        var grade = dashboardFinanceiro.querySelector(".financeiro-indicadores");
+        if (!grade || typeof escopo.matchMedia !== "function") return;
+
+        var mobile = escopo.matchMedia("(max-width: 652px)");
+        var indicadores = [
+            [".financeiro-renda", ".financeiro-renda-texto"],
+            [".financeiro-indicador-pago", ".financeiro-indicador-valor strong"],
+            [".financeiro-indicador-valor-atrasado", ".financeiro-indicador-valor strong"]
+        ];
+        var alvos = new Map();
+        var observadorTexto = new MutationObserver(function (registros) {
+            // textContent pode ser atualizado varias vezes antes da entrega dos registros.
+            new Set(registros.map(function (registro) { return registro.target; }))
+                .forEach(function (valor) {
+                    var alvo = alvos.get(valor);
+                    if (valor.textContent !== alvo.texto) ajustar(alvo);
+                });
+        });
+        indicadores.forEach(function (item) {
+            var cartao = grade.querySelector(item[0]);
+            var valor = cartao && cartao.querySelector(item[1]);
+            var icone = cartao && cartao.querySelector("svg");
+            if (!valor || !icone) return;
+            alvos.set(valor, { cartao: cartao, valor: valor, icone: icone });
+            observadorTexto.observe(valor, { childList: true });
+        });
+
+        function ajustar(alvo) {
+            var valor = alvo.valor;
+            alvo.texto = valor.textContent;
+            valor.style.removeProperty("font-size");
+            if (!mobile.matches || !valor.getClientRects().length) return;
+
+            var caixa = alvo.cartao.getBoundingClientRect();
+            var esquerda = alvo.icone.getBoundingClientRect().right + 4;
+            var direita = caixa.right - 4;
+            var faixa = document.createRange();
+            faixa.selectNodeContents(valor);
+            var texto = faixa.getBoundingClientRect();
+            var centro = (texto.left + texto.right) / 2;
+            // Mantem o centro original e reserva espaco para o icone.
+            var espaco = 2 * Math.min(centro - esquerda, direita - centro);
+            if (espaco > 1 && texto.width > espaco) {
+                var fonte = parseFloat(escopo.getComputedStyle(valor).fontSize);
+                valor.style.fontSize = Math.floor(fonte * (espaco - 1) / texto.width * 10) / 10 + "px";
+            }
+        }
+
+        var larguraAnterior;
+        var observadorTamanho = new ResizeObserver(function (entradas) {
+            var largura = entradas[0].contentRect.width;
+            if (largura === larguraAnterior) return;
+            larguraAnterior = largura;
+            alvos.forEach(ajustar);
+        });
+        observadorTamanho.observe(grade);
+        if (document.fonts) document.fonts.ready.then(function () { alvos.forEach(ajustar); });
+    }
+
+    if (dashboardFinanceiro && typeof MutationObserver === "function" && typeof ResizeObserver === "function") {
+        ajustarValoresDosIndicadores();
+    }
 
 var listaVencidas = dashboardFinanceiro &&
     dashboardFinanceiro.querySelector("#lista-financeiro-vencidas");

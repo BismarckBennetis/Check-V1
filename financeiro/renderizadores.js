@@ -105,6 +105,7 @@
             ? (registro.pago ? "Recebida" : "Prevista")
             : (registro.pago ? "Paga" :
                 (registro.data < hoje ? "Atrasada" : "Pendente"));
+                artigo.dataset.estado = estado;
         cabecalho.appendChild(titulo);
         var estadoElemento = dependencias.elemento(
         "span", "check-record-state", estado
@@ -325,7 +326,10 @@
             if (!registro || registro.tipo === "receita" || registro.pago) return;
             var alvo = cartao.querySelector(".check-record-state");
             var texto = registro.data < hoje ? "Atrasada" : "Pendente";
-            if (alvo && alvo.textContent !== texto) alvo.textContent = texto;
+            if (alvo && alvo.textContent !== texto) {
+            alvo.textContent = texto;
+            cartao.dataset.estado = texto;
+        }
         });
     }
 
