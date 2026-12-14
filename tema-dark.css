@@ -354,14 +354,14 @@ body {
   background: linear-gradient(145deg, #35e879, #16a653);
   border: 1px solid #5af08d;
   box-shadow: 0 0 12px rgba(34, 211, 104, .2);
-  color: #ffffff;
+  color: #052e16;
 }
 
 /* DIAS PASSADOS — APARÊNCIA DISCRETA */
 /* ID: DARK-026 | REF: PANEL.CALENDAR | SELETOR: .calendario-dia.dia-passado */
 .calendario-dia.dia-passado {
   background: #0b100d;
-  color: #59665d;
+  color: #77867c;
   border-color: rgba(88, 110, 95, .08);
   box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .30);
 }
@@ -8012,11 +8012,19 @@ letter-spacing: -0.3px;
 }
 
 /* ID: DARK-240 | REF: PANEL.CALENDAR.NATIONAL_HOLIDAYS
-   Feriados: apenas borda e número em ciano escuro.
+   Feriados: borda em ciano escuro e texto em ciano de maior contraste.
    O fundo continua sendo controlado pelos estados normal, hoje e passado. */
 .calendario-dia.feriado-nacional {
     border-color: #005f6b;
-    color: #005f6b;
+    color: #429eab;
+}
+
+.calendario-dia.feriado-nacional:hover {
+    color: #59b5c2;
+}
+
+.calendario-dia.feriado-nacional.hoje:not(.dia-passado) {
+    color: #052e16;
 }
 
 /* ==========================================================

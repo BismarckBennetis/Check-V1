@@ -1691,6 +1691,7 @@ function limitarValor(valor, minimo, maximo) {
     manager.status.setAttribute("role", "status");
     manager.status.setAttribute("aria-live", "polite");
     manager.summary.setAttribute("aria-label", "Resumo " + configuracao.titulo);
+    manager.list.setAttribute("role", "list");
     manager.list.setAttribute("aria-label", "Registros de " + configuracao.titulo);
     manager.empty.setAttribute("role", "status");
     manager.empty.hidden = true;
@@ -2132,9 +2133,9 @@ function limitarValor(valor, minimo, maximo) {
             var adicionar = criarBotao(
                 "+ Adicionar",
                 "check-module-add",
-                function () {
+                function (evento) {
                     manager.onlyReceipts = false;
-                    manager.openForm(null, configuracao.defaults());
+                    manager.openForm(null, Object.assign({}, configuracao.defaults(), { acionador: evento.currentTarget }));
                 }
             );
             barra.appendChild(adicionar);
@@ -2637,9 +2638,9 @@ function limitarValor(valor, minimo, maximo) {
     filtrados.sort(configuracao.sort);
     limpar(manager.list);
     filtrados.forEach(function (registro) {
-        manager.list.appendChild(
-            configuracao.renderItem(registro, manager)
-        );
+        var item = configuracao.renderItem(registro, manager);
+        item.setAttribute("role", "listitem");
+        manager.list.appendChild(item);
             });
             manager.empty.hidden = filtrados.length > 0;
             if (manager.onlyReceipts && filtrados.length === 0) {
@@ -2656,6 +2657,9 @@ function limitarValor(valor, minimo, maximo) {
         };
 
                 manager.closeForm = function () {
+            var acionador = manager.formTrigger;
+            manager.formTrigger = null;
+            var fechouModal = manager.formDialog && manager.formDialog.open;
             manager.form.reset();
             manager.form.hidden = true;
 
@@ -2689,10 +2693,21 @@ function limitarValor(valor, minimo, maximo) {
             }
 
             atribuirStatus(manager, "", "");
+            var focoAtual = document.activeElement;
+            if (fechouModal && !manager.formDialog.open && acionador && acionador.isConnected &&
+                !acionador.matches(":disabled, [aria-disabled='true']") &&
+                !acionador.closest("[hidden], [inert]") && acionador.getClientRects().length &&
+                escopo.getComputedStyle(acionador).visibility === "visible" &&
+                !document.querySelector("dialog:modal") &&
+                (focoAtual === document.body || focoAtual === acionador ||
+                    focoAtual === manager.formDialog || manager.form.contains(focoAtual))) {
+                acionador.focus({ preventScroll: true });
+            }
         };
 
         manager.openForm = function (registro, opcoes) {
             opcoes = opcoes || {};
+            if (manager.formDialog && !manager.formDialog.open) manager.formTrigger = null;
             manager.onlyReceipts = false;
             var receitaExtra = configuracao.id === "financeiro" && (
             opcoes.receitaExtra === true ||
@@ -2814,6 +2829,9 @@ function limitarValor(valor, minimo, maximo) {
     escopo.matchMedia("(max-width: 652px)").matches &&
     !manager.formDialog.open
 ) {
+    var origemFoco = opcoes.acionador || document.activeElement;
+    manager.formTrigger = origemFoco && origemFoco !== document.body &&
+        !manager.formDialog.contains(origemFoco) ? origemFoco : null;
     manager.formDialog.appendChild(manager.form);
 manager.formDialog.appendChild(manager.status);
 
@@ -2916,7 +2934,7 @@ manager.formDialog.showModal();
                     ) {
                         manager.financeiroFormulario.editar(registro);
                     } else {
-                        manager.openForm(registro);
+                        manager.openForm(registro, { acionador: botao });
                     }
                 } else if (acao === "excluir") {
                     if (!escopo.confirm("Deseja excluir este registro?")) return;

@@ -358,6 +358,7 @@
                     : (estado === "pendente" ? modeloIndicadorPendente : null);
                 if (modelo) indicador.appendChild(modelo.cloneNode(true));
                 dia.dataset.date = data;
+                dia.setAttribute("role", "group");
                 dia.setAttribute("aria-label", app.formatarData(data) + ": " +
                     (doDia.length
                         ? (doDia.every(function (registro) {

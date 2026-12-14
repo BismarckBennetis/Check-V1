@@ -94,6 +94,8 @@ test("Renderização: atualizações dos módulos", async ({
 
     test.setTimeout(120000);
 
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00-04:00"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
     await page.evaluate(() => document.fonts.ready);
@@ -182,7 +184,8 @@ test("Renderização: atualizações dos módulos", async ({
 
             await abrirPainel(page, painelVisivel);
 
-            await page.waitForTimeout(300);
+            await page.evaluate(() => new Promise(resolve =>
+                requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
             const resultado = await page.evaluate(
                 async ({ modulos, id, registroId, ativo }) => {
@@ -218,6 +221,7 @@ test("Renderização: atualizações dos módulos", async ({
                                 Atributos: 0,
                                 Textos: 0
                             };
+                            dados.NosAntes = alvo.elemento.querySelectorAll("*").length;
 
                             function contabilizar(mudancas) {
 
@@ -255,7 +259,8 @@ test("Renderização: atualizações dos módulos", async ({
                             observadores.push({
                                 observer,
                                 dados,
-                                contabilizar
+                                contabilizar,
+                                elemento: alvo.elemento
                             });
 
                         }
@@ -290,6 +295,7 @@ test("Renderização: atualizações dos módulos", async ({
                                 item.observer.takeRecords()
                             );
 
+                            item.dados.NosDepois = item.elemento.querySelectorAll("*").length;
                             return item.dados;
 
                         });
@@ -386,6 +392,14 @@ test("Renderização: atualizações dos módulos", async ({
                 ? "Atualização ativa"
                 : "Atualização inativa"
         );
+        for (const alteracao of resultado.Alteracoes) {
+            expect.soft(alteracao.NosDepois, "Cardinalidade equivalente apos editar somente o titulo").toBe(alteracao.NosAntes);
+            expect.soft(alteracao.Adicionados, "Reconstrucao legitima deve remover a mesma quantidade de nos").toBe(alteracao.Removidos);
+            if (alteracao.Modulo !== resultado.ModuloEditado) {
+                expect.soft(alteracao.Adicionados + alteracao.Removidos + alteracao.Atributos + alteracao.Textos,
+                    "Edicao isolada nao deve alterar outro modulo; referencia historica zero").toBe(0);
+            }
+        }
 
     }
 

@@ -80,8 +80,9 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10, date = [
     header.appendChild(todayIcon); header.appendChild(title);
     tomorrowHeader.appendChild(tomorrowIcon); tomorrowHeader.appendChild(tomorrowTitle);
     const add = panel.selectors['.rotina-botao-adicionar'] = new Node();
-    const days = Array.from({ length: 7 }, () => {
+    const days = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'].map((label) => {
         const day = new Node();
+        day.selectors.span = day.appendChild(new Node(label));
         day.selectors['.rotina-dia-status'] = new Node();
         return day;
     });

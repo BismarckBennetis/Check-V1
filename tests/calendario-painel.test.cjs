@@ -167,6 +167,32 @@ test('ano: limites, valor fracionário, confirmação única, Enter, Escape e bl
     h.setYear(2024,'keydown','Escape'); assert.equal(h.panel.dataset.ano,'2100');
     h.next.click(); assert.equal(h.panel.dataset.ano,'2101'); // existing arrows have no year bound
 });
+test('ano: Enter do campo nao reabre o editor ao propagar para o conteiner', () => {
+    for (const abertura of ['Enter', ' ']) {
+        const h = setup();
+        assert.equal(h.year.fire('keydown', { key: abertura }).prevented, true);
+        const input = h.year.querySelector('input');
+        assert.ok(input, 'o conteiner continua acessivel por teclado');
+        input.value = '2027';
+        const evento = input.fire('keydown', { key: 'Enter' });
+        // O DOM simulado nao propaga eventos: reproduzir a chegada do mesmo evento ao pai.
+        h.year.fire('keydown', evento);
+        assert.equal(h.year.querySelector('input'), null, 'Enter deve encerrar, sem reabrir a edicao');
+        assert.equal(h.year.textContent, '2027');
+        assert.equal(h.panel.dataset.ano, '2027');
+        assert.equal(h.year.attributes['aria-label'], 'Selecionar ano 2027');
+        const dias = [...h.grid.children];
+        input.fire('blur');
+        assert.deepEqual(h.grid.children, dias, 'blur tardio nao deve reconstruir a grade');
+        h.select('2027-12-12');
+        assert.equal(h.win.CheckCalendar.dataSelecionada(), '2027-12-12');
+        assert.equal(h.day('2027-12-12').attributes['aria-pressed'], 'true');
+        assert.ok(h.day('2027-12-12').classList.contains('dia-selecionado'));
+        assert.match(h.status.textContent, /2027/);
+        assert.match(h.status.textContent, /Nenhum plano cadastrado para esta data/);
+    }
+});
+
 test('seleção: clique, Enter/espaço, foco, ARIA e limpeza pelas setas', () => {
     const h=setup(); h.select('2026-12-09');
     assert.equal(h.win.CheckCalendar.dataSelecionada(),'2026-12-09');

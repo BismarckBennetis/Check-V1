@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { estabilizar, instalarMonitor, medirBloco, compararRecursos, avaliarHeap } = require("./support/estresse.cjs");
 
 /* PAINÉIS AVALIADOS */
 
@@ -68,32 +69,6 @@ async function navegar(page) {
 
 /* COLETAR MÉTRICAS DE MEMÓRIA */
 
-async function medir(cdp, etapa) {
-
-    await cdp.send("HeapProfiler.collectGarbage");
-
-    const heap = await cdp.send(
-        "Runtime.getHeapUsage"
-    );
-
-    const dom = await cdp.send(
-        "Memory.getDOMCounters"
-    );
-
-    const mib = bytes =>
-        Number((bytes / 1024 / 1024).toFixed(3));
-
-    return {
-        Etapa: etapa,
-        HeapUsadoMiB: mib(heap.usedSize),
-        HeapAlocadoMiB: mib(heap.totalSize),
-        Documentos: dom.documents,
-        ElementosDOM: dom.nodes,
-        Eventos: dom.jsEventListeners
-    };
-
-}
-
 /* TESTE DE ESTABILIDADE DA MEMÓRIA */
 
 test("Memória: estabilidade durante navegação", async ({
@@ -103,6 +78,11 @@ test("Memória: estabilidade durante navegação", async ({
 
     test.setTimeout(180000);
 
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00-04:00"));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await instalarMonitor(page);
+    const excecoes = [];
+    page.on("pageerror", erro => excecoes.push(String(erro)));
     await page.goto("/");
 
     await page.evaluate(async () => {
@@ -117,10 +97,11 @@ test("Memória: estabilidade durante navegação", async ({
 
         /* AQUECIMENTO INICIAL */
 
-        await navegar(page);
+        for (let aquecimento = 0; aquecimento < 3; aquecimento++) await navegar(page);
+        await estabilizar(page);
 
         resultados.push(
-            await medir(cdp, "Referência")
+            await medirBloco(page, cdp, "Referência")
         );
 
         /* DEZ CICLOS COMPLETOS */
@@ -128,60 +109,28 @@ test("Memória: estabilidade durante navegação", async ({
         for (let ciclo = 1; ciclo <= 10; ciclo++) {
 
             await navegar(page);
+            await estabilizar(page);
 
-            if ([1, 5, 10].includes(ciclo)) {
+            if ([2, 4, 6, 8, 10].includes(ciclo)) {
 
                 resultados.push(
-                    await medir(cdp, `Ciclo ${ciclo}`)
+                    await medirBloco(page, cdp, `Ciclo ${ciclo}`)
                 );
 
             }
 
         }
 
-        console.log(
-            "\nMEMÓRIA — " + testInfo.project.name
-        );
-
-        console.table(resultados);
-
-        const inicial = resultados[0];
-        const final = resultados.at(-1);
-
-        const variacao = {
-            HeapMiB: Number((
-                final.HeapUsadoMiB -
-                inicial.HeapUsadoMiB
-            ).toFixed(3)),
-
-            ElementosDOM:
-                final.ElementosDOM -
-                inicial.ElementosDOM,
-
-            Eventos:
-                final.Eventos -
-                inicial.Eventos,
-
-            Documentos:
-                final.Documentos -
-                inicial.Documentos
-        };
-
-        console.log("\nVARIAÇÃO FINAL:");
-
-        console.table([variacao]);
-
+        const analiseHeap = avaliarHeap(resultados);
         await testInfo.attach("memoria.json", {
-            body: JSON.stringify({
-                projeto: testInfo.project.name,
-                resultados,
-                variacao
-            }, null, 2),
-
+            body: JSON.stringify({ projeto: testInfo.project.name, resultados, analiseHeap, excecoes }, null, 2),
             contentType: "application/json"
         });
-
-        expect(resultados).toHaveLength(4);
+        expect(resultados).toHaveLength(6);
+        expect(excecoes).toEqual([]);
+        for (const amostra of resultados.slice(1)) compararRecursos(resultados[0], amostra);
+        expect.soft(analiseHeap.sinalPersistente,
+            "Crescimento repetido superior a dispersao do controle requer diagnostico, nao prova vazamento").toBe(false);
 
     } finally {
 

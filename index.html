@@ -344,7 +344,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
     <!-- Cabeçalho com o logo -->
     <!-- ID: HT-005 | REF: APP.HEADER | CABEÇALHO, LOGO E AÇÕES -->
     <header class="cabecalho">
-      <a href="#" class="logo" aria-label="Check — Página inicial">
+      <a href="#" class="logo" aria-label="Check.ing — Página inicial">
         <span class="logo-simbolo">
           <img
             src="imagens/logo-checkin-premium.webp"
@@ -1595,7 +1595,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
               <!-- ID: HT-035 | SUBCONTAINER DE RECORTE DAS CONTAS -->
               <div class="financeiro-vencidas-viewport">
 
-                <ul class="financeiro-lista-vencidas" id="lista-financeiro-vencidas" data-scrollbar-vertical="red">
+                <ul class="financeiro-lista-vencidas" id="lista-financeiro-vencidas" tabindex="0" aria-label="Contas vencidas" data-scrollbar-vertical="red">
 
                   <!-- CONTA: TELEFONE -->
                   <!-- ID: HT-036 | REF: PANEL.FINANCIAL.BILLS_DUE.ITEM | CONTA VENCIDA 1 -->
@@ -1861,6 +1861,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
             <!-- ID: HT-043 | REF: PANEL.FINANCIAL.TODAY_AGENDA | CÓPIA INDEPENDENTE DA AGENDA DE HOJE -->
             <div id="container-agenda-financeiro-hoje"
               class="financeiro-agenda-hoje-wrap"
+              role="group"
               aria-label="Compromissos de hoje no painel Financeiro">
               <section id="agenda-financeiro-hoje" class="compromisso-agenda compromisso-agenda-financeiro">
 
@@ -1921,7 +1922,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
 
 
                 <!-- ID: HT-044 | REF: PANEL.COMMITMENT.TODAY.LIST -->
-                <div class="compromisso-lista-eventos" id="lista-financeiro-hoje" data-scrollbar-vertical="green">
+                <div class="compromisso-lista-eventos" id="lista-financeiro-hoje" tabindex="0" role="region" aria-label="Agenda financeira" data-scrollbar-vertical="green">
 
 
                   <!-- ID: HT-045 | REF: PANEL.COMMITMENT.TODAY.EVENT.CONSULTATION -->
@@ -2464,8 +2465,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                   </span>
 
                   <!-- ID: HT-056 | REF: PANEL.STUDY.STUDY_DAYS | LISTA DOS SETE DIAS -->
-                  <span class="estudo-campo-texto estudo-dias-lista"
-                    aria-label="Domingo, Segunda, Terça, Quarta, Quinta, Sexta e Sábado">
+                  <span class="estudo-campo-texto estudo-dias-lista">
                     <span>DOM</span>
                     <span>SEG</span>
                     <span>TER</span>
@@ -2490,8 +2490,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                   </span>
 
                   <!-- ID: HT-059 | REF: PANEL.STUDY.PENDING | LISTA DOS SETE DIAS -->
-                  <span class="estudo-campo-texto estudo-pendencias-lista"
-                    aria-label="Domingo, Segunda, Terça, Quarta, Quinta, Sexta e Sábado">
+                  <span class="estudo-campo-texto estudo-pendencias-lista">
                     <span>DOM</span>
                     <span>SEG</span>
                     <span>TER</span>
@@ -2670,7 +2669,7 @@ M 124 31 L 131 31 L 136 33 L 142 39 L 144 44 L 144 99 L 142 104 L 136 110 L 131 
                   <!-- ÁREA INTERNA COM ROLAGEM -->
                   <!-- ID: HT-068 | REF: PANEL.STUDY.ACTIVITIES | LISTA DE ATIVIDADES -->
 
-                  <div class="estudo-lista-atividades" id="lista-estudo-atividades" data-scrollbar-vertical="green">
+                  <div class="estudo-lista-atividades" id="lista-estudo-atividades" tabindex="0" role="region" aria-label="Atividades de estudo" data-scrollbar-vertical="green">
 
                     <!-- CARTÃO: PROGRAMAÇÃO -->
                     <!-- ID: HT-069 | REF: PANEL.STUDY.ACTIVITY_CARD | ATIVIDADE 1 -->

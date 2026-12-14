@@ -634,7 +634,8 @@
         if (modeloStatus) estado.appendChild(modeloStatus.cloneNode(true));
         diaElemento.setAttribute(
           "aria-label",
-          app.formatarData(dataDia) +
+          diaElemento.querySelector("span").textContent.trim() + ", " +
+            app.formatarData(dataDia) +
             (comPendenciasMarcadas
               ? ": marcado manualmente com atividades pendentes"
               : registroManual && registroManual.concluida

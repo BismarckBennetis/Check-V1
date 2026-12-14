@@ -1,4 +1,7 @@
 const { test, expect } = require("@playwright/test");
+const { verificarFocoModal } = require("./support/acessibilidade.cjs");
+const { verificarLista } = require("./support/checklist-mobile.cjs");
+const { verificarFormularioPorToque } = require("./support/formulario-toque.cjs");
 
 const TITULO = "Atividade de rotina E2E";
 
@@ -91,6 +94,14 @@ async function cadastrarAtividade(page, horario = "09:00") {
 
 /* TESTE 01 — CADASTRO */
 
+test("Rotina: cancelar cadastro por toque, reabrir e salvar sem duplicacao", async ({ page }) => {
+    await verificarFormularioPorToque(page, painel(page), "rotina", async form => {
+        await form.locator('[name="titulo"]').fill(TITULO);
+        await form.locator('[name="descricao"]').fill("Registro sintetico por toque");
+        await form.locator('[name="horario"]').fill("09:00");
+    });
+});
+
 test("Rotina: cadastrar atividade", async ({ page }) => {
 
     await cadastrarAtividade(page);
@@ -98,6 +109,7 @@ test("Rotina: cadastrar atividade", async ({ page }) => {
     const registros = await consultarRegistros(page);
 
     expect(registros).toHaveLength(1);
+    await verificarLista(painel(page), 1);
 
     expect(registros[0]).toMatchObject({
         titulo: TITULO,
@@ -208,9 +220,11 @@ test("Rotina: cancelar cadastro, fechar com Escape e reabrir sem residuos", asyn
         await expect(form.locator('[name="concluida"]')).not.toBeChecked();
     };
     await verificarReabertura();
+    await verificarFocoModal(page, modal);
     await form.locator('[name="titulo"]').fill("Descartar com Escape");
     await form.locator('[name="data"]').fill("2026-01-01");
     await page.keyboard.press("Escape");
+    await expect(painel(page).locator(".check-module-add")).toBeFocused();
     await expect(modal).toHaveJSProperty("open", false);
     await expect(form).toBeHidden();
     await verificarReabertura();
@@ -244,6 +258,8 @@ test("Rotina: obrigatorios bloqueiam cadastro e erro de gravacao aparece no moda
         };
     });
     await salvar.click();
+    await expect(modal.locator(".check-module-feedback.erro")).toHaveAttribute("role", "status");
+    await expect(modal.locator(".check-module-feedback.erro")).toHaveAttribute("aria-live", "polite");
     await expect(modal.locator(".check-module-feedback.erro"))
         .toBeInViewport();
     await expect(modal.locator(".check-module-feedback.erro"))

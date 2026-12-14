@@ -1,4 +1,7 @@
 const { test, expect } = require("@playwright/test");
+const { verificarFocoModal } = require("./support/acessibilidade.cjs");
+const { verificarLista } = require("./support/checklist-mobile.cjs");
+const { verificarFormularioPorToque } = require("./support/formulario-toque.cjs");
 
 const TITULO = "Atividade sintética E2E";
 const DISCIPLINA = "Matemática E2E";
@@ -102,6 +105,15 @@ async function cadastrarAtividade(page) {
 
 /* TESTE 01 — CADASTRO DE DISCIPLINA */
 
+test("Estudo: modal reabre por toque, cancela e salva sem duplicacao", async ({ page }) => {
+    await verificarFormularioPorToque(page, painel(page), "estudo", async form => {
+        await form.locator('[name="titulo"]').fill(TITULO);
+        await form.locator('[name="assunto"]').fill(DISCIPLINA);
+        await form.locator('[name="descricao"]').fill("Registro sintetico por toque");
+        await form.locator('[name="horasDiarias"]').fill("2");
+    });
+});
+
 test("Estudo: cadastrar disciplina", async ({ page }) => {
 
     await preencherRegistro(page, "assunto");
@@ -130,6 +142,7 @@ test("Estudo: cadastrar atividade", async ({ page }) => {
     const registros = await consultarRegistros(page);
 
     expect(registros).toHaveLength(1);
+    await verificarLista(painel(page), 1);
 
     expect(registros[0]).toMatchObject({
         tipo: "atividade",
@@ -267,11 +280,13 @@ test("Estudo: modal reabre limpo, Escape cancela e cada salvamento grava uma vez
     await expect(dialog).not.toHaveAttribute("open", "");
 
     await painel(page).locator(".check-module-add").click();
+    await verificarFocoModal(page, dialog);
     await expect(form.locator('[name="titulo"]')).toHaveValue("");
     await expect(form.locator('[name="descricao"]')).toHaveValue("");
     await expect(form.locator('[name="prioritaria"]')).not.toBeChecked();
     await form.locator('[name="titulo"]').fill("Descartar com Escape");
     await page.keyboard.press("Escape");
+    await expect(painel(page).locator(".check-module-add")).toBeFocused();
     await expect(dialog).toHaveJSProperty("open", false);
     await expect(form).toBeHidden();
     expect(await consultarRegistros(page)).toHaveLength(0);
@@ -313,6 +328,8 @@ test("Estudo: obrigatorios bloqueiam cadastro e erro de disciplina fica no modal
     await form.locator('[name="titulo"]').fill("Atividade sem disciplina");
     await form.locator(".check-module-save").click();
     const erro = dialog.locator(".check-module-feedback.erro");
+    await expect(erro).toHaveAttribute("role", "status");
+    await expect(erro).toHaveAttribute("aria-live", "polite");
     await expect(erro).toContainText("Informe a disciplina relacionada");
     await erro.scrollIntoViewIfNeeded();
     await expect(erro).toBeInViewport();

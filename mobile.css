@@ -10741,3 +10741,11 @@ svg[aria-label="Sem horário"] {
     gap: 8px;
   }
 }
+
+/* TEST-10.4.2 - Foco das tres regioes de rolagem acessiveis por teclado. */
+@media (max-width: 652px) {
+  :is(#lista-financeiro-vencidas, #lista-financeiro-hoje, #lista-estudo-atividades):focus-visible {
+    outline: 2px solid var(--ci-green-bright, #41ed86);
+    outline-offset: -2px;
+  }
+}

@@ -1,4 +1,7 @@
 const { test, expect } = require("@playwright/test");
+const { verificarFocoModal } = require("./support/acessibilidade.cjs");
+const { verificarLista } = require("./support/checklist-mobile.cjs");
+const { verificarFormularioPorToque } = require("./support/formulario-toque.cjs");
 
 const TITULO = "Lembrete sintético E2E";
 
@@ -94,6 +97,15 @@ async function cadastrarLembrete(page) {
 
 /* TESTE 01 — CADASTRO */
 
+test("Lembrete: cancelar cadastro por toque, reabrir e salvar sem duplicacao", async ({ page }) => {
+    await verificarFormularioPorToque(page, painel(page), "lembrete", async form => {
+        await form.locator('[name="titulo"]').fill(TITULO);
+        await form.locator('[name="descricao"]').fill("Registro sintetico por toque");
+        await form.locator('[name="horario"]').fill("15:30");
+        await form.locator('[name="local"]').fill("Local sintetico");
+    });
+});
+
 test("Lembrete: cadastrar registro", async ({ page }) => {
 
     await cadastrarLembrete(page);
@@ -101,6 +113,7 @@ test("Lembrete: cadastrar registro", async ({ page }) => {
     const registros = await consultarRegistros(page);
 
     expect(registros).toHaveLength(1);
+    await verificarLista(painel(page), 1);
 
     expect(registros[0]).toMatchObject({
         titulo: TITULO,
@@ -208,9 +221,11 @@ test("Lembrete: cancelar cadastro e reabrir apos Escape", async ({ page }) => {
     }
 
     await reabrirLimpo();
+    await verificarFocoModal(page, modal);
     await form.locator('[name="titulo"]').fill("Descartar com Escape");
     await form.locator('[name="horarioAviso"]').fill("11:00");
     await page.keyboard.press("Escape");
+    await expect(painel(page).locator(".check-module-add")).toBeFocused();
     await expect(modal).toHaveJSProperty("open", false);
     await expect(form).toBeHidden();
     await reabrirLimpo();
@@ -235,6 +250,8 @@ test("Lembrete: obrigatorios bloqueiam cadastro e erro aparece no modal", async 
     await form.locator('[name="titulo"]').fill("   ");
     await salvar.click();
     const erro = modal.locator(".check-module-feedback.erro");
+    await expect(erro).toHaveAttribute("role", "status");
+    await expect(erro).toHaveAttribute("aria-live", "polite");
     await expect(erro).toHaveText("Preencha o campo título.");
     await expect(erro).toBeInViewport();
     await expect(salvar).toBeEnabled();

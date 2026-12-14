@@ -57,7 +57,8 @@
         if (!titulo || !anoElemento || !cabecalhoDias || !gradeDias) return;
 
         titulo.textContent = nomesMeses[mes];
-        anoElemento.textContent = ano;
+        anoElemento.textContent = String(ano);
+        anoElemento.setAttribute("aria-label", "Selecionar ano " + ano);
         calendarioAtual.dataset.mes = String(mes);
         calendarioAtual.dataset.ano = String(ano);
         cabecalhoDias.innerHTML = "";
@@ -494,7 +495,7 @@
                 celula.classList.toggle("dia-selecionado", chave === dataSelecionada);
                 celula.setAttribute("aria-pressed", chave === dataSelecionada ? "true" : "false");
                 var partes = chave.split("-");
-                var textoAcessivel = partes[2] + " de " +
+                var textoAcessivel = Number(partes[2]) + " de " +
                     nomesMeses[Number(partes[1]) - 1] + " de " + partes[0];
                 if (feriado) textoAcessivel += ", feriado: " + feriado;
                 if (registros.length) {
@@ -587,9 +588,10 @@
 
         anoElemento.setAttribute("role", "button");
         anoElemento.setAttribute("tabindex", "0");
-        anoElemento.setAttribute("aria-label", "Selecionar ano");
+        anoElemento.setAttribute("aria-label", "Selecionar ano " + anoElemento.textContent.trim());
         anoElemento.addEventListener("click", iniciarSelecaoAno);
         anoElemento.addEventListener("keydown", function (evento) {
+            if (evento.target !== anoElemento) return;
             if (evento.key === "Enter" || evento.key === " ") {
                 evento.preventDefault();
                 iniciarSelecaoAno();

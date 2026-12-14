@@ -100,7 +100,7 @@ class FormElement {
             toggle: (name, enabled) => { this[name] = enabled; }
         };
     }
-    appendChild(child) { this.children.push(child); child.parentElement = this; return child; }
+    appendChild(child) { if (child.parentElement) child.parentElement.removeChild(child); this.children.push(child); child.parentElement = this; return child; }
     removeChild(child) { this.children.splice(this.children.indexOf(child), 1); child.parentElement = null; return child; }
     insertBefore(child, before) {
         if (child.parentElement) child.parentElement.removeChild(child);
@@ -112,6 +112,7 @@ class FormElement {
     addEventListener(name, callback) { (this.listeners[name] ||= []).push(callback); }
     dispatch(name, event = {}) { for (const callback of this.listeners[name] || []) callback({ preventDefault() {}, ...event }); }
     focus() { FormElement.focused = this; }
+    scrollIntoView(options) { this.scrollOptions = options; }
     select() {} reportValidity() { return true; }
     showModal() { this.open = true; }
     close() { this.open = false; this.dispatch('close'); }
@@ -161,6 +162,10 @@ function createSpecificSubmit(CheckData, options = {}) {
         obterDataReferenciaFormulario: options.obterDataReferenciaFormulario || (() => '2026-12-06'), document
     });
     FormularioFinanceiro.criarFormulario(manager, root);
+    manager.status.className = 'check-module-feedback';
+    manager.status.setAttribute('role', 'status');
+    manager.status.setAttribute('aria-live', 'polite');
+    root.appendChild(manager.status);
     const byId = (id) => findElement(root, (node) => node.id === id) || findElement(document.body, (node) => node.id === id);
     const byClass = (name) => findElement(root, (node) => (node.className || '').split(/\s+/).includes(name)) || findElement(document.body, (node) => (node.className || '').split(/\s+/).includes(name));
     const fields = {
@@ -1139,6 +1144,60 @@ test('CheckData real continua dono da validação, esquema e persistência do co
         comprovante: { ...receipt, dados: 'não é Data URL' }
     })), /formato/);
     assert.equal(CheckData.listar('financeiro').length, 1);
+});
+
+test('feedback financeiro: erro fica no modal, preserva campos e retorna sem duplicacao ao fechar', () => {
+    const ambiente = createCheckDataEnvironment();
+    const form = createSpecificSubmit(ambiente.CheckData);
+    const { manager, fields, root, document } = form;
+    const feedback = manager.status;
+    manager.abrirNovoRegistroFinanceiro();
+    fields.inputDespesaVisual.value = 'Despesa de regressao';
+    fields.inputValorVisual.value = '125,90';
+    fields.textareaDescricao.value = 'Preservar apos falha';
+    const valores = [fields.inputDespesaVisual.value, fields.inputValorVisual.value,
+        fields.inputVencimento.value, fields.textareaDescricao.value];
+    assert.equal(feedback.parentElement, manager.financeiroNovoDialog);
+    const armazenamento = ambiente.snapshotStorage();
+    const setOriginal = ambiente.store.set;
+    ambiente.store.set = () => { throw new Error('Falha sintetica de armazenamento'); };
+    try {
+        for (let tentativa = 0; tentativa < 2; tentativa++) {
+            form.submit();
+            assert.equal(manager.financeiroNovoDialog.open, true);
+            assert.equal(feedback.parentElement, manager.financeiroNovoDialog);
+            assert.equal(feedback.attributes.role, 'status');
+            assert.equal(feedback.attributes['aria-live'], 'polite');
+            assert.equal(form.status.at(-1).type, 'erro');
+            assert.match(feedback.textContent, /salvar.*financeiro|armazenamento/);
+            assert.equal(feedback.scrollOptions.block, 'nearest');
+            assert.deepEqual([fields.inputDespesaVisual.value, fields.inputValorVisual.value,
+                fields.inputVencimento.value, fields.textareaDescricao.value], valores);
+            assert.equal(ambiente.CheckData.listar('financeiro').length, 0);
+            assert.deepEqual(ambiente.snapshotStorage(), armazenamento);
+            assert.equal(manager.financeiroNovoDialog.children.filter(n => n === feedback).length, 1);
+        }
+    } finally { ambiente.store.set = setOriginal; }
+    form.cancel();
+    assert.equal(feedback.parentElement, root);
+    manager.abrirNovoRegistroFinanceiro();
+    assert.equal(feedback.textContent, '');
+    assert.equal(feedback.erro, false);
+    assert.equal(feedback.parentElement, manager.financeiroNovoDialog);
+    manager.financeiroNovoDialog.dispatch('close'); // close antigo nao deve retirar feedback de modal reaberto.
+    assert.equal(feedback.parentElement, manager.financeiroNovoDialog);
+    manager.financeiroNovoDialog.close(); // Mesmo evento close emitido pelo fechamento nativo com Escape.
+    assert.equal(feedback.parentElement, root);
+    const registro = ambiente.CheckData.adicionar('financeiro', financialRecord());
+    manager.financeiroFormulario.editar(registro);
+    assert.equal(feedback.parentElement, manager.financeiroNovoDialog);
+    assert.equal(feedback.erro, false);
+    form.submit();
+    assert.equal(manager.financeiroNovoDialog.open, false);
+    assert.equal(feedback.parentElement, root);
+    assert.equal(form.status.at(-1).type, 'sucesso');
+    const contar = node => (node === feedback ? 1 : 0) + node.children.reduce((s, filho) => s + contar(filho), 0);
+    assert.equal(contar(root) + contar(document.body), 1);
 });
 
 test('formulário especializado não cria input de arquivo; fluxo genérico mantém o campo declarado', () => {

@@ -139,7 +139,7 @@ class PanelNode {
     removeAttribute(name) { delete this.attributes[name]; }
     addEventListener(name, listener) { (this.listeners[name] ||= []).push(listener); }
     dispatch(name, event = {}) {
-        for (const listener of this.listeners[name] || []) listener({ preventDefault() {}, target: this, ...event });
+        for (const listener of this.listeners[name] || []) listener({ preventDefault() {}, target: this, currentTarget: this, ...event });
     }
     click() { this.dispatch('click'); }
     reset() { this.dispatch('reset'); }
@@ -157,6 +157,11 @@ class PanelNode {
         return child;
     }
     matches(selector) {
+        if (selector.includes(',')) return selector.split(',').some(s => this.matches(s.trim()));
+        if (selector === ':disabled') return this.disabled;
+        if (selector === '[hidden]') return this.hidden;
+        if (selector === '[inert]') return !!this.inert;
+        if (selector === "[aria-disabled='true']") return this.attributes['aria-disabled'] === 'true';
         if (selector.startsWith('.')) return this.className.split(/\s+/).includes(selector.slice(1));
         const dataField = selector.match(/^\[data-field="([^"]+)"\]$/);
         if (dataField) return this.dataset.field === dataField[1];
@@ -228,6 +233,9 @@ function createRealPanel(config, checkData, options = {}) {
         createElement: (tag) => new PanelNode(tag),
         createElementNS: (_namespace, tag) => new PanelNode(tag)
     };
+    document.body = new PanelNode('body');
+    document.activeElement = document.body;
+    if (options.mobile) document.body.appendChild(panel);
     const elemento = (tag, className, text) => new PanelNode(tag, className, text || '');
     const criarBotao = (text, className, callback) => {
         const button = elemento('button', className, text);
@@ -255,6 +263,10 @@ function createRealPanel(config, checkData, options = {}) {
         createCalls: 0
     };
     const escopo = {
+    ...(options.mobile ? {
+        matchMedia: () => ({ matches: true }),
+        getComputedStyle: el => ({ visibility: el.style.visibility || 'visible' })
+    } : {}),
     CheckClock: {
         obterEstado: () => ({
             dataLocal: '2026-12-06'
@@ -336,8 +348,91 @@ var financeiro;
         () => {}
     );
     const manager = createPanel(config);
-    return { config, manager, panel, financeiro };
+    return { config, manager, panel, financeiro, document };
 }
+
+function prepararRegressaoFoco(id = 'estudo') {
+    const registro = { id: 'registro-foco', titulo: 'Registro sintetico' };
+    const config = makePanelConfig(id, [{ name: 'titulo', type: 'text', label: 'Titulo' }],
+        { titulo: '' }, (form, dados) => { form.elements.titulo.value = dados.titulo; });
+    const h = createRealPanel(config, { listar: () => [registro], adicionar() {}, atualizar() {} }, { mobile: true });
+    const instrumentar = botao => {
+        Object.defineProperty(botao, 'isConnected', { get: () => h.document.body.contains(botao) });
+        botao.getClientRects = () => botao.hidden || botao.style.display === 'none' ? [] : [{}];
+        botao.chamadasFoco = 0;
+        botao.focus = () => { botao.chamadasFoco++; h.document.activeElement = botao; };
+        return botao;
+    };
+    const adicionar = instrumentar(h.manager.root.querySelector('.check-module-add'));
+    const artigo = new PanelNode('article'); artigo.dataset.recordId = registro.id;
+    const editar = instrumentar(artigo.appendChild(new PanelNode('button')));
+    editar.dataset.checkAction = 'editar';
+    editar.closest = seletor => seletor === '[data-check-action]' ? editar : seletor === '[data-record-id]' ? artigo : null;
+    h.manager.list.appendChild(artigo);
+    return { ...h, adicionar, editar, registro };
+}
+
+test('foco compartilhado: captura cadastro e edicao sem depender do foco nativo e restaura ao fechar', async () => {
+    for (const id of ['estudo', 'rotina', 'compromisso', 'lembrete']) {
+        const h = prepararRegressaoFoco(id);
+        // Simular clique WebKit sem focar o botao antes da abertura.
+        h.adicionar.click();
+        assert.equal(h.manager.formTrigger, h.adicionar);
+        h.manager.formDialog.dispatch('cancel');
+        assert.equal(h.manager.formDialog.open, false);
+        assert.equal(h.document.activeElement, h.adicionar);
+        assert.equal(h.manager.formTrigger, null);
+        h.document.activeElement = h.document.body;
+        h.manager.list.dispatch('click', { target: h.editar });
+        assert.equal(h.manager.formTrigger, h.editar);
+        h.manager.form.querySelector('.check-module-cancel').click();
+        assert.equal(h.document.activeElement, h.editar);
+        assert.equal(h.manager.formTrigger, null);
+        h.adicionar.click();
+        h.document.activeElement = h.document.body;
+        await h.manager.form.listeners.submit[0]({ preventDefault() {} });
+        assert.equal(h.manager.formDialog.open, false);
+        assert.equal(h.document.activeElement, h.adicionar);
+        assert.equal(h.manager.formTrigger, null);
+    }
+});
+
+test('foco compartilhado: acionador removido, oculto, inerte ou desabilitado nao recebe foco', () => {
+    for (const indisponibilizar of [
+        h => h.adicionar.parentElement.removeChild(h.adicionar),
+        h => { h.adicionar.hidden = true; },
+        h => { h.adicionar.style.display = 'none'; },
+        h => { h.adicionar.style.visibility = 'hidden'; },
+        h => { h.adicionar.disabled = true; },
+        h => { h.adicionar.setAttribute('aria-disabled', 'true'); },
+        h => { h.adicionar.parentElement.inert = true; }
+    ]) {
+        const h = prepararRegressaoFoco(); h.adicionar.click(); indisponibilizar(h);
+        h.manager.closeForm();
+        assert.equal(h.adicionar.chamadasFoco, 0);
+        assert.equal(h.manager.formTrigger, null);
+    }
+});
+
+test('foco compartilhado: nao interfere em outro dialogo ou foco novo e nao reutiliza acionador antigo', () => {
+    for (const outroDialogo of [true, false]) {
+        const h = prepararRegressaoFoco(); h.adicionar.click();
+        const outro = new PanelNode('button'); h.document.body.appendChild(outro);
+        if (outroDialogo) {
+            const query = h.document.querySelector.bind(h.document);
+            h.document.querySelector = s => s === 'dialog:modal' ? {} : query(s);
+        } else h.document.activeElement = outro;
+        h.manager.closeForm();
+        assert.equal(h.adicionar.chamadasFoco, 0);
+        assert.equal(h.manager.formTrigger, null);
+    }
+    const h = prepararRegressaoFoco(); h.adicionar.click(); h.manager.closeForm();
+    h.document.activeElement = h.document.body;
+    h.manager.openForm(null);
+    assert.equal(h.manager.formTrigger, null);
+    h.manager.closeForm();
+    assert.equal(h.adicionar.chamadasFoco, 1);
+});
 
 function createManager(moduleId, fieldNames, options = {}) {
     const elements = Object.fromEntries(fieldNames.map((name) => [name, {

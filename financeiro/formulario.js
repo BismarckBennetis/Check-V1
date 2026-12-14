@@ -58,6 +58,12 @@ manager.financeiroNovoDialog.setAttribute(
     "Cadastro de despesa"
 );
 
+manager.financeiroNovoDialog.addEventListener("close", function () {
+    if (!manager.financeiroNovoDialog.open && manager.status.parentElement === manager.financeiroNovoDialog) {
+        raiz.appendChild(manager.status);
+    }
+});
+
 manager.financeiroLayout = elemento(
     "section",
     "financeiro-layout-novo"
@@ -89,6 +95,7 @@ manager.financeiroLayout = elemento(
         "financeiro-layout-novo__body"
     );
 
+    manager.financeiroBody.setAttribute("role", "group");
     manager.financeiroBody.setAttribute(
         "aria-label",
         "Campos do formulário financeiro"
@@ -732,6 +739,7 @@ manager.financeiroNovoDialog.close();
     } catch (erro) {
 
         atribuirStatus(manager, erro.message, "erro");
+        manager.status.scrollIntoView({ block: "nearest" });
 
     }
 
@@ -866,6 +874,7 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
         document.body.appendChild(manager.financeiroNovoDialog);
     }
 
+    manager.financeiroNovoDialog.appendChild(manager.status);
     manager.financeiroNovoDialog.showModal();
 
     inputDespesaVisual.focus({ preventScroll: true });
@@ -891,6 +900,7 @@ raiz.appendChild(manager.financeiroNovoDialog);
         textareaDescricao.value = registro.descricao || "";
         checkboxPrioridade.checked = Boolean(registro.prioritaria);
         atribuirStatus(manager, "Despesa carregada para edição.", "sucesso");
+        manager.financeiroNovoDialog.appendChild(manager.status);
         manager.financeiroNovoDialog.showModal();
         inputDespesaVisual.focus({ preventScroll: true });
     }

@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const { verificarLista } = require("./support/checklist-mobile.cjs");
 
 const TITULO = "Despesa sintética E2E";
 
@@ -100,6 +101,7 @@ test("Financeiro: cadastrar despesa", async ({ page }) => {
     const registros = await consultarRegistros(page);
 
     expect(registros).toHaveLength(1);
+    await verificarLista(page.locator('.meus-planos-painel[data-painel="financeiro"]'), 1);
 
     expect(registros[0]).toMatchObject({
         titulo: TITULO,
