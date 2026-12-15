@@ -1,4 +1,4 @@
-const { expect } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");
 
 async function verificarFocoModal(page, modal) {
     await expect(modal).toBeVisible();
@@ -16,6 +16,15 @@ async function verificarFocoModal(page, modal) {
     const primeiro = controles.nth(indices[0]);
     await expect(primeiro).toBeFocused();
 
+    const sequencia = [];
+    await modal.evaluate(el => {
+        window.__diagnosticoFoco = { eventos: [] };
+        const registrar = evento => window.__diagnosticoFoco.eventos.push({ tipo: evento.type,
+            alvo: evento.target?.id || evento.target?.tagName || "window", documentoComFoco: document.hasFocus() });
+        window.__diagnosticoFoco.registrar = registrar;
+        for (const tipo of ["focus", "blur", "focusin", "focusout"]) window.addEventListener(tipo, registrar, true);
+    });
+    try {
     for (const reverso of [true, false]) {
         const esperados = reverso
             ? indices.slice(1).reverse().concat(indices[0])
@@ -28,13 +37,17 @@ async function verificarFocoModal(page, modal) {
             await page.keyboard.press(reverso ? "Shift+Tab" : "Tab");
             const foco = await controles.evaluateAll(els => ({
                 indice: els.indexOf(document.activeElement),
-                navegador: document.activeElement === document.body
+                body: document.activeElement === document.body,
+                documentoComFoco: document.hasFocus(),
+                ativo: { tag: document.activeElement.tagName, id: document.activeElement.id, tipo: document.activeElement.type }
             }));
-            if (foco.navegador || foco.indice === -1) {
+            sequencia.push({ reverso, passo, anterior, proximo, ...foco });
+            if (foco.body || foco.indice === -1) {
                 // O proprio dialog pode ser uma parada nativa na borda do ciclo.
                 // Um indice ausente so e aceito se o modal exato estiver focado.
-                if (!foco.navegador) await expect(modal).toBeFocused();
-                const parada = foco.navegador ? "navegador" : "dialog";
+                if (!foco.body) await expect(modal).toBeFocused();
+                // BODY sozinho nao comprova foco na interface do navegador.
+                const parada = foco.body ? "body" : "dialog";
                 expect(passagensNativas.has(parada)).toBe(false);
                 expect(anterior).toBe(reverso ? indices[0] : indices[indices.length - 1]);
                 passagensNativas.add(parada);
@@ -48,6 +61,15 @@ async function verificarFocoModal(page, modal) {
         }
         expect(proximo).toBe(esperados.length);
         await expect(primeiro).toBeFocused();
+    }
+    } finally {
+        const eventos = await modal.evaluate(() => {
+            const monitor = window.__diagnosticoFoco;
+            for (const tipo of ["focus", "blur", "focusin", "focusout"]) window.removeEventListener(tipo, monitor.registrar, true);
+            delete window.__diagnosticoFoco;
+            return monitor.eventos;
+        });
+        await test.info().attach("sequencia-foco.json", { contentType: "application/json", body: JSON.stringify({ sequencia, eventos }, null, 2) });
     }
 }
 

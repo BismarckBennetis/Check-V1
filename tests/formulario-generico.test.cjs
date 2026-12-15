@@ -263,9 +263,9 @@ function createRealPanel(config, checkData, options = {}) {
         createCalls: 0
     };
     const escopo = {
+    getComputedStyle: el => ({ visibility: el.style.visibility || 'visible' }),
     ...(options.mobile ? {
-        matchMedia: () => ({ matches: true }),
-        getComputedStyle: el => ({ visibility: el.style.visibility || 'visible' })
+        matchMedia: () => ({ matches: true })
     } : {}),
     CheckClock: {
         obterEstado: () => ({
@@ -371,6 +371,46 @@ function prepararRegressaoFoco(id = 'estudo') {
     h.manager.list.appendChild(artigo);
     return { ...h, adicionar, editar, registro };
 }
+
+test('foco compartilhado: Tab e Shift+Tab fecham o ciclo nas bordas sem duplicar listeners', () => {
+    for (const id of ['estudo', 'rotina', 'compromisso', 'lembrete']) {
+        const h = prepararRegressaoFoco(id); h.adicionar.click();
+        const controles = h.manager.formDialog.querySelectorAll('input, select, textarea, button');
+        for (const controle of controles) {
+            controle.tabIndex = 0;
+            controle.getClientRects = () => [{}];
+            controle.focus = () => { h.document.activeElement = controle; };
+        }
+        const primeiro = controles[0], ultimo = controles.at(-1);
+        let impedidos = 0;
+        const pressionar = shiftKey => h.manager.formDialog.dispatch('keydown', {
+            key: 'Tab', shiftKey, preventDefault: () => impedidos++
+        });
+        primeiro.focus(); pressionar(true);
+        assert.equal(h.document.activeElement, ultimo);
+        ultimo.focus(); pressionar(false);
+        assert.equal(h.document.activeElement, primeiro);
+        assert.equal(impedidos, 2);
+        h.manager.closeForm(); h.adicionar.click();
+        assert.equal(h.manager.formDialog.listeners.keydown.length, 1);
+    }
+});
+
+test('foco compartilhado: navegacao interna, modificadores e dialogo fechado ficam nativos', () => {
+    const h = prepararRegressaoFoco(); h.adicionar.click();
+    const controles = h.manager.formDialog.querySelectorAll('input, select, textarea, button');
+    for (const controle of controles) {
+        controle.tabIndex = 0; controle.getClientRects = () => [{}];
+        controle.focus = () => { h.document.activeElement = controle; };
+    }
+    const pressionar = opcoes => h.manager.formDialog.dispatch('keydown', {
+        key: 'Tab', preventDefault() { assert.fail('Nao deve interceptar a navegacao nativa'); }, ...opcoes
+    });
+    controles[1].focus(); pressionar({}); pressionar({ shiftKey: true });
+    controles[0].focus(); pressionar({ ctrlKey: true }); pressionar({ key: 'Escape' });
+    pressionar({ defaultPrevented: true });
+    h.manager.formDialog.open = false; pressionar({ shiftKey: true });
+});
 
 test('foco compartilhado: captura cadastro e edicao sem depender do foco nativo e restaura ao fechar', async () => {
     for (const id of ['estudo', 'rotina', 'compromisso', 'lembrete']) {
@@ -1542,7 +1582,23 @@ test('criarPainel preserva o formulário genérico e o formulário especializado
         form.elements.tipo.value = data.tipo;
         form.elements.data.value = data.data;
     });
-    const { manager, financeiro } = createRealPanel(financialConfig);
+    const { manager, financeiro, document } = createRealPanel(financialConfig);
+    const dialog = financeiro.specializedDialog;
+    const controles = [dialog.appendChild(new PanelNode('button')), dialog.appendChild(new PanelNode('button'))];
+    for (const controle of controles) {
+        controle.tabIndex = 0; controle.getClientRects = () => [{}];
+        controle.focus = () => { document.activeElement = controle; };
+    }
+    dialog.showModal();
+    let impedidos = 0;
+    controles[0].focus();
+    dialog.dispatch('keydown', { key: 'Tab', shiftKey: true, preventDefault: () => impedidos++ });
+    assert.equal(document.activeElement, controles[1]);
+    dialog.dispatch('keydown', { key: 'Tab', preventDefault: () => impedidos++ });
+    assert.equal(document.activeElement, controles[0]);
+    assert.equal(impedidos, 2);
+    assert.equal(dialog.listeners.keydown.length, 1);
+    dialog.close();
     assert.equal(financeiro.createCalls, 1);
     assert.equal(manager.form.parentElement, manager.financeiroReceitaDialog);
     assert.equal(manager.financeiroReceitaDialog.parentElement, manager.root);

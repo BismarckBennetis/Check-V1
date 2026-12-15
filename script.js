@@ -1637,6 +1637,29 @@ function limitarValor(valor, minimo, maximo) {
         obterCheckData: function () { return escopo.CheckData; }
     });
     function criarPainel(configuracao) {
+        function protegerCicloFoco(dialogo) {
+        // A reabertura pode conservar uma ancora sequencial nativa obsoleta.
+        // Conter apenas as extremidades; segmentos de data/hora continuam nativos.
+        dialogo.addEventListener("keydown", function (evento) {
+            if (evento.key !== "Tab" || evento.defaultPrevented || evento.ctrlKey ||
+                evento.altKey || evento.metaKey || !dialogo.open) return;
+            var controles = Array.from(dialogo.querySelectorAll(
+                "a[href], button, input, select, textarea, [tabindex]"
+            )).filter(function (controle) {
+                return controle.tabIndex >= 0 && !controle.matches(":disabled") &&
+                    !controle.closest("[hidden], [inert]") && controle.getClientRects().length &&
+                    escopo.getComputedStyle(controle).visibility === "visible";
+            });
+            var primeiro = controles[0];
+            var ultimo = controles[controles.length - 1];
+            var destino = evento.shiftKey && document.activeElement === primeiro ? ultimo :
+                !evento.shiftKey && document.activeElement === ultimo ? primeiro : null;
+            if (destino) {
+                evento.preventDefault();
+                destino.focus({ preventScroll: true });
+            }
+        });
+        }
         var painel = document.querySelector(
             '.meus-planos-painel[data-painel="' + configuracao.id + '"]'
         );
@@ -2226,6 +2249,8 @@ function limitarValor(valor, minimo, maximo) {
             }
         );
 
+        protegerCicloFoco(manager.formDialog);
+
         raiz.appendChild(manager.formDialog);
     }
 }
@@ -2608,6 +2633,7 @@ function limitarValor(valor, minimo, maximo) {
                 manager,
                 raiz
             );
+            protegerCicloFoco(raiz.querySelector(".financeiro-novo-dialog"));
         }
         raiz.appendChild(manager.status);
         painel.appendChild(raiz);
