@@ -1,0 +1,89 @@
+# FUT-IA-01 — registro observacional / DF3 v2.6
+
+Fonte inicial e série histórica: seção 4 do [CKP-369](../CKP-369_TRANSICAO_DF3-v2.6_2026-12-15.md). [CSV incremental](DF3_METRICAS.csv). Não duplicar a narrativa histórica.
+
+- X/Y/Z: consumo da franquia de 5h / semanal / ocupação do contexto, em %. Deltas em pontos percentuais; valores da interface arredondados.
+- Campo vazio significa indisponível, nunca zero. Orçamentos, complexidade e valores aproximados são estimativas, não limites oficiais nem medidas objetivas de qualidade.
+- Registrar pré/pós, capacidade e ocupação do contexto, modelo/effort confirmado, escopo, resultados, execuções, tempo, retrabalho e referência às evidências. Não inferir tokens processados/faturados da ocupação líquida.
+- Novo chat, compactação, reinício de franquia ou atividade intermediária relevante quebra comparabilidade: registrar evento e nova linha de base.
+- Comparar custo acumulado por problema homologado; não alegar economia causal com esta série observacional, nem tratá-la como dataset de treinamento validado.
+- Padrão solicitado: SOL 6.1 Médio. Configuração efetivamente usada nesta sessão não confirmada; não registrar o padrão como fato de execução.
+
+## TEST-13.2.4.4 — linha de base informada pelo operador
+
+DF3 pré 80/50/08; contexto 40.200/500.000 (8,04% calculado, compatível com Z arredondado). Nova referência fornecida pelo operador; não calcular consumo deste trabalho a partir do pós 78/50 da 13.2.4.3. Pós, orçamento, tempo disponível, tempo total e retrabalho indisponíveis. Execuções Playwright pelo agente: zero. Resultado funcional/visual pendente.
+
+## Incremento recebido na TEST-13.2.4.5
+
+Substitui o estado pendente acima: pós da 13.2.4.4 83/51/15, contexto 73.100/500.000, consumo +3/+1 p.p., crescimento líquido 32.900 tokens e orçamento 7/1 p.p., informados pelo operador. Testes pelo operador: 2/6, duração JSON somada 45,785412 s. Recuperação visual informada 6,78%; retrabalho CSS necessário. A duração é de testes, não tempo total da intervenção. Registro atualizado sem duplicação no CSV.
+
+Pré da 13.2.4.5: 83/51/15 e 73.100/500.000 (14,62% calculado; Z informado arredondado). Modelo/effort indicado pelo operador: SOL 6.1 Médio. Pós indisponível; agente não executou Playwright. Diagnóstico encerrado sem CSS novo por falta de confirmação de solução segura.
+
+## DF3 v2.7 — TEST-13.2.4.6
+
+- Novos campos no CSV: input_estimado_tokens, output_visivel_estimado_tokens, proporcao_output_input, logs_bytes, metodo_estimativa, contexto_crescimento_liquido_tokens, problemas_resolvidos e retrabalho. Consumo 5h/semanal continua nos campos delta_x_pp/delta_y_pp. Preservados campos e registros anteriores; vazio significa indisponível.
+- INPUT e OUTPUT são estimativas, com método e fonte declarados; OUTPUT visível inclui comandos, não raciocínio oculto. Proporção é OUTPUT/INPUT, não eficiência medida. Bytes de logs não são tokens e não integram automaticamente OUTPUT.
+- Atualização 13.2.4.5 recebida do operador: pré 83/51/15, pós 85/51/18; contexto 73100→91200/500000; consumo +2/0 p.p.; orçamento +5/+1 p.p.; crescimento líquido calculado 18100 tokens.
+- INPUT estimado 800, OUTPUT visível estimado 2400 incluindo comandos, proporção 3:1. Estimativas fornecidas pelo operador, método de contagem/tokenizer não informado; logs separados indisponíveis.
+- Resultado da 13.2.4.5: diagnóstico parcial, nenhuma correção CSS, quatro documentos atualizados, retrabalho pendente. Nenhum problema visual homologado como resolvido nesta etapa; zero não significa ausência de trabalho diagnóstico.
+- Instrumento da 13.2.4.6: [diagnostico-rotina.cjs](../tests/e2e/diagnostico-rotina.cjs), execução exclusiva pelo operador. Sem execução do navegador pelo agente. Pré/pós e estimativas próprios da 13.2.4.6 indisponíveis; não reutilizar automaticamente o pós anterior.
+- Metodologia: Chromium nas duas resoluções mobile; cópia HEAD 3af1e93 via git archive em diretório temporário exclusivo, sem checkout/reset/stash. Fixtures atuais aplicadas igualmente ao HEAD e ao layout atual. Ampliação textual extraída literalmente do helper atual; falhas de fontes interrompem a coleta fora do runner e são registradas como inconclusivas.
+- Saída exclusiva em test-evidence/: geometria-comparativa.json, incluindo coletas parciais, deltas e bytes dos logs de servidor. Temporário é preservado e seu caminho registrado; não há limpeza automática de evidências. Requer Node, dependências/browsers já instalados, Git, tar e porta 4173 livre; não instala dependências.
+- Limitações: diagnóstico não executa os seis testes de homologação, não mede pixels nem prova ausência de recorte. Simulação de fonte não equivale a zoom nativo; decoração/pseudoelementos não são ampliados como texto. Pseudoelementos não têm DOMRect próprio; suas fontes/line-height e caixa do span são registradas. CSSOM lista regras aplicáveis em ordem de fonte, não calcula vencedor/especificidade; folhas externas inacessíveis são indicadas. Fontes externas e estado preenchido podem afetar geometria. Não generalizar para outros navegadores ou desktop.
+
+## Incremento recebido na TEST-13.2.4.7
+
+13.2.4.6: pré 85/51/18, pós 87/52/22, contexto 91200→109100/500000, consumo +2/+1 p.p., orçamento 4/1 p.p. e crescimento líquido 17900. INPUT 700 e OUTPUT visível 2800 incluindo comandos são estimativas do operador (4:1), sem tokenizer informado. Diagnóstico concluído em 12 amostras sem erros pelo operador, nenhuma correção CSS nessa etapa; defeito visual ainda não homologado como resolvido. Bytes de logs são mensuráveis separadamente na evidência, não convertidos em tokens. Coleta anterior não deve ser repetida pelo agente. Registro único incluído no CSV; revalidação da correção 13.2.4.7 pendente.
+
+## Incremento recebido na TEST-13.2.4.8
+
+SOL 6.1 Médio confirmado pelo operador para 13.2.4.6; CSV corrigido sem duplicar a linha. 13.2.4.7: pré 87/52/22, pós 89/52/25; contexto 109100→126000/500000, crescimento líquido 16900, consumo +2/0 p.p., orçamento 5/1 p.p. INPUT/OUTPUT estimados pelo operador 850/2600, razão calculada 3,0588 (aproximadamente 3,06), sem tokenizer informado. Diagnóstico externo 12 amostras sem erros, recuperação geométrica parcial e retrabalho necessário; não contabilizar correção completa homologada. Logs separados permanecem indisponíveis nesta linha. Métricas próprias da 13.2.4.8 não fornecidas.
+
+## Incremento recebido na TEST-13.2.4.9
+
+13.2.4.8: pré 89/52/25, pós 91/52/28, contexto 126000→140100/500000, crescimento líquido 14100, consumo +2/0 p.p., orçamento 4/1. INPUT/OUTPUT estimados pelo operador 900/2200, proporção calculada 2,4444 (aproximadamente 2,44), tokenizer não informado. Correção estrutural parcial aprovada; refinamento visual pendente. Registro único no CSV, sem inferir homologação integral ou métricas próprias da 13.2.4.9.
+
+## Incremento recebido na TEST-13.2.4.10
+
+13.2.4.9: pré 91/52/28, pós 93/52/30, contexto 140100→150400/500000, crescimento líquido 10300, consumo +2/0 p.p., orçamento 3/1. INPUT/OUTPUT estimados pelo operador 650/1900, razão calculada 2,9231 (aproximadamente 2,92), sem tokenizer informado. Geometria normal em 360px recuperada, crescimento estrutural preservado e déficit textual residual aproximadamente 0,77px em 390px. Registro único no CSV; sem inferir homologação visual integral. Logs separados e métricas próprias da 13.2.4.10 indisponíveis.
+
+## Incremento recebido na TEST-13.2.5.1
+
+- 13.2.4.10: pré 93/52/30, pós 94/53/31, contexto 150400→155200 (crescimento líquido 4800 calculado); INPUT/OUTPUT estimados 650/1250, razão 1,9231 (aproximadamente 1,92); consumo 1/1 p.p., orçamento 2/1. Validação inicial 4/6 e 24 pixels residuais somados. Dados fornecidos pelo operador; estimativas não são medições de tokenizer.
+- 13.2.4.11: três snapshots da Rotina autorizados e atualizados pelo operador; oito execuções manuais e revalidação independente 6/6; tempo total informado 36,9 segundos; nenhum prompt adicional ao Codex, homologação localizada concluída. DF3, contexto, tokens e logs não fornecidos: não preencher com zero nem reutilizar métricas de outra etapa.
+- 13.2.5: quatro execuções manuais Lembrete, 0/4, 15925 pixels divergentes, sem atualização de snapshots. Sem métricas DF3/tokens/contexto fornecidas. Registros únicos no CSV, esquema de 27 campos preservado.
+- Métricas próprias da 13.2.5.1 indisponíveis. Instrumento existente aceita argumento lembrete; saída continua geometria-comparativa.json no diretório exclusivo. Nenhuma coleta pelo agente. Pendências abertas do diagnóstico não contam como problemas resolvidos.
+
+## Incremento recebido na TEST-13.2.5.2
+
+13.2.5.1: pré 94/53/31, pós 96/53/34; contexto 155200→168200/500000; consumo observado 2/0 p.p., orçamento 3/1, crescimento líquido 13000. INPUT/OUTPUT estimados pelo operador 950/1700, razão calculada 1,7895 (aproximadamente 1,79), sem tokenizer informado. Diagnóstico externo 12/12 sem erros, causas geométricas identificadas e nenhuma alteração CSS na intervenção anterior; não contabilizar recuperação visual homologada. Registro único no CSV, esquema de 27 campos mantido. Métricas próprias da 13.2.5.2 indisponíveis.
+
+## Incremento TEST-13.2.6 e renovação de franquia
+
+- 13.2.5.2: pré 96/53/34, pós 99/53/37, consumo 3/0 p.p., orçamento 3/1; contexto 168200→183200 (crescimento líquido 15000). INPUT/OUTPUT estimados pelo operador 1050/2100, proporção 2,00; complexidade informada 6/10. Recuperação geométrica e 200% aprovados; validação intermediária 4/6 em 33s, dois resíduos de 509 pixels cada em 360px. Estimativas não são contagens de tokenizer.
+- 13.2.5.3: homologação localizada Lembrete 6/6 em 32,8s após dois snapshots completos 360px individualmente autorizados e atualizados pelo operador a partir das capturas inspecionadas; nenhum novo prompt ao Codex. Consumo/tokens/contexto dessa etapa indisponíveis, não zero.
+- Evento independente de renovação: 2026-12-15 04:42 local UTC-04 (08:42 UTC). DF3 anterior 99/53/37; após 0/53, contexto a confirmar. Último contexto 183200/500000 não é leitura posterior. Não calcular delta de consumo 99→0 nem apresentar economia; reiniciar linha de base após confirmação. SOL 6.1 Médio operacional informado pelo operador.
+- Comparação observacional fornecida: Rotina sete intervenções analisadas/14 p.p.; Lembrete duas/5 p.p.; diferença relativa (14-5)/14 = 64,29%. Escopos e retrabalho diferem; não atribuir causalidade exclusiva à metodologia nem projetar economia geral dessa amostra.
+- Aprendizados: antecipar diagnóstico instrumental quando necessário; conferir todas as asserções visuais e atualizar individualmente apenas snapshots inspecionados/autorizados, com revalidação independente. Métricas próprias da preparação 13.2.6 não fornecidas.
+
+## Incremento recebido na TEST-13.2.7
+
+- 13.2.6: pré 0/53, Z/contexto imediatamente após reset não medidos; pós 3/54/39 e 196100/500000. Consumo observado 3/1 p.p., orçamento 4/1, INPUT/OUTPUT estimados pelo operador 1100/2000, proporção calculada 1,8182 (aproximadamente 1,82), complexidade estimada 5/10. Crescimento 12900 desde última leitura 183200, que antecede a renovação; não registrar esse valor como contexto pré imediatamente medido. Primeira execução inconclusiva: filtro incorreto, No tests found. Quatro testes oficiais novos preparados nessa etapa.
+- 13.2.6.1: correção manual do filtro sem novo prompt, confirmação prévia com --list; seis testes aprovados, código zero, 67,98s. 1458 alvos conformes, 40 auditorias adicionais, 300 títulos/rótulos sem interseções sinalizadas e 68 ocorrências de rolagem sem reprovação, conforme operador. São contagens de medições/ocorrências, não testes adicionais. Métricas de consumo/contexto próprias não fornecidas.
+- Aprendizado: validar filtros novos com --list antes de executar, preservando listagem e JSON inclusive de tentativas inconclusivas. Não interpretar ausência de testes como aprovação. Scripts da regressão consolidada incorporam esse bloqueio.
+- Simulação CSS não equivale a zoom nativo; auditoria adicional de interseções é limitada a 150/175%. Refinamento interno dos títulos dos períodos da Rotina fica para futuro salvo perda funcional. Métricas próprias da 13.2.7 indisponíveis; esquema CSV mantido em 27 campos.
+
+## Incremento TEST-13.2.8 — regressão e balanço observacional
+
+- 13.2.7: pré 3/54/39, pós 6/54/42, contexto 196100→212000/500000, crescimento líquido 15900, consumo 3/0 p.p., orçamento 3/1. INPUT/OUTPUT estimados pelo operador 950/2300, razão calculada 2,4211 (aproximadamente 2,42), complexidade estimada 4/10. Script reutilizável criado, seis lotes/224 previstos e inventário integral confirmado nos JSON locais.
+- Execução manual sem prompt adicional conforme operador: 224/224, seis lotes sem falhas, instabilidades, exclusões ou duplicidade, verificados nos relatórios. Duração bruta JSON 767,962052s (767,96s); soma de tempos individuais já arredondados resulta 767,97s, ressalva de arredondamento sem divergência material. Seis ampliações anteriores reaproveitadas: cobertura 230/230, não base global aprovada.
+- Base E2E listada 436 confirmada; 358 unitários na última base conhecida, não reexecutados. Base geral 794 sujeita à regressão geral; duas falhas históricas de heap permanecem abertas. Sem atribuir 794/794 aprovados.
+- Balanço acumulado fornecido pelo operador: orçamento 47 p.p., consumo observado 25 p.p., diferença 22 p.p.; (47-25)/47 = 46,81% abaixo do orçamento. Não é economia comprovada de tokens nem comparação causal; não somar a renovação como consumo negativo.
+- Aprendizados operacionais: automação reutilizável, filtros novos sempre validados com --list, PowerShell RemoteSigned limitado a Process quando necessário, preparação pelo Codex separada da execução pelo operador, evidências em diretórios exclusivos preservadas. Política não alterada pelo agente.
+- Pré da 13.2.8 informado 6/54/42, contexto 212000/500000 e modelo operacional SOL 6.1 Médio. Pós e estimativas próprias desta auditoria indisponíveis. Registros históricos preservados, CSV permanece com 27 campos.
+
+## Incremento recebido na TEST-13.2.9
+
+- 13.2.8: pré 6/54/42, pós 9/55/47, contexto 212000→232700/500000, crescimento líquido 20700. Consumo observado 3/1 p.p., orçamento 3/1, INPUT/OUTPUT estimados pelo operador 1500/2500, proporção calculada 1,6667 (aproximadamente 1,67), complexidade estimada 4/10. Retrabalho identificado zero conforme operador; parecer APTO, 15 arquivos auditados e cinco snapshots autorizados/decodificados sem erro. Estimativas não equivalem a contagem de tokenizer.
+- Calibragem acumulada atualizada, não somada como nova intervenção: orçamento 50 p.p., consumo observado 28 p.p., diferença 22 p.p.; (50-28)/50 = 44% abaixo do orçamento. Não interpretar como economia causal de tokens; manter separada a renovação de franquia.
+- Pré da 13.2.9: 9/55/47 e 232700/500000, modelo operacional SOL 6.1 Médio informado. Commit expressamente autorizado apenas para 15 arquivos e sem push, ainda não declarado realizado neste registro. Pós e novo HEAD serão registrados na próxima atualização documental, evitando edição posterior ao commit nesta intervenção.

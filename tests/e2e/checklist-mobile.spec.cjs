@@ -333,12 +333,37 @@ test("Checklist mobile: contraste renderizado e fases de animacao", async ({ pag
     expect(fases.some(f => f.animacoes.length), "Amostragem deve incluir uma animacao real").toBe(true);
 });
 
-test("Checklist mobile: ampliacao de texto a 200 por cento", async ({ page }, info) => {
+// Evidencia adicional nos niveis intermediarios; nao substitui as assercoes homologadas.
+async function registrarQuebrasESobreposicoes(raiz, info, nome) {
+    const dados = await raiz.evaluate(root => {
+        const titulos = [...root.querySelectorAll('h2,h3,label')].flatMap(el => {
+            const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+            if (!r.width || !r.height || s.visibility === 'hidden') return [];
+            const range = document.createRange(); range.selectNodeContents(el);
+            return [{ el, nome: el.id || el.textContent.trim(), rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+                fragmentos: [...range.getClientRects()].map(t => ({ x: t.x, y: t.y, width: t.width, height: t.height })) }];
+        });
+        const intersecoesParaRevisao = [];
+        for (let i = 0; i < titulos.length; i++) for (let j = i + 1; j < titulos.length; j++) {
+            const a = titulos[i], b = titulos[j];
+            if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+            const largura = Math.min(a.rect.x + a.rect.width, b.rect.x + b.rect.width) - Math.max(a.rect.x, b.rect.x);
+            const altura = Math.min(a.rect.y + a.rect.height, b.rect.y + b.rect.height) - Math.max(a.rect.y, b.rect.y);
+            if (largura > 2 && altura > 2) intersecoesParaRevisao.push({ a: a.nome, b: b.nome, largura, altura });
+        }
+        return { titulos: titulos.map(({ el, ...d }) => d), intersecoesParaRevisao,
+            limite: 'Intersecoes de caixas exigem revisao: nao provam sobreposicao de glifos; outros elementos/oclusoes nao sao exaustivamente cobertos.' };
+    });
+    await registrar(info, 'quebras-sobreposicoes-' + nome, dados);
+}
+
+for (const percentual of [150, 175, 200]) {
+test(`Checklist mobile: ampliacao de texto a ${percentual} por cento`, async ({ page }, info) => {
     test.setTimeout(90000);
     const estilo = await page.addStyleTag({ content: "* { text-size-adjust: none; -webkit-text-size-adjust: none; }" });
     const ampliados = [];
-    async function ampliarTexto(raiz, nome) {
-        const dados = await raiz.evaluate(root => {
+    async function ampliarTexto(raiz, nome, percentual = 200) {
+        const dados = await raiz.evaluate(async (root, fator) => {
             window.__fontesOriginaisChecklist ||= new Map();
             const salvos = window.__fontesOriginaisChecklist;
             const elementos = [root, ...root.querySelectorAll("*")];
@@ -355,31 +380,57 @@ test("Checklist mobile: ampliacao de texto a 200 por cento", async ({ page }, in
             // Conservar a fonte dos recipientes e icones: aumentar texto nao significa ampliar a decoracao.
             for (const m of medidas) if (Number.isFinite(m.tamanho)) m.el.style.fontSize = m.tamanho + "px";
             const alvos = medidas.filter(m => m.alvo);
-            for (const m of alvos) if (Number.isFinite(m.tamanho)) m.el.style.fontSize = m.tamanho * 2 + "px";
+            for (const m of alvos) if (Number.isFinite(m.tamanho)) m.el.style.fontSize = m.tamanho * fator + "px";
+            // Mesmo .01ms ainda e uma transicao: a leitura no mesmo frame ve a fonte antiga.
+            // Orçamento de 5s, equivalente ao limite padrao de assercoes; nao e pausa fixa.
+            let limite;
+            try {
+                await Promise.race([
+                    (async () => {
+                        for (;;) {
+                            await new Promise(resolve => requestAnimationFrame(resolve));
+                            const transicoes = root.getAnimations({ subtree: true }).filter(a =>
+                                a.transitionProperty === "font-size" &&
+                                a.playState !== "finished" && a.playState !== "idle");
+                            if (!transicoes.length) return;
+                            // Cancelamento exige nova observacao, nao presume estabilizacao.
+                            await Promise.all(transicoes.map(a => a.finished.catch(() => {})));
+                        }
+                    })(),
+                    new Promise((_, reject) => {
+                        limite = setTimeout(() => reject(new Error(
+                            "Transicoes de font-size nao estabilizaram em 5000ms")), 5000);
+                    })
+                ]);
+            } finally {
+                clearTimeout(limite);
+            }
             // Ler somente depois de todas as alteracoes; registrar tambem medidas invalidas como falhas.
             return { alvos: alvos.map(m => ({ elemento: m.el.id || m.el.className || m.el.tagName,
-                original: m.tamanho, esperado: m.tamanho * 2, ampliado: parseFloat(getComputedStyle(m.el).fontSize) })),
+                original: m.tamanho, esperado: m.tamanho * fator, ampliado: parseFloat(getComputedStyle(m.el).fontSize) })),
                 semTextoExposto: medidas.length - alvos.length };
-        });
+        }, percentual / 100);
         ampliados.push({ nome, ...dados });
-        await registrar(info, "tamanhos-200-" + nome, dados);
+        await registrar(info, "tamanhos-" + percentual + "-" + nome, dados);
         expect.soft(dados.alvos.length, "Amostra de texto exposto nao pode ser vazia").toBeGreaterThan(0);
         expect.soft(dados.alvos.filter(d => !Number.isFinite(d.original) || !Number.isFinite(d.ampliado) ||
-            Math.abs(d.ampliado - d.esperado) >= .1), "Todo texto exposto deve atingir 200% efetivos").toEqual([]);
+            Math.abs(d.ampliado - d.esperado) >= .1), `Todo texto exposto deve atingir ${percentual}% efetivos`).toEqual([]);
     }
     try {
         for (const modulo of modulos) {
             const card = await abrirPainel(page, modulo);
-            await ampliarTexto(card, "painel-" + modulo.id);
+            await ampliarTexto(card, "painel-" + modulo.id, percentual);
             await verificarGeometria(card);
+            if (percentual !== 200) await registrarQuebrasESobreposicoes(card, info, 'painel-' + modulo.id);
             await percorrerRolagem(card, info, "ampliacao-painel-" + modulo.id);
         }
-        // Duplicar font-size, nao apenas reduzir viewport ou aplicar zoom geometrico.
+        // Escalar font-size, nao apenas reduzir viewport ou aplicar zoom geometrico.
         for (const modulo of modulos) {
             const { modal } = await abrirModal(page, modulo);
-            await ampliarTexto(modal, "formulario-" + modulo.id);
+            await ampliarTexto(modal, "formulario-" + modulo.id, percentual);
             await info.attach("ampliacao-" + modulo.id + ".png", { body: await modal.screenshot(), contentType: "image/png" });
             await verificarGeometria(modal);
+            if (percentual !== 200) await registrarQuebrasESobreposicoes(modal, info, 'formulario-' + modulo.id);
             const cancelar = modal.locator(modulo.id === "financeiro" ? ".financeiro-layout-novo__cancel" : ".check-module-cancel");
             await verificarAlvo(modal.locator(modulo.id === "financeiro" ? ".financeiro-layout-novo__save" : ".check-module-save"));
             await verificarAlvo(cancelar);
@@ -387,7 +438,7 @@ test("Checklist mobile: ampliacao de texto a 200 por cento", async ({ page }, in
             await expect(modal).toBeHidden();
         }
     } finally {
-        await registrar(info, "ampliacao-textual", { ampliados, limite: "Simulacao CSS de texto a 200%; nao equivale a zoom de pagina, teclado nativo ou preferencia do sistema. Pseudoelementos/placeholders com fonte propria exigem avaliacao separada." });
+        await registrar(info, "ampliacao-textual", { percentual, ampliados, limite: "Simulacao CSS de texto; nao equivale a zoom de pagina, teclado nativo ou preferencia do sistema. Pseudoelementos/placeholders com fonte propria exigem avaliacao separada." });
         await page.evaluate(() => {
             for (const [el, fonte] of window.__fontesOriginaisChecklist || []) {
                 if (fonte.valor) el.style.setProperty("font-size", fonte.valor, fonte.prioridade);
@@ -398,3 +449,4 @@ test("Checklist mobile: ampliacao de texto a 200 por cento", async ({ page }, in
         await estilo.evaluate(el => el.remove());
     }
 });
+}

@@ -8357,6 +8357,11 @@ dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
     inset: auto;
     transform: none;
   }
+  /* TEST-13.2.4.10: deficit textual medido de 0,765625px em Manha.
+     A regra posterior <=375px conserva padding-inline:3px em 360px. */
+  #painel-rotina .rotina-periodo-manha {
+    padding-right: 7px;
+  }
   #painel-rotina .rotina-periodo-card h3 {
     font-size: 18px;
     font-weight: 600;
@@ -10747,5 +10752,194 @@ svg[aria-label="Sem horário"] {
   :is(#lista-financeiro-vencidas, #lista-financeiro-hoje, #lista-estudo-atividades):focus-visible {
     outline: 2px solid var(--ci-green-bright, #41ed86);
     outline-offset: -2px;
+  }
+}
+
+/* TEST-13.2.3 — Crescimento intrinseco localizado, sem reduzir fontes.
+   Mantem os minimos do desenho; texto maior participa do fluxo e das rolagens. */
+@media (max-width: 652px) {
+  /* O deslocamento original era apenas do cabecalho (-4px).
+     Reservar essa area na agenda evita recortar o cabecalho pelo proprio pai.
+     A margem inferior do cabecalho conserva a origem e a altura util da lista. */
+  #container-agenda-financeiro-hoje > #agenda-financeiro-hoje {
+    /* Recuo optico original das setas; reservar a area sem deslocar a lista. */
+    --financeiro-recuo-setas: 2px;
+    height: calc(100% + 4px + var(--financeiro-recuo-setas));
+    max-height: none;
+    margin-top: calc(-4px - var(--financeiro-recuo-setas));
+  }
+
+  #container-agenda-financeiro-hoje
+    > #agenda-financeiro-hoje
+    > .compromisso-agenda-cabecalho {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    padding-inline: calc(11% + 3px);
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 28px;
+    margin-top: var(--financeiro-recuo-setas);
+    margin-bottom: 4px;
+    transform: none;
+  }
+
+  #agenda-financeiro-hoje > .compromisso-agenda-cabecalho h3 {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1;
+    grid-area: 1 / 2;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow {
+    position: static;
+    inset: auto;
+    transform: translateY(calc(0px - var(--financeiro-recuo-setas)));
+    height: auto;
+    min-height: 0;
+    line-height: 1;
+    grid-row: 1;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow:first-child {
+    grid-column: 1;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow:last-child {
+    grid-column: 3;
+  }
+
+  /* TEST-13.2.4.8: superar a regra estrutural de 725px com a mesma
+     especificidade, somente na Rotina. O piso conserva o desenho normal. */
+  .area-conteudo > .grade-cards > #painel-rotina {
+    height: auto;
+    min-height: 725px;
+    max-height: none;
+  }
+
+  #painel-rotina .rotina-conteudo {
+    /* Nao comprimir a grade na altura restante do painel flex. */
+    flex: 1 0 auto;
+    min-height: 624px;
+    grid-template-rows: 60px minmax(max-content, max-content) 192px 197px minmax(100px, 1fr);
+  }
+
+  #painel-rotina .rotina-coluna-periodos {
+    height: max-content;
+    grid-template-rows: max-content;
+  }
+
+  #painel-rotina #card-rotina-pendente {
+    /* 100px + 7px - 6px = 101px de contribuicao externa.
+       align-self:end e a margem inferior homologada permanecem intactos. */
+    margin-top: 7px;
+  }
+
+  #painel-rotina .rotina-periodo-card {
+    height: max-content;
+    min-height: 42px;
+    /* Linha original de 33px + padding 4/3px + bordas 2px = 42px.
+       Conserva a origem interna e a caixa do icone, sem reduzir fontes. */
+    padding-bottom: 3px;
+  }
+
+  #painel-rotina .rotina-periodo-card h3 {
+    min-width: auto;
+    margin-inline: 0;
+    max-width: 100%;
+    white-space: normal;
+    /* Como no desenho homologado, a quebra de emergencia nao participa
+       da largura min-content; ainda pode quebrar texto ampliado na caixa. */
+    overflow-wrap: break-word;
+  }
+
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    > .check-mobile-empty-state {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+  }
+
+  #painel-compromisso .compromisso-agenda-cabecalho h3,
+  #painel-lembrete .compromisso-agenda-cabecalho h3 {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: normal;
+  }
+
+  #painel-lembrete #card-lembrete-hoje > .compromisso-agenda-cabecalho {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 30px;
+    top: -4px;
+  }
+
+  /* TEST-13.2.5.2: ritmo original 28px/15px, herdavel pelo texto ampliado. */
+  #painel-lembrete .compromisso-agenda-cabecalho h3 {
+    line-height: calc(28 / 15);
+  }
+
+  #painel-lembrete #card-lembrete-pendencias > h3.estudo-campo-rotulo {
+    height: auto;
+    min-height: 30px;
+    width: max-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: calc(28 / 18);
+  }
+
+  /* Somente Lembrete: liberar o teto ancestral, mantendo a referencia normal. */
+  .area-conteudo > .grade-cards > #painel-lembrete {
+    height: auto;
+    min-height: 725px;
+    max-height: none;
+  }
+
+  #painel-lembrete .lembrete-resumo-grade {
+    flex: 1 0 auto;
+    min-height: 427px;
+    grid-template-rows: minmax(min-content, 48fr) minmax(min-content, 50fr);
+  }
+
+  #painel-lembrete :is(#card-lembrete-hoje, #card-lembrete-pendencias) {
+    min-height: min-content;
+    overflow: visible;
+  }
+
+  #painel-lembrete :is(#lista-lembrete-hoje-1, #lista-lembrete-pendencias-1) {
+    /* Viewports normais medidos: 151,17/166,83px. Piso 150px comporta
+       o registro ampliado medido (139,59px) e padding vertical de 6px.
+       A lista continua rolavel, sem exigir todos os registros no painel. */
+    height: auto;
+    min-height: 150px;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__title,
+  .financeiro-novo-dialog .financeiro-layout-novo__label {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* Coluna textual encolhivel, mantendo a coluna existente do icone. */
+  .financeiro-novo-dialog .financeiro-layout-novo__label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  /* Vence o nowrap especifico de FIN-17.3, sem alterar as duas colunas normais. */
+  .financeiro-novo-dialog
+    .financeiro-layout-novo__row-tipo-data
+    .financeiro-layout-novo__label {
+    white-space: normal;
   }
 }

@@ -36,3 +36,20 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Após alterações no JavaScript de produção, executar npm.cmd run check antes de avançar.
 - Não considerar uma correção homologada enquanto houver regressões nos testes anteriormente aprovados.
 - Comunicar imediatamente qualquer perda de evidências ou regressão identificada.
+
+## DF3 v2.6 — continuidade incremental
+
+- SOL 6.1 Médio é o padrão operacional definido pelo operador; registrar a configuração efetivamente confirmada, sem presumir troca automática de modelo.
+- Integrar diagnóstico existente, implementação localizada, revisão estática e relatório por objetivo técnico; não agrupar módulos independentes sem autorização.
+- Atualizar incrementalmente docs/CHECKPOINT.md, docs/DF3_METRICAS.csv, docs/FUT-IA-01.md e docs/DECISOES_TECNICAS.md, sem duplicar fontes nem reescrever o histórico.
+- Registrar DF3 pré/pós X/Y/Z, capacidade de contexto, modelo/effort confirmado, escopo, resultados e evidências; distinguir estimativas e dados indisponíveis. Novo chat ou atividade intermediária relevante exige nova linha de base.
+- Playwright é executado exclusivamente pelo operador; o agente prepara comandos e interpreta evidências, sem executar Playwright.
+- Preservar todas as evidências anteriores em diretórios exclusivos; não sobrescrever relatórios, capturas, traces ou resultados inconclusivos.
+- Recuperar um painel por vez, preservando AT-01 e o Modelo Híbrido Adaptativo; não avançar sem validação e autorização do operador.
+
+## DF3 v2.7 — estimativas de volume
+
+- Complementar DF3 v2.6 com INPUT estimado, OUTPUT visível estimado (incluindo comandos), proporção OUTPUT/INPUT e método de estimativa; não tratar estimativas do operador como contagem do tokenizer ou faturamento.
+- Registrar logs separadamente em bytes quando mensuráveis; não converter bytes em tokens sem método declarado nem somar logs automaticamente ao OUTPUT visível.
+- Manter consumo observado 5h/semanal em pontos percentuais, crescimento líquido do contexto, problemas resolvidos e retrabalho em campos distintos. Ocupação de contexto não equivale a INPUT processado.
+- Preservar linhas históricas do CSV; campos novos indisponíveis ficam vazios. Não duplicar etapas nem inferir solução/homologação a partir do volume de saída.
