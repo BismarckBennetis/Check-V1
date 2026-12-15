@@ -87,3 +87,71 @@ SOL 6.1 Médio confirmado pelo operador para 13.2.4.6; CSV corrigido sem duplica
 - 13.2.8: pré 6/54/42, pós 9/55/47, contexto 212000→232700/500000, crescimento líquido 20700. Consumo observado 3/1 p.p., orçamento 3/1, INPUT/OUTPUT estimados pelo operador 1500/2500, proporção calculada 1,6667 (aproximadamente 1,67), complexidade estimada 4/10. Retrabalho identificado zero conforme operador; parecer APTO, 15 arquivos auditados e cinco snapshots autorizados/decodificados sem erro. Estimativas não equivalem a contagem de tokenizer.
 - Calibragem acumulada atualizada, não somada como nova intervenção: orçamento 50 p.p., consumo observado 28 p.p., diferença 22 p.p.; (50-28)/50 = 44% abaixo do orçamento. Não interpretar como economia causal de tokens; manter separada a renovação de franquia.
 - Pré da 13.2.9: 9/55/47 e 232700/500000, modelo operacional SOL 6.1 Médio informado. Commit expressamente autorizado apenas para 15 arquivos e sem push, ainda não declarado realizado neste registro. Pós e novo HEAD serão registrados na próxima atualização documental, evitando edição posterior ao commit nesta intervenção.
+
+## Incremento TEST-13.3.1
+
+13.2.9: DF3 9/55/47→13/55/48, observado 4/0 p.p., orçamento 2/1; contexto 232700→241700, crescimento líquido 9000. INPUT/OUTPUT estimados 1250/2400, proporção 1,92, SOL 6.1 Médio conforme operador. Uma repetição de git add após bloqueio; commit f40f978, 15 arquivos +1052/-12, árvore limpa e sem push confirmados na intervenção anterior. Não converter crescimento líquido em tokens processados.
+
+Novo padrão SOL 6.1 Baixo; Médio somente por exceção sinalizada no início do prompt. TAC preventivo restabelecido: sinalizar análise extensa e custo estimado antes de ampliar escopo; limites históricos detalhados não fornecidos, não presumir valores. Pré atual 13/55/48, pós indisponível; configuração efetiva desta execução não verificável a partir do padrão solicitado.
+
+## Incremento TEST-13.3.2
+
+13.3.1: 13/55/48→15/56/51; orçamento e observado 2/1 p.p.; contexto 241700→253300, crescimento líquido 11600. INPUT/OUTPUT estimados pelo operador 550/1650, razão 3,00; SOL 6.1 Baixo confirmado pelo operador. Complexidade informada 5/10 e qualidade técnica 9/10 são avaliações subjetivas, não métricas objetivas. Reproduções manuais sem prompts adicionais: 2/2 e 10/10 no teste curto, não homologação do cenário integrado histórico. Pré atual 15/56/51; pós indisponível. Padrão Baixo/TAC preservados.
+## Incremento TEST-13.3.4
+
+13.3.2: 15/56/51→18/56/53, orçamento 2/1 p.p., observado 3/0; contexto 253300→265300, crescimento líquido 12000. INPUT/OUTPUT estimados pelo operador 530/2500, razão calculada 4,71698 (aproximadamente 4,72). Complexidade inicial 3/10 reavaliada 5/10 e qualidade 9,4/10 são avaliações subjetivas. Busca histórica em 60 JSONs. Resultado manual 13.3.3: 1/2 em 1246,435865s; sem consumo/token informado para essa execução. Pré 13.3.4 18/56/53; demais métricas próprias indisponíveis. Não inferir economia ou causa técnica das avaliações.
+
+## Incremento TEST-13.3.5
+13.3.4: 18/56/53→21/57/55, orcamento e observado3/1 p.p.; contexto265300→275600, crescimento liquido10300. INPUT/OUTPUT estimados600/2200, razao3,6667 (aproximadamente3,67), tokenizer nao informado. Complexidade6/10 e qualidade9,5/10 informadas sao subjetivas. Diagnostico pos-virada concluido, causa raiz nao comprovada. Pre atual21/57/55; pos indisponivel. Instrumento preparado, nao executado pelo agente.
+
+
+## Incremento TEST-13.3.6
+13.3.5:21/57/55→23/57/57, orcamento3/1 p.p., observado2/0; contexto275600→282700, crescimento liquido7100. INPUT/OUTPUT estimados450/2200, razao4,8889 (aproximadamente4,89), tokenizer nao informado; complexidade6/10 e qualidade9,5/10 subjetivas. Execucao manual13.3.5.1:controle aprovado/sondas reprovado,38 coletas extras114 leituras e22,3498264s de custo medido. Custo das sondas nao e consumo de tokens. Pre atual23/57/57; pos indisponivel. Causa raiz nao comprovada.
+
+
+## Incremento TEST-13.3.7
+13.3.6:23/57/57→27/57/58, orcamento3/1 e observado4/0 p.p.; contexto282700→290200, crescimento liquido7500. INPUT/OUTPUT estimados500/2300, razao4,60, tokenizer nao informado. Complexidade6/10 e qualidade9,6/10 subjetivas. Pre atual27/57/58; pos indisponivel. Oito verificacoes matematicas offline nao adicionam testes oficiais nem comprovam validade estatistica.
+
+
+## Incremento TEST-13.3.8
+13.3.7:27/57/58→29/58/59, orcamento e observado2/1 p.p.; contexto290200→295200, crescimento liquido5000. INPUT/OUTPUT estimados350/1650, razao4,7143 (aproximadamente4,71), tokenizer nao informado. Complexidade3/10 e qualidade9,7/10 subjetivas. Validacao matematica offline8/8, nao validade estatistica. Pre atual29/58/59; pos indisponivel. Instrumento sintetico preparado sem coleta pelo agente.
+
+
+## Incremento TEST-13.3.9
+13.3.8:29/58/59→31/58/60, orcamento2/1 observado2/0 p.p.; contexto295200→301600, crescimento liquido6400. INPUT/OUTPUT estimados350/1450, razao4,1429 (aproximadamente4,14), tokenizer nao informado. Complexidade5/10 qualidade9,7/10 subjetivas. Controles sinteticos3/3 conforme operador, sem validade estatistica comprovada. Pre atual31/58/60; pos indisponivel.
+
+
+## Incremento TEST-13.3.10
+13.3.9:31/58/60→33/58/62, orcamento3/1 observado2/0 p.p.; contexto301600→307700, crescimento liquido6100. INPUT/OUTPUT estimados450/1700, razao3,7778 (aproximadamente3,78), tokenizer nao informado. Complexidade6/10 e qualidade preliminar9,7/10 subjetivas; equivalencia de preparacao nao assegurada, conforme auditoria atual. Resultado13.3.9.1:60 leituras30 navegacoes semCRUD/excecoes, diferencial31912 bytes, sem prova causal. Pre atual33/58/62; pos indisponivel.
+
+
+## Incremento TEST-13.3.11
+13.3.10:33/58/62→36/59/63, orcamento2/1 observado3/1 p.p.; contexto307700→317200, crescimento liquido9500. INPUT/OUTPUT estimados450/2100, razao4,6667 (aproximadamente4,67), tokenizer nao informado. Complexidade4/10 qualidade9,4/10 subjetivas. Revisao retrospectiva13.3.9:original preliminar9,7/10 preservada, revisada7,5/10 por omissao do reload e verificacao da carga efetiva, nao comparabilidade demonstrada. Avaliacoes nao sao medidas objetivas. Pre atual36/59/63; pos indisponivel.
+
+
+## Incremento TEST-13.3.12
+13.3.11:36/59/63→39/59/65, orcamento2/1 observado3/0 p.p.; contexto317200→324400, crescimento liquido7200. INPUT/OUTPUT estimados450/2000, razao4,4444 (aproximadamente4,44), tokenizer nao informado. Complexidade estimada4/10 e qualidade preliminar9,3/10 preservadas como subjetivas. Execucao13.3.11.1:equivalencia logica/renderizacao confirmada pelo operador, recursos incompletos; qualidade experimental8,8/10 subjetiva distinta da avaliacao preliminar. Pre atual39/59/65; pos indisponivel.
+
+
+## Incremento TEST-13.3.13
+13.3.12:39/59/65→41/60/66, orcamento3/1 observado2/1 p.p.; contexto324400→329900, crescimento liquido5500. INPUT/OUTPUT estimados550/1650, razao3,00, tokenizer nao informado. Complexidade6/10 e qualidade preliminar9,6/10 subjetivas. Qualidade experimental13.3.12.1 informada9,7/10 tambem subjetiva; nao equivale a comprovacao estatistica/causal. Pre atual41/60/66; pos indisponivel. Snapshots preparados, nao coletados.
+
+
+## Incremento TEST-13.3.14
+13.3.13:41/60/66→44/60/67, orcamento3/1 observado3/0 p.p.; contexto329900→336200, crescimento liquido6300. INPUT/OUTPUT estimados500/1900, razao3,80, tokenizer nao informado; complexidade6/10 qualidade preliminar9,6/10 subjetivas. Evidencias13.3.13.1/2 fornecidas pelo operador apontam caminhos instrumentais, nao comprovam vazamento da aplicacao ou equivalencia integral dos dominadores simplificados. Pre atual44/60/67; pos indisponivel.
+
+
+## Incremento TEST-13.3.16
+13.3.14:44/60/67→46/61/69, orcamento3/1 observado2/1 p.p.; contexto336200→343600, crescimento liquido7400. INPUT/OUTPUT estimados650/1950, razao3,00, tokenizer nao informado; complexidade6/10 qualidade preliminar9,6/10 subjetivas. Reducoes experimentais de heap85,77%/66,48%, por medias76,92%, nao sao economia de tokens. Pre atual46/61/69; excecao Medio sinalizada pelo operador, pos indisponivel. Ha revalidacao pendente, nao aprovacao antecipada.
+
+
+## Incremento TEST-13.3.17
+13.3.16:46/61/69→50/61/71, orçamento4/1 e observado4/0 p.p.; contexto343600→355400 (11800 líquidos). INPUT/OUTPUT estimados650/3300, razão5,08; complexidade7/10; qualidade preliminar9,5/10 revisada a6,5/10 porque a alteração não resolveu o integrado. Uma edição repetida; Médio solicitado, configuração efetiva não confirmada. Avaliações subjetivas. Pré atual50/61/71; pós indisponível.
+
+
+## Incremento TEST-13.3.17.1
+13.3.17: modelo6.2 Medio solicitado, configuracao efetiva nao confirmada; DF3 50/61/71→63/63/74, orcamento6/2 e observado13/2 p.p.; contexto355400→371100, crescimento15700. Complexidade8/10, eficiencia orcamentaria4,6/10 e qualidade preliminar7,3/10 informadas pelo operador, avaliacoes subjetivas. Causa residual nao isolada. Retorno operacional SOL6.1 Baixo; pre atual63/63/74, pos indisponivel.
+
+## TEST-13.3.19
+
+Revisão de critério autorizada; controles offline e reclassificação histórica são validações do método, não novas aprovações oficiais. DF3 pré/pós, esforço efetivo e orçamento não informados: campos vazios, sem reaproveitar a leitura de outra etapa.

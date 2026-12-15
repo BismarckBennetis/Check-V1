@@ -1,5 +1,6 @@
+const { navegarHeap } = require("./support/navegacao-heap.cjs");
 const { test, expect } = require("@playwright/test");
-const { estabilizar, instalarMonitor, medirBloco, compararRecursos, avaliarHeap } = require("./support/estresse.cjs");
+const { estabilizar, instalarMonitor, medirBloco, compararRecursos, avaliarHeap, decidirHeap } = require("./support/estresse.cjs");
 
 /* PAINÉIS AVALIADOS */
 
@@ -28,43 +29,9 @@ const paineis = [
 
 /* CICLO DE NAVEGAÇÃO */
 
-async function navegar(page) {
-
-    for (const painel of paineis) {
-
-        await page.locator(
-            "#navegacao-global .botao-menu"
-        ).filter({
-            hasText: painel.nome
-        }).click();
-
-        await expect.poll(async () => {
-
-            return page.locator(painel.seletor)
-                .evaluate(elemento => {
-
-                    const atual =
-                        elemento.getBoundingClientRect();
-
-                    const pai =
-                        elemento.parentElement
-                            .getBoundingClientRect();
-
-                    const opacidade = Number(
-                        getComputedStyle(elemento).opacity
-                    );
-
-                    return (
-                        Math.abs(atual.left - pai.left) < 5 &&
-                        opacidade > 0.98
-                    );
-
-                });
-
-        }).toBe(true);
-
-    }
-
+async function navegar(page, cdp) {
+    // Preservar click nativo do cenario curto.
+    await navegarHeap(page, cdp, paineis, "click");
 }
 
 /* COLETAR MÉTRICAS DE MEMÓRIA */
@@ -97,7 +64,7 @@ test("Memória: estabilidade durante navegação", async ({
 
         /* AQUECIMENTO INICIAL */
 
-        for (let aquecimento = 0; aquecimento < 3; aquecimento++) await navegar(page);
+        for (let aquecimento = 0; aquecimento < 3; aquecimento++) await navegar(page, cdp);
         await estabilizar(page);
 
         resultados.push(
@@ -108,7 +75,7 @@ test("Memória: estabilidade durante navegação", async ({
 
         for (let ciclo = 1; ciclo <= 10; ciclo++) {
 
-            await navegar(page);
+            await navegar(page, cdp);
             await estabilizar(page);
 
             if ([2, 4, 6, 8, 10].includes(ciclo)) {
@@ -122,15 +89,18 @@ test("Memória: estabilidade durante navegação", async ({
         }
 
         const analiseHeap = avaliarHeap(resultados);
+        const decisaoHeap = decidirHeap([analiseHeap], [[0, 2, 4, 6, 8, 10]]);
+        if (analiseHeap.sinalPersistente) testInfo.annotations.push({
+            type: "heap-tendencia", description: "Navegacao: " + analiseHeap.crescimentoBytes + " bytes"
+        });
         await testInfo.attach("memoria.json", {
-            body: JSON.stringify({ projeto: testInfo.project.name, resultados, analiseHeap, excecoes }, null, 2),
+            body: JSON.stringify({ projeto: testInfo.project.name, resultados, analiseHeap, decisaoHeap, excecoes }, null, 2),
             contentType: "application/json"
         });
         expect(resultados).toHaveLength(6);
         expect(excecoes).toEqual([]);
         for (const amostra of resultados.slice(1)) compararRecursos(resultados[0], amostra);
-        expect.soft(analiseHeap.sinalPersistente,
-            "Crescimento repetido superior a dispersao do controle requer diagnostico, nao prova vazamento").toBe(false);
+        expect.soft(decisaoHeap.reprovar, "Heap: crescimento material ou acumulativo na navegacao").toBe(false);
 
     } finally {
 

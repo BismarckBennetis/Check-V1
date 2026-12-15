@@ -1,6 +1,7 @@
+const { navegarHeap } = require("./support/navegacao-heap.cjs");
 const { test, expect } = require("@playwright/test");
 const { modulos, preparar } = require("./support/volume.cjs");
-const { instalarMonitor, estadoMonitor, estabilizar, medirBloco, avaliarHeap, compararRecursos,
+const { instalarMonitor, estadoMonitor, estabilizar, medirBloco, avaliarHeap, decidirHeap, compararRecursos,
     LIMITE_HEAP_RESIDUAL_MIB } = require("./support/estresse.cjs");
 
 test.use({ locale: "pt-BR", timezoneId: "America/Campo_Grande", reducedMotion: "reduce" });
@@ -12,11 +13,18 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
     const excecoes = [];
     page.on("pageerror", erro => excecoes.push(String(erro)));
     const amostras = [], operacoes = [], fasesHeap = [];
-    let blocosFase = [];
+    let blocosFase = [], decisaoHeap;
+    let marcos = [0];
+    let decorrido = 0, ciclos = 0;
+    const marcosPorFase = [];
     const concluirFase = () => {
         const analise = avaliarHeap(blocosFase); fasesHeap.push(analise);
         expect.soft(analise.incrementos.length, "Tres intervalos por fase").toBeGreaterThanOrEqual(3);
-        expect.soft(analise.sinalPersistente, "Crescimento repetido acima da dispersao do controle requer diagnostico").toBe(false);
+        marcosPorFase.push([...marcos, ciclos]);
+        marcos = [ciclos];
+        if (analise.sinalPersistente) info.annotations.push({
+            type: "heap-tendencia", description: blocosFase[0].etapa + ": " + analise.crescimentoBytes + " bytes"
+        });
     };
     await page.clock.setFixedTime(new Date("2026-12-12T23:58:00-04:00"));
     await instalarMonitor(page);
@@ -33,12 +41,7 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
         expect(new Set(lista.map(r => r.id)).size).toBe(180);
     }
     const navegar = async () => {
-        for (const modulo of modulos) {
-            await page.locator("#navegacao-global .botao-menu").filter({ hasText: modulo.nome }).tap();
-            await expect.poll(() => page.locator(modulo.seletor).evaluate(el =>
-                Math.abs(el.getBoundingClientRect().left - el.parentElement.getBoundingClientRect().left) < 5 &&
-                Number(getComputedStyle(el).opacity) > .98)).toBe(true);
-        }
+        await navegarHeap(page, cdp, modulos);
     };
     const operar = async modulo => {
         const antes = await estadoMonitor(page);
@@ -64,7 +67,6 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
         expect(depois.eventosDados - antes.eventosDados).toBe(3);
         operacoes.push({ modulo: modulo.id, gravacoes: 3, eventos: 3 });
     };
-    let decorrido = 0, ciclos = 0;
     try {
         // Aquecer todos os caminhos antes da referencia, sem manter os temporarios.
         await navegar();
@@ -115,6 +117,7 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
                 virou = true;
             } else if (decorrido >= proximaAmostra) {
                 const amostra = await medirBloco(page, cdp, "sessao-" + ciclos);
+                marcos.push(ciclos);
                 amostras.push(amostra); blocosFase.push(amostra); compararRecursos(referencia, amostra);
                 proximaAmostra += 2 * 60000;
             }
@@ -129,6 +132,9 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
         expect(virou).toBe(true);
         const final = await medirBloco(page, cdp, "final-antes-do-reload");
         amostras.push(final); blocosFase.push(final); compararRecursos(referencia, final); concluirFase();
+        expect(fasesHeap).toHaveLength(2);
+        decisaoHeap = decidirHeap(fasesHeap, marcosPorFase, Buffer.byteLength(JSON.stringify(base)));
+        expect.soft(decisaoHeap.reprovar, "Heap: crescimento material ou acumulativo na sessao").toBe(false);
         expect(final.monitor.callbacksTempo).toBeGreaterThan(0);
         expect(await consultar()).toEqual(base);
         await page.reload();
@@ -145,7 +151,7 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
     } finally {
         await info.attach("estresse-sessao.json", { contentType: "application/json", body: JSON.stringify({
             projeto: info.project.name, duracaoRealMs: decorrido, duracaoPlanejadaMs: DURACAO_REAL_MS,
-            ciclos, fasesHeap, limiteHistoricoNaoAplicadoMiB: LIMITE_HEAP_RESIDUAL_MIB, amostras, operacoes, excecoes,
+            ciclos, fasesHeap, marcosPorFase, decisaoHeap, limiteHistoricoNaoAplicadoMiB: LIMITE_HEAP_RESIDUAL_MIB, amostras, operacoes, excecoes,
             limites: "CPU/heap via CDP Chromium; eventos de retomada sinteticos nao homologam suspensao real do sistema." }, null, 2) });
         await cdp.detach();
     }

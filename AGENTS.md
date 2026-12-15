@@ -39,7 +39,7 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 
 ## DF3 v2.6 — continuidade incremental
 
-- SOL 6.1 Médio é o padrão operacional definido pelo operador; registrar a configuração efetivamente confirmada, sem presumir troca automática de modelo.
+- SOL 6.1 Baixo é o padrão operacional definido pelo operador; Médio somente por exceção sinalizada no início do prompt. Registrar a configuração efetivamente confirmada, sem presumir troca automática de modelo.
 - Integrar diagnóstico existente, implementação localizada, revisão estática e relatório por objetivo técnico; não agrupar módulos independentes sem autorização.
 - Atualizar incrementalmente docs/CHECKPOINT.md, docs/DF3_METRICAS.csv, docs/FUT-IA-01.md e docs/DECISOES_TECNICAS.md, sem duplicar fontes nem reescrever o histórico.
 - Registrar DF3 pré/pós X/Y/Z, capacidade de contexto, modelo/effort confirmado, escopo, resultados e evidências; distinguir estimativas e dados indisponíveis. Novo chat ou atividade intermediária relevante exige nova linha de base.
@@ -53,3 +53,7 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Registrar logs separadamente em bytes quando mensuráveis; não converter bytes em tokens sem método declarado nem somar logs automaticamente ao OUTPUT visível.
 - Manter consumo observado 5h/semanal em pontos percentuais, crescimento líquido do contexto, problemas resolvidos e retrabalho em campos distintos. Ocupação de contexto não equivale a INPUT processado.
 - Preservar linhas históricas do CSV; campos novos indisponíveis ficam vazios. Não duplicar etapas nem inferir solução/homologação a partir do volume de saída.
+
+## TAC preventivo — restabelecido na TEST-13.3.1
+
+- Antes de ampliar investigação, sinalizar escopo, necessidade e custo estimado; preferir leituras dirigidas e evidências existentes, parar ao alcançar o objetivo autorizado. Não inventar teto numérico: definição histórica detalhada de TAC não foi fornecida nesta retomada.

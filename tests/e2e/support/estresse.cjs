@@ -1,3 +1,4 @@
+const { avaliarHeap, decidirHeap } = require("./heap.cjs");
 const { expect } = require("@playwright/test");
 
 // Envelope anterior: maximo +0,088 MiB em memoria.json; resolucao de 0,001 MiB.
@@ -85,21 +86,6 @@ async function medirBloco(page, cdp, etapa) {
     return { ...leituras.at(-1), etapa, leituras };
 }
 
-function avaliarHeap(blocos) {
-    const faixas = blocos.map(b => {
-        const valores = b.leituras.map(l => l.heapBytes);
-        return { etapa: b.etapa, minimo: Math.min(...valores), maximo: Math.max(...valores) };
-    });
-    // Dispersao de controle, fixada antes dos blocos de trabalho desta fase.
-    const dispersaoControle = faixas[0].maximo - faixas[0].minimo;
-    const incrementos = faixas.slice(1).map((f, i) => ({ etapa: f.etapa,
-        minimoRetido: f.minimo - faixas[i].maximo }));
-    const ultimos = incrementos.slice(-3);
-    return { faixas, dispersaoControle, incrementos,
-        sinalPersistente: ultimos.length === 3 && ultimos.every(i => i.minimoRetido > dispersaoControle),
-        interpretacao: "Tres deslocamentos consecutivos entre faixas pos-GC, superiores a dispersao do controle: sinal para diagnostico, nao prova de vazamento nem estimativa estatistica." };
-}
-
 function compararRecursos(referencia, atual) {
     const leituras = atual.leituras || [atual];
     for (const chave of ["documentos", "listeners"]) {
@@ -115,4 +101,4 @@ function compararRecursos(referencia, atual) {
     }
 }
 
-module.exports = { instalarMonitor, estadoMonitor, estabilizar, medirRecursos, medirBloco, avaliarHeap, compararRecursos, LIMITE_HEAP_RESIDUAL_MIB };
+module.exports = { instalarMonitor, estadoMonitor, estabilizar, medirRecursos, medirBloco, avaliarHeap, decidirHeap, compararRecursos, LIMITE_HEAP_RESIDUAL_MIB };
