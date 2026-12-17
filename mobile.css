@@ -10943,3 +10943,31 @@ svg[aria-label="Sem horário"] {
     white-space: normal;
   }
 }
+
+/* MOB-02: encadeamento nativo, sem alterar geometria ou recortes. */
+@layer responsive {
+  @media (max-width: 999px) {
+    .check-module-panel,
+    #card-rotina-pendente #lista-pendencias-rotina,
+    #card-agenda-ontem #lista-agenda-ontem,
+    #card-agenda-hoje #lista-agenda-hoje,
+    #container-agenda-financeiro-hoje #lista-financeiro-hoje,
+    :is(#compromisso-hoje-lista, #lembrete-hoje-lista) {
+      overscroll-behavior-y: auto;
+    }
+
+    /* Somente o trilho visivel captura o arraste personalizado. */
+    .ci-scrollbar-vertical::before,
+    .rotina-barra-horizontal::before {
+      pointer-events: none;
+    }
+
+    #card-rotina-pendente .rotina-barra-horizontal,
+    #card-agenda-ontem .rotina-barra-horizontal,
+    #card-agenda-hoje .rotina-barra-horizontal,
+    #barra-horizontal-financeiro-vencidas,
+    #barra-horizontal-proximos-lembretes {
+      touch-action: pan-y pinch-zoom;
+    }
+  }
+}

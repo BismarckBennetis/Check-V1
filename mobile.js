@@ -1331,4 +1331,53 @@ if (window.CheckApp) {
 
     configurarRestauracaoPainelAtivo();
 
+    // MOB-02: observar arrastes somente nas superficies interativas do app.
+    // Nao captura ponteiros nem cancela toque/rolagem; bloqueia apenas o click
+    // residual do mesmo gesto. Teclado e novos toques continuam independentes.
+    document.querySelectorAll('.conteudo-principal, header.cabecalho, .menu-principal, #painel-esquerdo, dialog').forEach(function (superficie) {
+        var gesto = null;
+        function observarMovimento(evento) {
+            if (!gesto || evento.pointerId !== gesto.id) return;
+            if (Math.hypot(evento.clientX - gesto.x, evento.clientY - gesto.y) >= 8) {
+                gesto.arraste = true;
+            }
+            gesto.tempo = evento.timeStamp;
+        }
+        superficie.addEventListener('pointerdown', function (evento) {
+            gesto = evento.isPrimary && evento.button === 0
+                ? { id: evento.pointerId, x: evento.clientX, y: evento.clientY,
+                    alvo: evento.target, tempo: evento.timeStamp, arraste: false }
+                : null;
+        }, { capture: true, passive: true });
+        superficie.addEventListener('pointermove', observarMovimento, { capture: true, passive: true });
+        superficie.addEventListener('pointerup', observarMovimento, { capture: true, passive: true });
+        superficie.addEventListener('pointercancel', function (evento) {
+            if (gesto && evento.pointerId === gesto.id) {
+                gesto.arraste = true;
+                gesto.tempo = evento.timeStamp;
+            }
+        }, { capture: true, passive: true });
+        superficie.addEventListener('click', function (evento) {
+            var anterior = gesto;
+            gesto = null;
+            if (!anterior || !anterior.arraste || evento.detail === 0 ||
+                evento.timeStamp - anterior.tempo > 800) return;
+            if (evento.target !== anterior.alvo &&
+                !evento.target.contains(anterior.alvo) && !anterior.alvo.contains(evento.target)) return;
+            evento.preventDefault();
+            evento.stopImmediatePropagation();
+        }, true);
+    });
+
+    // AND-01.2: compartilha os handlers, sem simular cliques ou Escape globais.
+    window.CheckApp = window.CheckApp || {};
+    window.CheckApp.retornoInterface = {
+        menuAberto: function () { return !!painelLateral && !painelLateral.hidden; },
+        fecharMenu: function () {
+            if (atualizarEstado) atualizarEstado(false, false);
+            if (botaoMenu) botaoMenu.focus();
+        },
+        retornarInicio: retornarPaginaInicial
+    };
+
 })();

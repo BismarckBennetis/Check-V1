@@ -155,3 +155,13 @@ Novo padrão SOL 6.1 Baixo; Médio somente por exceção sinalizada no início d
 ## TEST-13.3.19
 
 Revisão de critério autorizada; controles offline e reclassificação histórica são validações do método, não novas aprovações oficiais. DF3 pré/pós, esforço efetivo e orçamento não informados: campos vazios, sem reaproveitar a leitura de outra etapa.
+
+
+## AND-01.2 - Continuidade
+
+Implementacao Android autorizada, 368/368 Node (10 novos), sincronizacao concluida. Homologacao pelo proprietario pendente; nao inferir aprovacao do APK a partir de Node. DF3 pre/pos, capacidade/contexto, modelo/effort confirmados, consumo em p.p. e estimativas INPUT/OUTPUT indisponiveis; logs em bytes, sem conversao para tokens. Um refinamento preventivo para saida pendente; nenhuma regressao identificada. Fonte unica de resultados: [resumo final](../test-evidence/and-01-2-final-5ea128ae-1fd9-4310-9e95-625ac3c0d07a/resumo-final.json). [Roteiro](ANDROID-VOLTAR.md).
+
+
+## MOB-02 - Continuidade - 17/12/2026
+
+- Proxima acao exclusiva do operador: executar check e testes mobile direcionados, depois homologar superficies reais e AND-01.2 conforme [roteiro MOB-02](MOB-02.md). Nao sincronizar/compilar nem avancar etapas nesta entrega. DF3 nova linha de base e dados indisponiveis registrados no roteiro; nao inferir aprovacao.

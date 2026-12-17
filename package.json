@@ -4,9 +4,10 @@
   "private": true,
   "description": "Aplicativo Check — interface mobile de organização pessoal.",
   "scripts": {
-    "check:syntax": "node --check script.js && node --check mobile.js",
+    "check:syntax": "node --check script.js && node --check mobile.js && node --check android-back.js",
     "test": "node --test tests/*.test.cjs",
-    "check": "npm run check:syntax && npm test"
+    "check": "npm run check:syntax && npm test",
+    "android:sync": "node scripts/preparar-android.cjs && cap sync android"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -15,6 +16,7 @@
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
+    "@capacitor/app": "8.1.2",
     "@capacitor/core": "8.7.1"
   }
 }

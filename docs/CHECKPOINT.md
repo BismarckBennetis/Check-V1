@@ -294,3 +294,30 @@ HEAD f40f978 conferido. Gerador --validate --pre-virada compilou exatamente duas
 - Nenhum novo teste ou diagnostico autorizado nesta etapa.
 - Ultimo DF3 confirmado: 97/79/51; franquia 5h posteriormente esgotada.
 - Commit e push pendentes de autorizacao final.
+
+
+## AND-01.2 - Voltar nativo Android - 17/12/2026
+
+- Implementacao autorizada em feat/android-apk: listener unico Android, cancelamentos existentes, menu, Meus Planos e confirmacao de saida. Plugin App 8.1.2 sincronizado; assets conferidos. Sem commit/push/merge/deploy, E2E ou CPD.
+- Check final: 368/368 Node, incluindo 10 novos testes. APK nao compilado nem instalado; homologacao visual/funcional do proprietario pendente. [Roteiro e geracao do APK](ANDROID-VOLTAR.md).
+- [Evidencia final](../test-evidence/and-01-2-final-5ea128ae-1fd9-4310-9e95-625ac3c0d07a/resumo-final.json); tentativa inconclusiva inicial e validacoes anteriores preservadas separadamente. Incluir test-evidence nos backups.
+- DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto, modelo/effort efetivos, consumo 5h/semanal, crescimento liquido e estimativas INPUT/OUTPUT/proporcao indisponiveis. Sem inferir troca de modelo, tokenizer ou faturamento. Logs medidos separadamente em bytes no JSON; nao convertidos em tokens. Zero problemas homologados nesta etapa; refinamento preventivo de bloqueio de saida duplicada registrado, sem regressao identificada.
+
+
+## MOB-02 - Rolagem vertical - 17/12/2026
+
+- Implementacao localizada em feat/android-apk; causas, escopo, restricoes, testes preparados e DF3: [MOB-02](MOB-02.md). AND-01.2 preservada; alteracoes anteriores mantidas.
+- Nenhum teste/check, sincronizacao ou compilacao executado por restricao expressa. Aguardar execucao e homologacao do proprietario; sem commit/push/merge/deploy. Evidencias anteriores preservadas.
+
+## CPD-03 - Aceite tecnico - 17/12/2026
+
+- AND-01.2 e MOB-02 homologadas no Android.
+- Unitarios: 368/368.
+- E2E completo: 451/452.
+- Total automatizado: 819/820 (99,88%).
+- Ressalva: crescimento de heap no estresse Mobile-390.
+- Metricas detalhadas nao recuperadas; equivalencia causal com falhas anteriores nao comprovada.
+- Ressalva expressamente aceita pelo proprietario.
+- Sem alteracao dos criterios de teste ou reabertura da auditoria.
+- DF3: 15/82.
+- Branch: feat/android-apk.

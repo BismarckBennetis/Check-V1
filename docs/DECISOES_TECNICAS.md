@@ -246,3 +246,26 @@ Regras e anexos da execução oficial passam a prevalecer sobre a descrição hi
 - Nenhum novo teste ou diagnostico autorizado nesta etapa.
 - Ultimo DF3 confirmado: 97/79/51; franquia 5h posteriormente esgotada.
 - Commit e push pendentes de autorizacao final.
+
+
+## AND-01.2 - Retorno Android
+
+Adaptador exclusivo Android nativo com um backButton, sem listeners Escape/popstate/Cordova adicionais. Reutiliza cancelamentos, closeForm e retorno do logo. Ordem real de abertura via MutationObserver de open. Raiz exige confirmacao solicitada pelo proprietario; so Fechar chama exitApp. Politica de Cancelar preservada sem nova protecao de rascunho. CSS isolado Android e padrao visual de receita mensal. [Detalhes e riscos](ANDROID-VOLTAR.md). Homologacao nativa pendente.
+
+
+## MOB-02 - Rolagem nativa - 17/12/2026
+
+- Liberar somente o encadeamento vertical de regioes pertinentes; manter contencao dos dialogs, geometria e listas independentes. Remover hit-test das extensoes invisiveis das barras, decidir eixo antes da captura horizontal e suprimir somente clique residual de arraste nas superficies locais. [Detalhes e homologacao pendente](MOB-02.md).
+
+## CPD-03 - Aceite tecnico - 17/12/2026
+
+- AND-01.2 e MOB-02 homologadas no Android.
+- Unitarios: 368/368.
+- E2E completo: 451/452.
+- Total automatizado: 819/820 (99,88%).
+- Ressalva: crescimento de heap no estresse Mobile-390.
+- Metricas detalhadas nao recuperadas; equivalencia causal com falhas anteriores nao comprovada.
+- Ressalva expressamente aceita pelo proprietario.
+- Sem alteracao dos criterios de teste ou reabertura da auditoria.
+- DF3: 15/82.
+- Branch: feat/android-apk.

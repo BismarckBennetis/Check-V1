@@ -256,6 +256,7 @@ function limitarValor(valor, minimo, maximo) {
             lista.scrollLeft = progresso * medidas.rolagemMaxima;
             atualizarBarra();
         }
+        var toqueHorizontalPendente = null;
         barra.addEventListener('pointerdown', function (evento) {
             if (evento.pointerType === 'mouse' && evento.button !== 0)
                 return;
@@ -267,21 +268,45 @@ function limitarValor(valor, minimo, maximo) {
             }
             else {
                 deslocamentoCursor = cursor.offsetWidth / 2;
-                moverListaPeloCursor(evento.clientX);
             }
+            // MOB-02: decidir o eixo antes de capturar um toque no trilho.
+            if (evento.pointerType !== 'mouse') {
+                toqueHorizontalPendente = { id: evento.pointerId, x: evento.clientX, y: evento.clientY, cursor: cursorClicado };
+                return;
+            }
+            if (!cursorClicado)
+                moverListaPeloCursor(evento.clientX);
             arrastando = true;
             barra.setPointerCapture(evento.pointerId);
             evento.preventDefault();
         });
         barra.addEventListener('pointermove', function (evento) {
+            if (toqueHorizontalPendente && toqueHorizontalPendente.id === evento.pointerId) {
+                var dx = Math.abs(evento.clientX - toqueHorizontalPendente.x);
+                var dy = Math.abs(evento.clientY - toqueHorizontalPendente.y);
+                if (Math.max(dx, dy) < 8)
+                    return;
+                toqueHorizontalPendente = null;
+                if (dy >= dx)
+                    return;
+                arrastando = true;
+                barra.setPointerCapture(evento.pointerId);
+            }
             if (!arrastando)
                 return;
             moverListaPeloCursor(evento.clientX);
         });
         function finalizarArraste() {
             arrastando = false;
+            toqueHorizontalPendente = null;
         }
-        barra.addEventListener('pointerup', finalizarArraste);
+        barra.addEventListener('pointerup', function (evento) {
+            if (toqueHorizontalPendente && toqueHorizontalPendente.id === evento.pointerId &&
+                Math.hypot(evento.clientX - toqueHorizontalPendente.x, evento.clientY - toqueHorizontalPendente.y) < 8 &&
+                !toqueHorizontalPendente.cursor)
+                moverListaPeloCursor(evento.clientX);
+            finalizarArraste();
+        });
         barra.addEventListener('pointercancel', finalizarArraste);
         barra.addEventListener('lostpointercapture', finalizarArraste);
         /* A rolagem vertical nativa não é interceptada nem modificada aqui. */
