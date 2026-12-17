@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Check.ing</string>
+    <string name="title_activity_main">Check.ing</string>
+    <string name="package_name">com.checking.app</string>
+    <string name="custom_url_scheme">com.checking.app</string>
+</resources>

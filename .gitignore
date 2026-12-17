@@ -19,3 +19,6 @@ test-results/
 playwright-report/
 playwright/.cache/
 test-evidence/
+
+# Arquivos web gerados para o Capacitor
+/www/
