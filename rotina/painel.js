@@ -810,8 +810,8 @@
       var adicionar = painelRotina.querySelector(".rotina-botao-adicionar");
       if (adicionar) {
         adicionar.addEventListener("click", function () {
-          app.abrirModulo("rotina", {
-            abrirFormulario: true,
+          app.abrirCadastroInicio("rotina", {
+            abrirFormulario: true, acionador: adicionar,
             data: dataExibida,
           });
         });

@@ -357,10 +357,6 @@ function createAgendaNavigation(options = {}) {
             obterDataHoje: obterDataCivilFinanceiro, formatarData: formatarData,
             formatarMoeda: formatarMoeda, obterModeloSvg: function () { return null; } });
         instalarNavegacaoDia();
-        financeiro.financeiroHeaderMonthSelect = criarMesSelect('check-finance-header-month', 'Consultar registros por mês', 'mes-completo-ano');
-        var manager = financeiro;
-        financeiro.financeiroHeaderMonthSelect.addEventListener('change',
-            (${extractFunctionAfter('manager.financeiroHeaderMonthSelect.addEventListener(')}));
         instalarMesInicio();
         renderizarListaDiaFinanceiro();
         financeiro.render();
@@ -425,48 +421,45 @@ test('tempo financeiro: instalação tardia consome snapshot atual sem perder vi
     assert.deepEqual(h.environment.snapshotStorage(), before);
 });
 
-test('controles financeiros: seletores sincronizam nos dois sentidos sem eventos artificiais ou duplicação', () => {
+test('controles financeiros: seletor principal sincroniza filtros internos sem eventos artificiais ou duplicação', () => {
     const h = createTemporalNavigation();
-    const header = h.financeiro.financeiroHeaderMonthSelect, home = h.monthly;
+    const home = h.monthly;
     const before = h.environment.snapshotStorage();
     const counts = { ...h.counts };
     home.value = '2026-11'; home.dispatch('change');
-    assert.equal(header.value, '2026-11');
+    assert.equal(home.value, '2026-11');
     assert.equal(h.financeiro.filter, '2026-11');
     assert.equal(h.counts.panel, counts.panel + 1);
     assert.equal(h.counts.home, counts.home + 1);
     assert.equal(h.counts.agenda, counts.agenda + 1);
-    header.value = '2026-12'; header.dispatch('change');
+    home.value = '2026-12'; home.dispatch('change');
     assert.equal(home.value, '2026-12');
     assert.equal(h.financeiro.filter, '2026-12');
     assert.equal(h.financeiro.intencaoConsultaMensal, 'manual');
     assert.equal(h.counts.panel, counts.panel + 2);
     assert.equal(h.counts.home, counts.home + 2);
-    assert.equal(header.listeners.change.length, 1);
     assert.equal(home.listeners.change.length, 1);
     assert.deepEqual(h.environment.snapshotStorage(), before);
 });
 
 test('controles financeiros: janela mensal renova opções sem trocar seletores, listeners ou consulta manual', () => {
     const h = createTemporalNavigation('2026-12-31T23:59');
-    const header = h.financeiro.financeiroHeaderMonthSelect, home = h.monthly;
-    const oldOption = header.children[0];
+    const home = h.monthly;
+    const oldOption = home.children[0];
     h.advance('2027-01-01T00:00');
-    assert.equal(h.financeiro.financeiroHeaderMonthSelect, header);
     assert.equal(h.monthly, home);
-    assert.equal(header.value, '2027-01');
     assert.equal(home.value, '2027-01');
-    assert.equal(header.children.length, 73);
-    assert.equal(header.children[0].value, '2024-01');
-    assert.notEqual(header.children[0], oldOption);
-    assert.equal(header.children.at(-1).value, '2030-01');
-    const currentOption = header.children[0];
+    assert.equal(home.children.length, 73);
+    assert.equal(home.children[0].value, '2024-01');
+    assert.notEqual(home.children[0], oldOption);
+    assert.equal(home.children.at(-1).value, '2030-01');
+    const currentOption = home.children[0];
     h.advance('2027-01-02T00:00');
-    assert.equal(header.children[0], currentOption);
-    header.value = '2027-01'; header.dispatch('change');
+    assert.equal(home.children[0], currentOption);
+    home.value = '2027-01'; home.dispatch('change');
     const before = h.environment.snapshotStorage();
     h.advance('2035-05-10T10:00');
-    for (const select of [header, home]) {
+    for (const select of [home]) {
         assert.equal(select.value, '2027-01');
         assert.equal(select.children.length, 74);
         assert.equal(select.children[0].value, '2027-01');

@@ -499,7 +499,7 @@ tituloAgenda.appendChild(textoData);
         var adicionar = painel.querySelector(".compromisso-prioridade-adicionar");
         if (adicionar) {
             adicionar.addEventListener("click", function () {
-                app.abrirModulo("compromisso", { abrirFormulario: true, data: dataReal });
+                app.abrirCadastroInicio("compromisso", { abrirFormulario: true, acionador: adicionar, data: dataReal });
             });
         }
         var detalhes = painel.querySelector(".botao-detalhes");

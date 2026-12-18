@@ -679,8 +679,8 @@ function renderizarInicio() {
             var adicionar = painelInicio.querySelector(".lembrete-semanal-adicionar");
             if (adicionar) {
                 adicionar.addEventListener("click", function () {
-                    app.abrirModulo("lembrete", {
-                        abrirFormulario: true,
+                    app.abrirCadastroInicio("lembrete", {
+                        abrirFormulario: true, acionador: adicionar,
                         data: dataExibida
                     });
                 });

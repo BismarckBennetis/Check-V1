@@ -57,3 +57,16 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 ## TAC preventivo — restabelecido na TEST-13.3.1
 
 - Antes de ampliar investigação, sinalizar escopo, necessidade e custo estimado; preferir leituras dirigidas e evidências existentes, parar ao alcançar o objetivo autorizado. Não inventar teto numérico: definição histórica detalhada de TAC não foi fornecida nesta retomada.
+
+## CKP-369 / PROT-PROMPT-01 - Preparacao tecnica otimizada
+
+- Localizar previamente arquivos, funcoes, seletores, dependencias e regras.
+- Fornecer ao Codex caminhos, referencias e trechos relevantes.
+- Identificar conflitos e causas provaveis antes da implementacao.
+- Delimitar alteracoes autorizadas e componentes que devem ser preservados.
+- Evitar diagnosticos amplos e leituras redundantes.
+- Definir criterios de aprovacao e testes proporcionais ao impacto.
+- Prever o consumo DF3 e recalibrar com os resultados reais.
+- Manter SOL 1 Baixo como padrao.
+- Distinguir codigo publicado de alteracoes locais nao verificadas.
+- Preservar o protocolo de execucao de testes pelo operador.

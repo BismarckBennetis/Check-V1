@@ -89,6 +89,7 @@ function setup({ records = [], missing = false, readError = false, mobile = fals
         criarEstadoVazioMobile(options) { const n = new Node(options.title); n.options = options; return n; },
         adicionarEstadoVazioMobile(n, options, fallback) { const child = new Node(fallback); child.options = options; n.appendChild(child); },
         abrirModulo(...args) { navigation.push(args); },
+        abrirCadastroInicio(modulo, { acionador, ...opcoes }) { assert.ok(acionador); navigation.push([modulo, opcoes]); },
         criarPainel(value) { config = value; return {render(){renders++;}}; }
     };
     const event = (modulo = 'lembrete') => listeners['check:dados-alterados']?.({detail:{modulo}});

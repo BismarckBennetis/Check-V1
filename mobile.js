@@ -302,7 +302,7 @@ if (paginaMeusPlanos) {
    ID: JAM-006 | RETORNAR À PÁGINA INICIAL PELO LOGO OU NOME
 ========================================================== */
 
-function retornarPaginaInicial() {
+function retornarPaginaInicial(destinoDireto) {
 
     document.body.classList.remove(
         "pagina-meus-planos-ativa"
@@ -324,6 +324,14 @@ function retornarPaginaInicial() {
     if (typeof atualizarEstado === "function") {
         atualizarEstado(false, false);
     }
+    window.dispatchEvent(new CustomEvent("check:inicio-retornado", {
+        detail: { destino: destinoDireto || null }
+    }));
+}
+
+function carrosselDisponivel(faixa) {
+    return !document.body.classList.contains("pagina-meus-planos-ativa") &&
+        faixa.clientWidth > 0 && faixa.getClientRects().length > 0;
 }
 
 var logoInicio = document.querySelector(
@@ -1123,6 +1131,7 @@ animarCaminho(
         var quadroPendente = false;
 
         function atualizarEfeitoCarrossel() {
+            if (!carrosselDisponivel(faixaCarrossel)) return;
             var larguraPainel = faixaCarrossel.clientWidth;
             var estiloFaixa = window.getComputedStyle(faixaCarrossel);
             var espacamentoPainel = parseFloat(estiloFaixa.columnGap) || 0;
@@ -1146,6 +1155,7 @@ animarCaminho(
         }
 
         function solicitarAtualizacaoCarrossel() {
+            if (!carrosselDisponivel(faixaCarrossel)) return;
             if (typeof window.requestAnimationFrame !== "function") {
                 atualizarEfeitoCarrossel();
                 return;
@@ -1165,6 +1175,8 @@ animarCaminho(
         faixaCarrossel.addEventListener("scroll", solicitarAtualizacaoCarrossel, false);
         window.addEventListener("resize", solicitarAtualizacaoCarrossel, false);
         window.addEventListener("orientationchange", solicitarAtualizacaoCarrossel, false);
+        window.addEventListener("check:inicio-retornado", solicitarAtualizacaoCarrossel, false);
+        window.addEventListener("check:carrossel-recomposto", solicitarAtualizacaoCarrossel, false);
         solicitarAtualizacaoCarrossel();
     }
 
@@ -1191,6 +1203,7 @@ animarCaminho(
 
         var bloquearGravacao = true;
         var indiceSalvo = null;
+        var versaoRetorno = 0;
 
 
         /* LIBERAR VISUALIZAÇÃO */
@@ -1280,6 +1293,7 @@ animarCaminho(
         /* CALCULAR DISTÂNCIA ENTRE OS PAINÉIS */
 
         function obterPassoPainel() {
+            if (!carrosselDisponivel(faixaCarrossel) || paineis[0].offsetWidth <= 0) return 0;
 
             var estilo = window.getComputedStyle(faixaCarrossel);
 
@@ -1296,7 +1310,7 @@ animarCaminho(
 
             var passo = obterPassoPainel();
 
-            if (!passo) return 0;
+            if (!passo) return null;
 
             var indice = Math.round(
                 faixaCarrossel.scrollLeft / passo
@@ -1315,12 +1329,15 @@ animarCaminho(
         function salvarPainelAtivo() {
 
             if (bloquearGravacao) return;
+            var indiceAtual = obterIndiceAtual();
+            if (indiceAtual === null) return;
+            indiceSalvo = indiceAtual;
 
             try {
 
                 sessionStorage.setItem(
                     CHAVE_ESTADO,
-                    String(obterIndiceAtual())
+                    String(indiceAtual)
                 );
 
             } catch (erro) {
@@ -1353,7 +1370,7 @@ function navegarPainelInicial(modulo) {
 
     if (indice === -1) return;
 
-    retornarPaginaInicial();
+    retornarPaginaInicial(modulo);
 
     if (
         window.getComputedStyle(faixaCarrossel)
@@ -1414,6 +1431,7 @@ if (window.CheckApp) {
         /* RESTAURAR PAINEL ANTERIOR */
 
         function restaurarPainelAtivo() {
+            var versao = versaoRetorno;
 
             if (indiceSalvo === null) {
 
@@ -1427,6 +1445,7 @@ if (window.CheckApp) {
 
 
             window.requestAnimationFrame(function () {
+                if (versao !== versaoRetorno) return;
 
                 var passo = obterPassoPainel();
 
@@ -1478,6 +1497,21 @@ if (window.CheckApp) {
             });
 
         }
+
+        window.addEventListener("check:inicio-retornado", function (evento) {
+            var versao = ++versaoRetorno;
+            if (evento.detail && evento.detail.destino) return;
+            window.requestAnimationFrame(function () {
+                if (versao !== versaoRetorno || !carrosselDisponivel(faixaCarrossel)) return;
+                var passo = obterPassoPainel();
+                if (passo <= 0) return;
+                var comportamento = faixaCarrossel.style.scrollBehavior;
+                faixaCarrossel.style.scrollBehavior = "auto";
+                faixaCarrossel.scrollLeft = (indiceSalvo === null ? 0 : indiceSalvo) * passo;
+                faixaCarrossel.style.scrollBehavior = comportamento;
+                window.dispatchEvent(new Event("check:carrossel-recomposto"));
+            });
+        });
 
 
         /* AGUARDAR CARREGAMENTO DA PÁGINA */

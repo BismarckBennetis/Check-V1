@@ -112,6 +112,7 @@ function setup({ records = [], metadata = {}, answer = true, hour = 10, date = [
         criarMesSelect() { monthSelect = new Node(); return monthSelect; },
         adicionarEstadoVazioMobile(node, options, message) { node.appendChild(new Node(message)); },
         abrirModulo(...args) { navigation.push(args); },
+        abrirCadastroInicio(modulo, { acionador, ...opcoes }) { assert.ok(acionador); navigation.push([modulo, opcoes]); },
         criarPainel(value) { config = value; return manager; }
     };
     const deps = {

@@ -1,5 +1,13 @@
 @charset "UTF-8";
 
+/* MOB-04.9.1: conserva ancestralidade visual do dialogo sem caixa de painel. */
+@media (max-width: 652px) {
+  body > .meus-planos-painel.check-home-form-context,
+  .check-module-panel.check-home-form-context {
+    display: contents;
+  }
+}
+
 @layer responsive {
   /* ==========================================================
     CHECK — AJUSTES MOBILE
@@ -309,6 +317,23 @@
       justify-self: start;
     }
 
+    /* MOB-04.1: valores unicos da identidade homologada; sem geometria. */
+    :root {
+      --ci-identidade-borda: 1px solid #49df79;
+      --ci-identidade-borda-topo: #9bffbd;
+      --ci-identidade-borda-base: #239d48;
+      --ci-identidade-fundo: linear-gradient(
+        180deg,
+        #145629 0%,
+        #092b17 45%,
+        #071b0e 100%
+      );
+      --ci-identidade-sombra: inset 0 2px 7px rgba(91, 255, 137, 0.25),
+        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+        0 0 8px rgba(39, 216, 91, 0.22),
+        0 4px 8px rgba(0, 0, 0, 0.35);
+    }
+
     /* IDENTIDADE VISUAL COMPARTILHADA — MENU E COMPROMISSO */
 
         body .menu-principal > .botao-menu[data-menu-lateral-toggle],
@@ -318,22 +343,11 @@
     #painel-lembrete .lembrete-cabecalho > .botao-detalhes,
     #painel-lembrete .lembrete-categorias .lembrete-categoria,
     #painel-lembrete .lembrete-semanal-adicionar {
-      border: 1px solid #49df79;
-      border-top-color: #9bffbd;
-      border-bottom-color: #239d48;
-
-      background: linear-gradient(
-        180deg,
-        #145629 0%,
-        #092b17 45%,
-        #071b0e 100%
-      );
-
-      box-shadow:
-        inset 0 2px 7px rgba(91, 255, 137, 0.25),
-        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
-        0 0 8px rgba(39, 216, 91, 0.22),
-        0 4px 8px rgba(0, 0, 0, 0.35);
+      border: var(--ci-identidade-borda);
+      border-top-color: var(--ci-identidade-borda-topo);
+      border-bottom-color: var(--ci-identidade-borda-base);
+      background: var(--ci-identidade-fundo);
+      box-shadow: var(--ci-identidade-sombra);
     }
 
     /* MOBILE — ANIMAÇÃO DO ÍCONE MENU */
@@ -4213,7 +4227,9 @@ ESCOPO: SOMENTE MOBILE
   /* FINANCEIRO — BOTÃO NOVO — NEON VERDE */
   .check-module-panel[aria-labelledby="check-titulo-financeiro"]
     > .check-module-header
-    > .check-module-add {
+    > .check-module-add,
+  .check-module-panel[aria-labelledby="check-titulo-financeiro"]
+    > .check-module-header > .check-finance-header-actions > button {
     flex: 0 0 auto;
     height: 28px;
     min-height: 28px;
@@ -4592,6 +4608,46 @@ ESCOPO: SOMENTE MOBILE
   /* FINANCEIRO — STATUS DE DESPESA ATRASADA */
 .check-financial-record[data-estado="Atrasada"] .check-record-state {
     color: var(--ci-red, #ff6973);
+}
+
+/* MOB-04.6: variante vermelha reutilizavel, com o relevo da identidade Menu. */
+@media (max-width: 652px) {
+  :root {
+    --ci-identidade-vermelha-borda: 1px solid #df495b;
+    --ci-identidade-vermelha-borda-topo: #ff9ba8;
+    --ci-identidade-vermelha-borda-base: #9d2336;
+    --ci-identidade-vermelha-fundo: linear-gradient(180deg, #561425 0%, #2b0914 45%, #1b070c 100%);
+    --ci-identidade-vermelha-sombra:
+      inset 0 2px 7px rgba(255, 91, 119, 0.25),
+      inset 0 -2px 6px rgba(216, 39, 68, 0.15),
+      0 0 8px rgba(216, 39, 68, 0.22),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+  }
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header {
+    flex-wrap: wrap;
+  }
+  .meus-planos-painel[data-painel="financeiro"] .check-finance-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-finance-expense,
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-finance-expense:is(:hover, :active, :focus, :focus-visible) {
+    border: var(--ci-identidade-vermelha-borda);
+    border-top-color: var(--ci-identidade-vermelha-borda-topo);
+    border-bottom-color: var(--ci-identidade-vermelha-borda-base);
+    background: var(--ci-identidade-vermelha-fundo);
+    box-shadow: var(--ci-identidade-vermelha-sombra);
+    opacity: 1;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  /* Recolore apenas o indicador; preserva espessura/offset do foco acessivel. */
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-finance-expense:is(:focus, :focus-visible) {
+    outline-color: var(--ci-identidade-vermelha-borda-topo);
+  }
 }
 
   /* FINANCEIRO — STATUS DO CONTAINER DE RECEITAS */
@@ -7066,45 +7122,12 @@ gap: 4px;
 
   /* FINANCEIRO — BOTÃO DE EDIÇÃO DA RECEITA */
   @media (max-width: 652px) {
-    .check-module-panel button.financeiro-campo-personalizado__edit {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
 
-      width: 28px;
-      height: 32px;
-      min-width: 28px;
-      min-height: 32px;
 
-      padding: 0;
-
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-
-      color: var(--ci-green-bright, #41ed86);
-      font-size: 19px;
-      line-height: 1;
-
-      flex: 0 0 auto;
-    }
-
-    .check-module-panel button.financeiro-campo-personalizado__edit:hover {
-      background: transparent;
-      box-shadow: none;
-      color: #41ed86;
-    }
 
 
     /* FINANCEIRO — BOTÕES DE DÚVIDA */
-    .check-module-panel button.financeiro-campo-personalizado__duvida {
-      font-family: "Segoe UI", sans-serif;
-      font-size: 19px;
-      font-weight: 600;
-      opacity: 1;
-      cursor: default;
-    }
+
 
   }
 
@@ -7167,19 +7190,7 @@ gap: 4px;
       font-size: clamp(10px, 3vw, 12px);
     }
 
-    .check-module-panel .financeiro-resumo-visual
-    button.financeiro-campo-personalizado__edit {
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      min-height: 22px;
-    }
 
-    .financeiro-resumo-visual
-    .financeiro-campo-personalizado__edit svg {
-      width: 16px;
-      height: 16px;
-    }
 
     .check-module-panel .financeiro-resumo-visual
     .check-finance-toolbar {
@@ -7234,59 +7245,10 @@ gap: 4px;
     /* FIN-04 — BOTÕES CIRCULARES DOS INDICADORES */
 
     /* LÁPIS — IDENTIDADE VERDE DO MENU */
-    .check-module-panel .financeiro-resumo-visual
-    button.financeiro-campo-personalizado__edit {
-      width: 20px;
-      height: 20px;
-      min-width: 20px;
-      min-height: 20px;
-      padding: 0;
-      border-radius: 50%;
 
-      border: 1px solid #49df79;
-      border-top-color: #9bffbd;
-      border-bottom-color: #239d48;
-
-      background: linear-gradient(
-        180deg,
-        #145629 0%,
-        #092b17 45%,
-        #071b0e 100%
-      );
-
-      box-shadow:
-        inset 0 2px 7px rgba(91, 255, 137, 0.25),
-        inset 0 -2px 6px rgba(39, 216, 91, 0.15),
-        0 0 6px rgba(39, 216, 91, 0.22);
-
-      color: #9bffbd;
-    }
 
     /* INTERROGAÇÕES — IDENTIDADE VERMELHA */
-    .check-module-panel .financeiro-resumo-visual
-    button.financeiro-campo-personalizado__duvida {
-      border: 1px solid #ff454f;
-      border-top-color: #ff9ba2;
-      border-bottom-color: #a91d29;
 
-      background: linear-gradient(
-        180deg,
-        #601b24 0%,
-        #310e14 45%,
-        #1b080c 100%
-      );
-
-      box-shadow:
-        inset 0 2px 7px rgba(255, 91, 104, 0.25),
-        inset 0 -2px 6px rgba(216, 39, 55, 0.15),
-        0 0 6px rgba(216, 39, 55, 0.22);
-
-      color: #ff7b84;
-      font-family: "Segoe UI", sans-serif;
-      font-size: 17px;
-      font-weight: 400;
-      opacity: 1;
-    }
 
 
     /* FIN-05 — ÍCONES DAS AÇÕES FINANCEIRAS */
@@ -8042,52 +8004,7 @@ height: 16px;
     }
   }
 
-  /* FINANCEIRO — SELETOR MENSAL — NEON SUAVE */
-  @media (max-width: 652px) {
-    .meus-planos-painel[data-painel="financeiro"]
-      .check-module-header
-      > .check-finance-header-month {
-      display: block;
-      flex: 0 0 110px;
-      width: 110px;
-      max-width: 110px;
-      min-width: 110px;
 
-      height: 22px;
-      min-height: 22px;
-
-      margin: 0;
-      padding: 0 8px 0 0;
-      box-sizing: border-box;
-
-      border: 1px solid #38794e;
-      border-top-color: #72ad85;
-      border-bottom-color: #28653e;
-      border-radius: 10px;
-
-      background: linear-gradient(
-        180deg,
-        #153323 0%,
-        #0d2115 45%,
-        #0b1910 100%
-      );
-
-      box-shadow:
-        inset 0 2px 6px rgba(108, 221, 145, 0.12),
-        inset 0 -2px 5px rgba(47, 167, 83, 0.08),
-        0 0 6px rgba(46, 196, 105, 0.09),
-        0 3px 7px rgba(0, 0, 0, 0.3);
-
-      color: #edf5ef;
-      font-family: "Segoe UI", sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
-      text-align-last: center;
-      line-height: normal;
-      cursor: pointer;
-    }
-  }
 }
 
 /* FINANCEIRO — BOTÃO SELETOR DE DATA */
@@ -10662,81 +10579,6 @@ svg[aria-label="Sem horário"] {
 
 }
 
-/* FIN-19.3 — CALENDARIO MENSAL NATIVO */
-
-.financeiro-calendario-mensal {
-  display: none;
-}
-
-@media (max-width: 652px) {
-
-  .meus-planos-painel[data-painel="financeiro"]
-  .check-module-header
-  > select.check-finance-header-month {
-    display: none;
-  }
-
-  .meus-planos-painel[data-painel="financeiro"]
-  .check-module-header
-  > .financeiro-calendario-mensal {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    height: 22px;
-    min-height: 22px;
-
-    padding: 0 15px 0 4px;
-    cursor: pointer;
-  }
-
-  .financeiro-calendario-mensal__rotulo {
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .financeiro-calendario-mensal::after {
-    content: "";
-    position: absolute;
-    right: 6px;
-    top: 50%;
-
-    width: 5px;
-    height: 5px;
-
-    border-right: 1.5px solid #edf5ef;
-    border-bottom: 1.5px solid #edf5ef;
-
-    transform: translateY(-70%) rotate(45deg);
-    pointer-events: none;
-  }
-
-  .financeiro-calendario-mensal__input {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-    opacity: 0;
-
-    cursor: pointer;
-  }
-
-  .financeiro-calendario-mensal__input
-  ::-webkit-calendar-picker-indicator {
-    cursor: pointer;
-  }
-
-  .financeiro-calendario-mensal:focus-within {
-    outline: 1px solid #41ed86;
-    outline-offset: 1px;
-  }
-
-}
 /* TEST-08.8.4.1 - Espacamento dos controles de comprovante nas despesas. */
 @media (max-width: 652px) {
   .check-financial-record:not([data-tipo="receita"]) .check-record-receipt {
@@ -10969,5 +10811,45 @@ svg[aria-label="Sem horário"] {
     #barra-horizontal-proximos-lembretes {
       touch-action: pan-y pinch-zoom;
     }
+  }
+}
+
+/* MOB-04.1 a MOB-04.3: identidade dos botoes autorizados Financeiro, Estudo e Rotina.
+   Fora de @layer para vencer regras visuais anteriores sem !important.
+   Nao altera opacity/disabled, forma, fonte, icones, foco ou area de toque. */
+@media (max-width: 652px) {
+  body .card-financeiro .financeiro-acoes > .botao-comprovantes,
+  body .card-financeiro .financeiro-acoes > .botao-extrato,
+  body .card-financeiro .financeiro-cabecalho > .botao-detalhes,
+  body .card-financeiro .botao-nova-despesa,
+  body .card-financeiro .botao-nova-despesa:hover,
+  body .card-estudo .estudo-botao-metas,
+  body .card-central.card-estudo .estudo-botao-metas,
+  body .card-central.card-estudo .estudo-botao-metas:is(:hover, :active),
+  body .card-estudo .estudo-botao-adicionar,
+  body .card-estudo .estudo-botao-adicionar:hover,
+  body .card-estudo .estudo-cabecalho > .botao-detalhes,
+  #painel-rotina .rotina-coluna-periodos > .rotina-periodo-card,
+  #painel-rotina .rotina-coluna-periodos > .rotina-periodo-card:is(:hover, :active),
+  #painel-rotina #card-agenda-hoje .rotina-botao-adicionar,
+  #painel-rotina #card-agenda-hoje .rotina-botao-adicionar:hover,
+  #painel-rotina .rotina-cabecalho > .botao-detalhes {
+    border: var(--ci-identidade-borda);
+    border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base);
+    background: var(--ci-identidade-fundo);
+    box-shadow: var(--ci-identidade-sombra);
+  }
+}
+
+/* MOB-04.7.2: Receita habilitada conserva a identidade verde em todos os estados. */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-module-add,
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-module-add:is(:hover, :active, :focus, :focus-visible) {
+    border: var(--ci-identidade-borda);
+    border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base);
+    background: var(--ci-identidade-fundo);
+    box-shadow: var(--ci-identidade-sombra);
   }
 }

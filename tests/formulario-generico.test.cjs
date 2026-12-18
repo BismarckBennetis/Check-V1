@@ -593,7 +593,7 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
         dataISO: () => '2026-12-06', formatarData: value => value,
         limpar(n) { if(n===homeList)homeRenders++; while(n.firstChild)n.removeChild(n.firstChild); }, criarEstadoVazioMobile: () => new PanelNode('div'),
         adicionarEstadoVazioMobile() {}, criarMesSelect: () => new PanelNode('select'),
-        abrirModulo() {}, criarPainel(config) { panel=createRealPanel(config,data,{criarMesSelect:app.criarMesSelect}); return panel.manager; }
+        abrirModulo() {}, abrirCadastroInicio() {}, criarPainel(config) { panel=createRealPanel(config,data,{criarMesSelect:app.criarMesSelect}); return panel.manager; }
     };
     app.criarMesSelect = productionMonthSelect(() => events.CheckClock.obterEstado().dataLocal);
     const study=load('estudo/painel.js');
@@ -1539,32 +1539,36 @@ test('seletor mensal do cabeçalho financeiro filtra registros sem recriar selet
     config.filterRecords = new Function(`return (${extract('filterRecords:')});`)();
     const { manager } = createRealPanel(config, environment.CheckData, { criarMesSelect });
     const before = environment.snapshotStorage();
-    const month = manager.financeiroHeaderMonthSelect;
-    assert.equal(month.parentElement, manager.root.querySelector('.check-module-header'));
-    assert.equal(month.attributes['aria-label'], 'Consultar registros por mês');
-    assert.equal(month.children.length, 73);
-    assert.ok(month.children.some(n => n.value === '2026-11'));
+    assert.equal(manager.financeiroHeaderMonthSelect, undefined);
+    assert.equal(manager.atualizarCalendarioMensal, undefined);
+    assert.equal(manager.root.querySelector('.financeiro-calendario-mensal'), null);
+    assert.equal(manager.root.querySelector('.check-finance-header-month'), null);
     assert.equal(manager.filterSelect, null);
-    assert.equal(month.listeners.change.length, 1);
+    // O filtro interno continua exercitado, sem fabricar controle DOM removido.
+    function consultar(mes) {
+        manager.filter = mes;
+        manager.intencaoConsultaMensal = 'manual';
+        manager.render();
+    }
     assert.equal(manager.intencaoConsultaMensal, 'automatica');
-    month.value = '2026-12'; month.dispatch('change');
+    consultar('2026-12');
     assert.equal(manager.intencaoConsultaMensal, 'manual');
     assert.equal(manager.filter, '2026-12');
-    month.value = '2026-11'; month.dispatch('change');
+    consultar('2026-11');
     assert.equal(manager.filter, '2026-11');
     assert.equal(manager.list.children.length, 1);
     assert.equal(manager.list.children[0].textContent, '2026-11-30');
-    month.value = '2027-01'; month.dispatch('change');
+    consultar('2027-01');
     assert.equal(manager.filter, '2027-01');
     assert.equal(manager.list.children.length, 0);
     assert.equal(manager.empty.hidden, false);
-    month.value = '2026-12'; month.dispatch('change');
+    consultar('2026-12');
     assert.equal(manager.list.children.length, 1);
     assert.equal(manager.list.children[0].textContent, '2026-12-06');
     assert.equal(manager.intencaoConsultaMensal, 'manual');
     assert.equal(manager.root.querySelector('h2').textContent, 'Financeiro');
     assert.deepEqual(environment.snapshotStorage(), before);
-    // Cross-selector synchronization and clock-driven renewal are exercised with
+    // Home-selector synchronization and clock-driven renewal are exercised with
     // the production handlers in financeiro-formulario.test.cjs.
 });
 
@@ -1714,4 +1718,43 @@ test('Estudo: periodo vazio preserva registros de outro mes e nao grava ao naveg
     assert.deepEqual(h.data.listar('estudo').map(r => r.id), [record.id]);
     assert.equal(h.environment.operations.length, writes);
     assert.deepEqual(h.environment.snapshotStorage(), storage);
+});
+
+test('MOB-04.7.2: Receita abre dialogo compartilhado e Despesa conserva cadastro separado', () => {
+    const config = makePanelConfig('financeiro', [
+        { name: 'tipo', label: 'Tipo', type: 'select' },
+        { name: 'titulo', label: 'Titulo', type: 'text' },
+        { name: 'data', label: 'Data', type: 'date' }
+    ], { tipo: 'despesa', data: '2026-12-06' }, () => {});
+    const { manager, financeiro } = createRealPanel(config, undefined, { mobile: true });
+    const novo = manager.botaoNovoFinanceiro;
+    const despesa = manager.root.querySelector('.check-finance-expense');
+    assert.ok(despesa);
+    assert.ok(!novo.disabled);
+    assert.notEqual(novo.getAttribute('aria-disabled'), 'true');
+    assert.equal(novo.textContent, '+ Receita');
+    assert.equal(novo.getAttribute('aria-label'), 'Receita: abrir opções de receitas extras');
+    assert.ok(!despesa.disabled);
+    assert.equal(despesa.textContent, '− Despesa');
+    assert.equal(despesa.getAttribute('aria-label'), 'Adicionar nova despesa financeira');
+    assert.equal(novo.parentElement, despesa.parentElement);
+    assert.equal(novo.listeners.click.length, 1);
+    assert.equal(manager.botaoEditarReceitaMensal, undefined);
+    assert.equal(manager.root.querySelector('[aria-label="Adicionar receita extra"]'), null);
+    assert.equal(despesa.listeners.click.length, 1);
+    const abrirOriginal = manager.abrirNovoRegistroFinanceiro;
+    const chamadas = [];
+    manager.abrirNovoRegistroFinanceiro = (...args) => { chamadas.push(args); abrirOriginal(...args); };
+    const receitas = [];
+    manager.financeiroReceitasExtras.abrir = (...args) => receitas.push(args);
+    novo.click();
+    assert.deepEqual(receitas, [[]]);
+    assert.equal(chamadas.length, 0);
+    despesa.click();
+    assert.deepEqual(chamadas, [[]]);
+    assert.equal(financeiro.specializedDialog.open, true);
+    assert.equal(manager.financeiroReceitaDialog.open, false);
+    financeiro.specializedDialog.close(); despesa.click();
+    assert.deepEqual(chamadas, [[], []]);
+    assert.equal(financeiro.createCalls, 1);
 });

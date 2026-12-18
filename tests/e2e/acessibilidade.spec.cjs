@@ -26,7 +26,7 @@ async function abrirModulo(page, modulo, detalhes) {
 async function abrirFormulario(page, modulo) {
     const painel = page.locator('.meus-planos-painel[data-painel="' + modulo.id + '"]');
     const abrir = modulo.id === "financeiro"
-        ? page.getByRole("button", { name: "Adicionar novo registro financeiro", exact: true })
+        ? page.getByRole("button", { name: "Adicionar nova despesa financeira", exact: true })
         : painel.locator(".check-module-add");
     await abrir.click();
     const modal = page.locator("dialog:modal");
@@ -78,7 +78,7 @@ test("Acessibilidade axe: menu lateral", async ({ page }, info) => {
 test("Acessibilidade teclado: ciclo do formulario Financeiro", async ({ page }) => {
     await abrirModulo(page, modulos[0], true);
     const antes = await page.evaluate(() => window.CheckData.listar("financeiro"));
-    const abrir = page.getByRole("button", { name: "Adicionar novo registro financeiro", exact: true });
+    const abrir = page.getByRole("button", { name: "Adicionar nova despesa financeira", exact: true });
     await abrir.focus();
     await page.keyboard.press("Enter");
     let modal = page.locator(".financeiro-novo-dialog:modal");

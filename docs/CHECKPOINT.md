@@ -389,3 +389,131 @@ HEAD f40f978 conferido. Gerador --validate --pre-virada compilou exatamente duas
 - DF3 final: 80/13.
 - Branch: feat/android-apk.
 - Base: 5127008.
+
+
+## CKP-369 / MOB-04.1 - Financeiro - 17/12/2026
+
+- Identidade dos quatro botoes autorizados padronizada em mobile.css com valores compartilhados do Menu, sem duplicar gradiente/sombras. Cascata localizada, forma circular e disabled preservados. Decisoes/DF3 em [registro MOB-04.1](DECISOES_TECNICAS.md#ckp-369--mob-041---identidade-visual-financeiro---17122026).
+- Exclusivamente CSS/documentacao; sem testes/check, sincronizacao, compilacao, commit/push/CPD. MOB-03 e evidencias preservadas; homologacao visual pendente.
+
+
+## CKP-369 / MOB-04.2 - Estudo - 17/12/2026
+
+- Ampliado o bloco CSS compartilhado MOB-04.1 para Planejamento, Adicionar e Ver Detalhes do Estudo; tokens e valores unicos mantidos, conflitos de sombra hover/active tratados sem alterar geometria. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-042---identidade-estudo---17122026).
+- Somente CSS/documentacao; sem execucoes ou publicacao. Preservar MOB-04.1, MOB-03 e evidencias; aguardar homologacao visual em lote pelo proprietario.
+
+
+## CKP-369 / MOB-04.3 - Rotina - 17/12/2026
+
+- Mesmo bloco CSS compartilhado ampliado para Manha/Tarde/Noite, Adicionar e Ver Detalhes; tokens unicos, icones esmeralda e outline da selecao preservados, sem alterar geometria. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-043---identidade-rotina---17122026).
+- Somente CSS/documentacao; sem execucoes/publicacao. Preservar MOB-04.1/MOB-04.2, MOB-03 e evidencias. Aguardar homologacao visual em lote pelo proprietario.
+
+
+## CKP-369 / MOB-04.5 - Mes Meus Planos - 17/12/2026
+
+- Ajustadas regras existentes, inclusive FIN-19.3: ambos seletores mensais exclusivos do cabecalho Financeiro Meus Planos com display:none em mobile, sem alterar logica ou demais componentes. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-045---ocultar-mes-financeiro-meus-planos---17122026).
+- Somente CSS/documentacao; sem execucoes/publicacao. Evidencias preservadas; aguardar homologacao visual em lote.
+
+
+## CKP-369 / MOB-04.5.1 - Remocao definitiva - 17/12/2026
+
+- Excluidos criacao/eventos/atualizacoes e CSS exclusivos do seletor mensal Financeiro Meus Planos; nao existe mais controle oculto. Preservados seletor principal, competencia/filtros/sincronizacao e helpers genericos. Testes adaptados, sem execucao. [Exclusoes, dependencias e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0451---remocao-definitiva-do-seletor-meus-planos---17122026).
+- Sem testes/check, compilacao, sincronizacao ou CPD; check JS adiado pela restricao explicita, obrigatorio ao operador antes de homologar. Evidencias preservadas; aguardar proprietario.
+
+
+## CKP-369 / MOB-04.5.1-T - Teste Estudo - 18/12/2026
+
+- Comparacao com versao anterior identificou duas chamadas consultar fora de escopo; restaurados month.value e dispatch(change) do seletor Estudo, mantendo integralmente as assercoes. Producao e remocao do seletor Financeiro intactas. [Causa e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0451-t---referencia-do-teste-estudo---18122026).
+- Sem testes/check, compilacao, sincronizacao ou CPD; evidencias preservadas. Aguardar execucao pelo operador.
+
+
+## CKP-369 / MOB-04.6 - Despesa inativo - 18/12/2026
+
+- Novo −Despesa ao lado de +Novo, disabled e sem acao, somente na montagem mobile; geometria compartilhada com +Novo, tokens vermelhos reutilizaveis, grupo com encaixe responsivo sem reduzir titulo/fontes. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-046---botao-despesa-inativo---18122026).
+- Sem testes/check, compilacao, sincronizacao, commit/push/CPD. Check JS adiado por restricao; evidencias preservadas, aguardar operador e homologacao visual.
+
+
+## CKP-369 / MOB-04.7.1 - Acao Despesa - 18/12/2026
+
+- No mobile, +Novo disabled sem handler residual; −Despesa habilitado com chamada original sem parametros e mesmo formulario. CSS mantem aparencias; teste direcionado preparado. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0471---transferencia-funcional-para-despesa---18122026).
+- Sem testes/check, compilacao, sincronizacao, commit/push/CPD. Check JS pendente do operador; evidencias preservadas, homologacao Android pendente.
+
+
+## CKP-369 / MOB-04.7.1-V - Visual Despesa - 18/12/2026
+
+- Corrigida especificidade da regra vermelha existente e ampliados estados normal/hover/active/focus; foco recolorido via token vermelho sem remover indicador ou mudar geometria. [Causa e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0471-v---identidade-despesa-habilitado---18122026).
+- Somente CSS/documentacao; sem testes/check, compilacao ou CPD. JS e demais componentes intactos nesta atividade; aguardar homologacao visual.
+
+
+## CKP-369 / MOB-04.7.2 - Receita - 18/12/2026
+
+- +Receita habilitado abre o dialogo existente; lapis/SVG/handler/referencia nao sao criados no mobile. CSS verde protegido em estados interativos; regras compartilhadas com duvida preservadas para __duvida. −Despesa independente. [Decisoes, dependencias e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0472---receita-substitui-lapis-mobile---18122026).
+- Teste direcionado adaptado sem execucao. Sem testes/check, compilacao, sincronizacao, commit/push/CPD; evidencias preservadas, aguardar operador.
+
+
+## CKP-369 / MOB-04.7.2-D - Duvidas mobile - 18/12/2026
+
+- Campos2/3/4 nao criam botoes ? no mobile; ramo nao mobile preservado. Excluido CSS exclusivo __duvida, inclusive acabamento MOB-04.7.2, mantendo linhaValor/valor/campo e regras compartilhadas. Sem dependencia direta em testes. [Decisoes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0472-d---remover-duvidas-mobile---18122026).
+- Sem testes/check, compilacao, sincronizacao ou CPD. Evidencias preservadas; aguardar operador.
+
+## CKP-369 / PROT-PROMPT-01 - Preparacao tecnica otimizada
+
+- Localizar previamente arquivos, funcoes, seletores, dependencias e regras.
+- Fornecer ao Codex caminhos, referencias e trechos relevantes.
+- Identificar conflitos e causas provaveis antes da implementacao.
+- Delimitar alteracoes autorizadas e componentes que devem ser preservados.
+- Evitar diagnosticos amplos e leituras redundantes.
+- Definir criterios de aprovacao e testes proporcionais ao impacto.
+- Prever o consumo DF3 e recalibrar com os resultados reais.
+- Manter SOL 1 Baixo como padrao.
+- Distinguir codigo publicado de alteracoes locais nao verificadas.
+- Preservar o protocolo de execucao de testes pelo operador.
+
+
+## CKP-369 / MOB-04.6-T - Escopo matchMedia - 18/12/2026
+
+- Corrigida somente declaracao cabecalhoFinanceiroMobile para typeof escopo.matchMedia e viewport original. Sem mock global, CSS ou testes alterados. [Causa e DF3](DECISOES_TECNICAS.md#ckp-369--mob-046-t---escopo-matchmedia---18122026).
+- Sem testes/check, compilacao ou CPD; alteracoes locais e evidencias preservadas. Execucao/homologacao pendentes do operador.
+
+
+## CKP-369 / MOB-04-E2E-T - Dois pontos E2E - 18/12/2026
+
+- abrirModal financeiro usa −Despesa por label exato dentro de painel; grafico usa virada automatica para janeiro2027 via clock fixo e CheckClock.atualizar, confirmada pela lista UI. Assercao historica, valores, rolagens, registros e snapshots preservados. [Detalhes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-04-e2e-t---acionador-despesa-e-virada-automatica---18122026).
+- Somente testes/documentacao; producao intacta. Sem testes/check ou compilacao; evidencias preservadas, aguardar operador.
+
+
+## CKP-369 / MOB-04.9.1 e MOB-04.9.2 - Pendencias CPD-05 - 18/12/2026
+
+- Quatro botoes circulares abrem o mesmo formulario sobre Inicio via host temporario que preserva ancestralidade CSS, datas/foco/posicoes; fechamento restaura dialogo/formulario. Carrossel ignora geometria oculta, conserva indice valido e reconstitui efeito ao retornar; navegacao direta invalida retorno pendente. [Decisoes, testes e DF3](DECISOES_TECNICAS.md#ckp-369--mob-0491---cadastro-sobre-a-tela-inicial---18122026).
+- Testes preparados, nao executados; sem check, sincronizacao, compilacao ou conclusao CPD. Check JS pendente do operador. Evidencias e snapshots pendentes anteriores preservados; zero novas homologacoes.
+
+## CPD-05 - Homologacao e aceite final - 18/12/2026
+
+- Branch: feat/android-apk.
+- Escopo: consolidacao MOB-04 e correcoes MOB-04.9.1 e MOB-04.9.2.
+- Testes unitarios: 402/402 aprovados.
+- Regressao E2E integral: 448/450 aprovados (46,2 minutos).
+- Revalidacao complementar: 6/6 aprovados.
+- Snapshots revisados e autorizados: 39.
+- Sincronizacao Android: aprovada.
+- Compilacao APK: BUILD SUCCESSFUL.
+- Homologacao complementar no Android real: 20/20.
+
+### Ressalvas tecnicas aceitas
+
+1. Estudo / Mobile-360: deslocamento vertical intermitente
+   de 379 px no retorno do cadastro inicial.
+2. Compromisso / Mobile-390: divergencia visual de 1292
+   pixels no snapshot do painel preenchido.
+
+Ambas as falhas passaram em tres revalidacoes isoladas.
+As causas permanecem indeterminadas.
+Nao houve reproducao durante a homologacao complementar
+no aparelho real.
+
+O proprietario autorizou expressamente o aceite das duas
+ressalvas e o encerramento do CPD-05 em 18/12/2026.
+
+Decisao: preservar codigo e snapshots homologados.
+Reabrir a investigacao mediante nova evidencia concreta.
+Encerramento operacional condicionado ao commit e push.

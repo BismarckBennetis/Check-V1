@@ -22,7 +22,7 @@ async function abrirPainel(page, modulo, detalhes = false) {
 async function abrirModal(page, modulo) {
     const painel = await abrirPainel(page, modulo, true);
     const abrir = modulo.id === "financeiro"
-        ? page.getByRole("button", { name: "Adicionar novo registro financeiro", exact: true })
+        ? painel.getByRole("button", { name: "Adicionar nova despesa financeira", exact: true })
         : painel.locator(".check-module-add");
     await abrir.tap();
     const modal = page.locator("dialog:modal");

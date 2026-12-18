@@ -40,7 +40,7 @@ async function abrirFinanceiro(page) {
 async function preencherDespesa(page) {
 
     await page.getByRole("button", {
-        name: "Adicionar novo registro financeiro",
+        name: "Adicionar nova despesa financeira",
         exact: true
     }).click();
 

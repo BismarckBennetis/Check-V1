@@ -177,9 +177,7 @@ test("Checklist mobile: toque, alvos e menu", async ({ page }, info) => {
     const financeiro = await abrirPainel(page, modulos[0], true);
     for (const nome of ["Total Despesa", "Valor Pago", "Valor Pendente"]) {
         const botao = financeiro.getByRole("button", { name: "Sobre " + nome, exact: true });
-        await expect(botao).toBeVisible();
-        await expect(botao).toHaveAccessibleName("Sobre " + nome);
-        await expect(botao).toBeDisabled();
+        await expect(botao).toHaveCount(0);
     }
     await abrirPainel(page, modulos[0]);
     const toggle = page.locator("[data-menu-lateral-toggle]");

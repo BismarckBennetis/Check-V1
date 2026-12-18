@@ -337,3 +337,221 @@ Adaptador exclusivo Android nativo com um backButton, sem listeners Escape/popst
 - DF3 final: 80/13.
 - Branch: feat/android-apk.
 - Base: 5127008.
+
+## CKP-369 / MOB-04.1 - Identidade visual Financeiro - 17/12/2026
+
+Escopo autorizado: somente CSS/documentacao; quatro botoes do painel principal Financeiro mobile (Comprovantes, Extrato, Ver Detalhes e Adicionar). Nenhum JS/HTML, testes ou layout alterado nesta atividade. Preservadas alteracoes pendentes MOB-03 e evidencias anteriores.
+
+Implementacao em mobile.css: extraidos literalmente os cinco valores do bloco IDENTIDADE VISUAL COMPARTILHADA - MENU E COMPROMISSO para variaveis CSS compartilhadas em :root: border, border-top-color, border-bottom-color, background e box-shadow. O bloco original passa a consumir esses mesmos valores, sem modificar valores computados, seletores ou geometria do Menu e dos outros paineis. Valores nao duplicados. Nova regra final restrita a max-width652px aplica somente essas cinco propriedades aos quatro seletores financeiros autorizados.
+
+Cascata revisada por leitura dirigida: havia identidade anterior em style.css/tema-dark.css e background/border/box-shadow proprios do (+) em mobile.css, incluindo hover. A regra financeira final fora de @layer supera as regras em camadas; especificidade localizada com body e variante hover do (+) supera as sombras anteriores sem !important. Mantidas regras anteriores fora deste escopo, para nao modificar outros botoes ou viewports. Nao aplica classe botao-menu. Nao altera cores de texto, fontes, icones, dimensoes, borda circular50%, transformacoes/pressao, brilho por filter, espaçamentos, areas de toque/pseudoelementos, foco, opacity, cursor, disabled ou acessibilidade. Extrato permanece funcionalmente desabilitado. Os cinco botoes superiores e o Menu mantem a identidade anterior, agora referenciada pelos mesmos tokens.
+
+Nenhum teste/check, sincronizacao, compilacao, commit, push ou CPD executado. Sem capturas ou novas evidencias de runtime; validacao visual pendente exclusivamente pelo proprietario em360x800 e390x844. Conferir os quatro botoes (normal/hover/pressao/foco), Extrato desabilitado, circulo do (+), dimensoes e Menu/paineis nao autorizados sem mudancas. Nao se declara homologacao apenas pela revisao estatica.
+
+DF3 nova linha de base: X/Y/Z pre/pos, capacidade/contexto/crescimento liquido, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~5000 tokens, OUTPUT visivel incluindo comandos~2400, proporcao~0,48; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um objetivo visual implementado, zero homologados; retrabalho quantitativo indisponivel. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.2 - Identidade Estudo - 17/12/2026
+
+Escopo exclusivamente CSS/documentacao: Planejamento (.card-estudo .estudo-botao-metas), Adicionar (.card-estudo .estudo-botao-adicionar) e Ver Detalhes (.card-estudo .estudo-cabecalho > .botao-detalhes), somente max-width652px. Ampliado o MESMO bloco final de identidade MOB-04.1 em mobile.css, sem copiar valores, criar tokens ou outro padrao. Consome as cinco variaveis --ci-identidade-borda/borda-topo/borda-base/fundo/sombra existentes.
+
+Revisao estatica dirigida de mobile.css, style.css e tema-dark.css identificou sombras antigas de Planejamento, inclusive hover/active, e hover do (+). Seletores localizados no bloco compartilhado, fora de @layer e com especificidade suficiente inclusive para .card-central.card-estudo nos estados interativos, prevalecem somente nas cinco propriedades autorizadas. Mantidos os demais efeitos existentes (filter, transform, outline), circularidade50% do (+), fontes, icones, tamanhos, posicoes, espaçamentos, areas de toque/pseudoelementos, funcionalidade e acessibilidade. Nao alterados valores/tokens ou seletores financeiros da MOB-04.1, Menu, cinco botoes superiores, outros paineis, HTML, JavaScript ou MOB-03.
+
+Sem testes/checks, compilacao, sincronizacao, commit/push/merge ou CPD. Evidencias e alteracoes pendentes preservadas. Aguardar homologacao visual EM LOTE pelo proprietario em360x800 e390x844, verificando os tres botoes em repouso/hover/pressao/foco, circulo do (+) e preservacao do Financeiro/Menu. Sem nova aprovacao inferida de CSS estatico.
+
+DF3 nova linha de base: X/Y/Z pre/pos, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo observado5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~2500 tokens, OUTPUT visivel incluindo comandos~1600, proporcao~0,64; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero homologados; retrabalho quantitativo indisponivel. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.3 - Identidade Rotina - 17/12/2026
+
+Escopo exclusivamente CSS/documentacao: Manha/Tarde/Noite (#painel-rotina .rotina-coluna-periodos > .rotina-periodo-card), Adicionar (#painel-rotina #card-agenda-hoje .rotina-botao-adicionar) e Ver Detalhes (#painel-rotina .rotina-cabecalho > .botao-detalhes). Ampliado o MESMO bloco final max-width652px em mobile.css, reutilizando as cinco variaveis --ci-identidade-* existentes. Nenhuma nova declaracao de valores ou padrao visual.
+
+Revisao dirigida confirmou sombras antigas dos periodos e do (+), incluindo interacoes, e selecao por .rotina-periodo-card[aria-pressed="true"] com outline2px e offset2px. A regra compartilhada prevalece em background/border/box-shadow, inclusive hover/active dos periodos e hover do (+), pela cascata final fora de @layer e especificidade localizada. NAO altera outline, outline-offset, color/fill/stroke dos icones esmeralda, aria-pressed, transform/filter, circularidade, foco, dimensoes, fontes, posicoes ou areas de toque. Nenhum seletor de icone ou regra de selecao foi modificado; indicacao selecionada permanece independente do fundo compartilhado.
+
+MOB-04.1/MOB-04.2, MOB-03, Menu, cinco botoes superiores e demais paineis preservados. Sem HTML/JavaScript ou alteracao funcional. Nenhum teste/check, compilacao, sincronizacao, commit/push/merge ou CPD executado. Evidencias e alteracoes pendentes intocadas. Aguardar homologacao visual em lote pelo proprietario em360x800 e390x844: tres periodos normal/hover/pressao/selecionado/foco e icones esmeralda, (+) circular, Ver Detalhes, geometria e demais paineis sem regressao. Nao inferir homologacao a partir de revisao estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo observado5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~2600 tokens, OUTPUT visivel incluindo comandos~1500, proporcao~0,58; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um objetivo visual implementado, zero homologados; retrabalho quantitativo indisponivel. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.5 - Ocultar mes Financeiro Meus Planos - 17/12/2026
+
+Escopo exclusivamente CSS/documentacao. Leitura dirigida identificou regra mobile antiga exibindo .check-finance-header-month com display:block e FIN-19.3 exibindo o componente nativo .financeiro-calendario-mensal com display:flex. Na FIN-19.3 o select ja era oculto por seletor mais especifico. Corrigidas as duas declaracoes de exibicao para display:none, sob max-width652px e restritas a .meus-planos-painel[data-painel="financeiro"] .check-module-header > componente. Assim tanto select.check-finance-header-month quanto .financeiro-calendario-mensal ficam ocultos; nenhum display posterior dos componentes foi encontrado no arquivo.
+
+Display:none remove caixa, espacamento proprio, foco sequencial e hit-test de ambos e descendentes sem remover DOM ou alterar competencia/sincronizacao/filtros em JavaScript. Sem HTML/JS, seletor mensal da tela principal, +Novo, titulo Financeiro, outros controles/paineis/formularios ou MOB-04.1/04.2/04.3/MOB-03 modificados. As regras internas do componente permanecem inativas, sem refatoracao alheia ao objetivo.
+
+Nenhum teste/check, compilacao, sincronizacao, commit/push/merge ou CPD executado. Evidencias e alteracoes pendentes preservadas. Aguardar homologacao visual em lote pelo proprietario, em360x800/390x844: ausencia dos dois seletores, ausencia de foco/toque e preservacao do cabecalho/+Novo e filtros financeiros. Sem aprovacao inferida de revisao estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento liquido, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~1800 tokens, OUTPUT visivel incluindo comandos~1100, proporcao~0,61; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero homologados; retrabalho quantitativo indisponivel. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.5.1 - Remocao definitiva do seletor Meus Planos - 17/12/2026
+
+Dependencias consultadas antes da exclusao: criacao em criarPainel, sincronizarMesFinanceiro, referencias em fontes JS/HTML/CSS e testes direcionados. Nao encontrados consumidores de producao externos dos componentes exclusivos removidos nas fontes consultadas. Removido de script.js o bloco do seletor exclusivo do cabecalho (criarMesSelect, listener change, insertBefore), FIN-19.3 completo (label, rotulo, input date, showPicker/click/change, min/max, renderizacao do rotulo e insertBefore), manager.atualizarCalendarioMensal e sua chamada inicial, bem como sincronizacao/chamada exclusivas em sincronizarMesFinanceiro. O componente nao e mais criado no DOM, nem permanece oculto.
+
+CSS excluido em mobile.css: bloco antigo de seletor mensal neon suave no cabecalho Meus Planos; FIN-19.3 inteiro (ocultacoes, layout, rotulo, seta ::after, input/picker e focus-within). Nenhuma regra desses componentes permanece necessaria. Bloco visual compartilhado MOB-04.1/04.2/04.3 preservado integralmente. Seletor da tela principal intacto.
+
+Preservados por dependencias reais: criarMesSelect generico e seus formatos/opcoes, usado pelo seletor principal e outros modulos; sincronizarMesFinanceiro e renovacao temporal das opcoes do seletor principal; manager.filter e intencaoConsultaMensal automatica/manual, filterRecords, eventos e operadores temporais, sincronizacao/dados, titulo e +Novo, formularios e demais controles. Nenhuma refatoracao ampla. Assets Android gerados nao sincronizados nem editados; entrega corresponde as fontes, APK somente apos futura etapa autorizada.
+
+Testes adaptados sem execucao: tests/formulario-generico.test.cjs exige ausencia do DOM/propriedades removidas e continua exercitando filtros internos de novembro/dezembro/janeiro, vazio, titulo e persistencia. tests/financeiro-formulario.test.cjs nao fabrica mais seletor obsoleto: exercita handlers de producao do seletor principal, sincronizacao com filtro, rendereizacoes, renovacao temporal de opcoes/listeners e consulta manual persistente. tests/e2e/financeiro-graficos.spec.cjs exige contagem DOM zero do componente e muda competencia pelo seletor real da tela principal, retornando via Ver Detalhes; mantida verificacao de selecao historica do grafico e integridade dos dados.
+
+Nenhum teste/check, compilacao, sincronizacao, commit/push/merge ou CPD executado. Restricao explicita desta entrega adia npm.cmd run check mesmo apos edicao JS; operador deve executa-lo antes de homologar/avancar. Evidencias e alteracoes pendentes preservadas. Validacao futura mobile360x800/390x844, com pastas exclusivas test-evidence e --output explicito para Playwright, executado somente pelo proprietario. Conferir competencia automatica/manual, filtros, +Novo/titulo e ausencia efetiva do controle, sem snapshots atualizados automaticamente.
+
+DF3 nova linha de base: X/Y/Z pre/pos, capacidade/contexto/crescimento liquido, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~6500 tokens, OUTPUT visivel incluindo comandos~3800, proporcao~0,58; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero novos homologados; remocao funcional autorizada substitui ocultacao MOB-04.5. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.5.1-T - Referencia do teste Estudo - 18/12/2026
+
+Comparacao direta com git diff da versao anterior confirmou substituicao indevida de duas operacoes month.value/month.dispatch no teste Estudo: periodo vazio preserva registros de outro mes e nao grava ao navegar. A funcao consultar pertence exclusivamente ao teste Financeiro e nao existe no escopo Estudo, causando ReferenceError na linha1709. Restauradas literalmente as duas operacoes originais, para novembro/dezembro, usando const month=h.homeMonth.children[0] ja existente. Todas as assercoes e criterios originais preservados, inclusive dados e ausencia de gravacoes.
+
+Somente tests/formulario-generico.test.cjs e documentacao alterados nesta atividade; demais alteracoes pendentes preservadas. Nenhum seletor financeiro removido foi restaurado, nenhuma mudanca de producao. Nenhum teste/check, compilacao, sincronizacao, commit/push ou CPD executado. Evidencias anteriores intocadas; execucao exclusiva do operador.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort confirmado, consumo5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~2100 tokens, OUTPUT visivel incluindo comandos~1100, proporcao~0,52; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um defeito de referencia corrigido estaticamente, zero novos homologados. Retrabalho: substituicao extrapolou o escopo do teste Financeiro na MOB-04.5.1. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.6 - Botao Despesa inativo - 18/12/2026
+
+Criacao localizada em script.js junto de manager.botaoNovoFinanceiro: somente quando matchMedia(max-width652px) e verdadeiro ao montar o painel, agrupa +Novo existente e novo button type=button com texto −Despesa. Nenhum controle criado fora desse escopo inicial. Grupo mantém os dois imediatamente lado a lado; botao novo disabled nativo, sem listener/handler funcional, aria-label explicita indisponibilidade. +Novo conserva objeto, classe e handler originais, titulo preservado. Nao implementada logica de despesas, dados ou filtros.
+
+mobile.css: regra geometrica existente de +Novo ampliada aos botoes do grupo (28px altura, padding0/14px, borda1px, raio10px, SegoeUI14px/600 e cor originais). Largura intrinseca do novo texto, sem largura fixa por viewport. Cabecalho financeiro permite wrap e grupo nao quebra internamente: quando necessario ocupa linha seguinte por inteiro, preservando titulo e fontes, sem comprimir controles. Grupo gap8px e alinhamento final. Encaixe projetado para360x800/390x844, ainda nao medido em runtime; homologacao visual obrigatoria.
+
+Cinco tokens vermelhos reutilizaveis --ci-identidade-vermelha-borda/borda-topo/borda-base/fundo/sombra centralizados em :root mobile. Gradiente vermelho180deg com stops0/45/100%, bordas iluminadas e quatro sombras com mesmas geometrias/alfas do Menu, alterando apenas matizes. Regra disabled utiliza esses tokens, opacity1 e cursor default: inacessivel por ativacao/foco nativos, sem descaracterizar acabamento. MOB-04.1/04.2/04.3, MOB-03, controle mensal removido, demais paineis e formularios nao alterados.
+
+Nenhum teste/check, compilacao, sincronizacao, commit, push, merge ou CPD executado. Restricao de nao executar testes adia npm.cmd run check apos alteracao JS; operador deve executar antes de homologar/avancar. Evidencias anteriores e alteracoes pendentes preservadas. Homologacao pelo proprietario em360x800/390x844: +Novo abre o fluxo anterior, −Despesa nao age nem recebe foco, sem overflow/corte, titulo e demais controles preservados. A condicao mobile e avaliada na montagem, nao acrescentado listener de resize fora do objetivo Android.
+
+DF3 nova linha de base: X/Y/Z pre/pos, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~3000 tokens, OUTPUT visivel incluindo comandos~2200, proporcao~0,73; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um objetivo visual implementado, zero novos homologados. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.7.1 - Transferencia funcional para Despesa - 18/12/2026
+
+Mudanca exclusiva do cabecalho Financeiro Meus Planos mobile: condicao matchMedia(max-width652px) reaproveitada na montagem. criarBotao(+Novo) recebe null como callback no mobile, disabled nativo e aria-disabled=true, label de indisponibilidade e texto original. Nenhum handler de cadastro e registrado nele nesse escopo, nem bloqueado apenas por disabled. Fora do mobile continua com handler original, sem expansao de comportamento. −Despesa e criado habilitado via criarBotao e recebe a unica chamada manager.abrirNovoRegistroFinanceiro(), sem parametros. Label acessivel atualizado para Adicionar nova despesa financeira.
+
+Reaproveitados integralmente dialogo, validacoes, persistencia e implementacao do manager; nenhum fluxo novo/duplicado, nenhum evento em lapis, receitas extras ou (+) principal alterado. CSS localizado: acabamento vermelho agora independe de :disabled, preservando a aparencia ao habilitar; +Novo disabled conserva opacity1 e cursor default, sem alterar texto, cores, geometria ou fontes. Nao alterados tokens MOB-04 ou outros controles.
+
+Teste direcionado preparado em tests/formulario-generico.test.cjs: presenca/ordem conjunta e textos, estados/labels, ZERO listeners click em +Novo (inclusive disparo forcado pelo mock sem acao), um listener em −Despesa, chamada sem argumentos uma vez por clique, abertura do mesmo formulario especializado sem abrir receita extra e sem recriar dialogo. Teste existente fora do escopo mobile permanece verificando funcionamento anterior do +Novo. Validacoes/persistencia genericas nao reescritas.
+
+Arquivos funcionais alterados: script.js, mobile.css e teste indicado. Sem testes/check, compilacao, sincronizacao, commit, push, merge ou CPD. npm.cmd run check adiado pela restricao expressa de execucao, obrigatorio ao operador antes de homologar. Evidencias e alteracoes anteriores preservadas. Aguardar homologacao Android360x800/390x844: +Novo inativo, Despesa abre/cancela/salva pelo fluxo existente, lapis/receitas extras/(+) principal intactos. Nao inferir aprovacao a partir da implementacao.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~3000 tokens, OUTPUT visivel incluindo comandos~2200, proporcao~0,73; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero novos homologados. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.7.1-V - Identidade Despesa habilitado - 18/12/2026
+
+Correcao exclusivamente CSS/documentacao. Diagnostico dirigido: a regra geometrica compartilhada .check-module-panel[aria-labelledby="check-titulo-financeiro"] > .check-module-header > .check-finance-header-actions > button tem especificidade0,4,1 e tambem declara acabamento verde; a regra vermelha anterior tinha0,4,0 e podia perder. A regra generica de foco visivel usa outline verde2px/offset2px. Nao e necessario mudar JS, geometria, tokens ou funcionalidades.
+
+Regra vermelha EXISTENTE ampliada com ancestral .check-module-header para0,5,0 e variante explicita :is(:hover,:active,:focus,:focus-visible). Os cinco tokens vermelhos MOB-04.6 sao usados em repouso e estados interativos sem duplicar declaracoes ou valores. Regra exclusiva de foco altera APENAS outline-color usando token de borda superior vermelho; espessura, estilo e afastamento do indicador permanecem os existentes, sem outline:none ou supressao de foco. +Novo, formularios, outros botoes/paineis e todas as implementacoes anteriores preservados. Somente mobile max-width652px.
+
+Nenhum teste/check, compilacao, sincronizacao, commit/push ou CPD executado. Evidencias e alteracoes pendentes preservadas. Aguardar homologacao visual em lote360x800/390x844 pelo proprietario, inclusive hover/active/focus-visible, aparencia vermelha e foco distinguivel. Nao declarar aprovado por leitura estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~2200 tokens, OUTPUT visivel incluindo comandos~1200, proporcao~0,55; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um conflito visual corrigido estaticamente, zero homologados; retrabalho: precedencia do acabamento vermelho. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.7.2 - Receita substitui lapis mobile - 18/12/2026
+
+No cabecalho Financeiro Meus Planos mobile, +Novo passa a +Receita, habilitado e com label Abrir opcoes de receitas extras. Handler unico chama manager.financeiroReceitasExtras.abrir() sem parametros, em vez da chamada de despesas, que continua exclusiva de −Despesa no mobile. Nao ha disabled/aria-disabled antigo. Mesma classe/geometria/altura/padding/fonte e efeitos; regra CSS explicita usa cinco tokens verdes existentes nos estados normal/hover/active/focus com especificidade maior que regras genericas. Sem novos tokens ou formulario duplicado.
+
+Lapis: criacao do button, handler, SVG/path, referencia manager.botaoEditarReceitaMensal e insercao condicionados EXCLUSIVAMENTE ao ramo nao mobile, preservado por limite de escopo. No mobile nada disso e criado ou anexado. Criacao de manager.financeiroReceitasExtras permanece uma vez fora desse ramo, junto do valor da receita; financeiro/receitas-extras.js e fluxos Editar/Acrescentar/Cancelar, filtros, validacoes e persistencia intactos. Nenhuma regra de ocultacao para lapis mobile adicionada.
+
+Dependencia detectada: botoes de duvida (?) tinham a classe visual __edit alem de __duvida. Portanto as declaracoes compartilhadas nao foram descartadas: preservadas para __duvida, que agora e sua classe exclusiva; removidas regras/pseudorreferencias __edit mobile e regra exclusiva __edit svg. Estilo do lapis fora do escopo mobile nao e aplicado por essas medias. Removida regra :disabled exclusiva do antigo +Novo. Os botoes de duvida continuam disabled, nao recebem handler e conservam acabamento. −Despesa, (+) principal e demais componentes preservados.
+
+Teste direcionado existente em tests/formulario-generico.test.cjs atualizado: +Receita habilitado/rotulado e um listener; lapis/referencia ausentes no mobile; Receita chama abrir de receitas sem argumentos, nao aciona cadastro de despesa; −Despesa continua chamando abrirNovoRegistroFinanceiro sem argumentos e abre o mesmo formulario especializado sem recriacao. Suites existentes financeiro-receitas-extras.test.cjs, financeiro-formulario.test.cjs e formulario-generico.test.cjs de Editar/Acrescentar/Cancelar, filtros e persistencia permanecem com seus criterios, sem reescrita do modulo. Nenhum resultado de execucao novo.
+
+Arquivos alterados nesta etapa: script.js, mobile.css, tests/formulario-generico.test.cjs e documentacao. Nenhum teste/check, compilacao, sincronizacao, commit/push/merge ou CPD executado. Check JS adiado pela restricao expressa, obrigatorio ao operador antes de homologar. Evidencias e alteracoes anteriores preservadas. Homologar360x800/390x844: Receita abre Editar/Acrescentar/Cancelar existentes, verde em todos estados, Despesa independente, ausencia real do lapis, titulo/espacamento e duvidas intactos. Sem aprovacao inferida de revisao estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~4500 tokens, OUTPUT visivel incluindo comandos~3200, proporcao~0,71; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero novos homologados. Uma tentativa de comando teve erro de parsing antes de executar e foi corrigida, sem afetar evidencias. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.7.2-D - Remover duvidas mobile - 18/12/2026
+
+Busca dirigida solicitada em script.js/mobile.css/tests: botoesDuvida somente nos campos2/3/4 de criarPainel, regras CSS exclusivas e nenhuma dependencia direta em testes. Criacao criarBotao(?), aria-label, disabled e appendChild agora executados somente no ramo !cabecalhoFinanceiroMobile, preservando comportamentos fora do escopo autorizado. No mobile nao ha criacao ou DOM oculto. Mantidos linhaValor, append do valor, campo, rotulos e referencia dos valores; nenhuma geometria compartilhada foi editada.
+
+Removidas de mobile.css todas as regras exclusivamente destinadas a __duvida, incluindo acabamento MOB-04.7.2 completo e regras anteriores de tipografia/tamanho. Regra verde de +Receita e tokens compartilhados intactos. Referencias remanescentes na busca estao apenas no ramo nao mobile de script.js. Nenhum teste adaptado, pois busca nao encontrou dependencia direta dos elementos removidos. Nenhuma alteracao funcional de receitas/despesas, dados, filtros ou controles compartilhados.
+
+Nenhum teste/check, compilacao, sincronizacao, commit/push/merge ou CPD executado. Check JS pendente do operador antes de homologar, adiado por restricao expressa. Evidencias e demais alteracoes pendentes preservadas. Homologacao visual mobile360x800/390x844 pelo proprietario: campos2/3/4 sem ?, valores/rotulos/caixas preservados, Receita/Despesa intactos. Sem aprovacao inferida de revisao estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort confirmado, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~2200 tokens, OUTPUT visivel incluindo comandos~1300, proporcao~0,59; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Um objetivo implementado, zero novos homologados. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / PROT-PROMPT-01 - Preparacao tecnica otimizada
+
+- Localizar previamente arquivos, funcoes, seletores, dependencias e regras.
+- Fornecer ao Codex caminhos, referencias e trechos relevantes.
+- Identificar conflitos e causas provaveis antes da implementacao.
+- Delimitar alteracoes autorizadas e componentes que devem ser preservados.
+- Evitar diagnosticos amplos e leituras redundantes.
+- Definir criterios de aprovacao e testes proporcionais ao impacto.
+- Prever o consumo DF3 e recalibrar com os resultados reais.
+- Manter SOL 1 Baixo como padrao.
+- Distinguir codigo publicado de alteracoes locais nao verificadas.
+- Preservar o protocolo de execucao de testes pelo operador.
+
+## CKP-369 / MOB-04.6-T - Escopo matchMedia - 18/12/2026
+
+Correcao exclusiva do ReferenceError window is not defined em criarPainel: declaracao cabecalhoFinanceiroMobile passa de window.matchMedia para typeof escopo.matchMedia === "function" && escopo.matchMedia("(max-width: 652px)").matches. Preservados nome, condicao de viewport e consumidores. Causa: dependencia de global window nao fornecido pelo helper; createRealPanel ja injeta escopo.matchMedia com options.mobile. Sem mock global, mudanca de assercoes, CSS ou funcionalidades. Uma linha de producao alterada; demais alteracoes locais preservadas, sem publicacao.
+
+Nenhum teste/check, compilacao, sincronizacao, commit/push ou CPD executado. Check apos JS adiado pela restricao explicita, pendente do operador antes de homologar. Evidencias anteriores intactas. Testes existentes com options.mobile e sem matchMedia permanecem como criterios, sem alteracao. Sem diagnostico amplo.
+
+DF3 nova linha de base: X/Y/Z pre/pos, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo observado5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~1200 tokens, OUTPUT visivel incluindo comandos~1000, proporcao~0,83; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Um erro de referencia corrigido estaticamente, zero novos homologados; retrabalho: dependencia direta de window introduzida na MOB-04.6. Sem troca de modelo presumida.
+
+## CKP-369 / MOB-04-E2E-T - Acionador Despesa e virada automatica - 18/12/2026
+
+Correcao exclusivamente em dois pontos de E2E. abrirModal de tests/e2e/support/checklist-mobile.cjs agora localiza dentro de painel o button de nome exato Adicionar nova despesa financeira, confirmado em script.js. Apenas locator financeiro substituido; tap, dialog:modal, assercoes e retorno subsequentes intactos. Demais modulos nao alterados.
+
+Em tests/e2e/financeiro-graficos.spec.cjs removida tentativa de navegacao/selecionar mes por controle inexistente no contexto: page.clock.setFixedTime para2027-01-12T12:00:00-04:00 e window.CheckClock.atualizar() pelo mesmo objeto de pagina. API conferida em criarRelogioTemporal e atualizarTempoFinanceiro: evento check:tempo-alterado atualiza financeiro.filter quando intencaoConsultaMensal e automatica, sincroniza opcoes e renderiza. Sem alterar intencao/filtro por script, sem reload ou recriacao do grafico. Interface confirma competencia por h3 da lista de registros == [Janeiro], unico registro fixture em2027-01. Mantida a assercao original do valor historico selecionado R$1.200,00 apos virada, e todas as demais verificacoes de valores/graficos/rolagem/registros/snapshots e tolerancias. Nenhum snapshot atualizado.
+
+Nenhum codigo de producao, CSS, fixture financeira ou controle removido restaurado. Nenhum teste/check, compilacao, sincronizacao, commit/push ou CPD executado. Evidencias e alteracoes anteriores preservadas. Operador executara testes afetados nos projetos mobile360x800/390x844 com saidas exclusivas; nao inferir aprovacao a partir da revisao estatica.
+
+DF3 nova linha de base: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort confirmado, consumo5h/semanal em p.p. e logs em bytes indisponiveis. INPUT estimado~2400 tokens, OUTPUT visivel incluindo comandos~1600, proporcao~0,67; aproximacao manual textual, nao tokenizer/faturamento; logs separados nao somados. Dois pontos de teste atualizados, zero novos homologados; retrabalho de acionador/estímulo temporal obsoletos. Sem agentes ou diagnostico amplo.
+
+## CKP-369 / MOB-04.9.1 - Cadastro sobre a tela inicial - 18/12/2026
+
+CPD-05: homologacao Android relatou navegacao indevida dos quatro botoes circulares. Causa localizada: handlers chamavam abrirModulo(abrirFormulario:true), e abrirPaginaMeusPlanos ativa pagina-meus-planos-ativa antes de abrir. Somente handlers de .estudo-botao-adicionar, .rotina-botao-adicionar, .compromisso-prioridade-adicionar e .lembrete-semanal-adicionar migrados para app.abrirCadastroInicio, conservando dataExibida/dataReal e acionador. Ver Detalhes, Planejamento e outros abrirModulo intactos. Helper aceita somente esses quatro modulos; fora do mobile delega ao caminho anterior. Estudo conserva regra anterior de referenciaNavegacaoFinanceiro e dataCalendario quando explicita; demais modulos conservam seus defaults/datas. Guarda contra duplicacao de modal ja aberto.
+
+script.js reutiliza manager.openForm/closeForm. Na abertura sobreInicio mobile, o MESMO formDialog e movido temporariamente para host em document.body, com ancestralidade .meus-planos-painel[data-painel] > .check-module-panel mantida. CSS unico de contexto display:contents evita criar caixa de painel; regras visuais existentes nao sao duplicadas. Comentario ancora guarda a posicao exata de origem. closeForm restaura dialogo antes de reinserir formulario/status, remove host/ancora, conserva scrollY/scrollLeft e devolve foco preventScroll ao acionador. cancel e close nativos convergem para mesma limpeza; AND-01.2 ja despacha cancel e nao foi alterado. Sem navegacao, gravacao de pagina ativa, novo formulario, validacao ou persistencia paralela. Financeiro e seus acionadores nao usam esse caminho.
+
+## CKP-369 / MOB-04.9.2 - Recomposicao do carrossel - 18/12/2026
+
+Causa localizada: efeito dividia scrollLeft por passo calculado com largura zero+gap quando oculto, e obterIndiceAtual retornava zero sem passo, permitindo gravacao invalida. mobile.js agora exige pagina inicial visivel, clientWidth>0 e getClientRects valido antes de efeito/agendamento/medicao; medir passo requer largura de painel>0. Sem geometria retorna null e nao grava. Salvar indice valido tambem atualiza indiceSalvo em memoria.
+
+retornarPaginaInicial informa retorno e eventual destino direto; no proximo frame disponivel restaura indice valido e solicita recomposicao do efeito com nova geometria. Geracao de retorno invalida restauracao pendente quando ocorre navegacao direta mais recente, incluindo restauracao inicial ainda pendente. Formula e variaveis 3D --ci-carrossel-escala/opacidade/rotacao preservadas. Nenhuma alteracao no controlador homologado MOB-03, limiares ou CSS de scroll snap.
+
+### Testes e restricoes desta entrega
+
+Preparados tests/cadastro-inicio.test.cjs (quatro rotas, datas/acionador, ausencia de navegacao, anti-duplicacao, Estudo implicito e Financeiro excluido) e tests/e2e/cadastro-inicio-retorno.spec.cjs (quatro botoes x Salvar/Cancelar/cancel nativo, ausencia de Meus Planos, DOM unico, dados, foco e posicoes; Lembrete4 centralizado/efeito restaurado; evento oculto nao grava; navegacao direta Estudo vence retorno). Evento cancel E2E exercita o contrato usado por AND-01.2, nao equivale a botao fisico do Android. Mocks de tres paineis e helper Estudo adaptados somente para novo contrato de abertura, preservando criterios de datas/navegacao.
+
+Arquivos de producao alterados: script.js, mobile.js, mobile.css e quatro arquivos painel.js indicados. Testes: dois novos, tests/formulario-generico.test.cjs, tests/rotina-painel.test.cjs, tests/compromisso-painel.test.cjs e tests/lembrete-painel.test.cjs. Nenhum teste/check, sincronizacao, compilacao, commit/push/merge ou encerramento CPD executado. Check JS adiado pela restricao expressa; obrigatorio ao operador antes de homologar/avancar. Evidencias e alteracoes pendentes anteriores (inclusive snapshots ja presentes no checkout) preservadas, nao geradas/atualizadas nesta atividade. Homologacao pendente, sem inferir aprovacao de implementacao local.
+
+Execucao exclusiva pelo operador, PowerShell; cada tentativa usa UUID novo. Executar check antes do E2E; incluir regressao autorizada dos quatro modulos, MOB-03 e AND-01.2 conforme resultados, sem reutilizar diretorios anteriores ou atualizar snapshots. Validar Android real360x800/390x844: datas/campos/validacoes, Salvar/Cancelar/Voltar, foco, posicoes, estilos, Lembrete no retorno e troca direta durante retorno.
+
+```powershell
+$evidencia = Join-Path (Get-Location) ('test-evidence/mob-04-9-' + [guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $evidencia -ErrorAction Stop | Out-Null
+npm.cmd run check *> (Join-Path $evidencia 'check.log')
+if ($LASTEXITCODE -ne 0) { throw 'Preservar evidencias; check reprovado.' }
+$env:PLAYWRIGHT_JSON_OUTPUT_FILE = Join-Path $evidencia 'resultado.json'
+try {
+    npx.cmd playwright test tests/e2e/cadastro-inicio-retorno.spec.cjs --project=Mobile-360 --project=Mobile-390 --output=(Join-Path $evidencia 'artefatos') --reporter=list,json
+    if ($LASTEXITCODE -ne 0) { throw 'Preservar resultado inconclusivo/reprovado.' }
+} finally { Remove-Item Env:PLAYWRIGHT_JSON_OUTPUT_FILE -ErrorAction SilentlyContinue }
+```
+
+DF3 nova linha de base conjunta aos dois objetivos explicitamente autorizados: pre/pos X/Y/Z, capacidade/contexto/crescimento, modelo/effort efetivamente confirmados, consumo5h/semanal em p.p., logs em bytes e retrabalho quantitativo indisponiveis. INPUT estimado~13000 tokens, OUTPUT visivel incluindo comandos~8000, proporcao~0,62; aproximacao manual textual de ordem de grandeza, nao tokenizer/faturamento; logs separados nao somados. Dois objetivos implementados, zero homologados. Uma operacao PowerShell usou Replace com sobrecarga indisponivel, foi corrigida e os quatro handlers inspecionados estaticamente; nenhuma evidencia perdida. Sem agentes ou diagnostico amplo. Incluir test-evidence nos backups; capturas exportadas, se necessarias, em Downloads.
+
+## CPD-05 - Homologacao e aceite final - 18/12/2026
+
+- Branch: feat/android-apk.
+- Escopo: consolidacao MOB-04 e correcoes MOB-04.9.1 e MOB-04.9.2.
+- Testes unitarios: 402/402 aprovados.
+- Regressao E2E integral: 448/450 aprovados (46,2 minutos).
+- Revalidacao complementar: 6/6 aprovados.
+- Snapshots revisados e autorizados: 39.
+- Sincronizacao Android: aprovada.
+- Compilacao APK: BUILD SUCCESSFUL.
+- Homologacao complementar no Android real: 20/20.
+
+### Ressalvas tecnicas aceitas
+
+1. Estudo / Mobile-360: deslocamento vertical intermitente
+   de 379 px no retorno do cadastro inicial.
+2. Compromisso / Mobile-390: divergencia visual de 1292
+   pixels no snapshot do painel preenchido.
+
+Ambas as falhas passaram em tres revalidacoes isoladas.
+As causas permanecem indeterminadas.
+Nao houve reproducao durante a homologacao complementar
+no aparelho real.
+
+O proprietario autorizou expressamente o aceite das duas
+ressalvas e o encerramento do CPD-05 em 18/12/2026.
+
+Decisao: preservar codigo e snapshots homologados.
+Reabrir a investigacao mediante nova evidencia concreta.
+Encerramento operacional condicionado ao commit e push.

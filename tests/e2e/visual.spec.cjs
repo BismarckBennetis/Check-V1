@@ -390,7 +390,7 @@ test("Visual: Formulario Financeiro", async ({ page }) => {
     ).toBeVisible();
 
     await page.getByRole("button", {
-        name: "Adicionar novo registro financeiro",
+        name: "Adicionar nova despesa financeira",
         exact: true
     }).click();
 

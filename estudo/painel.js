@@ -571,7 +571,7 @@
         var adicionar = cartaoEstudo.querySelector(".estudo-botao-adicionar");
         if (adicionar) {
             adicionar.addEventListener("click", function () {
-                app.abrirModulo("estudo", { abrirFormulario: true });
+                app.abrirCadastroInicio("estudo", { abrirFormulario: true, acionador: adicionar });
             });
         }
         var planejamento = cartaoEstudo.querySelector(".estudo-botao-metas");

@@ -1,4 +1,4 @@
-﻿const { test, expect } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");
 
 test.use({ locale: "pt-BR", timezoneId: "America/Campo_Grande", reducedMotion: "reduce" });
 
@@ -85,11 +85,12 @@ test("Grafico financeiro: meses, selecao, navegacao e rolagem", async ({ page },
         .toHaveText(["R$ 1.200", "R$ 800", "R$ 400", "R$ 0"]);
     await selecionar("Nov", "R$ 1.200,00", "10, Nov - 2026", "novembro");
 
-    const seletor = painel.locator(".financeiro-calendario-mensal__input");
-    await seletor.fill("2027-01-01");
-    await seletor.press("Tab");
-    await expect(seletor).toHaveValue("2027-01-01");
-    // O grafico e historico: selecionar a competencia do painel nao apaga sua selecao.
+    await expect(painel.locator('.financeiro-calendario-mensal, .check-finance-header-month')).toHaveCount(0);
+    await page.clock.setFixedTime(new Date("2027-01-12T12:00:00-04:00"));
+    await page.evaluate(() => window.CheckClock.atualizar());
+    // Competencia automatica confirmada pela lista real: apenas o registro de janeiro.
+    await expect(painel.locator('.check-module-list .check-record-header h3')).toHaveText(['Janeiro']);
+    // O grafico e historico: a virada automatica da competencia nao apaga sua selecao.
     await expect(grafico.locator(".financeiro-grafico__valor")).toHaveText("R$ 1.200,00");
     await selecionar("Jan", "R$ 900,00", "15, Jan - 2027", "janeiro");
 

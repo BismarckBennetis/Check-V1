@@ -1747,20 +1747,33 @@ function limitarValor(valor, minimo, maximo) {
 
     // BOTÃO NOVO — CABEÇALHO FINANCEIRO
     if (configuracao.id === "financeiro") {
+    var cabecalhoFinanceiroMobile = typeof escopo.matchMedia === "function" && escopo.matchMedia("(max-width: 652px)").matches;
+    var abrirCadastroDespesaFinanceiro = function () {
+        manager.abrirNovoRegistroFinanceiro();
+    };
     manager.botaoNovoFinanceiro = criarBotao(
-        "+ Novo",
+        cabecalhoFinanceiroMobile ? "+ Receita" : "+ Novo",
         "check-module-add",
-        function () {
-    manager.abrirNovoRegistroFinanceiro();
-    }
+        cabecalhoFinanceiroMobile ? function () { manager.financeiroReceitasExtras.abrir(); } : abrirCadastroDespesaFinanceiro
     );
 
     manager.botaoNovoFinanceiro.setAttribute(
         "aria-label",
-        "Adicionar novo registro financeiro"
+        cabecalhoFinanceiroMobile ? "Receita: abrir opções de receitas extras" : "Adicionar novo registro financeiro"
     );
 
     cabecalho.appendChild(manager.botaoNovoFinanceiro);
+    // MOB-04.7.1: transferencia exclusiva da acao no cabecalho mobile.
+    if (cabecalhoFinanceiroMobile) {
+
+
+        var acoesCabecalhoFinanceiro = elemento("div", "check-finance-header-actions");
+        var botaoDespesaFinanceiro = criarBotao("− Despesa", "check-finance-expense", abrirCadastroDespesaFinanceiro);
+        botaoDespesaFinanceiro.setAttribute("aria-label", "Adicionar nova despesa financeira");
+        acoesCabecalhoFinanceiro.appendChild(manager.botaoNovoFinanceiro);
+        acoesCabecalhoFinanceiro.appendChild(botaoDespesaFinanceiro);
+        cabecalho.appendChild(acoesCabecalhoFinanceiro);
+    }
 }
 
     // NOVOS CAMPOS FINANCEIROS — ESTRUTURA VISUAL
@@ -1859,6 +1872,12 @@ function limitarValor(valor, minimo, maximo) {
                 "div",
                 "financeiro-campo-personalizado__linha-valor"
             );
+            linhaValor.appendChild(valor);
+            campo.appendChild(linhaValor);
+            // Dialogo compartilhado preservado; mobile abre exclusivamente por + Receita.
+            manager.financeiroReceitasExtras =
+                escopo.CheckFinanceiroReceitasExtras.criarDialogo(manager, raiz);
+            if (!cabecalhoFinanceiroMobile) {
         var botaoEditarReceita = criarBotao(
             "",
             "financeiro-campo-personalizado__edit"
@@ -1904,29 +1923,23 @@ function limitarValor(valor, minimo, maximo) {
 
             botaoEditarReceita.title = "Adicionar receita extra";
 
-            linhaValor.appendChild(valor);
-            linhaValor.appendChild(botaoEditarReceita);
-            campo.appendChild(linhaValor);
-
-            manager.botaoEditarReceitaMensal = botaoEditarReceita;
-
-            manager.financeiroReceitasExtras =
-                escopo.CheckFinanceiroReceitasExtras.criarDialogo(manager, raiz);
-
-            botaoEditarReceita.addEventListener("click", function () {
-                manager.financeiroReceitasExtras.abrir();
-            });
-
-
+                linhaValor.appendChild(botaoEditarReceita);
+                manager.botaoEditarReceitaMensal = botaoEditarReceita;
+                botaoEditarReceita.addEventListener("click", function () {
+                    manager.financeiroReceitasExtras.abrir();
+                });
+            }
         } else {
             var linhaValor = elemento(
                 "div",
                 "financeiro-campo-personalizado__linha-valor"
             );
 
+            linhaValor.appendChild(valor);
+            if (!cabecalhoFinanceiroMobile) {
             var botaoDuvida = criarBotao(
                 "?",
-                "financeiro-campo-personalizado__edit financeiro-campo-personalizado__duvida"
+                "financeiro-campo-personalizado__duvida"
             );
 
             botaoDuvida.setAttribute(
@@ -1936,8 +1949,8 @@ function limitarValor(valor, minimo, maximo) {
 
             botaoDuvida.disabled = true;
 
-            linhaValor.appendChild(valor);
             linhaValor.appendChild(botaoDuvida);
+            }
             campo.appendChild(linhaValor);
         }
 
@@ -1973,163 +1986,6 @@ function limitarValor(valor, minimo, maximo) {
             if (configuracao.id === "financeiro") {
 
         manager.intencaoConsultaMensal = "automatica";
-
-        // SELETOR MENSAL EXCLUSIVO DO CABEÇALHO
-        manager.financeiroHeaderMonthSelect = criarMesSelect(
-            "check-module-month check-finance-header-month",
-            "Consultar registros por mês",
-            "mes-completo-ano"
-        );
-
-        manager.financeiroHeaderMonthSelect.addEventListener(
-            "change",
-            function () {
-                manager.filter = manager.financeiroHeaderMonthSelect.value;
-                manager.intencaoConsultaMensal = "manual";
-
-                sincronizarMesFinanceiro();
-                manager.render();
-                renderizarFinanceiroInicio();
-            }
-        );
-
-        cabecalho.insertBefore(
-            manager.financeiroHeaderMonthSelect,
-            manager.botaoNovoFinanceiro
-        );
-
-                // FIN-19.3 — CALENDARIO MENSAL NATIVO
-
-        var calendarioMensal = elemento(
-            "label",
-            "check-finance-header-month financeiro-calendario-mensal"
-        );
-
-        var rotuloCalendarioMensal = elemento(
-            "span",
-            "financeiro-calendario-mensal__rotulo"
-        );
-
-        var inputCalendarioMensal = elemento(
-            "input",
-            "financeiro-calendario-mensal__input"
-        );
-
-        inputCalendarioMensal.type = "date";
-
-        inputCalendarioMensal.setAttribute(
-            "aria-label",
-            "Selecionar mês financeiro"
-        );
-
-        manager.atualizarCalendarioMensal = function () {
-
-            var partes = manager.filter.split("-");
-
-            var data = new Date(
-                Number(partes[0]),
-                Number(partes[1]) - 1,
-                1,
-                12
-            );
-
-            var mes = data.toLocaleDateString("pt-BR", {
-                month: "long"
-            });
-
-            rotuloCalendarioMensal.textContent =
-                mes.charAt(0).toUpperCase() +
-                mes.slice(1) +
-                "/" +
-                partes[0].slice(-2);
-
-            if (
-                inputCalendarioMensal.value.slice(0, 7) !==
-                manager.filter
-            ) {
-                inputCalendarioMensal.value =
-                    manager.filter + "-01";
-            }
-
-            var opcoes = Array.from(
-                manager.financeiroHeaderMonthSelect.children
-            ).map(function (opcao) {
-                return opcao.value;
-            }).sort();
-
-            if (opcoes.length) {
-
-                inputCalendarioMensal.min =
-                    opcoes[0] + "-01";
-
-                var ultimoMes = opcoes[
-                    opcoes.length - 1
-                ].split("-");
-
-                var ultimoDia = new Date(
-                    Number(ultimoMes[0]),
-                    Number(ultimoMes[1]),
-                    0,
-                    12
-                );
-
-                inputCalendarioMensal.max =
-                    dataISO(ultimoDia);
-            }
-        };
-
-        inputCalendarioMensal.addEventListener(
-            "click",
-            function (evento) {
-
-                if (
-                    typeof inputCalendarioMensal.showPicker ===
-                    "function"
-                ) {
-                    try {
-                        inputCalendarioMensal.showPicker();
-                        evento.preventDefault();
-                    } catch (erro) {
-                        // Preserva o comportamento nativo.
-                    }
-                }
-            }
-        );
-
-        inputCalendarioMensal.addEventListener(
-            "change",
-            function () {
-
-                if (!inputCalendarioMensal.value) {
-                    manager.atualizarCalendarioMensal();
-                    return;
-                }
-
-                manager.filter =
-                    inputCalendarioMensal.value.slice(0, 7);
-
-                manager.intencaoConsultaMensal = "manual";
-
-                sincronizarMesFinanceiro();
-                manager.render();
-                renderizarFinanceiroInicio();
-            }
-        );
-
-        calendarioMensal.appendChild(
-            rotuloCalendarioMensal
-        );
-
-        calendarioMensal.appendChild(
-            inputCalendarioMensal
-        );
-
-        cabecalho.insertBefore(
-            calendarioMensal,
-            manager.botaoNovoFinanceiro
-        );
-
-        manager.atualizarCalendarioMensal();
 
         } else {
             barra.appendChild(manager.filterSelect);
@@ -2273,6 +2129,9 @@ function limitarValor(valor, minimo, maximo) {
                 manager.closeForm();
             }
         );
+        manager.formDialog.addEventListener("close", function () {
+            if (manager.homeFormContext) manager.closeForm();
+        });
 
         protegerCicloFoco(manager.formDialog);
 
@@ -2708,14 +2567,21 @@ function limitarValor(valor, minimo, maximo) {
         };
 
                 manager.closeForm = function () {
+            var contextoInicio = manager.homeFormContext;
+            manager.homeFormContext = null;
             var acionador = manager.formTrigger;
             manager.formTrigger = null;
-            var fechouModal = manager.formDialog && manager.formDialog.open;
+            var fechouModal = manager.formDialog && (manager.formDialog.open || Boolean(contextoInicio));
             manager.form.reset();
             manager.form.hidden = true;
 
-            if (manager.formDialog && manager.formDialog.open) {
-                manager.formDialog.close();
+            if (manager.formDialog && (manager.formDialog.open || contextoInicio)) {
+                if (manager.formDialog.open) manager.formDialog.close();
+                if (contextoInicio) {
+                    contextoInicio.parent.insertBefore(manager.formDialog, contextoInicio.ancora);
+                    contextoInicio.ancora.remove();
+                    contextoInicio.host.remove();
+                }
 
                 raiz.insertBefore(
                     manager.form,
@@ -2744,6 +2610,10 @@ function limitarValor(valor, minimo, maximo) {
             }
 
             atribuirStatus(manager, "", "");
+            if (contextoInicio) {
+                if (contextoInicio.faixa) contextoInicio.faixa.scrollLeft = contextoInicio.x;
+                escopo.scrollTo({ top: contextoInicio.y, behavior: "instant" });
+            }
             var focoAtual = document.activeElement;
             if (fechouModal && !manager.formDialog.open && acionador && acionador.isConnected &&
                 !acionador.matches(":disabled, [aria-disabled='true']") &&
@@ -2883,6 +2753,21 @@ function limitarValor(valor, minimo, maximo) {
     var origemFoco = opcoes.acionador || document.activeElement;
     manager.formTrigger = origemFoco && origemFoco !== document.body &&
         !manager.formDialog.contains(origemFoco) ? origemFoco : null;
+    if (opcoes.sobreInicio && configuracao.id !== "financeiro" &&
+        !document.body.classList.contains("pagina-meus-planos-ativa")) {
+        var hostInicio = elemento("div", "meus-planos-painel check-home-form-context");
+        hostInicio.setAttribute("data-painel", configuracao.id);
+        var contextoVisual = elemento("section", "check-module-panel check-home-form-context");
+        hostInicio.appendChild(contextoVisual);
+        var faixaInicio = document.querySelector(".grade-cards");
+        var ancoraInicio = document.createComment("cadastro-inicio");
+        manager.formDialog.parentNode.insertBefore(ancoraInicio, manager.formDialog);
+        manager.homeFormContext = { host: hostInicio, parent: manager.formDialog.parentElement,
+            ancora: ancoraInicio, faixa: faixaInicio,
+            x: faixaInicio ? faixaInicio.scrollLeft : 0, y: escopo.scrollY };
+        document.body.appendChild(hostInicio);
+        contextoVisual.appendChild(manager.formDialog);
+    }
     manager.formDialog.appendChild(manager.form);
 manager.formDialog.appendChild(manager.status);
 
@@ -3392,12 +3277,8 @@ var estadoFinanceiroGeral = null;
             if (renovarOpcoes) criarMesSelect(seletor.className, label, formato, seletor);
             seletor.value = financeiro.filter;
         }
-        sincronizar(financeiro.financeiroHeaderMonthSelect, "mes-completo-ano", "Consultar registros por mês");
         sincronizar(seletorMesInicio, "mes-completo", "Selecionar mês financeiro");
         competenciaOpcoesFinanceiro = competenciaAtual;
-                if (financeiro.atualizarCalendarioMensal) {
-            financeiro.atualizarCalendarioMensal();
-        }
     }
 
     function instalarMesInicio() {
@@ -3949,6 +3830,20 @@ function renderizarListaDiaFinanceiro() {
 
     var app = escopo.CheckApp || {};
     app.abrirModulo = abrirPaginaMeusPlanos;
+    app.abrirCadastroInicio = function (modulo, opcoes) {
+        if (!["estudo", "rotina", "compromisso", "lembrete"].includes(modulo)) return;
+        if (typeof escopo.matchMedia !== "function" || !escopo.matchMedia("(max-width: 652px)").matches) {
+            return abrirPaginaMeusPlanos(modulo, Object.assign({}, opcoes, { abrirFormulario: true }));
+        }
+        var manager = modulos[modulo];
+        if (!manager || (manager.formDialog && manager.formDialog.open)) return;
+        var dados = Object.assign({}, opcoes, { sobreInicio: true });
+        if (modulo === "estudo") {
+            dados.data = dados.data || referenciaNavegacaoFinanceiro;
+            if (opcoes && opcoes.data) dados.dataCalendario = opcoes.data;
+        }
+        manager.openForm(null, dados);
+    };
     app.criarPlanoNaData = function (chave) {
         return escopo.CheckCalendarioPainel.criarPlanoNaData(chave);
     };

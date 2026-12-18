@@ -64,6 +64,7 @@ function configurar(initial = '2026-12-07', records = []) {
         criarEstadoVazioMobile() { return this.elemento('div'); },
         adicionarEstadoVazioMobile() {},
         abrirModulo(...args) { openings.push(args); },
+        abrirCadastroInicio(modulo, { acionador, ...opcoes }) { assert.ok(acionador); openings.push([modulo, opcoes]); },
         criarPainel(config) { configuracaoPainel = config; return { render() { renders++; } }; }
     };
     const CheckData = {
