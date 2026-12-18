@@ -1,3 +1,175 @@
+/* MOB-03.6: progresso real, eixo fixo e finalizador unico. */
+(function () {
+    "use strict";
+    var limites = Object.freeze({ toque: 10, minimoRapido: 40, velocidade: 0.35, eixo: 1.6,
+        margem: 10, quieto: 100, inercia: 500, precisao: 2 });
+    var faixa = document.querySelector('.grade-cards');
+    var rodape = document.querySelector('.rodape');
+    if (!faixa || !rodape) return;
+    var estado = 0, gesto = null, pendente = null, timer = null;
+    var ultimoScroll = 0, reserva = null, tocando = false;
+    var controles = 'button,a,input,select,textarea,label,form,dialog,[role="button"],' +
+        '[role="slider"],[role="scrollbar"],[contenteditable],#painel-esquerdo';
+    function agora() { return performance.now(); }
+    function disponivel() {
+        return innerWidth <= 652 && !document.hidden &&
+            !document.body.matches('.pagina-meus-planos-ativa,.menu-lateral-aberto') &&
+            !document.querySelector('dialog[open]') &&
+            !(document.activeElement && document.activeElement.matches('input,select,textarea,[contenteditable]'));
+    }
+    function maximo() {
+        var raiz = document.scrollingElement || document.documentElement;
+        return Math.max(0, raiz.scrollHeight - raiz.clientHeight);
+    }
+    function topo() {
+        return Math.max(0, scrollY + faixa.getBoundingClientRect().top +
+            parseFloat(getComputedStyle(faixa).paddingTop) -
+            (window.visualViewport ? window.visualViewport.offsetTop : 0) - limites.margem);
+    }
+    function pontos() { return [0, Math.min(topo(), maximo())]; }
+    function sobrePainel(x, y) {
+        return Array.prototype.some.call(faixa.children, function (painel) {
+            var r = painel.getBoundingClientRect();
+            return !painel.hidden && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        });
+    }
+    function porPosicao(origem) {
+        var destino = topo();
+        var progresso = destino > 0 ? Math.max(0, Math.min(1, scrollY / destino)) : 0;
+        return progresso === 0.5 ? origem : (progresso > 0.5 ? 1 : 0);
+    }
+    function classificar(g, toque) {
+        g.ultimo = toque;
+        var dx = Math.abs(toque.clientX - g.x), dy = Math.abs(toque.clientY - g.y);
+        if (!g.eixo && Math.max(dx, dy) >= limites.toque) {
+            g.eixo = dy >= dx * limites.eixo ? 'vertical' :
+                (dx >= dy * limites.eixo ? 'horizontal' : 'ambiguo');
+        }
+    }    function prepararGeometria() {
+        // Extensao ANTES do rodape: ele continua visivel no final, nao fica atras de padding vazio.
+        // O trecho terminal minimo corresponde a altura real do proprio rodape.
+        var falta = Math.ceil(topo() + rodape.getBoundingClientRect().height - maximo());
+        if (falta <= 0) return;
+        var estilo = rodape.style;
+        if (!reserva) reserva = { valor: estilo.getPropertyValue('margin-top'),
+            prioridade: estilo.getPropertyPriority('margin-top') };
+        var base = parseFloat(getComputedStyle(rodape).marginTop) || 0;
+        estilo.setProperty('margin-top', (base + falta) + 'px');
+    }
+    function restaurarGeometria() {
+        if (!reserva) return;
+        if (reserva.valor) rodape.style.setProperty('margin-top', reserva.valor, reserva.prioridade);
+        else rodape.style.removeProperty('margin-top');
+        reserva = null;
+    }
+    function cancelar() {
+        clearTimeout(timer);
+        gesto = pendente = null;
+    }
+    function interromper() {
+        if (pendente && pendente.fase === 'encaixe') window.scrollTo({ top: scrollY, behavior: 'instant' });
+        cancelar();
+        estado = null; // Retomada/navegacao nao executam encaixe; rebase apenas no proximo gesto.
+    }
+    function listaConsome(alvo, direcao) {
+        for (var el = alvo; el && el !== document.body; el = el.parentElement) {
+            if (el.scrollHeight > el.clientHeight + limites.precisao &&
+                /auto|scroll/.test(getComputedStyle(el).overflowY) &&
+                (direcao < 0 ? el.scrollTop > limites.precisao :
+                    el.scrollTop + el.clientHeight < el.scrollHeight - limites.precisao)) return true;
+        }
+        return false;
+    }
+    function agendar() { clearTimeout(timer); timer = setTimeout(estabilizar, limites.quieto); }
+    function estabilizar() {
+        if (!pendente) return;
+        if (!disponivel()) { interromper(); return; }
+        if (tocando) { agendar(); return; }
+        if (agora() - ultimoScroll < limites.quieto && agora() - pendente.inicio < limites.inercia) {
+            agendar(); return;
+        }
+        if (pendente.posicional && pendente.fase === 'gesto') pendente.estado = porPosicao(pendente.origem);
+        var destino = pontos()[pendente.estado];
+        if (pendente.fase === 'gesto') {
+            estado = pendente.estado;
+            pendente.fase = 'encaixe';
+            pendente.inicio = agora();
+            // Interrompe a inercia remanescente antes da unica transicao autorizada.
+            window.scrollTo({ top: scrollY, behavior: 'instant' });
+            window.scrollTo({ top: destino, behavior:
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+            agendar(); return;
+        }
+        if (Math.abs(scrollY - destino) > limites.precisao) {
+            window.scrollTo({ top: destino, behavior: 'instant' });
+        }
+        pendente = null;
+        if (estado === 0) restaurarGeometria();
+    }
+    document.addEventListener('touchstart', function (e) {
+        tocando = true;
+        var origem = pendente ? pendente.estado : estado;
+        if (pendente) window.scrollTo({ top: scrollY, behavior: 'instant' });
+        cancelar(); // invalida o unico callback antigo antes de aceitar novo gesto/reversao
+        var calendario = e.target.closest('.painel-calendarios');
+        var botaoCalendario = calendario && e.target.closest('button,[role="button"]') &&
+            !e.target.closest('input,select,textarea,form,dialog,[contenteditable]');
+        if (e.touches.length !== 1 || !disponivel() || (e.target.closest(controles) && !botaoCalendario)) {
+            estado = null; return;
+        }
+        if (origem === null) origem = porPosicao(0);
+        estado = origem;
+        gesto = { x: e.touches[0].clientX, y: e.touches[0].clientY, instante: agora(),
+            estado: origem, scroll: scrollY, alvo: e.target, eixo: null, ultimo: e.touches[0],
+            painel: sobrePainel(e.touches[0].clientX, e.touches[0].clientY),
+            sobe: listaConsome(e.target, 1), desce: listaConsome(e.target, -1) };
+    }, { capture: true, passive: true });
+    document.addEventListener('touchmove', function (e) {
+        if (!gesto) return;
+        if (e.touches.length !== 1) { interromper(); return; }
+        classificar(gesto, e.touches[0]);
+        // So o diagonal ambiguo e retido; pan vertical/horizontal permanece nativo.
+        if (gesto.eixo === 'ambiguo' && e.cancelable) e.preventDefault();
+    }, { capture: true, passive: false });
+    function concluirGesto(e) {
+        tocando = e.touches.length > 0;
+        if (!gesto) return;
+        if (e.touches.length) { cancelar(); return; }
+        var g = gesto, t = e.changedTouches[0] || g.ultimo;
+        classificar(g, t);
+        gesto = null;
+        var dy = g.y - t.clientY, direcao = dy >= 0 ? 1 : -1;
+        var mudou = Math.abs(scrollY - g.scroll) >= limites.precisao;
+        if (!disponivel() || g.eixo === 'horizontal') return;
+        if (!g.eixo && !mudou && e.type !== 'touchcancel') return;
+        var interna = (direcao > 0 ? g.sobe : g.desce) || listaConsome(g.alvo, direcao);
+        if (interna && !mudou) return;
+        var rapido = g.eixo === 'vertical' && !interna && Math.abs(dy) >= limites.minimoRapido &&
+            Math.abs(dy) / Math.max(1, agora() - g.instante) >= limites.velocidade;
+        if (g.estado === 1 && !g.painel && !interna && g.eixo === 'vertical' &&
+            (direcao > 0 || (!rapido && scrollY >= topo()))) return;
+        prepararGeometria();
+        var destino = interna || g.eixo === 'ambiguo' ? g.estado :
+            (rapido ? (direcao > 0 ? 1 : 0) : porPosicao(g.estado));
+        pendente = { estado: destino, origem: g.estado,
+            posicional: !rapido && !interna && g.eixo !== 'ambiguo' && e.type === 'touchcancel',
+            fase: 'gesto', inicio: agora() };
+        agendar();
+    }
+    document.addEventListener('touchend', concluirGesto, { capture: true, passive: true });
+    document.addEventListener('touchcancel', concluirGesto, { capture: true, passive: true });    window.addEventListener('scroll', function () { ultimoScroll = agora(); }, { capture: true, passive: true });
+    ['click', 'keydown', 'visibilitychange'].forEach(function (nome) {
+        document.addEventListener(nome, interromper, true);
+    });
+    ['pagehide', 'pageshow', 'blur'].forEach(function (nome) {
+        window.addEventListener(nome, interromper);
+    });
+    window.addEventListener('resize', function () {
+        if (!reserva || !disponivel() || estado === null) { interromper(); return; }
+        cancelar(); prepararGeometria();
+        pendente = { estado: estado, fase: 'gesto', inicio: agora() }; agendar();
+    });
+})();
 /* ==========================================================
    CHECK — MOBILE.JS
    Responsabilidade: comportamentos exclusivos da interface mobile.

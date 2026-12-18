@@ -321,3 +321,71 @@ HEAD f40f978 conferido. Gerador --validate --pre-virada compilou exatamente duas
 - Sem alteracao dos criterios de teste ou reabertura da auditoria.
 - DF3: 15/82.
 - Branch: feat/android-apk.
+
+
+## MOB-03 - Scroll Snap inteligente - 17/12/2026
+
+- Implementacao localizada, criterios, protecoes, testes preparados e nova linha de base DF3: [MOB-03](MOB-03.md). Branch feat/android-apk, base 5127008 conferidas. AND-01.2 e MOB-02 preservadas; homologacao desta alteracao pendente.
+- Nenhum teste/check, sincronizacao ou compilacao executado por restricao expressa; sem commit/push/merge/deploy. Aguardar execucao exclusiva pelo operador e homologacao Android antes de avancar. Evidencias anteriores preservadas.
+
+
+## MOB-03.1 - Alcance do Scroll Snap - 17/12/2026
+
+- Causa comum: destino sem reserva de alcance no fim do documento; complemento inferior dinamico somente apos intencao validada, sem offsets por viewport, alteracao de dimensoes ou tolerancias. Testes preparados; resultados anteriores informados pelo operador e nova linha de base DF3 em [MOB-03.1](MOB-03.md#mob-031---alcance-do-destino---17122026).
+- Sem testes/check, sincronizacao, compilacao ou commit/push/merge/deploy. Alteracoes pendentes e evidencias preservadas. Aguardar operador; nenhuma nova homologacao.
+
+
+## MOB-03.2 - Tres estados estaveis - 17/12/2026
+
+- Controlador anterior substituido por estados Visao geral/Operacional/Final; uma transicao por gesto, retorno de deslizamentos curtos, geometria nativa com extensao minima antes do rodape apenas apos gesto elegivel. Criterios, protecoes, testes CDP nativos e DF3: [MOB-03.2](MOB-03.md#mob-032---tres-estados-estaveis---17122026). Historico e alteracoes pendentes preservados.
+- Sem testes/check, sincronizacao, compilacao, commit/push/merge/deploy. Aguardar execucao PowerShell e homologacao Android pelo operador. Nenhuma nova aprovacao.
+
+
+## MOB-03.3 - Cadencia CDP - 17/12/2026
+
+- Traces representativos mostram alcance geometrico criado e cadencia de comandos acima dos limites de intencao. Gerador CDP corrigido e instrumentado, sem alterar producao ou tolerancias. Fontes, numeros, limites da conclusao e DF3 em [MOB-03.3](MOB-03.md#mob-033---cadencia-real-dos-gestos-cdp---17122026).
+- Nenhum teste/check, sincronizacao, compilacao ou commit/push/merge/deploy. Evidencias e alteracoes pendentes preservadas; aguardar operador. Causa DOM de todas as 13 falhas ainda nao comprovada.
+
+
+## CKP-369 / MOB-03.4 - Dois estados - 17/12/2026
+
+- Revisao funcional autorizada implementada: abertura preservada, painel a10px, rodape por scroll externo natural, sem terceiro snap; gestos lentos e cabecalho realmente oculto150ms reconhecidos. Uma pendencia por vez. Testes adaptados, horizontal Mobile-390 sem flexibilizacao. Decisoes e DF3: [MOB-03.4](MOB-03.md#ckp-369--mob-034---dois-estados-e-rodape-natural---17122026).
+- Sem testes/check, sincronizacao, compilacao, commit/push/merge/CPD. Evidencias e alteracoes pendentes preservadas. Execucao PowerShell e homologacao Android exclusivas do proprietario; zero novas aprovacoes.
+
+
+## CKP-369 / MOB-03.5 - Limite geometrico - 17/12/2026
+
+- Substituidos150ms por geometria real de cabecalho+primeira linha para decidir gestos lentos; observacao passiva de botoes do calendario e finalizacao compartilhada de touchend/touchcancel, sem controle concorrente. Dois estados, margem10px, rodape externo e gestos rapidos mantidos. Testes e DF3: [MOB-03.5](MOB-03.md#ckp-369--mob-035---limite-geometrico-dos-gestos-lentos---17122026).
+- Sem testes/check, compilacao, sincronizacao, CPD ou commit/push/merge/deploy; evidencias preservadas. Aguardar execucao e homologacao Android do proprietario, sem inferir aprovacao.
+
+
+## CKP-369 / MOB-03.6 - Progresso real - 17/12/2026
+
+- Substituida geometria do cabecalho por progresso entre destinos:49/50/51%, empate na origem; rapido com distancia/velocidade minimas. Eixo fixo, retencao localizada de diagonal ambiguo, reverso invalida assentamento anterior. Dois estados,10px e rodape externo preservados. Decisoes, testes preparados e DF3: [MOB-03.6](MOB-03.md#ckp-369--mob-036---progresso-eixo-fixo-e-finalizacao---17122026).
+- Homologacao anterior8/11 Android informada; falha horizontal Mobile-390 e evidencias preservadas. Sem testes/check, sincronizacao, compilacao, commit/push/merge/CPD. Aguardar proprietario; zero novas aprovacoes.
+
+
+## CKP-369 / MOB-03.6-T - Testes - 17/12/2026
+
+- Android16/16, Node388/388 e E2E41/44 informados. Trajeto70% corrigido para superficie alcancavel; horizontal Mobile-390 examinado sem causa de producao comprovada, assercoes preservadas e alvo instrumentado; oito casos de protecao restaurados. [Detalhes e DF3](MOB-03.md#ckp-369--mob-036-t---testes-e-documentacao---17122026).
+- Somente testes/documentacao; producao e evidencias preservadas. Nenhum teste/check, sincronizacao, compilacao ou CPD. Aguardar proprietario.
+
+## CPD-04 - Scroll Snap Mobile - 17/12/2026
+
+- MOB-03.6 homologada no Android: 16/16.
+- Dois estados automaticos, limite posicional de 50%, margem de 10px.
+- Gestos rapidos, lentos e direcionais homologados.
+- Rodape acessivel por rolagem externa.
+- Unitarios: 396/396.
+- E2E direcionado inicial: 43/44.
+- Reteste horizontal: 6/6.
+- Cobertura E2E consolidada: 44/44 em execucoes separadas.
+- Total consolidado automatizado: 440/440.
+- Trajetoria horizontal do teste ajustada de 220 para 285px.
+- Assercoes preservadas; producao inalterada nessa correcao.
+- E2E completo dispensado neste CPD conforme PROT-TEST-01, nivel 2.
+- Ressalva de heap anteriormente aceita permanece registrada.
+- Evidencias anteriores preservadas.
+- DF3 final: 80/13.
+- Branch: feat/android-apk.
+- Base: 5127008.
