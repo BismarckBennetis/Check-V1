@@ -1,5 +1,255 @@
 @charset "UTF-8";
 
+/* CAL-01.3: um ponto por estado, sem alterar a caixa ou o numero do dia. */
+@media (max-width: 652px) {
+  #calendario-atual .calendario-dias .calendario-dia::before,
+  #calendario-atual .calendario-dias .calendario-dia.tem-plano::after {
+    content: none;
+    position: absolute;
+    left: 50%;
+    right: auto;
+    bottom: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  #calendario-atual .calendario-dias .calendario-dia.tem-pendencia::before {
+    content: "";
+    background: #f06b6b;
+  }
+  #calendario-atual .calendario-dias .calendario-dia.tem-plano.tem-indicador-verde::after {
+    content: "";
+    background: #41ed86;
+  }
+  #calendario-atual .calendario-dias .calendario-dia.tem-pendencia.tem-indicador-verde::before {
+    left: calc(50% - 4.5px);
+  }
+  #calendario-atual .calendario-dias .calendario-dia.tem-pendencia.tem-indicador-verde::after {
+    left: calc(50% + 4.5px);
+  }
+}
+
+/* CAL-01.4: acao integrada ao painel da data, sem sobreposicao da grade. */
+@media (max-width: 652px) {
+  :is(#calendario-atual, .check-radial-overlay) .check-calendario-adicionar {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 6px auto 3px; /* 3px + gap existente de 5px = vao visual de 8px. */
+    border: var(--ci-identidade-borda);
+    border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base);
+    border-radius: 50%;
+    background: var(--ci-identidade-fundo);
+    box-shadow: var(--ci-identidade-sombra);
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-calendario-adicionar::before {
+    content: "";
+    position: absolute;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-calendario-adicionar::after {
+    content: none;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-calendario-adicionar:focus-visible {
+    outline: 2px solid var(--ci-identidade-borda-topo);
+    outline-offset: 2px;
+  }
+}
+
+/* CAL-02.3: sobreposicao fora dos ancestrais do Calendario; nivel do Menu existente. */
+@media (max-width: 652px) {
+  .check-radial-overlay { position: fixed; inset: 0; isolation: isolate; z-index: 1002; pointer-events: none; touch-action: none;
+    padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+  .check-radial-overlay[hidden] { display: none; }
+  .check-radial-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.58);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0;
+    transition: opacity 350ms ease; pointer-events: auto; touch-action: none; }
+  .check-radial-overlay.is-open .check-radial-backdrop { opacity: 1; }
+  .check-radial-floating { position: absolute; left: var(--radial-center-x); top: var(--radial-center-y);
+    width: var(--radial-area, 290px); height: var(--radial-area, 290px);
+    transform: translate(-50%, -50%); pointer-events: none; }
+  .check-radial-floating .check-radial-toggle,
+  .check-radial-floating .check-radial-item:not(:disabled),
+  .check-radial-floating button:not(:disabled) { pointer-events: auto; }
+  .check-radial-floating .check-radial-ray { pointer-events: none; }
+  #calendario-atual .check-radial-reserva { position: relative; width: 100%; height: 41px; }
+  #calendario-atual .check-radial-reserva .check-radial-toggle { top: 22px; }
+  .check-radial-overlay .check-radial-menu .check-radial-toggle,
+  .check-radial-overlay .check-radial-menu .check-radial-item,
+  .check-radial-overlay .check-radial-menu .check-radial-ray { top: 50%; }
+}
+@media (max-width: 652px) and (prefers-reduced-motion: reduce) {
+  .check-radial-backdrop { transition: none; }
+}
+
+/* CAL-02.1/CAL-02.2: base radial autorizada, SVGs originais e raios sincronizados. */
+@media (max-width: 652px) {
+
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu {
+    --radial-radius: 110px;
+    --radial-duration: 550ms;
+    --radial-size: 44px;
+    --radial-surface: var(--ci-surface);
+    position: relative;
+    width: 100%;
+    max-width: 290px;
+    min-width: 0;
+    height: var(--radial-area, 290px);
+    margin-inline: auto;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    /* Altura constante: somente os controles internos animam. */
+  }
+
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-toggle {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    transition: transform var(--radial-duration) ease;
+    z-index: 2;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-toggle:focus:not(:focus-visible) {
+    outline: none;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu.is-open .check-radial-toggle {
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(315deg);
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item {
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--radial-size);
+    height: var(--radial-size);
+    min-width: var(--radial-size);
+    min-height: var(--radial-size);
+    max-width: var(--radial-size);
+    max-height: var(--radial-size);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: 1.5px solid var(--radial-color);
+    border-radius: 5px;
+    background: var(--radial-surface);
+    color: var(--radial-color);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.15);
+    transition: transform var(--radial-duration) cubic-bezier(.2,.8,.2,1),
+      opacity 300ms ease, visibility 300ms, box-shadow 180ms ease, background 180ms ease;
+    transition-delay: calc(var(--radial-index) * 45ms);
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu.is-open .check-radial-item {
+    top: 50%;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(calc(-50% + var(--radial-x)), calc(-50% + var(--radial-y))) rotate(45deg) scale(1);
+    box-shadow: 0 0 6px var(--radial-color),
+      inset 0 0 5px color-mix(in srgb, var(--radial-color) 20%, transparent);
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item > svg {
+    width: 24px;
+    height: 24px;
+    transform: rotate(-45deg);
+    pointer-events: none;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item svg { color: inherit; pointer-events: none; }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-toggle > svg { display: block; pointer-events: none; }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item.is-selected,
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu.is-open .check-radial-item:active {
+    background: var(--radial-color);
+    color: #ffffff;
+    box-shadow: 0 0 10px var(--radial-color), 0 0 20px var(--radial-color);
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--radial-ray-length, 60px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--radial-color));
+    box-shadow: 0 0 4px var(--radial-color);
+    transform-origin: left center;
+    transform: rotate(var(--radial-angle)) translateX(19px) scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform var(--radial-duration) ease, opacity 350ms ease;
+    transition-delay: calc(var(--radial-index) * 45ms);
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu.is-open .check-radial-ray {
+    top: 50%;
+    transform: rotate(var(--radial-angle)) translateX(19px) scaleX(1);
+    opacity: .85;
+  }
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-seletor-fonte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 652px) and (prefers-reduced-motion: reduce) {
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu,
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-toggle,
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-item,
+  :is(#calendario-atual, .check-radial-overlay) .check-radial-ray { transition: none; }
+}
+
 /* MOB-04.9.1: conserva ancestralidade visual do dialogo sem caixa de painel. */
 @media (max-width: 652px) {
   body > .meus-planos-painel.check-home-form-context,

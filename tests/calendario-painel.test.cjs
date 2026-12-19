@@ -17,7 +17,9 @@ class Element {
     constructor(tag = 'div') {
         this.tagName = tag; this.children = []; this.parentNode = null;
         this.attributes = {}; this.dataset = {}; this.listeners = {}; this._text = '';
-        this.className = ''; this.value = '';
+        this.className = ''; this.value = ''; this.style = { setProperty(k, v) { this[k] = String(v); } };
+        this.clientWidth = 290;
+        this.inert = false; this.scrollTop = 0;
         this.classList = {
             contains: n => this.className.split(/\s+/).includes(n),
             add: (...ns) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...ns])].join(' '); },
@@ -26,14 +28,17 @@ class Element {
         };
     }
     get textContent() { return this._text + this.children.map(n => n.textContent).join(''); }
-    set textContent(s) { this._text = String(s); this.children = []; }
+    set textContent(s) { this._text = String(s); this.children.forEach(n => { n.parentNode = null; }); this.children = []; }
     set innerHTML(s) { assert.equal(s, ''); this.textContent = ''; }
-    appendChild(n) { this.children.push(n); n.parentNode = this; return n; }
+    appendChild(n) { if (n.parentNode) n.parentNode.removeChild(n); this.children.push(n); n.parentNode = this; return n; }
+    insertBefore(n, reference) { if (n.parentNode) n.parentNode.removeChild(n); this.children.splice(this.children.indexOf(reference), 0, n); n.parentNode = this; return n; }
+    cloneNode(deep) { const n = new Element(this.tagName); n.className = this.className; n._text = this._text; n.attributes = {...this.attributes}; if (deep) this.children.forEach(c => n.appendChild(c.cloneNode(true))); return n; }
     removeChild(n) { this.children.splice(this.children.indexOf(n), 1); n.parentNode = null; }
     get firstChild() { return this.children[0] || null; }
     setAttribute(k, v) { this.attributes[k] = String(v); }
     removeAttribute(k) { delete this.attributes[k]; }
     addEventListener(k, fn) { (this.listeners[k] ||= []).push(fn); }
+    removeEventListener(k, fn) { this.listeners[k] = (this.listeners[k] || []).filter(listener => listener !== fn); }
     fire(k, extra = {}) {
         const event = { target: this, preventDefault() { this.prevented = true; }, ...extra };
         for (const fn of [...(this.listeners[k] || [])]) fn(event);
@@ -41,7 +46,8 @@ class Element {
     }
     dispatchEvent(event) { this.fire(event.type, event); return true; }
     click() { this.fire('click'); }
-    focus() { this.focused = true; }
+    focus() { this.focused = true; if (this.ownerDocument) this.ownerDocument.activeElement = this; }
+    getBoundingClientRect() { return this.rect || {left:0,top:0,right:290,bottom:44,width:290,height:44}; }
     select() { this.selected = true; }
     contains(n) { return n === this || this.children.some(c => c.contains(n)); }
     matches(s) { return s[0] === '.' ? this.classList.contains(s.slice(1)) : s[0] === '#' ? this.id === s.slice(1) : this.tagName === s; }
@@ -49,13 +55,14 @@ class Element {
     querySelectorAll(s) { return this.children.flatMap(c => [...(s.split(',').some(x => c.matches(x.trim())) ? [c] : []), ...c.querySelectorAll(s)]); }
     querySelector(s) { return this.querySelectorAll(s)[0] || null; }
 }
-function setup({ records = {}, missing = false, partial = false, fallback = false, errorModule = '', storageError = false, earlyOnly = false, initialTime = [2026, 11, 9, 10, 30] } = {}) {
+function setup({ records = {}, missing = false, partial = false, fallback = false, errorModule = '', storageError = false, earlyOnly = false, mobile = false, initialTime = [2026, 11, 9, 10, 30] } = {}) {
     let instant = initialTime, reads = 0, wallReads = 0;
     class Clock extends Date {
         constructor(...args) { if (!args.length) wallReads++; super(...(args.length ? args : instant)); }
     }
     const document = new Element('document'), body = document.appendChild(new Element('body'));
-    document.body = body; document.createElement = tag => new Element(tag);
+    document.body = body; document.createElement = tag => Object.assign(new Element(tag), {ownerDocument:document});
+    document.createElementNS = (namespace, tag) => new Element(tag);
     document.getElementById = id => document.querySelector('#' + id);
     const panel = new Element(); panel.id = 'calendario-atual'; if (!missing) body.appendChild(panel);
     const add = cls => { const n = panel.appendChild(new Element()); n.className = cls; return n; };
@@ -68,14 +75,24 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
     }
     const shortcuts = {}, navigation = [], saved = [], warnings = [], timers = [];
     const originalQuery = document.querySelector.bind(document);
+    const navigationButtons = [];
     for (const name of ['Financeiro', 'Estudo', 'Rotina', 'Compromisso', 'Lembrete']) {
         const n = new Element('button'); n.addEventListener('click', () => navigation.push(['fallback', name])); shortcuts[name] = n;
+        const original = new Element('button'); original.textContent = name;
+        const svg = original.appendChild(new Element('svg')); svg.setAttribute('data-original', name);
+        navigationButtons.push(original);
     }
     document.querySelector = selector => {
         const m = /\.meus-planos-atalho\[aria-label="([^"]+)"\]/.exec(selector);
         return m ? shortcuts[m[1]] : originalQuery(selector);
     };
+    const originalQueryAll = document.querySelectorAll.bind(document);
+    document.querySelectorAll = selector => selector === '#navegacao-global .botao-menu' ? navigationButtons : originalQueryAll(selector);
     const win = new Element('window');
+    win.innerWidth = 360; win.innerHeight = 800; win.scrollX = 0; win.scrollY = 0;
+    win.getComputedStyle = () => ({paddingLeft:'8px',paddingRight:'8px',paddingTop:'8px',paddingBottom:'8px'});
+    win.scrollTo = ({left,top}) => { win.scrollX = left; win.scrollY = top; };
+    win.matchMedia = () => ({ matches: mobile });
     win.localStorage = { setItem(k, v) { if (storageError) throw new Error('storage indisponível'); saved.push([k, v]); } };
     const activeTimers = new Map();
     const context = { window: win, document, Date: Clock, console: { warn: (...args) => warnings.push(args) },
@@ -246,17 +263,24 @@ test('vazio/preenchido/erro: falha de uma coleção invalida agregado e recupera
 });
 test('criar plano: compatibilidade CheckApp, cinco opções e data encaminhada ao formulário', () => {
     const h=setup(); h.select('2026-12-10'); buttons(h)[0].click();
-    const select=h.status.querySelector('select'); assert.equal(select.children.length,5);
+    const select=h.document.querySelector('select'); assert.equal(select.children.length,5);
     for (const m of modules) { select.value=m; buttons(h)[0].click(); }
     assert.deepEqual(h.navigation,modules.map(m=>[m,{abrirFormulario:true,data:'2026-12-10'}]));
     h.app.criarPlanoNaData('2026-12-11'); assert.match(h.status.textContent,/11\/12\/2026/);
 });
-test('abrir pendências: opções, um botão por módulo, fallback e falha de armazenamento', () => {
+test('CAL-03.1: consultas removidas, cadastro fallback e falha de armazenamento preservados', () => {
     const records=Object.fromEntries(modules.map(m=>[m,[record('a',{data:'2026-12-08',tipo:m==='estudo'?'atividade':'despesa',dataPrazo:'2026-12-08'}),record('b',{data:'2026-12-08',tipo:m==='estudo'?'atividade':'despesa',dataPrazo:'2026-12-08'})]]));
-    const h=setup({records}); h.select('2026-12-08'); assert.equal(buttons(h).length,5); buttons(h).forEach(b=>b.click());
-    assert.deepEqual(h.navigation,modules.map(m=>[m,{data:'2026-12-08',abrirFormulario:false}]));
+    const h=setup({records,mobile:true}); h.select('2026-12-08');
+    assert.equal(buttons(h).length,1); assert.equal(buttons(h)[0].className,'check-calendario-adicionar');
+    assert.doesNotMatch(h.status.textContent,/Ver pendências de/);
+    assert.equal(h.status.querySelectorAll('li').length,10);
+    assert.match(h.status.textContent,/Há 10 planos pendentes nesta data/);
+    assert.deepEqual(h.navigation,[]);
     for (const storageError of [false,true]) {
-        const f=setup({records,fallback:true,storageError}); f.select('2026-12-08'); buttons(f).forEach(b=>b.click());
+        const f=setup({records,fallback:true,storageError,mobile:true}); f.select('2026-12-08');
+        assert.doesNotMatch(f.status.textContent,/Ver pendências de/);
+        // As tentativas de cadastro mantem as verificacoes de fallback/persistencia.
+        modules.forEach(()=>buttons(f)[0].click());
         assert.equal(f.navigation.length,5); assert.ok(f.document.body.classList.contains('pagina-meus-planos-ativa'));
         assert.equal(f.warnings.length,storageError?5:0); assert.equal(f.saved.length,storageError?0:5);
         f.select('2026-12-10'); buttons(f)[0].click(); assert.deepEqual(f.navigation.at(-1),['fallback','Financeiro']);
@@ -466,9 +490,9 @@ test('tempo: inicialização tardia consome snapshot atual e instala um único a
 test('tempo: criação de plano preserva seletor e data; abrir Estudo não é repetido pelo relógio', () => {
     const h = setup({initialTime:[2026,11,31,23,59]});
     h.select('2026-12-31'); buttons(h)[0].click();
-    const select = h.status.querySelector('select'); select.value = 'estudo';
+    const select = h.document.querySelector('select'); select.value = 'estudo';
     h.setClock([2027,0,1,0,0]); h.tick();
-    assert.strictEqual(h.status.querySelector('select'), select);
+    assert.strictEqual(h.document.querySelector('select'), select);
     assert.equal(select.value, 'estudo');
     buttons(h)[0].click();
     assert.deepEqual(h.navigation, [['estudo', {abrirFormulario:true, data:'2026-12-31'}]]);
@@ -499,4 +523,317 @@ test('tempo: atualiza só por evento central, sem ponte legada ou leitura de rel
     const source = fs.readFileSync(modulePath, 'utf8');
     assert.doesNotMatch(source, /new Date\(\)|setTimeout\(|setInterval\(/);
     assert.equal(h.activeTimers.size, 1);
+});
+
+test('CAL-01.4: selecao explicita, ordem visual e fluxo original dos cinco modulos', () => {
+    const h = setup({ mobile: true });
+    const localizar = () => h.document.querySelectorAll('.check-calendario-adicionar');
+    assert.equal(localizar().length, 0);
+    for (const data of ['2026-12-01', '2026-12-09', '2026-12-31']) {
+        const dia = h.day(data); const numero = dia.textContent;
+        h.select(data);
+        assert.equal(localizar().length, 1);
+        const botao = localizar()[0];
+        assert.equal(botao.tagName, 'button'); assert.equal(botao.type, 'button');
+        assert.equal(h.status.children[0], botao);
+        assert.equal(h.status.children[1].tagName, 'strong');
+        assert.match(h.status.children[2].textContent, /Nenhum plano/);
+        assert.ok(botao.attributes['aria-label'].includes(data.split('-').reverse().join('/')));
+        assert.equal(dia.textContent, numero);
+        assert.equal(h.win.CheckCalendar.dataSelecionada(), data);
+        botao.click();
+        assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+        const seletor = h.document.querySelector('select');
+        assert.equal(seletor.children.length, 5);
+        for (const modulo of modules) {
+            if (!h.document.querySelector('.check-radial-menu').classList.contains('is-open')) botao.click();
+            h.document.querySelectorAll('.check-radial-item')[modules.indexOf(modulo)].click();
+            assert.deepEqual(h.navigation.at(-1), [modulo]);
+        }
+    }
+    h.next.click(); assert.equal(localizar().length, 0);
+});
+test('CAL-01.1: teclado seleciona e mudanca de ano remove acao circular', () => {
+    const h = setup({ mobile: true }); const dia = h.day('2026-12-09');
+    h.select('2026-12-09', 'Enter');
+    assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+    h.setYear(2027);
+    assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 0);
+});
+test('CAL-01.5: tarefas salvas preservam botao e novo cadastro em qualquer data', () => {
+    const h = setup({ mobile: true });
+    for (const data of ['2026-12-01', '2026-12-09', '2026-12-31']) {
+        const dia = h.day(data); h.select(data);
+        assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+        // Tarefa concluida tambem ocupa a data: nao filtrar apenas pendencias.
+        h.setRecords({ compromisso: [record('Tarefa salva', { data, concluido: true })] }); h.event();
+        assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+        assert.equal(h.win.CheckCalendar.dataSelecionada(), data);
+        h.panel.querySelector('.check-calendario-adicionar').click();
+        const seletor = h.document.querySelector('select');
+        assert.equal(seletor.children.length, 5);
+        h.document.querySelectorAll('.check-radial-item')[3].click();
+        assert.deepEqual(h.navigation.at(-1), ['compromisso']);
+        h.setRecords({}); h.event();
+        assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+    }
+});
+test('CAL-01.2: erro de leitura nao significa ausencia de tarefas', () => {
+    const h = setup({ mobile: true }); const dia = h.day('2026-12-09');
+    h.select('2026-12-09');
+    h.setError('estudo'); h.event();
+    assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 0);
+});
+test('CAL-01.3: estados independentes, sem duplicacao e concluido preservado', () => {
+    const casos = [
+        [[], false, false],
+        [[record('aberta', { horario: '11:00' })], true, false],
+        [[record('vencida', { horario: '09:00' })], false, true],
+        [[record('vencida A', { horario: '09:00' }), record('vencida B', { horario: '09:00' }),
+          record('aberta A', { horario: '11:00' }), record('aberta B', { horario: '11:00' })], true, true],
+        [[record('concluida', { horario: '09:00', concluido: true })], true, false]
+    ];
+    for (const [registros, verde, vermelho] of casos) {
+        const h = setup({ mobile: true, records: { compromisso: registros } });
+        const dia = h.day('2026-12-09'); h.select('2026-12-09');
+        assert.equal(dia.classList.contains('tem-indicador-verde'), verde);
+        assert.equal(dia.classList.contains('tem-pendencia'), vermelho);
+        assert.equal(h.document.querySelectorAll('.check-calendario-adicionar').length, 1);
+        if (verde && vermelho) {
+            assert.match(dia.attributes['aria-label'], /2 pendência/);
+            assert.match(dia.attributes['aria-label'], /2 tarefa\(s\) aberta\(s\) não vencida/);
+        }
+    }
+});
+test('CAL-01.3: transicao temporal conserva no da celula e recalcula os dois estados', () => {
+    const h = setup({ records: { compromisso: [record('primeira', { horario: '10:30' }), record('segunda', { horario: '11:00' })] } });
+    const dia = h.day('2026-12-09');
+    assert.equal(dia.classList.contains('tem-indicador-verde'), true);
+    assert.equal(dia.classList.contains('tem-pendencia'), false);
+    h.setClock([2026,11,9,10,31]); h.tick();
+    assert.equal(h.day('2026-12-09'), dia);
+    assert.equal(dia.classList.contains('tem-indicador-verde'), true);
+    assert.equal(dia.classList.contains('tem-pendencia'), true);
+    h.setClock([2026,11,9,11,1]); h.tick();
+    assert.equal(h.day('2026-12-09'), dia);
+    assert.equal(dia.classList.contains('tem-indicador-verde'), false);
+    assert.equal(dia.classList.contains('tem-pendencia'), true);
+});
+
+test('CAL-02.1: radial reutiliza SVGs, resumo, selecao exclusiva e geometria responsiva', () => {
+    const h = setup({ mobile: true }); h.select('2026-12-09');
+    const titulo = h.status.querySelector('strong'), resumo = h.status.querySelector('p');
+    const toggle = h.status.querySelector('.check-calendario-adicionar'); toggle.click();
+    const menu = h.document.querySelector('.check-radial-menu');
+    const opcoes = menu.querySelectorAll('.check-radial-item');
+    assert.equal(opcoes.length, 5);
+    assert.equal(h.status.querySelector('strong'), titulo); assert.equal(h.status.querySelector('p'), resumo);
+    assert.equal(h.document.querySelectorAll('select').length, 1);
+    assert.equal(menu.querySelector('.check-calendario-acao'), null);
+    for (const largura of [290, 250, 220]) {
+        menu.clientWidth = largura; h.win.fire('resize');
+        const raio = Math.min(110, (largura - 78) / 2);
+        assert.equal(menu.style['--radial-radius'], raio + 'px');
+        const linhas = menu.querySelectorAll('.check-radial-ray');
+        assert.equal(linhas.length, 5);
+        linhas.forEach(linha => {
+            const indice = Number(linha.style['--radial-index']);
+            assert.equal(linha.style['--radial-angle'], (-90 + indice * 72) + 'deg');
+            assert.equal(linha.style['--radial-ray-length'], Math.max(0, raio - 48) + 'px');
+            assert.equal(linha.style['--radial-color'], opcoes[indice].style['--radial-color']);
+            assert.equal(linha.attributes['aria-hidden'], 'true');
+        });
+        opcoes.forEach((botao, i) => {
+            const angulo = (-90 + i * 72) * Math.PI / 180;
+            assert.ok(Math.abs(parseFloat(botao.style['--radial-x']) - Math.cos(angulo) * raio) < 0.001);
+            assert.ok(Math.abs(parseFloat(botao.style['--radial-y']) - Math.sin(angulo) * raio) < 0.001);
+            const svg = botao.querySelector('svg');
+            assert.equal(svg.attributes['data-original'], botao.attributes['aria-label']);
+            assert.equal(botao.attributes['aria-checked'], 'false');
+        });
+    }
+    toggle.click();
+    assert.equal(toggle.attributes['aria-expanded'], 'false'); assert.equal(toggle.focused, true);
+    assert.equal(h.document.querySelector('.check-radial-confirmacao'), null);
+    opcoes.forEach(b => { assert.equal(b.disabled, true); assert.equal(b.tabIndex, -1); assert.equal(b.attributes['aria-hidden'], 'true'); });
+    assert.equal(h.win.listeners.resize.length, 0);
+    toggle.click(); assert.equal(menu.classList.contains('is-open'), true);
+    assert.equal(menu.querySelectorAll('.check-radial-item').length, 5);
+    assert.equal(menu.querySelectorAll('.check-radial-ray').length, 5);
+    assert.equal(toggle.querySelectorAll('svg').length, 1);
+    assert.equal(toggle.querySelector('svg').attributes.viewBox, '0 0 24 24');
+    assert.equal(toggle.querySelector('path').attributes.d, 'M6 12H18M12 6V18');
+    assert.equal(h.win.listeners.resize.length, 1);
+});
+
+test('CAL-02.1: teclado, foco, Voltar e bloqueio de acionamentos concorrentes', () => {
+    const h = setup({ mobile: true }); h.select('2026-12-09');
+    let lateral = true, fechamentos = 0;
+    const retorno = { menuAberto: () => lateral, fecharMenu: () => { lateral = false; fechamentos++; }, retornarInicio() {} };
+    h.app.retornoInterface = retorno;
+    const toggle = h.status.querySelector('.check-calendario-adicionar'); toggle.click();
+    const menu = h.document.querySelector('.check-radial-menu');
+    const opcoes = menu.querySelectorAll('.check-radial-item');
+    assert.equal(h.document.querySelector('.check-calendario-acao'), null);
+    menu.getAnimations = () => [{ playState: 'running', transitionProperty: 'transform' }];
+    toggle.click(); opcoes[4].click();
+    assert.equal(menu.classList.contains('is-open'), true);
+    assert.equal(h.document.querySelector('select').value, ''); assert.equal(h.navigation.length, 0);
+    menu.getAnimations = () => [];
+    h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'End'}); assert.equal(opcoes[4].attributes['aria-checked'], 'false'); assert.equal(opcoes[4].focused, true);
+    h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'ArrowRight'}); assert.equal(h.document.activeElement, opcoes[0]);
+    h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'ArrowLeft'}); assert.equal(h.document.activeElement, opcoes[4]);
+    h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'Home'}); assert.equal(h.document.activeElement, opcoes[0]);
+    assert.equal(h.navigation.length,0);
+    h.app.retornoInterface.fecharMenu(); assert.equal(fechamentos, 0); assert.equal(menu.classList.contains('is-open'), false);
+    assert.equal(h.app.retornoInterface, retorno); assert.equal(toggle.focused, true);
+    toggle.click(); h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'Escape'}); assert.equal(h.app.retornoInterface, retorno);
+    toggle.click();
+    menu.getAnimations = () => [{ playState: 'running', transitionProperty: 'transform' }];
+    h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'Escape'});
+    assert.equal(h.document.querySelector('.check-radial-overlay').hidden, false);
+    menu.getAnimations = () => [];
+    menu.fire('transitioncancel', {propertyName:'transform'});
+    assert.equal(h.document.querySelector('.check-radial-overlay').hidden, true);
+    menu.getAnimations = () => [];
+    toggle.click(); opcoes[0].click(); opcoes[0].click();
+    assert.deepEqual(h.navigation, [['financeiro']]);
+});
+
+test('CAL-02.1: invalidacao anual preserva resumo; mes e falha limpam menu e assinaturas', () => {
+    for (const acao of ['ano', 'mes', 'erro']) {
+        const h = setup({ mobile:true }); h.select('2026-12-09');
+        const resumo = h.status.querySelector('p');
+        const retorno = {menuAberto:() => false, fecharMenu() {}}; h.app.retornoInterface = retorno;
+        h.status.querySelector('.check-calendario-adicionar').click();
+        if (acao === 'ano') h.setYear(2027);
+        if (acao === 'mes') h.next.click();
+        if (acao === 'erro') { h.setError('estudo'); h.event(); }
+        assert.equal(h.document.querySelectorAll('.check-radial-menu').length, 0);
+        assert.equal(h.document.querySelectorAll('.check-radial-overlay').length, 0);
+        assert.equal(h.status.querySelectorAll('.check-calendario-adicionar').length, 0);
+        assert.equal(h.win.listeners.resize.length, 0); assert.equal(h.app.retornoInterface, retorno);
+        if (acao === 'ano') { assert.equal(h.status.querySelector('p'), resumo); h.select('2027-12-09'); assert.equal(h.status.querySelectorAll('.check-calendario-adicionar').length, 1); }
+    }
+});
+
+test('CAL-02.3: camada fora do painel, fundo inert, reserva e restauracao apos toque externo', () => {
+    const h = setup({mobile:true}); h.select('2026-12-09');
+    const filhos = [...h.status.children], titulo = h.status.querySelector('strong');
+    const toggle = h.status.querySelector('.check-calendario-adicionar');
+    h.win.scrollX = 2; h.win.scrollY = 120; h.status.scrollTop = 9;
+    h.panel.inert = true;
+    toggle.click();
+    const camada = h.document.querySelector('.check-radial-overlay');
+    assert.equal(camada.parentNode, h.document.body);
+    assert.equal(camada.hidden, false); assert.equal(camada.attributes['aria-modal'], 'true');
+    assert.equal(h.status.children.length, filhos.length);
+    assert.equal(h.status.querySelector('strong'), titulo);
+    assert.equal(h.status.querySelectorAll('.check-radial-reserva').length, 1);
+    assert.equal(h.status.querySelector('.check-calendario-adicionar'), null);
+    assert.equal(h.panel.inert, true);
+    assert.equal(h.document.body.children.filter(el => el !== camada).every(el => el.inert), true);
+    h.win.scrollY = 160; h.status.scrollTop = 12;
+    camada.querySelector('.check-radial-backdrop').click();
+    assert.equal(camada.hidden, true); assert.equal(toggle.focused, true);
+    assert.equal(toggle.parentNode, h.status.querySelector('.check-radial-reserva'));
+    assert.equal(h.win.scrollY, 120); assert.equal(h.win.scrollX, 2); assert.equal(h.status.scrollTop, 9);
+    assert.equal(h.panel.inert, true); // Nunca remover um bloqueio anterior.
+    toggle.click(); assert.equal(h.document.querySelectorAll('.check-radial-overlay').length, 1);
+    assert.equal(camada.querySelectorAll('.check-radial-item').length, 5);
+    assert.equal(camada.querySelectorAll('.check-radial-ray').length, 5);
+    assert.equal(h.win.listeners.resize.length, 1);
+    camada.fire('keydown', {key:'Tab',shiftKey:true});
+    assert.equal(h.document.activeElement.attributes['aria-label'], 'Lembrete');
+});
+
+test('CAL-03.1: consultas ausentes nos cinco modulos, tempo, ano e ciclo radial', () => {
+    const registros = Object.fromEntries(modules.map(m => [m, [record('Pendente ' + m, {
+        data:'2026-12-08', dataPrazo:'2026-12-08', tipo:m === 'estudo' ? 'atividade' : 'despesa'
+    })]]));
+    const semConsultas = h => {
+        const consultas = h.document.querySelectorAll('button').filter(b => /^Ver pendências de /.test(b.textContent));
+        assert.equal(consultas.length,0);
+    };
+    for (const modulo of modules) {
+        const h = setup({mobile:true,records:{[modulo]:registros[modulo]}});
+        h.select('2026-12-08'); semConsultas(h);
+        assert.match(h.status.textContent,/Há 1 plano pendente nesta data/);
+        assert.equal(h.status.querySelectorAll('li').length,1);
+    }
+    const h = setup({mobile:true,records:registros}); h.select('2026-12-08'); semConsultas(h);
+    assert.match(h.status.textContent,/Há 5 planos pendentes nesta data/);
+    assert.equal(h.day('2026-12-08').classList.contains('tem-pendencia'),true);
+    h.setClock([2026,11,9,11,30]); h.tick(); semConsultas(h);
+    assert.match(h.status.textContent,/Há 5 planos pendentes nesta data/);
+    const titulo = h.status.querySelector('strong'), resumo = h.status.querySelector('p');
+    h.status.querySelector('.check-calendario-adicionar').click(); semConsultas(h);
+    assert.equal(h.document.querySelectorAll('.check-radial-item').length,5);
+    assert.equal(h.document.querySelectorAll('.check-radial-ray').length,5);
+    assert.equal(h.document.querySelectorAll('.check-calendario-acao').length,0);
+    assert.equal(h.document.querySelectorAll('.check-radial-confirmacao').length,0);
+    h.document.querySelector('.check-radial-backdrop').click(); semConsultas(h);
+    assert.equal(h.status.querySelector('strong'),titulo);
+    assert.equal(h.status.querySelector('p'),resumo);
+    h.setYear(2027); semConsultas(h);
+    assert.equal(h.status.querySelector('strong'),titulo);
+    assert.match(h.status.textContent,/Há 5 planos pendentes nesta data/);
+    assert.equal(h.document.querySelectorAll('.check-radial-overlay').length,0);
+    assert.deepEqual(h.navigation,[]);
+});
+
+test('CAL-03.3: cinco icones usam Ver detalhes uma vez apos fechar e liberar o fundo', async () => {
+    for (const [indice, modulo] of modules.entries()) {
+        const h = setup({mobile:true}); h.select('2026-12-09');
+        const toggle = h.status.querySelector('.check-calendario-adicionar'); toggle.click();
+        const camada = h.document.querySelector('.check-radial-overlay'), menu = camada.querySelector('.check-radial-menu');
+        const opcoes = menu.querySelectorAll('.check-radial-item');
+        assert.equal(camada.querySelector('.check-radial-confirmacao'),null);
+        assert.equal(camada.querySelector('.check-calendario-acao'),null);
+        assert.equal(h.document.querySelector('select').value,'');
+        assert.equal(opcoes.every(b => b.attributes['aria-checked'] === 'false'),true);
+        let concluir;
+        const finished = new Promise(resolve => { concluir = resolve; });
+        menu.getAnimations = () => menu.classList.contains('is-open') ? [] : [{playState:'running',transitionProperty:'transform',finished}];
+        const abrir = h.app.abrirModulo;
+        h.app.abrirModulo = (...args) => {
+            assert.equal(camada.hidden,true); assert.equal(h.panel.inert,false); assert.equal(toggle.focused,true);
+            abrir(...args);
+        };
+        opcoes[indice].click(); opcoes[indice].click(); opcoes[(indice + 1) % 5].click();
+        assert.equal(opcoes[indice].attributes['aria-checked'],'true');
+        assert.equal(opcoes.filter(b => b.attributes['aria-checked'] === 'true').length,1);
+        assert.equal(camada.hidden,false); assert.equal(h.panel.inert,true); assert.deepEqual(h.navigation,[]);
+        concluir();
+        await finished;
+        // Aguarda catch -> Promise.all -> then da VM, nao um numero fixo de microtasks.
+        await new Promise(resolve => setImmediate(resolve));
+        assert.deepEqual(h.navigation,[[modulo]]);
+    }
+});
+
+test('CAL-03.2: cancelamento externo, Escape e Voltar anulam navegacao pendente', async () => {
+    for (const cancelar of ['externo','Escape','Voltar']) {
+        const h = setup({mobile:true}); h.select('2026-12-09');
+        h.app.retornoInterface = {menuAberto:() => false,fecharMenu(){}};
+        h.status.querySelector('.check-calendario-adicionar').click();
+        const camada = h.document.querySelector('.check-radial-overlay'), menu = camada.querySelector('.check-radial-menu');
+        const opcoes = menu.querySelectorAll('.check-radial-item');
+        camada.fire('keydown',{key:'End'}); camada.fire('keydown',{key:'ArrowLeft'});
+        assert.equal(h.document.activeElement,opcoes[3]);
+        assert.equal(opcoes.every(b => b.attributes['aria-checked'] === 'false'),true);
+        assert.deepEqual(h.navigation,[]);
+        let concluir;
+        const finished = new Promise(resolve => { concluir = resolve; });
+        menu.getAnimations = () => menu.classList.contains('is-open') ? [] : [{playState:'running',transitionProperty:'transform',finished}];
+        opcoes[3].click();
+        if (cancelar === 'externo') camada.querySelector('.check-radial-backdrop').click();
+        if (cancelar === 'Escape') camada.fire('keydown',{key:'Escape'});
+        if (cancelar === 'Voltar') h.app.retornoInterface.fecharMenu();
+        concluir();
+        await finished;
+        // Inclui a finalizacao da versao vigente apos o cancelamento.
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(camada.hidden,true); assert.equal(h.panel.inert,false); assert.deepEqual(h.navigation,[]);
+    }
 });

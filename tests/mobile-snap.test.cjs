@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const fonte = fs.readFileSync(path.join(__dirname, '../mobile.js'), 'utf8').split('/* ==========================================================')[0];
 function ambiente(altura = 844) {
-    let tempo = 2000, margem = '', prioridade = '', interna = false, bloqueado = false;
+    let tempo = 2000, margem = '', prioridade = '', interna = false, bloqueado = false, radialAberto = false;
     const eventos = {}, tarefas = new Map(), chamadas = [];
     const ouvir = (nome, fn) => { (eventos[nome] ||= []).push(fn); };
     const estilo = { getPropertyValue: () => margem, getPropertyPriority: () => prioridade,
@@ -18,7 +18,8 @@ function ambiente(altura = 844) {
     const cabecalho = { getBoundingClientRect: () => ({ bottom: 80 - contexto.scrollY }) };
     const rodape = { style: estilo, getBoundingClientRect: () => ({ height: 48 }) };
     const documento = { hidden: false, activeElement: null, body: { matches: () => false },
-        scrollingElement: raiz, querySelector: s => s === '.grade-cards' ? faixa : s === '.rodape' ? rodape : s === 'header.cabecalho' ? cabecalho : null,
+        scrollingElement: raiz, querySelector: s => s === '.grade-cards' ? faixa : s === '.rodape' ? rodape : s === 'header.cabecalho' ? cabecalho :
+            s === 'dialog[open], .check-radial-overlay:not([hidden])' && radialAberto ? {} : null,
         querySelectorAll: () => [{ getBoundingClientRect: () => ({ top: 100 - contexto.scrollY, bottom: 140 - contexto.scrollY }) }, { getBoundingClientRect: () => ({ top: 150 - contexto.scrollY, bottom: 190 - contexto.scrollY }) }], addEventListener: ouvir };
     const contexto = { document: documento, innerWidth: 390, scrollY: 0, reduzido: false,
         performance: { now: () => tempo }, getComputedStyle: () => ({ paddingTop: '10',
@@ -47,7 +48,8 @@ function ambiente(altura = 844) {
         emitir('touchend', { touches: [], changedTouches: [{ clientX: x + dx, clientY: 400 - dy }] });
     }
     return { contexto, documento, raiz, alvo, estilo, chamadas, emitir, esperar, gesto,
-        interna: () => { interna = true; }, bloquear: () => { bloqueado = true; } };
+        interna: () => { interna = true; }, bloquear: () => { bloqueado = true; },
+        radial: aberto => { radialAberto = aberto; } };
 }
 for (const altura of [800, 844]) {
     for (const origem of [0, 1]) {
@@ -68,6 +70,15 @@ test('MOB-03.6: abertura, toque e scroll isolado nao disparam', () => {
     const a = ambiente(); assert.equal(a.chamadas.length, 0); assert.equal(a.estilo.getPropertyValue(), '');
     a.gesto(2, { deslocamento: 0 }); a.esperar(); assert.equal(a.chamadas.length, 0);
     a.contexto.scrollY = 80; a.emitir('scroll'); a.esperar(); assert.equal(a.chamadas.length, 0);
+    // CPD-06.1: gesto no backdrop nao prepara rodape nem agenda encaixe; fechar libera o snap.
+    for (const altura of [800, 844]) {
+        const b = ambiente(altura); b.contexto.innerWidth = altura === 800 ? 360 : 390;
+        const alturaOriginal = b.raiz.scrollHeight;
+        b.radial(true); b.gesto(80, {deslocamento:0}); b.esperar();
+        assert.equal(b.chamadas.length, 0); assert.equal(b.contexto.scrollY, 0);
+        assert.equal(b.raiz.scrollHeight, alturaOriginal); assert.equal(b.estilo.getPropertyValue(), '');
+        b.radial(false); b.gesto(110); b.esperar(); assert.equal(b.contexto.scrollY, 390);
+    }
 });
 test('MOB-03.6: rapido antecipa 50%, lento incompleto nao', () => {
     const a = ambiente(); a.gesto(60, { duracao: 100 }); a.esperar(); assert.equal(a.contexto.scrollY, 390);

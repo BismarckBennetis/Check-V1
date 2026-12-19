@@ -517,3 +517,131 @@ ressalvas e o encerramento do CPD-05 em 18/12/2026.
 Decisao: preservar codigo e snapshots homologados.
 Reabrir a investigacao mediante nova evidencia concreta.
 Encerramento operacional condicionado ao commit e push.
+
+
+## CKP-369 / CAL-01.1 - Calendario flutuante - 18/12/2026
+
+- Botao (+) visual unico apos selecao explicita,80% da largura da celula,3px acima, tokens verdes existentes e area de toque44px; sem acao de cadastro. Estado dataSelecionada reutilizado, remocao por perda de selecao/mes/ano e reposicionamento por geometria. [Funcoes, seletores, testes, comandos e DF3](DECISOES_TECNICAS.md#ckp-369--cal-011---botao-flutuante-do-calendario---18122026).
+- Branch feat/android-apk, base bde24c7 conferidas; alteracoes locais nao verificadas. Sem testes/check, sincronizacao, compilacao ou commit/push. Homologacao Android pendente do operador.
+
+
+## CKP-369 / CAL-01.2 - Refinamento flutuante - 18/12/2026
+
+- Botao somente em data explicitamente selecionada sem registros reais, inclusive concluidos; dados centrais reutilizados. Vao8px,80%/centro preservados; circulo protegido contra minimos genericos, pseudoarea44px sem pintura. [Decisoes, testes e DF3](DECISOES_TECNICAS.md#ckp-369--cal-012---data-vazia-vao8px-e-circulo---18122026).
+- Sem testes/check, sincronizacao, compilacao ou commit/push; CAL-01.1 local e evidencias preservadas. Aguardar operador e homologacao Android.
+
+
+## CKP-369 / CAL-01.3 - Indicadores simultaneos - 18/12/2026
+
+- Separadas condicoes de abertas vencidas/nao vencidas com classificacao temporal existente. Pseudoelementos5px vermelho/esquerda e verde/direita, gap4px; unico ponto centralizado; concluido/historico preservados sem novas regras de prazo. (+) continua ausente para qualquer registro salvo. [Decisoes, testes e DF3](DECISOES_TECNICAS.md#ckp-369--cal-013---indicadores-simultaneos---18122026).
+- Check406/406 da base informado pelo operador; novo escopo nao executado. Sem testes/check, sincronizacao, compilacao ou commit/push; evidencias preservadas e homologacao pendente.
+
+
+## CKP-369 / CAL-01.4 - Acao no painel da data - 18/12/2026
+
+- (+)32px no fluxo do painel, antes da data/mensagem, substitui +Criar Plano mobile pelo mesmo handler/seletor de cinco modulos/data. Condicao de data vazia real mantida. Excluidos offsets/diametro proporcional/ResizeObserver/overflow/empilhamento exclusivos antigos; CAL-01.3 preservada. [Decisoes, testes e DF3](DECISOES_TECNICAS.md#ckp-369--cal-014---acao-circular-no-painel-da-data---18122026).
+- Check408/408 anterior informado; novo escopo nao executado. Sem testes/check, sincronizacao, compilacao, snapshots ou commit/push. Evidencias preservadas, homologacao pendente.
+
+
+## CKP-369 / CAL-01.5 - Botao universal - 18/12/2026
+
+- Por decisao do proprietario, removida somente condicao !registros.length do circular mobile em mostrarSelecao. Datas ocupadas/concluidas tambem permitem criar plano; erro de leitura continua protegido. CAL-01.2 substituida apenas nesse requisito; CSS/CAL-01.3/fluxo CAL-01.4 intactos. [Decisoes, testes e DF3](DECISOES_TECNICAS.md#ckp-369--cal-015---exibicao-universal-da-acao-circular---18122026).
+- Testes adaptados sem execucao; sem check, sincronizacao, compilacao, snapshots ou commit/push. Evidencias e base local preservadas; aguardar operador.
+
+
+## CKP-369 / CAL-01.5.1 - Navegacao anual - 18/12/2026
+
+- Falha407/408 informada: selecao era zerada mas painel antigo nao era limpo na troca de ano. Acrescentada uma chamada limparElemento(avisoCalendario) ao invalidar selecao anual. Teste/assercao mantidos. [Causa e DF3](DECISOES_TECNICAS.md#ckp-369--cal-0151---limpeza-na-navegacao-anual---18122026).
+- Sem testes/check, sincronizacao, compilacao, snapshots ou commit/push. CSS e fluxos intactos; evidencias preservadas, aguardar operador.
+
+
+## CKP-369 / CAL-01.5.2 - Resumo anual preservado - 18/12/2026
+
+- Regressao407/408 informada: limpeza integral CAL-01.5.1 removia resumo preservado pelo contrato anual. Substituida somente por remocao do circular quando presente. Ambos os testes/assercões originais intactos; nova selecao continua renderizando normalmente. [Causa e DF3](DECISOES_TECNICAS.md#ckp-369--cal-0152---compatibilidade-do-resumo-anual---18122026).
+- Sem testes/check, sincronizacao, compilacao, snapshots ou commit/push. Evidencias preservadas; aguardar operador.
+
+## CAL-02.1 - Menu radial do Calendario - 18/12/2026
+
+- Base radial fornecida integrada localmente em calendario/painel.js/mobile.css: cinco SVGs originais, cores existentes, selecao/Continuar/data preservados, painel expansivel e fechamento pelo contrato Voltar existente. Grade, indicadores duplos e resumo anual preservados.
+- Testes unitarios/E2E direcionados preparados; nenhuma execucao, Git, snapshots, sincronizacao ou compilacao. Homologacao Mobile-360/Mobile-390 e Android pendentes; evidencias anteriores preservadas.
+- [Implementacao, medidas, comandos exclusivos do operador, limitacoes e DF3 PRE48/37](DECISOES_TECNICAS.md#cal-021---menu-radial-do-calendario---18122026). POS/modelo efetivo/consumo indisponiveis; estimativas manuais, nao medicao.
+
+## CAL-02.2 - Refinamento visual radial - 18/12/2026
+
+- SVG selecionado branco, Compromisso completo preservando SVG aninhado, simbolo central vetorial simetrico e cinco raios sincronizados. Geometria, paleta, intensidade dos botoes e contratos CAL-01/CAL-02.1 preservados.
+- Causa Compromisso: seletor descendente redimensionava/rotacionava tambem o SVG interno. Centro textual dependia da caixa da fonte. [Causas, alteracoes e DF3](DECISOES_TECNICAS.md#cal-022---refinamento-visual-radial---18122026).
+- Testes unitarios/E2E preparados, nao executados. Sem snapshots, sincronizacao, compilacao, commit ou push; evidencias anteriores preservadas. Aguardar operador e homologacao visual Android.
+
+## CAL-02.3 - Menu radial flutuante - 18/12/2026
+
+- Camada fixa no body com ofuscamento, reserva41px sem reflow, raio/centro seguros incluindo Continuar, controles existentes movidos sem clones. Refino CAL-02.2 e contratos CAL-01 preservados; cascata e controlador Android apenas consultados.
+- [Estrategia, ciclo, testes preparados, limitacoes e DF3](DECISOES_TECNICAS.md#cal-023---menu-radial-flutuante-com-ofuscamento---18122026). PRE66/40 informado; POS e medicoes restantes pendentes. Ausencia de metricas nao bloqueia futuras implementacoes, conforme decisao expressa do operador.
+- Sem testes/check, snapshots, sincronizacao, compilacao, commit ou push. Evidencias preservadas; aguardar execucao pelo operador e homologacao Android.
+
+## CAL-03.0 — Checkpoint confirmado e inventário — 18/12/2026
+
+- CAL-02.3: **check412/412**, **zero falhas, cancelamentos, skipped e TODO**, duração **11,73 segundos**, resultado confirmado pelo operador, não reexecutado pelo agente. **E2E e homologação Android pendentes. CPD-06 permanece aberto.**
+- [Inventário completo dos botões](CAL-03.0_INVENTARIO_BOTOES_CALENDARIO.md): cadastro, cinco opções radiais, Continuar e consultas deduplicadas por módulo; máximo12 botões no DOM associado, sete disponíveis na camada aberta ou seis no painel recolhido. Registro das exclusividades e preservação anual.
+- Etapa exclusivamente documental; nenhuma alteração em produção/CSS/testes ou execução de validações/publicação. [DF3 e decisão documental](DECISOES_TECNICAS.md#cal-030--checkpoint-e-inventário--18122026). Métricas atuais não informadas ficam pendentes, sem bloqueio.
+
+## CAL-03.1 — Remoção das consultas de pendências — 18/12/2026
+
+- Excluído somente o bloco de deduplicação/geração e callbacks das cinco consultas em calendario/painel.js. Nenhuma ocultação; helpers de cadastro/fallback e estilos compartilhados preservados; menu radial intacto.
+- [Inventário histórico com adendo vigente](CAL-03.0_INVENTARIO_BOTOES_CALENDARIO.md#adendo-vigente--cal-031--18122026): máximo7 botões associados, sete disponíveis no radial aberto ou um no painel recolhido. Resumo/indicadores/dados preservados.
+- Um teste adaptado e um acrescentado:36 previstos no arquivo; agregado413 somente se mantida a base412. Não executados. [Registro técnico/DF3](DECISOES_TECNICAS.md#cal-031--remoção-integral-das-consultas--18122026). CPD-06 aberto; E2E/Android pendentes. Nenhum check/sincronização/compilação/snapshot/commit/push.
+
+## CAL-03.2 — Cadastro direto pelos ícones radiais — 18/12/2026
+
+- Continuar e contêiner de confirmação eliminados do mobile, incluindo cálculos/espaço/estilos exclusivos. Ícones confirmam cadastro após fechar; sem seleção inicial automática. Teclado percorre foco e confirma com Enter/Espaço. Cancelamento não abre formulário.
+- [Inventário vigente com histórico preservado](CAL-03.0_INVENTARIO_BOTOES_CALENDARIO.md#adendo-vigente--cal-032--18122026): máximo6 botões associados. Radial, dados, resumo, indicadores e CAL-03.1 preservados. Consumidor legado não mobile e helpers compartilhados mantidos.
+- [Decisões e DF3](DECISOES_TECNICAS.md#cal-032--eliminação-de-continuar-no-mobile--18122026).38 unitários previstos no arquivo (+2); dois cenários E2E novos por projeto. Nada executado, sem aprovação inferida. CPD-06 aberto; Android/E2E pendentes.
+
+## CAL-03.2.1 — Espera assíncrona dos testes — 18/12/2026
+
+- Operador informou check413/415, duas falhas,11,23s. Duas esperas por microtasks nos testes não aguardavam finished.catch → Promise.all → then/finalização do controlador na VM.
+- Substituídas exclusivamente por await finished seguido de setImmediate, sem atraso arbitrário ou alteração de assertions/produção. [Causa e DF3](DECISOES_TECNICAS.md#cal-0321--sincronização-determinística-dos-testes--18122026).
+- Contagem mantida:38 no arquivo/415 agregados previstos. Nada executado; reexecução pelo operador pendente. CPD-06 aberto; E2E/Android pendentes; evidências preservadas.
+
+
+## CAL-03.3 ? Navega??o direta mobile ? 18/12/2026
+
+Base CAL-03.2.1 aprovada e check415/415 informados pelo operador. Cinco ?cones reutilizam Ver detalhes sem formul?rio/data; foco por toque ajustado somente no outline n?o focus-visible. Implementa??o local pendente de homologa??o; CPD-06 aberto. Nenhuma execu??o/publica??o;415 unit?rios esperados, E2E14 por projeto mobile (28), contagem est?tica. [Contrato, altera??es, evid?ncias e DF3 PR?0/43](DECISOES_TECNICAS.md#cal-033--navega??o-direta-e-foco-mobile--18122026).
+
+## CPD-06.1 — Regressões E2E mobile — 18/12/2026
+
+Base do operador:415/415 unitários/integrados e454/478 E2E;24 falhas em360×800/390×844. Primeiro inline restaurado ao conteúdo homologado, hashes originais preservados; guarda do scroll snap exclui radial aberto/fechando. Testes ajustados por causa demonstrada, sem reduzir cobertura/contagem, sem CSS/redesign/dependências. [Sete grupos, causas comprovadas, correções e riscos](DECISOES_TECNICAS.md#cpd-061--correção-localizada-das-regressões-mobile--18122026).
+
+Nenhuma execução de testes/check/E2E/sync/build/snapshots/commit/push. Meta415/415 e478/478 pendente do operador, não aprovação. Causa específica do não fechamento do backdrop Mobile-360 ainda não conclusiva; guard do snap corrige defeito demonstrado390, sem inferir que resolveu360. CPD-06 aberto, sem nova ressalva autorizada. DF3 PRÉ4/43; PÓS a informar; demais métricas indisponíveis em campos separados, sem inventar valores. GPT-6.1 Médio solicitado, configuração efetiva não confirmada.
+
+## CPD-06.2 — Quatro residuais mobile — 19/12/2026
+
+Operador confirmou CPD-06.1: check415/415, E2E direcionado34/38 e CSP integralmente aprovada;20/24 falhas eliminadas. DF3 CPD-06.1 PRÉ4/43→PÓS12/44, consumo+8/+1pp. Nova base CPD-06.2 PRÉ12/44, PÓS a informar; GPT-6.1 Baixo solicitado sem confirmação efetiva.
+
+CAL-02.2: raiz do SVG Rotina não declara fill; contrato corrigido somente no teste por comparação estrutural e preenchimento efetivo com original, mantendo seleção branca e Compromisso aninhado. CAL-02.3: causa do não fechamento ainda não comprovada; preparada instrumentação opcional CAL_BACKDROP_DIAGNOSTICO=1 com JSON anexo e remoção dos listeners em finally. [Fatos, riscos e comando exclusivo para execução pelo operador](DECISOES_TECNICAS.md#cpd-062--svg-e-diagnóstico-residual-do-backdrop--19122026). Sem alterações de produção/CSP/snap ou execução de testes/check/E2E/sync/build/snapshots/commit/push. CPD-06 aberto; quatro casos aguardam execução, duas falhas de backdrop ainda sem correção funcional demonstrada. Evidências preservadas.
+
+## CPD-06 — Homologacao final do Calendario — 19/12/2026
+
+- Branch: feat/android-apk.
+- Escopo exclusivo Mobile e Android.
+- Implementacoes CAL-01, CAL-02 e CAL-03 homologadas.
+- Testes unitarios e integrados: 415/415 (100%).
+- E2E consolidado: 474/478 (99,16%).
+- Total automatizado: 889/893 (99,55%).
+- Homologacao fisica Android: 7/7.
+- Seguranca CSP aprovada.
+- Regressao consolidada em duas execucoes:
+  412 aprovados inicialmente e 62/62 na retomada.
+- Timeout de responsividade nao reproduzido na retomada.
+- Nenhum teste pendente de execucao.
+- Quatro falhas residuais expressamente aceitas pelo proprietario:
+  - CAL-02.2: divergencia de tonalidade SVG em Mobile-360 e Mobile-390.
+  - CAL-02.3: fechamento por backdrop em Mobile-360 e Mobile-390.
+- Ressalvas nao equivalem a testes aprovados.
+- Comportamentos correspondentes aprovados no Android fisico.
+- Causas residuais nao integralmente determinadas.
+- Reabrir investigacao somente diante de evidencia concreta
+  de regressao ou impacto funcional.
+- PROT-TEST-01: N3, regressao completa consolidada.
+- Homologacao tecnica aprovada com ressalvas.
+- Commit e push pendentes.
+- Merge com main nao autorizado.

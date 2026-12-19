@@ -14,6 +14,38 @@
     var estadoTemporal;
     var acompanharPeriodoAtual = true;
     var dataCriacaoPlano = null;
+    var menuRadial = null;
+    var RADIAL_MODULES = [
+        { id: "financeiro", color: "#007C38" },
+        { id: "estudo", color: "#14B961" },
+        { id: "rotina", color: "#25D979" },
+        { id: "compromisso", color: "#39DC83" },
+        { id: "lembrete", color: "#8AF5B8" }
+    ];
+
+    function posicionarOpcoesRadiais(menu, botoes, raioSeguro) {
+        var raio = Math.max(0, Math.min(110, (menu.clientWidth - 78) / 2));
+        if (typeof raioSeguro === "number") raio = Math.min(raio, raioSeguro);
+        menu.style.setProperty("--radial-radius", raio + "px");
+        botoes.forEach(function (botao, indice) {
+            var angulo = (-90 + indice * 72) * Math.PI / 180;
+            botao.style.setProperty("--radial-index", String(indice));
+            botao.style.setProperty("--radial-x", Math.cos(angulo) * raio + "px");
+            botao.style.setProperty("--radial-y", Math.sin(angulo) * raio + "px");
+        });
+        menu.querySelectorAll(".check-radial-ray").forEach(function (linha) {
+            linha.style.setProperty("--radial-ray-length", Math.max(0, raio - 48) + "px");
+        });
+    }
+
+    function limparMenuRadial() {
+        if (!menuRadial) return;
+        menuRadial.fechar(false);
+        [menuRadial.camada, menuRadial.reserva].forEach(function (elemento) {
+            if (elemento.parentNode) elemento.parentNode.removeChild(elemento);
+        });
+        menuRadial = null;
+    }
 
     function obterEstadoTemporal() {
         return eventTarget.CheckClock ? eventTarget.CheckClock.obterEstado() : estadoTemporal;
@@ -182,9 +214,19 @@
         var app = configuracao.obterApp();
         var status = document.querySelector(".check-calendario-status");
         if (!status) return;
+        if (menuRadial && menuRadial.chave === chave) {
+            menuRadial.alternar();
+            return;
+        }
+        var mobile = typeof eventTarget.matchMedia === "function" &&
+            eventTarget.matchMedia("(max-width: 652px)").matches;
+        var acionador = mobile && status.querySelector(".check-calendario-adicionar");
+        if (mobile && !acionador) return;
         dataCriacaoPlano = chave;
-        app.limpar(status);
-        status.appendChild(app.elemento("strong", "", "Criar plano em " + app.formatarData(chave)));
+        if (!acionador) {
+            app.limpar(status);
+            status.appendChild(app.elemento("strong", "", "Criar plano em " + app.formatarData(chave)));
+        }
         var rotulo = app.elemento("label", "check-calendar-module-select");
         rotulo.appendChild(app.elemento("span", "", "Módulo"));
         var seletor = app.elemento("select");
@@ -195,18 +237,252 @@
             seletor.appendChild(opcao);
         });
         rotulo.appendChild(seletor);
-        status.appendChild(rotulo);
-        status.appendChild(app.criarBotao(
-            "Continuar",
-            "check-calendario-acao",
-            function () {
-                dataCriacaoPlano = null;
-                app.abrirModulo(seletor.value, {
-                    abrirFormulario: true,
-                    data: chave
-                });
+        function abrirCadastro() {
+            dataCriacaoPlano = null;
+            app.abrirModulo(seletor.value, { abrirFormulario: true, data: chave });
+        }
+        if (!acionador) {
+            status.appendChild(rotulo);
+            // Consumidor legado fora da apresentacao radial mobile.
+            status.appendChild(app.criarBotao("Continuar", "check-calendario-acao", abrirCadastro));
+            return;
+        }
+        // O select continua sendo a fonte da selecao; os radios so mudam sua apresentacao.
+        var menu = app.elemento("div", "check-radial-menu");
+        var reserva = app.elemento("div", "check-radial-reserva");
+        status.insertBefore(reserva, acionador);
+        var camada = app.elemento("div", "check-radial-overlay");
+        camada.hidden = true;
+        camada.setAttribute("role", "dialog");
+        camada.setAttribute("aria-modal", "true");
+        camada.setAttribute("aria-label", "Criar plano na data selecionada");
+        var fundo = app.elemento("div", "check-radial-backdrop");
+        fundo.setAttribute("aria-hidden", "true");
+        var flutuante = app.elemento("div", "check-radial-floating");
+        camada.appendChild(fundo);
+        camada.appendChild(flutuante);
+        flutuante.appendChild(menu);
+        document.body.appendChild(camada);
+        menu.appendChild(acionador);
+        acionador.classList.add("check-radial-toggle");
+        // Simbolo simetrico: nao depende da linha de base do glifo textual.
+        acionador.textContent = "";
+        var simbolo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        [["viewBox", "0 0 24 24"], ["width", "16"], ["height", "16"],
+            ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "3"],
+            ["stroke-linecap", "round"], ["aria-hidden", "true"]].forEach(function (atributo) {
+            simbolo.setAttribute(atributo[0], atributo[1]);
+        });
+        var tracos = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        tracos.setAttribute("d", "M6 12H18M12 6V18");
+        simbolo.appendChild(tracos);
+        acionador.appendChild(simbolo);
+        acionador.setAttribute("aria-controls", "check-calendario-modulos");
+        var opcoes = app.elemento("div", "check-radial-opcoes");
+        opcoes.id = "check-calendario-modulos";
+        opcoes.setAttribute("role", "radiogroup");
+        opcoes.setAttribute("aria-label", "Escolher módulo para o plano");
+        menu.appendChild(opcoes);
+        rotulo.classList.add("check-radial-seletor-fonte");
+        rotulo.setAttribute("aria-hidden", "true");
+        seletor.tabIndex = -1;
+        seletor.setAttribute("aria-hidden", "true");
+        flutuante.appendChild(rotulo);
+        var originais = Array.prototype.slice.call(document.querySelectorAll("#navegacao-global .botao-menu"));
+        var botoes = RADIAL_MODULES.map(function (modulo, indice) {
+            var linha = document.createElement("span");
+            linha.className = "check-radial-ray";
+            linha.setAttribute("aria-hidden", "true");
+            linha.style.setProperty("--radial-angle", (-90 + indice * 72) + "deg");
+            linha.style.setProperty("--radial-index", String(indice));
+            linha.style.setProperty("--radial-color", modulo.color);
+            menu.insertBefore(linha, menu.firstChild);
+            var botao = app.criarBotao("", "check-radial-item", function () {
+                if (emTransicao() || !menu.classList.contains("is-open")) return;
+                seletor.value = modulo.id;
+                atualizarSelecao();
+                navegacaoAoFechar = function () { app.abrirModulo(modulo.id); };
+                definirAberto(false, true);
+            });
+            botao.setAttribute("role", "radio");
+            botao.setAttribute("aria-label", nomesModulos[modulo.id]);
+            botao.style.setProperty("--radial-color", modulo.color);
+            var original = originais.filter(function (item) {
+                return item.textContent.trim() === nomesModulos[modulo.id];
+            })[0];
+            var svg = original && original.querySelector("svg");
+            if (svg) botao.appendChild(svg.cloneNode(true));
+            opcoes.appendChild(botao);
+            return botao;
+        });
+        seletor.value = "";
+        function atualizarSelecao() {
+            botoes.forEach(function (botao, indice) {
+                var selecionado = seletor.value === RADIAL_MODULES[indice].id;
+                botao.classList.toggle("is-selected", selecionado);
+                botao.setAttribute("aria-checked", String(selecionado));
+            });
+        }
+        function emTransicao() {
+            return typeof menu.getAnimations === "function" && menu.getAnimations({ subtree: true }).some(function (animacao) {
+                return animacao.playState === "running" && animacao.transitionProperty === "transform";
+            });
+        }
+        var retornoOriginal = null, retornoIntegrado = null;
+        var bloqueados = [], origem = null, versao = 0, devolverFocoAoFechar = false, navegacaoAoFechar = null;
+        function reposicionar() {
+            var viewport = eventTarget.visualViewport;
+            var largura = viewport ? viewport.width : eventTarget.innerWidth;
+            var altura = viewport ? viewport.height : eventTarget.innerHeight;
+            var esquerda = viewport ? viewport.offsetLeft : 0;
+            var topo = viewport ? viewport.offsetTop : 0;
+            var estilo = eventTarget.getComputedStyle(camada);
+            var margemX = Math.max(8, parseFloat(estilo.paddingLeft) || 0, parseFloat(estilo.paddingRight) || 0);
+            var margemY = Math.max(8, parseFloat(estilo.paddingTop) || 0, parseFloat(estilo.paddingBottom) || 0);
+            var area = Math.max(0, Math.min(290, largura - 2 * margemX, altura - 2 * margemY));
+            camada.style.setProperty("--radial-area", area + "px");
+            var rect = reserva.getBoundingClientRect();
+            var x = rect.left + rect.width / 2;
+            var y = rect.top + 22;
+            var metade = area / 2;
+            x = Math.min(Math.max(x, esquerda + margemX + metade), esquerda + largura - margemX - metade);
+            y = Math.min(Math.max(y, topo + margemY + metade), topo + altura - margemY - metade);
+            camada.style.setProperty("--radial-center-x", x + "px");
+            camada.style.setProperty("--radial-center-y", y + "px");
+            posicionarOpcoesRadiais(menu, botoes, Math.max(0, metade - 39));
+        }
+        function finalizarFechamento() {
+            if (menu.classList.contains("is-open") || camada.hidden) return;
+            camada.hidden = true;
+            reserva.appendChild(acionador);
+            bloqueados.forEach(function (item) { item.elemento.inert = item.inert; });
+            bloqueados = [];
+            eventTarget.removeEventListener("resize", reposicionar);
+            if (eventTarget.visualViewport) {
+                eventTarget.visualViewport.removeEventListener("resize", reposicionar);
+                eventTarget.visualViewport.removeEventListener("scroll", reposicionar);
             }
-        ));
+            if (retornoIntegrado && app.retornoInterface === retornoIntegrado) app.retornoInterface = retornoOriginal;
+            retornoOriginal = retornoIntegrado = null;
+            dataCriacaoPlano = null;
+            if (origem) {
+                status.scrollTop = origem.painel;
+                if (devolverFocoAoFechar) acionador.focus({ preventScroll: true });
+                if (eventTarget.scrollX !== origem.x || eventTarget.scrollY !== origem.y) {
+                    eventTarget.scrollTo({ left: origem.x, top: origem.y, behavior: "instant" });
+                }
+            }
+            if (navegacaoAoFechar) {
+                var navegar = navegacaoAoFechar;
+                navegacaoAoFechar = null;
+                navegar();
+            }
+        }
+        function definirAberto(aberto, devolverFoco, imediato) {
+            var atual = ++versao;
+            devolverFocoAoFechar = devolverFoco;
+            if (aberto && camada.hidden) {
+                origem = { x: eventTarget.scrollX, y: eventTarget.scrollY, painel: status.scrollTop };
+                camada.hidden = false;
+                seletor.value = "";
+                atualizarSelecao();
+                menu.appendChild(acionador);
+                reposicionar();
+                // Materializa a origem recolhida antes de iniciar a transicao CSS.
+                void menu.offsetWidth;
+                bloqueados = Array.prototype.filter.call(document.body.children, function (elemento) {
+                    return elemento !== camada;
+                }).map(function (elemento) {
+                    var item = { elemento: elemento, inert: elemento.inert };
+                    elemento.inert = true;
+                    return item;
+                });
+                acionador.focus({ preventScroll: true });
+            }
+            menu.classList.toggle("is-open", aberto);
+            camada.classList.toggle("is-open", aberto);
+            acionador.setAttribute("aria-expanded", String(aberto));
+            acionador.setAttribute("aria-label", aberto ? "Fechar módulos" : "Criar plano");
+            botoes.forEach(function (botao) {
+                botao.tabIndex = aberto ? 0 : -1;
+                botao.disabled = !aberto;
+                botao.setAttribute("aria-hidden", String(!aberto));
+            });
+            dataCriacaoPlano = chave;
+            if (aberto) {
+                eventTarget.removeEventListener("resize", reposicionar);
+                eventTarget.addEventListener("resize", reposicionar);
+                if (eventTarget.visualViewport) {
+                    eventTarget.visualViewport.removeEventListener("resize", reposicionar);
+                    eventTarget.visualViewport.removeEventListener("scroll", reposicionar);
+                    eventTarget.visualViewport.addEventListener("resize", reposicionar);
+                    eventTarget.visualViewport.addEventListener("scroll", reposicionar);
+                }
+                // Formularios e dialogos conservam a prioridade no controlador Android existente.
+                if (app.retornoInterface && !retornoIntegrado) {
+                    retornoOriginal = app.retornoInterface;
+                    retornoIntegrado = Object.assign({}, retornoOriginal, {
+                        menuAberto: function () { return true; },
+                        fecharMenu: function () {
+                            navegacaoAoFechar = null;
+                            definirAberto(false, true);
+                        }
+                    });
+                    app.retornoInterface = retornoIntegrado;
+                }
+            } else if (imediato || !emTransicao()) finalizarFechamento();
+            else if (typeof menu.getAnimations === "function") {
+                var animacoes = menu.getAnimations({ subtree: true }).filter(function (animacao) { return animacao.finished; });
+                if (animacoes.length) Promise.all(animacoes.map(function (animacao) {
+                    return animacao.finished.catch(function () {});
+                })).then(function () { if (atual === versao) finalizarFechamento(); });
+            }
+        }
+        seletor.addEventListener("change", atualizarSelecao);
+        function verificarFechamento() {
+            if (!emTransicao()) finalizarFechamento();
+        }
+        menu.addEventListener("transitionend", verificarFechamento);
+        menu.addEventListener("transitioncancel", verificarFechamento);
+        fundo.addEventListener("click", function () { navegacaoAoFechar = null; definirAberto(false, true); });
+        camada.addEventListener("wheel", function (evento) { evento.preventDefault(); }, { passive: false });
+        camada.addEventListener("keydown", function (evento) {
+            if (evento.key === "PageDown" || evento.key === "PageUp") { evento.preventDefault(); return; }
+            if (evento.key === "Tab") {
+                var controles = [acionador].concat(botoes.filter(function (botao) { return !botao.disabled; }));
+                var indiceFoco = controles.indexOf(document.activeElement);
+                evento.preventDefault();
+                controles[(indiceFoco + (evento.shiftKey ? controles.length - 1 : 1)) % controles.length].focus({ preventScroll: true });
+                return;
+            }
+            if (evento.key === "Escape") {
+                evento.preventDefault();
+                navegacaoAoFechar = null;
+                definirAberto(false, true);
+                return;
+            }
+            if (!menu.classList.contains("is-open") || emTransicao()) return;
+            var teclas = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+            if (teclas.indexOf(evento.key) < 0) return;
+            evento.preventDefault();
+            var indice = botoes.indexOf(document.activeElement);
+            if (evento.key === "Home") indice = 0;
+            else if (evento.key === "End") indice = 4;
+            else {
+                var reverso = evento.key === "ArrowLeft" || evento.key === "ArrowUp";
+                indice = indice < 0 ? (reverso ? 4 : 0) : (indice + (reverso ? 4 : 1)) % 5;
+            }
+            botoes[indice].focus({ preventScroll: true });
+        });
+        menuRadial = {
+            chave: chave, status: status, menu: menu, camada: camada, reserva: reserva,
+            fechar: function (foco) { navegacaoAoFechar = null; definirAberto(false, foco, true); },
+            alternar: function () {
+                if (!emTransicao()) definirAberto(!menu.classList.contains("is-open"), true);
+            }
+        };
+        atualizarSelecao();
+        definirAberto(true, false);
     }
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias do Calendario geral.");
@@ -239,6 +515,7 @@
         };
 
         function limparElemento(elemento) {
+            if (elemento === avisoCalendario) limparMenuRadial();
             while (elemento.firstChild) {
                 elemento.removeChild(elemento.firstChild);
             }
@@ -323,6 +600,12 @@
             return encontrados;
         }
 
+        function registroAberto(modulo, registro) {
+            if (modulo === "financeiro") return registro.tipo !== "receita" && !registro.pago;
+            if (modulo === "estudo") return registro.tipo === "atividade" && !registro.concluida;
+            return modulo === "rotina" ? !registro.concluida : !registro.concluido;
+        }
+
         function buscarRegistrosDaData(chave, registros) {
             return registros.filter(function (item) {
                 return dataDoRegistro(item.modulo, item.registro) === chave;
@@ -362,11 +645,31 @@
             if (atalho) atalho.click();
         }
 
+        function criarAcaoPlano(chave, circular) {
+            return criarBotao(circular ? "+" : "+ Criar Plano",
+                circular ? "check-calendario-adicionar" : "check-calendario-acao",
+                function () {
+                    if (configuracao.obterApp() &&
+                        typeof configuracao.obterApp().criarPlanoNaData === "function") {
+                        configuracao.obterApp().criarPlanoNaData(chave);
+                    } else {
+                        abrirModulo("financeiro", chave, true);
+                    }
+                });
+        }
         function mostrarSelecao(chave, todosRegistros, erroDeLeitura, estado) {
             dataSelecionada = chave;
             limparElemento(avisoCalendario);
             if (!chave) return;
 
+            var mobile = typeof eventTarget.matchMedia === "function" &&
+                eventTarget.matchMedia("(max-width: 652px)").matches;
+            var registros = erroDeLeitura ? [] : buscarRegistrosDaData(chave, todosRegistros);
+            if (mobile && !erroDeLeitura) {
+                var botao = criarAcaoPlano(chave, true);
+                botao.setAttribute("aria-label", "Adicionar plano em " + chave.split("-").reverse().join("/"));
+                avisoCalendario.appendChild(botao);
+            }
             var partes = chave.split("-");
             var data = new Date(
                 Number(partes[0]),
@@ -397,7 +700,7 @@
                 avisoCalendario.appendChild(avisoErro);
                 return;
             }
-            var registros = buscarRegistrosDaData(chave, todosRegistros);
+
 
             var pendentes = registros.filter(function (item) {
                 return registroPendente(item.modulo, item.registro, estado);
@@ -407,20 +710,7 @@
                 var vazio = document.createElement("p");
                 vazio.textContent = "Nenhum plano cadastrado para esta data.";
                 avisoCalendario.appendChild(vazio);
-                avisoCalendario.appendChild(criarBotao(
-                    "+ Criar Plano",
-                    "check-calendario-acao",
-                    function () {
-                        if (
-                            configuracao.obterApp() &&
-                            typeof configuracao.obterApp().criarPlanoNaData === "function"
-                        ) {
-                            configuracao.obterApp().criarPlanoNaData(chave);
-                        } else {
-                            abrirModulo("financeiro", chave, true);
-                        }
-                    }
-                ));
+                if (!mobile) avisoCalendario.appendChild(criarAcaoPlano(chave, false));
                 return;
             }
 
@@ -449,18 +739,6 @@
                     ? "Há 1 plano pendente nesta data."
                     : "Há " + pendentes.length + " planos pendentes nesta data.";
                 avisoCalendario.appendChild(avisoPendencias);
-                var modulosPendentes = Array.from(new Set(pendentes.map(function (item) {
-                    return item.modulo;
-                })));
-                modulosPendentes.forEach(function (modulo) {
-                    avisoCalendario.appendChild(criarBotao(
-                        "Ver pendências de " + nomesModulos[modulo],
-                        "check-calendario-acao",
-                        function () {
-                            abrirModulo(modulo, chave, false);
-                        }
-                    ));
-                });
             }
         }
 
@@ -481,7 +759,7 @@
                 var feriado = nomeFeriado(chave);
                 if (erroDeLeitura) {
                     celula.setAttribute("aria-description", erroDeLeitura.message);
-                    celula.classList.remove("tem-plano", "tem-pendencia");
+                    celula.classList.remove("tem-plano", "tem-pendencia", "tem-indicador-verde");
                     return;
                 }
                 celula.removeAttribute("aria-description");
@@ -489,8 +767,17 @@
                 var pendencias = registros.filter(function (item) {
                     return registroPendente(item.modulo, item.registro, estado);
                 });
+                var abertos = registros.filter(function (item) {
+                    return registroAberto(item.modulo, item.registro);
+                });
+                var naoVencidos = abertos.filter(function (item) {
+                    return !registroPendente(item.modulo, item.registro, estado);
+                });
                 celula.classList.toggle("tem-plano", registros.length > 0);
                 celula.classList.toggle("tem-pendencia", pendencias.length > 0);
+                // Sem tarefas abertas, conservar o indicador de registros ja existente.
+                celula.classList.toggle("tem-indicador-verde", naoVencidos.length > 0 ||
+                    (abertos.length === 0 && registros.length > 0));
                 celula.classList.toggle("feriado-nacional", Boolean(feriado));
                 celula.classList.toggle("dia-selecionado", chave === dataSelecionada);
                 celula.setAttribute("aria-pressed", chave === dataSelecionada ? "true" : "false");
@@ -504,13 +791,18 @@
                 if (pendencias.length) {
                     textoAcessivel += ", " + pendencias.length + " pendência(s)";
                 }
+                if (naoVencidos.length) {
+                    textoAcessivel += ", " + naoVencidos.length + " tarefa(s) aberta(s) não vencida(s)";
+                }
                 celula.setAttribute("aria-label", textoAcessivel);
                 celula.title = feriado || "";
             });
 
+            if (menuRadial && erroDeLeitura) limparMenuRadial();
             if (dataSelecionada && !dataCriacaoPlano) {
                 mostrarSelecao(dataSelecionada, todosRegistros, erroDeLeitura, estado);
             }
+
         }
 
         function iniciarSelecaoAno() {
@@ -538,6 +830,7 @@
                 anoElemento.textContent = String(valorAnterior);
                 if (!confirmar) return;
                 if (!Number.isInteger(novoAno) || novoAno < 1900 || novoAno > 2100) {
+                    limparMenuRadial();
                     avisoCalendario.textContent = "Informe um ano entre 1900 e 2100.";
                     return;
                 }
@@ -545,6 +838,9 @@
                 acompanharPeriodoAtual = false;
                 dataCriacaoPlano = null;
                 dataSelecionada = "";
+                limparMenuRadial();
+                var acaoCircular = avisoCalendario.querySelector(".check-calendario-adicionar");
+                if (acaoCircular) avisoCalendario.removeChild(acaoCircular);
                 preencherCalendario(Number(calendarioAtual.dataset.mes), novoAno);
             }
             entrada.addEventListener("change", function () { encerrar(true); });

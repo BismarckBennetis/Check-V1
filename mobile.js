@@ -14,7 +14,7 @@
     function disponivel() {
         return innerWidth <= 652 && !document.hidden &&
             !document.body.matches('.pagina-meus-planos-ativa,.menu-lateral-aberto') &&
-            !document.querySelector('dialog[open]') &&
+            !document.querySelector('dialog[open], .check-radial-overlay:not([hidden])') &&
             !(document.activeElement && document.activeElement.matches('input,select,textarea,[contenteditable]'));
     }
     function maximo() {
