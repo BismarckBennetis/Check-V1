@@ -210,12 +210,17 @@ function createGenericForm(CheckData, options = {}) {
     const manager = {
         editingId: options.editingId || null,
         submitButton: { disabled: false },
-        form: { reportValidity: () => true },
+        form: { reportValidity: () => true, reset() {} },
         closeForm() { this.closed = true; },
         render() { this.rendered = true; }
     };
     const status = [];
     const confirms = [];
+    manager.closeForm = new Function('manager', 'configuracao', 'atribuirStatus', 'document',
+        `return (${extractFunctionAfter('manager.closeForm =', 'fechar formulário')});`)(
+        manager, { id: 'financeiro' },
+        (_manager, message, type) => status.push({ message, type }), { activeElement: null }
+    );
     const callback = new Function(
         'manager', 'escopo', 'configuracao', 'atribuirStatus',
         `return (${extractFunctionAfter('manager.form.addEventListener("submit",', 'submit genérico')});`
@@ -1198,4 +1203,184 @@ test('formulário especializado não cria input de arquivo; fluxo genérico mant
     const form = createSpecificSubmit(CheckData);
     assert.equal(findElement(form.root, (node) => node.tagName === 'input' && node.type === 'file'), null);
     assert.match(script, /name:\s*["']arquivoComprovante["'][\s\S]*?type:\s*["']file["']/);
+});
+
+// CPD-07.1: promises controladas; nenhuma espera temporal arbitraria.
+function promessaControlada() {
+    let resolver, rejeitar;
+    const promise = new Promise((resolve, reject) => { resolver = resolve; rejeitar = reject; });
+    return { promise, resolver, rejeitar };
+}
+const eventoSubmitCpd071 = () => ({ preventDefault() {} });
+test('CPD-07.1: dois submits em preparacao produzem uma unica gravacao', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const espera = promessaControlada();
+    const h = createGenericForm(CheckData, { prepare: () => espera.promise });
+    const primeira = h.callback(eventoSubmitCpd071());
+    await h.callback(eventoSubmitCpd071());
+    espera.resolver(financialRecord()); await primeira;
+    assert.equal(CheckData.listar('financeiro').length, 1);
+    assert.equal(h.manager.submitButton.disabled, false);
+});
+test('CPD-07.1: cancelar preparacao impede persistencia e erro tardio', async () => {
+    for (const falha of [false, true]) {
+        const { CheckData } = createCheckDataEnvironment();
+        const espera = promessaControlada();
+        const h = createGenericForm(CheckData, { prepare: () => espera.promise });
+        const pendente = h.callback(eventoSubmitCpd071());
+        h.manager.closeForm(); const status = h.status.slice();
+        if (falha) espera.rejeitar(new Error('leitura antiga')); else espera.resolver(financialRecord());
+        await pendente;
+        assert.equal(CheckData.listar('financeiro').length, 0);
+        assert.deepEqual(h.status, status);
+        assert.equal(h.manager.editingId, null);
+    }
+});
+test('CPD-07.1: operacao antiga nao fecha nem reabilita nova operacao', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const antiga = promessaControlada(), nova = promessaControlada(); let chamadas = 0;
+    const h = createGenericForm(CheckData, { prepare: () => (++chamadas === 1 ? antiga : nova).promise });
+    const a = h.callback(eventoSubmitCpd071()); h.manager.closeForm();
+    h.manager.form.hidden = false;
+    const b = h.callback(eventoSubmitCpd071()); const identidade = h.manager.financeiroOperacao;
+    antiga.resolver(financialRecord({ titulo: 'Antiga' })); await a;
+    assert.equal(h.manager.financeiroOperacao, identidade);
+    assert.equal(h.manager.submitButton.disabled, true);
+    assert.equal(h.manager.form.hidden, false);
+    nova.resolver(financialRecord({ titulo: 'Nova' })); await b;
+    assert.deepEqual(CheckData.listar('financeiro').map(r => r.titulo), ['Nova']);
+});
+test('CPD-07.1: destino da edicao e capturado antes do await', async () => {
+    const { CheckData } = createCheckDataEnvironment();
+    const a = CheckData.adicionar('financeiro', financialRecord({ titulo: 'A' }));
+    const b = CheckData.adicionar('financeiro', financialRecord({ titulo: 'B' }));
+    const espera = promessaControlada();
+    const h = createGenericForm(CheckData, { editingId: a.id, prepare: () => espera.promise });
+    const pendente = h.callback(eventoSubmitCpd071()); h.manager.editingId = b.id;
+    espera.resolver(financialRecord({ titulo: 'A corrigida' })); await pendente;
+    assert.equal(CheckData.listar('financeiro').find(r => r.id === a.id).titulo, 'A corrigida');
+    assert.equal(CheckData.listar('financeiro').find(r => r.id === b.id).titulo, 'B');
+});
+test('CPD-07.1: falha de leitura legitima preserva formulario e libera nova tentativa', async () => {
+    const { CheckData } = createCheckDataEnvironment(); const espera = promessaControlada();
+    const h = createGenericForm(CheckData, { prepare: () => espera.promise });
+    h.manager.form.hidden = false;
+    const pendente = h.callback(eventoSubmitCpd071()); espera.rejeitar(new Error('Falha no comprovante')); await pendente;
+    assert.match(h.status.at(-1).message, /Falha no comprovante/);
+    assert.equal(h.manager.form.hidden, false);
+    assert.equal(h.manager.submitButton.disabled, false);
+    assert.equal(CheckData.listar('financeiro').length, 0);
+});
+test('CPD-07.1: persistencia iniciada bloqueia cancelamento e submit ate concluir', async () => {
+    const espera = promessaControlada(); let gravacoes = 0;
+    const h = createGenericForm({ listar: () => [], adicionar() { gravacoes++; return espera.promise; } });
+    const pendente = h.callback(eventoSubmitCpd071()); await Promise.resolve();
+    assert.equal(h.manager.financeiroOperacao.fase, 'persistencia');
+    h.manager.closeForm(); await h.callback(eventoSubmitCpd071());
+    assert.equal(h.manager.submitButton.disabled, true); assert.equal(gravacoes, 1);
+    assert.match(h.status.at(-1).message, /Aguarde/);
+    espera.resolver(); await pendente;
+    assert.equal(h.manager.form.hidden, true); assert.equal(h.manager.financeiroOperacao, null);
+});
+test('CPD-07.1: prepareForm captura todos os campos antes da leitura do anexo', async () => {
+    const espera = promessaControlada();
+    const preparar = new Function('converterMoeda', 'lerArquivoComprovante', 'return (' + inlineFunction('prepareForm') + ');')(() => 1999, () => espera.promise);
+    const elements = Object.fromEntries(['tipo','titulo','descricao','data'].map(n => [n, {value: n}]));
+    Object.assign(elements, { valor: {value:'19,99'}, pago:{checked:false}, prioritaria:{checked:true}, removerComprovante:{checked:false}, arquivoComprovante:{files:[{}]} });
+    const form = {dataset:{receitaExtra:'true'}, elements};
+    const pendente = preparar(form, null);
+    for (const campo of Object.values(elements)) { campo.value = 'alterado'; campo.checked = true; }
+    form.dataset.receitaExtra = 'false'; espera.resolver({nome:'capturado.pdf'});
+    const dados = await pendente;
+    assert.equal(dados.titulo, 'titulo'); assert.equal(dados.data, 'data');
+    assert.equal(dados.tipo, 'tipo'); assert.equal(dados.descricao, 'descricao');
+    assert.equal(dados.pago, false); assert.equal(dados.receitaExtra, true);
+    assert.equal(dados.valorCentavos, 1999); assert.equal(dados.comprovante.nome, 'capturado.pdf');
+});
+test('CPD-07.1: Escape e Cancelar despesa limpam os mesmos estados sem gravar', () => {
+    for (const nativo of [false, true]) {
+        const { CheckData } = createCheckDataEnvironment(); const h = createSpecificSubmit(CheckData);
+        h.manager.abrirNovoRegistroFinanceiro(); h.chooseType('parcelado'); h.setQuantity('4');
+        h.manager.financeiroEditingId = 'temporario';
+        if (nativo) h.manager.financeiroNovoDialog.dispatch('cancel', {preventDefault(){}}); else h.cancel();
+        assert.equal(h.manager.financeiroEditingId, null);
+        assert.equal(h.fields.inputQuantidadeParcelasVisual.value, '');
+        assert.equal(h.manager.financeiroNovoDialog.open, false);
+        assert.equal(CheckData.listar('financeiro').length, 0);
+    }
+});
+
+test('CPD-07.1: cancel nativo receita invalida preparacao pelo closeForm real', async () => {
+    const {CheckData}=createCheckDataEnvironment(); const espera=promessaControlada();
+    const h=createGenericForm(CheckData,{prepare:()=>espera.promise}); let fechamentos=0, impedidos=0;
+    h.manager.financeiroReceitaDialog={open:true,close(){this.open=false;fechamentos++;}};
+    const cancelar=new Function('manager','return ('+extractFunctionAfter('manager.financeiroReceitaDialog.addEventListener("cancel",')+');')(h.manager);
+    const pendente=h.callback(eventoSubmitCpd071());
+    cancelar({preventDefault(){impedidos++;}}); espera.resolver(financialRecord()); await pendente;
+    assert.equal(impedidos,1); assert.equal(fechamentos,1);
+    assert.equal(h.manager.editingId,null); assert.equal(h.manager.form.hidden,true);
+    assert.equal(CheckData.listar('financeiro').length,0);
+});
+
+test('CPD-07.1.1: remocao temporaria respeita prepareForm e substituicao', async () => {
+ const original={nome:'original.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'};
+ const elements={valor:{value:'10'},tipo:{value:'receita'},titulo:{value:'Receita'},descricao:{value:''},data:{value:'2026-12-01'},pago:{checked:false},prioritaria:{checked:false},removerComprovante:{checked:true},arquivoComprovante:{files:[]}};
+ const form={elements,dataset:{receitaExtra:'true'}};
+ assert.equal((await prepareGenericForm(form,{comprovante:original})).comprovante,null);
+ assert.equal(original.nome,'original.pdf');
+ elements.arquivoComprovante.files=[{name:'novo.pdf',type:'application/pdf',size:3}];
+ assert.equal((await prepareGenericForm(form,{comprovante:original})).comprovante.nome,'novo.pdf');
+ elements.removerComprovante.checked=false; elements.arquivoComprovante.files=[];
+ assert.deepEqual((await prepareGenericForm(form,{comprovante:original})).comprovante,original);
+});
+
+test('CPD-07.2: parcelas na edicao, cancelamento e troca de tipo seguem estado interno', () => {
+ const {CheckData}=createCheckDataEnvironment(); const h=createSpecificSubmit(CheckData);
+ h.manager.financeiroFormulario.editar(financialRecord({id:'p',tipoLancamento:'parcelado',quantidadeParcelas:7}));
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'7x');
+ h.chooseType('parcelado'); h.fields.inputQuantidadeParcelas.value='99';
+ h.fields.dialogoParcelas.dispatch('cancel');
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'7x');
+ h.chooseType('avista'); assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'');
+ h.cancel(); h.manager.abrirNovoRegistroFinanceiro();
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'');
+});
+test('CPD-07.2: erro invalida valores/progresso e recuperacao restaura sem persistencia', () => {
+ const node=()=>({textContent:'anterior',style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;},removeAttribute(k){delete this.attrs[k];}});
+ const valores=Array.from({length:4},node), barra=node(),fill=node(),pct=node();
+ barra.querySelector=s=>s.includes('preenchimento')?fill:pct;
+ const campos={querySelector:s=>valores[Number(s.match(/campo-(\d)/)[1])-1]};
+ const container={parentElement:{querySelector:s=>s.includes('campos')?campos:barra},appendChild(){}};
+ const render=new Function('limpar','criarMetrica','calcularResumoFinanceiro','formatarMoeda','return ('+extractNamedFunction('renderizarResumoFinanceiro')+');')(()=>{},()=>({}),()=>({saldo:10,despesas:20,pagas:5,pendentes:15,progresso:25}),String);
+ render(container,[], '2026-12',null); assert.equal(valores[0].textContent,'10');
+ render(container,[], '2026-12',new Error('leitura'));
+ assert.ok(valores.every(v=>v.textContent==='\u2014')); assert.equal(barra.attrs['aria-valuenow'],undefined); assert.equal(fill.style.width,'0%');
+ render(container,[], '2026-12',null); assert.equal(valores[3].textContent,'15'); assert.equal(barra.attrs['aria-valuenow'],'25'); assert.equal(barra.attrs['aria-valuetext'],undefined);
+});
+
+test('CPD-07.2.2: clique no campo visual reabre parcelas na edicao sem gravacao antecipada', () => {
+ const {CheckData}=createCheckDataEnvironment();
+ const original=CheckData.adicionar('financeiro',financialRecord({tipoLancamento:'parcelado',quantidadeParcelas:6}));
+ const h=createSpecificSubmit(CheckData);
+ h.manager.financeiroFormulario.editar(original);
+ h.fields.inputQuantidadeParcelasVisual.dispatch('click');
+ assert.equal(h.fields.dialogoParcelas.open,true);
+ assert.equal(h.fields.inputQuantidadeParcelas.value,'6');
+ h.fields.inputQuantidadeParcelas.value='9'; h.fields.dialogoParcelas.dispatch('cancel'); h.fields.dialogoParcelas.close();
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'6x');
+ h.fields.inputQuantidadeParcelasVisual.dispatch('click'); h.setQuantity('8');
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'8x');
+ assert.equal(CheckData.listar('financeiro')[0].quantidadeParcelas,6);
+ h.cancel(); assert.equal(CheckData.listar('financeiro')[0].quantidadeParcelas,6);
+ h.manager.financeiroFormulario.editar(original);
+ h.fields.inputQuantidadeParcelasVisual.dispatch('keydown',{key:'Enter'}); h.setQuantity('8'); h.submit();
+ assert.equal(CheckData.listar('financeiro').length,1);
+ assert.equal(CheckData.listar('financeiro')[0].quantidadeParcelas,8);
+});
+
+test('CPD-07.3: comprovante receita legada independe de pago e despesa mantem regra', () => {
+ const filtrar=new Function('return ('+inlineFunction('filterRecords')+');')();
+ const comprovante={nome:'nota.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'};
+ const registros=[financialRecord({id:'r',tipo:'receita',pago:false,comprovante}),financialRecord({id:'d',pago:false,comprovante}),financialRecord({id:'p',pago:true,comprovante})];
+ assert.deepEqual(filtrar(registros,'2026-12',true).map(r=>r.id),['r','p']);
 });

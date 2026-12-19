@@ -46,6 +46,10 @@
         exigirDependencias();
 
         function abrir() {
+            if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") {
+                manager.status.textContent = "Salvamento em andamento. Aguarde a conclusão.";
+                return;
+            }
             if (!manager.financeiroReceitaEscolhaDialog) {
 
                 var dialog = dependencias.elemento(

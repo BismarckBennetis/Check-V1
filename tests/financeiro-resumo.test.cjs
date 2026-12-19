@@ -140,7 +140,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
         );
         assertResumo(resumo, {
             receitas: 30003,
-            rendaDisponivel: 10001,
+            rendaDisponivel: 30003,
             despesas: 3501,
             pagas: 1001,
             pendentes: 2500,
@@ -224,7 +224,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
 
         assertResumo(resumo, {
             receitas: 99,
-            rendaDisponivel: 0,
+            rendaDisponivel: 99,
             despesas: 100,
             pagas: 100,
             pendentes: 0,
@@ -246,7 +246,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
 
         assertResumo(resumo, {
             receitas: 3,
-            rendaDisponivel: 1,
+            rendaDisponivel: 3,
             despesas: 18,
             pagas: 7,
             pendentes: 11,
@@ -298,4 +298,28 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
             progresso: 50
         });
     });
+});
+
+test('CPD-07.3: matriz definitiva usa registros e inclui receita legada sem duplicacao', () => {
+ financeiroResumo.configurarDependencias({obterDataHoje:()=> '2026-03-15'});
+ const receita=registro('r','receita','2026-03-01',200000,false);
+ let dados=[receita];
+ const conferir=(saldo,despesas,pagas,pendentes)=>{
+  const r=financeiroResumo.calcularResumoFinanceiro(dados,'2026-03');
+  assert.deepEqual([r.saldo,r.despesas,r.pagas,r.pendentes],[saldo,despesas,pagas,pendentes]);
+  assert.equal(r.despesas,r.pagas+r.pendentes); assert.equal(r.rendaDisponivel,r.receitas);
+ };
+ conferir(200000,0,0,0);
+ dados.push(registro('a','despesa','2026-03-02',20000,false),registro('b','despesa','2026-03-03',10000,false),registro('c','despesa','2026-03-04',20000,false));
+ conferir(150000,50000,0,50000);
+ dados[1].pago=true; conferir(150000,50000,20000,30000);
+ dados[1].pago=false; conferir(150000,50000,0,50000);
+ dados.pop(); conferir(170000,30000,0,30000);
+ dados[1].pago=true; dados[1].valorCentavos=30000; conferir(160000,40000,30000,10000);
+ dados[2].valorCentavos=20000; conferir(150000,50000,30000,20000);
+ dados.splice(1,1); conferir(180000,20000,0,20000);
+ receita.valorCentavos=10000; conferir(-10000,20000,0,20000);
+ dados.shift(); conferir(-20000,20000,0,20000);
+ dados.push(registro('nova','receita','2026-03-01',40000,true)); conferir(20000,20000,0,20000);
+ const antes=JSON.stringify(dados); conferir(20000,20000,0,20000); assert.equal(JSON.stringify(dados),antes);
 });

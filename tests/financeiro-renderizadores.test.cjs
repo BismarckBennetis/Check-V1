@@ -239,14 +239,10 @@ function assertReceiptActions(card, paid) {
         button.getAttribute('aria-label') || button.textContent.trim(),
         button.dataset.checkAction
     ]), [
-        [paid ? 'Desfazer recebimento' : 'Marcar recebida', 'alternar-pagamento'],
         ['Editar receita', 'editar'],
         ['Excluir receita', 'excluir']
     ]);
-    const [payment, edit, remove] = actions.children;
-    assert.equal(payment.textContent.trim(), paid ? 'Desfazer recebimento' : 'Marcar recebida');
-    assert.equal(payment.children.length, paid ? 1 : 0);
-    if (paid) assertSvg(payment.children[0], ['path', 'path']);
+    const [edit, remove] = actions.children;
     for (const [button, name, shapes] of [
         [edit, 'Editar receita', ['path', 'path']],
         [remove, 'Excluir receita', ['path', 'path', 'path', 'path', 'path']]
@@ -343,7 +339,7 @@ test('tempo financeiro: atualização de estados preserva cartões, ações, com
         const cards = records.map(r => list.appendChild(criarRegistroFinanceiro(r, {})));
         const actions = cards.map(c => findByClass(c, 'check-record-actions'));
         const receita = findByClass(cards[2], 'check-record-state');
-        const svgNodes = [...receita.childNodes];
+        assert.equal(receita, null);
         const receipt = findByClass(cards[2], 'check-receipt-link');
         hoje = '2028-03-01';
         financeiroRenderizadores.atualizarEstadosTemporais(list, records);
@@ -356,7 +352,7 @@ test('tempo financeiro: atualização de estados preserva cartões, ações, com
         assert.equal(findByClass(cards[0], 'check-record-state').textContent, 'Pendente');
         assert.deepEqual(list.children, cards);
         assert.deepEqual(cards.map(c => findByClass(c, 'check-record-actions')), actions);
-        assert.deepEqual(receita.childNodes, svgNodes);
+        assert.equal(findByClass(cards[2], 'check-record-state'), null);
         assert.equal(findByClass(cards[2], 'check-receipt-link'), receipt);
         assert.equal(findByClass(cards[1], 'check-record-state').textContent, 'Paga');
     } finally { configurarRenderizadoresFinanceiros(); }
@@ -373,10 +369,10 @@ test('fonte financeira: cartões usam a data injetada, incluindo hoje, futuro, p
             criarRegistro({ data: '2028-02-28', pago: true }),
             criarRegistro({ tipo: 'receita', data: '2028-02-28', pago: false })
         ];
-        const states = () => records.map(r => findByClass(criarRegistroFinanceiro(r, {}), 'check-record-state').textContent);
-        assert.deepEqual(states(), ['Atrasada', 'Pendente', 'Pendente', 'Paga', 'Prevista']);
+        const states = () => records.map(r => findByClass(criarRegistroFinanceiro(r, {}), 'check-record-state')?.textContent);
+        assert.deepEqual(states(), ['Atrasada', 'Pendente', 'Pendente', 'Paga', undefined]);
         hoje = '2028-03-01';
-        assert.deepEqual(states(), ['Atrasada', 'Atrasada', 'Pendente', 'Paga', 'Prevista']);
+        assert.deepEqual(states(), ['Atrasada', 'Atrasada', 'Pendente', 'Paga', undefined]);
     } finally { configurarRenderizadoresFinanceiros(); }
 });
 
@@ -441,7 +437,7 @@ test('DOM simulado insere SVG antes do texto e innerHTML substitui nós e preser
 });
 
 for (const paid of [true, false]) for (const withReceipt of [true, false]) {
-    test(`receita ${paid ? 'recebida' : 'prevista'} ${withReceipt ? 'com' : 'sem'} comprovante preserva estrutura, SVGs e ações`, () => {
+    test(`receita ${withReceipt ? 'com' : 'sem'} comprovante - registro legado pago=${paid} preserva estrutura, SVGs e acoes`, () => {
         const registro = criarRegistro({
             tipo: 'receita', pago: paid, descricao: '',
             comprovante: withReceipt ? {
@@ -472,9 +468,7 @@ for (const paid of [true, false]) for (const withReceipt of [true, false]) {
         visit(card);
         assert.equal(allNodes.filter(node => node === receipt).length, 1);
         const state = findByClass(card, 'check-record-state');
-        assert.equal(state.textContent, paid ? 'Recebida' : 'Prevista');
-        assert.equal(state.children.length, paid ? 1 : 0);
-        if (paid) assertSvg(state.children[0], ['circle', 'path']);
+        assert.equal(state, null);
                 if (withReceipt) {
             assert.equal(receipt.tagName, 'a');
             assert.deepEqual(receipt.children.map(child => child.tagName), ['svg']);
@@ -497,7 +491,7 @@ for (const paid of [true, false]) for (const withReceipt of [true, false]) {
     });
 }
 
-test('cartões financeiros distinguem receitas recebidas e previstas', () => {
+test('Cartoes financeiros preservam estrutura de receitas legadas independentemente de pago', () => {
     const recebida = criarRegistroFinanceiro(criarRegistro({
         tipo: 'receita',
         titulo: 'Salário',
@@ -512,8 +506,8 @@ test('cartões financeiros distinguem receitas recebidas e previstas', () => {
         pago: false
     }), {});
 
-    assert.equal(findByClass(recebida, 'check-record-state').textContent, 'Recebida');
-    assert.equal(findByClass(prevista, 'check-record-state').textContent, 'Prevista');
+    assert.equal(findByClass(recebida, 'check-record-state'), null);
+    assert.equal(findByClass(prevista, 'check-record-state'), null);
     assertReceiptActions(recebida, true);
     assertReceiptActions(prevista, false);
     assert.equal(findByClass(recebida, 'check-record-priority'), null);
@@ -718,7 +712,7 @@ test('o novo módulo exige configuração antes de executar qualquer renderizado
     );
 });
 
-test('cartões do módulo reproduzem receitas recebidas e previstas', () => {
+test('Cartoes do modulo preservam receitas legadas independentemente de pago', () => {
     configurarRenderizadoresFinanceiros();
 
     const registros = [
@@ -745,8 +739,8 @@ test('cartões do módulo reproduzem receitas recebidas e previstas', () => {
         assert.equal(card.dataset.recordId, registro.id);
         assert.equal(findByClass(card, 'check-record-header').children[0].textContent, registro.titulo);
         assert.equal(
-            findByClass(card, 'check-record-state').textContent,
-            registro.pago ? 'Recebida' : 'Prevista'
+            findByClass(card, 'check-record-state'),
+            null
         );
         const meta = findByClass(card, 'check-record-meta');
         assert.equal(meta.tagName, 'div');

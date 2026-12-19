@@ -4901,25 +4901,7 @@ ESCOPO: SOMENTE MOBILE
 }
 
   /* FINANCEIRO — STATUS DO CONTAINER DE RECEITAS */
-  .check-financial-record[data-tipo="receita"] .check-record-state {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
 
-    padding: 0;
-    border: none;
-    background: transparent;
-    box-shadow: none;
-
-    color: #ffffff;
-    font-family: "Segoe UI", sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .check-financial-record[data-tipo="receita"] .check-record-state svg {
-    color: #ffffff;
-  }
 
   /* FINANCEIRO — FAIXA DE INFORMAÇÕES DA RECEITA */
   .check-financial-record[data-tipo="receita"] .check-record-meta {
@@ -7471,22 +7453,22 @@ gap: 4px;
 
     /* SALDO MENSAL — VERDE */
     .financeiro-resumo-visual
-    .financeiro-campo-personalizado:first-child
+    .financeiro-campo-personalizado:is(:first-child, .financeiro-campo-personalizado--3)
     .financeiro-campo-personalizado__label,
 
     .financeiro-resumo-visual
-    .financeiro-campo-personalizado:first-child
+    .financeiro-campo-personalizado:is(:first-child, .financeiro-campo-personalizado--3)
     .financeiro-campo-personalizado__value {
       color: #41ed86;
     }
 
     /* DESPESAS, PAGO E PENDENTE — VERMELHO */
     .financeiro-resumo-visual
-    .financeiro-campo-personalizado:not(:first-child)
+    .financeiro-campo-personalizado:not(:first-child):not(.financeiro-campo-personalizado--3)
     .financeiro-campo-personalizado__label,
 
     .financeiro-resumo-visual
-    .financeiro-campo-personalizado:not(:first-child)
+    .financeiro-campo-personalizado:not(:first-child):not(.financeiro-campo-personalizado--3)
     .financeiro-campo-personalizado__value {
       color: #ff454f;
     }
@@ -11102,4 +11084,69 @@ svg[aria-label="Sem horário"] {
     background: var(--ci-identidade-fundo);
     box-shadow: var(--ci-identidade-sombra);
   }
+}
+
+/* CPD-07.3: refinamentos exclusivos do resumo mobile. */
+@media (max-width: 652px) {
+  .check-module-panel .financeiro-resumo-visual .check-finance-toolbar {
+    border-left-color: transparent;
+    border-image: linear-gradient(180deg, transparent 0%, #238d56 20%, #72ffc0 50%, #238d56 80%, transparent 100%) 1;
+  }
+  .financeiro-resumo-visual .financeiro-campo-personalizado__value {
+    flex: 0 1 92%;
+    width: 92%;
+    max-width: 92%;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+}
+
+/* CPD-07.3.1: duas acoes simetricas e divisoria existente, somente mobile. */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="receita"] .check-record-actions {
+    grid-template-columns: repeat(2, minmax(0, 44%));
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    border-image: linear-gradient(90deg, transparent 0%, #238d56 20%, #72ffc0 50%, #238d56 80%, transparent 100%) 1;
+  }
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="receita"] .check-record-actions > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* CAL-04.3: estados nos losangos existentes. */
+@media (max-width: 652px) {
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado] {
+  --cal-icon-paint: var(--cal-paint-base, currentColor);
+  --cal-state-color: #216844;
+  border-color: var(--cal-state-color); color: var(--cal-state-color); --cal-glow: rgba(33,104,68,.28);
+  box-shadow: 0 0 6px var(--cal-glow), inset 0 0 5px color-mix(in srgb, var(--cal-inset-glow, var(--cal-glow)) 20%, transparent);
+ }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="ausente"] { --cal-glow: #216844; --cal-inset-glow: rgba(33,104,68,.28); }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="normal"] { --cal-state-color: #41ed86; --cal-glow: #41ed86; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="atrasado"] { --cal-state-color: #f06b6b; --cal-glow: #f06b6b; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="indisponivel"] { --cal-state-color: #99a39d; --cal-glow: transparent; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="misto"] {
+  /* Rotacao +45deg do losango: gradiente local 0deg -> 45deg na tela. */
+  --cal-gradiente: linear-gradient(0deg,#41ed86 0%,#41ed86 42%,#17221d 50%,#f06b6b 58%,#f06b6b 100%);
+  border-color: transparent;
+  background: linear-gradient(var(--radial-surface),var(--radial-surface)) padding-box, var(--cal-gradiente) border-box;
+  /* Eixo Y local +45deg na tela: +Y aponta inferior esquerdo; -Y superior direito. */
+  box-shadow: 0 3px 6px -1px rgba(65,237,134,.85),
+              0 -3px 6px -1px rgba(240,107,107,.85);
+ }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado].is-selected,
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado]:active { --cal-icon-paint: #fff; color: #fff; }
+}
+
+@media (max-width: 652px) {
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="misto"] svg svg { --cal-icon-paint: var(--cal-nested-base); }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado].is-selected svg,
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado]:active svg { --cal-icon-paint: #fff; }
 }

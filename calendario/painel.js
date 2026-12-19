@@ -15,6 +15,7 @@
     var acompanharPeriodoAtual = true;
     var dataCriacaoPlano = null;
     var menuRadial = null;
+    var estadosRadiais = null;
     var RADIAL_MODULES = [
         { id: "financeiro", color: "#007C38" },
         { id: "estudo", color: "#14B961" },
@@ -288,7 +289,6 @@
         seletor.tabIndex = -1;
         seletor.setAttribute("aria-hidden", "true");
         flutuante.appendChild(rotulo);
-        var originais = Array.prototype.slice.call(document.querySelectorAll("#navegacao-global .botao-menu"));
         var botoes = RADIAL_MODULES.map(function (modulo, indice) {
             var linha = document.createElement("span");
             linha.className = "check-radial-ray";
@@ -306,12 +306,10 @@
             });
             botao.setAttribute("role", "radio");
             botao.setAttribute("aria-label", nomesModulos[modulo.id]);
+            botao.dataset.modulo = modulo.id;
             botao.style.setProperty("--radial-color", modulo.color);
-            var original = originais.filter(function (item) {
-                return item.textContent.trim() === nomesModulos[modulo.id];
-            })[0];
-            var svg = original && original.querySelector("svg");
-            if (svg) botao.appendChild(svg.cloneNode(true));
+            var svg = clonarIconeModulo(modulo.id);
+            if (svg) { pintarIconeIndicador(svg, "misto", modulo.id); botao.appendChild(svg); }
             opcoes.appendChild(botao);
             return botao;
         });
@@ -476,13 +474,95 @@
         });
         menuRadial = {
             chave: chave, status: status, menu: menu, camada: camada, reserva: reserva,
+            aplicarEstados: function () {
+                botoes.forEach(function (botao, indice) {
+                    var situacao = estadosRadiais ? estadosRadiais[indice] : "indisponivel";
+                    if (botao.dataset.estado === situacao) return;
+                    botao.dataset.estado = situacao;
+                    var svg = botao.querySelector("svg");
+                    botao.style.setProperty("--cal-paint-base", situacao === "misto" && svg ? svg.calGradiente : "currentColor");
+                    var textos = { ausente: "sem registros", normal: "sem atraso", atrasado: "todos atrasados", misto: "com e sem atraso", indisponivel: "dados indisponiveis" };
+                    botao.setAttribute("aria-label", nomesModulos[RADIAL_MODULES[indice].id] + " - " + textos[situacao]);
+                });
+            },
             fechar: function (foco) { navegacaoAoFechar = null; definirAberto(false, foco, true); },
             alternar: function () {
                 if (!emTransicao()) definirAberto(!menu.classList.contains("is-open"), true);
             }
         };
+        menuRadial.aplicarEstados();
         atualizarSelecao();
         definirAberto(true, false);
+    }
+    var sequenciaIndicador = 0;
+    function clonarIconeModulo(modulo) {
+        var originais = Array.prototype.slice.call(document.querySelectorAll("#navegacao-global .botao-menu"));
+        var original = originais.filter(function (item) { return item.textContent.trim() === nomesModulos[modulo]; })[0];
+        var svg = original && original.querySelector("svg");
+        return svg ? svg.cloneNode(true) : null;
+    }
+    function pintarIconeIndicador(svg, estado, modulo) {
+        var ns = "http://www.w3.org/2000/svg";
+        var sufixo = "-cal-ind-" + (++sequenciaIndicador);
+        function atributo(no, nome) { return no.getAttribute ? no.getAttribute(nome) : no.attributes[nome]; }
+        function percorrer(no, fn) { fn(no); Array.prototype.slice.call(no.children || []).forEach(function (filho) { percorrer(filho, fn); }); }
+        var ids = {};
+        percorrer(svg, function (no) { var id = atributo(no, "id"); if (id) { ids[id] = id + sufixo; no.setAttribute("id", ids[id]); } });
+        percorrer(svg, function (no) {
+            ["fill", "stroke", "clip-path", "mask", "filter", "href", "xlink:href"].forEach(function (nome) {
+                var valor = atributo(no, nome);
+                if (!valor) return;
+                Object.keys(ids).forEach(function (id) { valor = valor.split("url(#" + id + ")").join("url(#" + ids[id] + ")"); if (valor === "#" + id) valor = "#" + ids[id]; });
+                no.setAttribute(nome, valor);
+            });
+        });
+        var tinta = estado === "atrasado" ? "#f06b6b" : "#41ed86";
+        if (estado === "misto") {
+            var idGradiente = "check-cal-indicador-misto-" + modulo + sufixo;
+            var defs = document.createElementNS(ns, "defs");
+            var gradiente = document.createElementNS(ns, "linearGradient");
+            gradiente.setAttribute("id", idGradiente);
+            var vb = String(atributo(svg, "viewBox") || "0 0 24 24").trim().split(/[ ,]+/).map(Number);
+            var cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2, lado = Math.max(vb[2], vb[3]);
+            gradiente.setAttribute("gradientUnits", "userSpaceOnUse");
+            gradiente.setAttribute("x1", cx - lado / 2); gradiente.setAttribute("y1", cy + lado / 2);
+            gradiente.setAttribute("x2", cx + lado / 2); gradiente.setAttribute("y2", cy - lado / 2);
+            [["0%", "#41ed86"], ["42%", "#41ed86"], ["50%", "#17221d"], ["58%", "#f06b6b"], ["100%", "#f06b6b"]].forEach(function (par) {
+                var stop = document.createElementNS(ns, "stop"); stop.setAttribute("offset", par[0]); stop.setAttribute("stop-color", par[1]); gradiente.appendChild(stop);
+            });
+            defs.appendChild(gradiente); svg.appendChild(defs); svg.calGradiente = "url(#" + idGradiente + ")";
+            // Um espaco de pintura por viewport SVG, nunca por path.
+            Array.prototype.slice.call(svg.querySelectorAll("svg")).forEach(function (interno, indice) {
+                var box = String(atributo(interno, "viewBox") || "0 0 24 24").trim().split(/[ ,]+/).map(Number);
+                var w = Number(atributo(interno, "width")), h = Number(atributo(interno, "height"));
+                var escala = Math.min(w / box[2], h / box[3]);
+                if (!(escala > 0)) return;
+                var ox = Number(atributo(interno, "x") || 0) + (w - box[2] * escala) / 2;
+                var oy = Number(atributo(interno, "y") || 0) + (h - box[3] * escala) / 2;
+                var alias = document.createElementNS(ns, "linearGradient"), idInterno = "check-cal-interno-" + indice + sufixo;
+                alias.setAttribute("id", idInterno); alias.setAttribute("href", "#" + idGradiente);
+                alias.setAttribute("gradientUnits", "userSpaceOnUse");
+                alias.setAttribute("x1", (cx - lado / 2 - ox) / escala + box[0]);
+                alias.setAttribute("x2", (cx + lado / 2 - ox) / escala + box[0]);
+                alias.setAttribute("y1", (cy + lado / 2 - oy) / escala + box[1]);
+                alias.setAttribute("y2", (cy - lado / 2 - oy) / escala + box[1]);
+                defs.appendChild(alias); interno.style.setProperty("--cal-nested-base", "url(#" + idInterno + ")");
+            });
+        }
+        tinta = "var(--cal-icon-paint, currentColor)";
+        function pintar(no, fillPai, strokePai) {
+            var tag = String(no.tagName).toLowerCase();
+            if (["defs", "mask", "clippath"].indexOf(tag) !== -1) return;
+            var fill = atributo(no, "fill") || fillPai;
+            var stroke = atributo(no, "stroke") || strokePai;
+            if (["path", "circle", "rect", "ellipse", "polygon", "polyline", "line", "text", "use"].indexOf(tag) !== -1) {
+                if (fill !== "none") no.setAttribute("fill", tinta);
+                if (stroke !== "none") no.setAttribute("stroke", tinta);
+            }
+            Array.prototype.slice.call(no.children || []).forEach(function (filho) { pintar(filho, fill, stroke); });
+        }
+        pintar(svg, "black", "none");
+        svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
     }
     function inicializar() {
         if (!configuracao) throw new Error("Configure as dependencias do Calendario geral.");
@@ -510,7 +590,7 @@
             "10-12": "Nossa Senhora Aparecida",
             "11-02": "Finados",
             "11-15": "Proclamação da República",
-            "11-20": "Dia Nacional de Zumbi e da Consciência Negra",
+            "11-20": "Dia da Consciência Negra",
             "12-25": "Natal"
         };
 
@@ -657,18 +737,36 @@
                     }
                 });
         }
+        function classificarEstadosRadiais(registros, estado) {
+            return RADIAL_MODULES.map(function (modulo) {
+                var itens = registros.filter(function (item) { return item.modulo === modulo.id; });
+                if (!itens.length) return "ausente";
+                var atrasados = itens.filter(function (item) { return registroPendente(item.modulo, item.registro, estado); }).length;
+                return atrasados === 0 ? "normal" : atrasados === itens.length ? "atrasado" : "misto";
+            });
+        }
         function mostrarSelecao(chave, todosRegistros, erroDeLeitura, estado) {
+            var preservarRadial = menuRadial &&
+                menuRadial.chave === chave &&
+                !erroDeLeitura;
             dataSelecionada = chave;
-            limparElemento(avisoCalendario);
+            if (preservarRadial) {
+                Array.prototype.slice.call(avisoCalendario.children).forEach(function (no) {
+                    if (no !== menuRadial.reserva) avisoCalendario.removeChild(no);
+                });
+            } else limparElemento(avisoCalendario);
             if (!chave) return;
 
             var mobile = typeof eventTarget.matchMedia === "function" &&
                 eventTarget.matchMedia("(max-width: 652px)").matches;
             var registros = erroDeLeitura ? [] : buscarRegistrosDaData(chave, todosRegistros);
-            if (mobile && !erroDeLeitura) {
+            estadosRadiais = erroDeLeitura ? null : classificarEstadosRadiais(registros, estado);
+            if (preservarRadial) menuRadial.aplicarEstados();
+            if (mobile && !erroDeLeitura && !preservarRadial) {
                 var botao = criarAcaoPlano(chave, true);
                 botao.setAttribute("aria-label", "Adicionar plano em " + chave.split("-").reverse().join("/"));
                 avisoCalendario.appendChild(botao);
+
             }
             var partes = chave.split("-");
             var data = new Date(
@@ -798,8 +896,7 @@
                 celula.title = feriado || "";
             });
 
-            if (menuRadial && erroDeLeitura) limparMenuRadial();
-            if (dataSelecionada && !dataCriacaoPlano) {
+            if (dataSelecionada && (!dataCriacaoPlano || menuRadial)) {
                 mostrarSelecao(dataSelecionada, todosRegistros, erroDeLeitura, estado);
             }
 
@@ -841,6 +938,7 @@
                 limparMenuRadial();
                 var acaoCircular = avisoCalendario.querySelector(".check-calendario-adicionar");
                 if (acaoCircular) avisoCalendario.removeChild(acaoCircular);
+
                 preencherCalendario(Number(calendarioAtual.dataset.mes), novoAno);
             }
             entrada.addEventListener("change", function () { encerrar(true); });

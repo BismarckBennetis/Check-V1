@@ -1758,3 +1758,41 @@ test('MOB-04.7.2: Receita abre dialogo compartilhado e Despesa conserva cadastro
     assert.deepEqual(chamadas, [[], []]);
     assert.equal(financeiro.createCalls, 1);
 });
+
+for (const pago of [true, false]) {
+    test('CPD-07.3: editar receita extra normaliza recebimento legado ' + pago, () => {
+        const manager = createManager('financeiro', camposFinanceiros);
+        manager.openForm({ id:'receita', receitaExtra:true, pago });
+        assert.equal(manager.form.elements.pago.checked, true);
+        assert.equal(manager.form.elements.tipo.disabled, true);
+    });
+}
+test('CPD-07.1: nova receita extra continua recebida', () => {
+    const manager = createManager('financeiro', camposFinanceiros);
+    manager.openForm(null, {receitaExtra:true});
+    assert.equal(manager.form.elements.pago.checked, true);
+});
+
+test('CPD-07.1: openForm nao reabre durante persistencia irreversivel', () => {
+    const manager=createManager('financeiro',camposFinanceiros);
+    manager.editingId='original'; manager.financeiroOperacao={fase:'persistencia'};
+    manager.openForm({id:'outro',pago:false,receitaExtra:true});
+    assert.equal(manager.editingId,'original');
+    assert.equal(manager.form.hidden,true);
+    assert.equal(manager.financeiroReceitaDialog.open,false);
+});
+
+test('CPD-07.2: filtro Comprovantes centralizado mantem estado e ARIA', () => {
+ const config = makePanelConfig('financeiro', [
+     { name: 'tipo', label: 'Tipo', type: 'select' },
+     { name: 'titulo', label: 'Titulo', type: 'text' },
+     { name: 'data', label: 'Data', type: 'date' }
+ ], { tipo: 'despesa', data: '2026-12-06' }, () => {});
+ const {manager}=createRealPanel(config,undefined,{mobile:true});
+ manager.definirFiltroComprovantes(true);
+ assert.equal(manager.onlyReceipts,true); assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'true');
+ manager.receiptsButton.click(); assert.equal(manager.onlyReceipts,false);
+ assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'false');
+ manager.definirFiltroComprovantes(true); manager.definirFiltroComprovantes(false);
+ assert.equal(manager.onlyReceipts,false); assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'false');
+});

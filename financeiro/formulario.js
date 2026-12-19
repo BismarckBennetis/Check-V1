@@ -299,6 +299,10 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     dialogoQuantidadeParcelas.appendChild(formularioQuantidadeParcelas);
     document.body.appendChild(dialogoQuantidadeParcelas);
 
+    function sincronizarQuantidadeParcelasVisual() {
+        inputQuantidadeParcelas.value = quantidadeParcelasFinanceiro === null ? "" : String(quantidadeParcelasFinanceiro);
+        inputQuantidadeParcelasVisual.value = quantidadeParcelasFinanceiro === null ? "" : quantidadeParcelasFinanceiro + "x";
+    }
     function abrirDialogoQuantidadeParcelas() {
         inputQuantidadeParcelas.value = quantidadeParcelasFinanceiro !== null
             ? String(quantidadeParcelasFinanceiro)
@@ -314,7 +318,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     }
 
     function cancelarQuantidadeParcelas() {
-        quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
         seletorTipo.value = ultimoTipoLancamentoFinanceiro;
         erroQuantidadeParcelas.hidden = true;
 
@@ -341,8 +345,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
         quantidadeParcelasFinanceiro = quantidadeInformada;
 
-    inputQuantidadeParcelasVisual.value =
-        quantidadeInformada + "x";
+    sincronizarQuantidadeParcelasVisual();
 
     ultimoTipoLancamentoFinanceiro = "parcelado";
     erroQuantidadeParcelas.hidden = true;
@@ -355,7 +358,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     );
 
     dialogoQuantidadeParcelas.addEventListener("cancel", function () {
-        quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
         seletorTipo.value = ultimoTipoLancamentoFinanceiro;
         erroQuantidadeParcelas.hidden = true;
     });
@@ -367,6 +370,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         }
 
         quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
         ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     });
 
@@ -399,6 +403,20 @@ var inputQuantidadeParcelasVisual = document.createElement("input");
 inputQuantidadeParcelasVisual.type = "text";
 inputQuantidadeParcelasVisual.id = "financeiro-quantidade-parcelas-visual";
 inputQuantidadeParcelasVisual.readOnly = true;
+inputQuantidadeParcelasVisual.setAttribute("role", "button");
+inputQuantidadeParcelasVisual.setAttribute("aria-haspopup", "dialog");
+function reabrirSelecaoParcelas() {
+    if (seletorTipo.value !== "parcelado" || dialogoQuantidadeParcelas.open) return;
+    sincronizarQuantidadeParcelasVisual();
+    abrirDialogoQuantidadeParcelas();
+}
+inputQuantidadeParcelasVisual.addEventListener("click", reabrirSelecaoParcelas);
+inputQuantidadeParcelasVisual.addEventListener("keydown", function (evento) {
+    if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        reabrirSelecaoParcelas();
+    }
+});
 inputQuantidadeParcelasVisual.placeholder = "";
 inputQuantidadeParcelasVisual.setAttribute(
     "aria-label",
@@ -728,6 +746,7 @@ manager.financeiroNovoDialog.close();
         inputValorVisual.value = "";
         seletorTipo.value = "mensal";
         quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
         ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = "";
         atualizarDataVencimentoVisual();
@@ -805,7 +824,7 @@ botaoCancelarVisual.setAttribute(
     "Cancelar preenchimento do formulário financeiro"
 );
 
-botaoCancelarVisual.addEventListener("click", function () {
+function cancelarFormularioFinanceiro() {
 
     manager.financeiroEditingId = null;
 
@@ -815,6 +834,7 @@ botaoCancelarVisual.addEventListener("click", function () {
     seletorTipo.value = "mensal";
 
     quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
     inputQuantidadeParcelas.value = "";
     inputQuantidadeParcelasVisual.value = "";
 
@@ -829,6 +849,11 @@ botaoCancelarVisual.addEventListener("click", function () {
 
     manager.financeiroNovoDialog.close();
 
+}
+botaoCancelarVisual.addEventListener("click", cancelarFormularioFinanceiro);
+manager.financeiroNovoDialog.addEventListener("cancel", function (evento) {
+    evento.preventDefault();
+    cancelarFormularioFinanceiro();
 });
 
 acoesFinanceiro.appendChild(botaoCancelarVisual);
@@ -841,10 +866,16 @@ manager.financeiroNovoDialog.appendChild(
 
 // ABRIR O NOVO CADASTRO DIRETAMENTE NO PAINEL FINANCEIRO
 manager.abrirNovoRegistroFinanceiro = function (data) {
+    if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") {
+        atribuirStatus(manager, "Salvamento em andamento. Aguarde a conclusão.", "");
+        return;
+    }
+    if (manager.financeiroOperacao) manager.closeForm();
 
         tituloLayoutFinanceiro.textContent = "Cadastrar conta";
 
-    manager.onlyReceipts = false;
+    if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(false);
+    else manager.onlyReceipts = false;
     manager.financeiroEditingId = null;
 
     inputDespesaVisual.value = "";
@@ -853,6 +884,7 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
     seletorTipo.value = "mensal";
 
     quantidadeParcelasFinanceiro = null;
+    sincronizarQuantidadeParcelasVisual();
     inputQuantidadeParcelas.value = "";
     inputQuantidadeParcelasVisual.value = "";
 
@@ -882,6 +914,11 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
 
 raiz.appendChild(manager.financeiroNovoDialog);
     function editarDespesaFinanceira(registro) {
+        if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") {
+            atribuirStatus(manager, "Salvamento em andamento. Aguarde a conclusão.", "");
+            return;
+        }
+        if (manager.financeiroOperacao) manager.closeForm();
             tituloLayoutFinanceiro.textContent = "Editar conta";
         manager.financeiroEditingId = registro.id;
         inputDespesaVisual.value = registro.titulo || "";
@@ -894,6 +931,7 @@ raiz.appendChild(manager.financeiroNovoDialog);
         quantidadeParcelasFinanceiro = Number.isSafeInteger(registro.quantidadeParcelas)
             ? registro.quantidadeParcelas
             : null;
+        sincronizarQuantidadeParcelasVisual();
         ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputVencimento.value = registro.data || "";
         atualizarDataVencimentoVisual();

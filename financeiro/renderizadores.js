@@ -101,28 +101,12 @@
         artigo.dataset.tipo = registro.tipo;
         var cabecalho = dependencias.elemento("header", "check-record-header");
         var titulo = dependencias.elemento("h3", "", registro.titulo);
-        var estado = registro.tipo === "receita"
-            ? (registro.pago ? "Recebida" : "Prevista")
-            : (registro.pago ? "Paga" :
-                (registro.data < hoje ? "Atrasada" : "Pendente"));
-                artigo.dataset.estado = estado;
         cabecalho.appendChild(titulo);
-        var estadoElemento = dependencias.elemento(
-        "span", "check-record-state", estado
-        );
-
-        if (registro.tipo === "receita" && registro.pago) {
-            estadoElemento.insertAdjacentHTML("afterbegin",
-                '<svg width="20" height="15" viewBox="0 0 24 18" fill="none" ' +
-                'stroke="currentColor" stroke-width="1.6" ' +
-                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-                '<circle cx="9" cy="9" r="7.5"/>' +
-                '<path d="M5.5 9 L8 11.5 L12.5 7"/>' +
-                '</svg>'
-            );
+        if (registro.tipo !== "receita") {
+            var estado = registro.pago ? "Paga" : (registro.data < hoje ? "Atrasada" : "Pendente");
+            artigo.dataset.estado = estado;
+            cabecalho.appendChild(dependencias.elemento("span", "check-record-state", estado));
         }
-
-        cabecalho.appendChild(estadoElemento);
         artigo.appendChild(cabecalho);
         var meta = dependencias.elemento(
         registro.tipo === "receita" ? "div" : "p",
@@ -249,25 +233,6 @@
                 null
             ));
             acoes.lastElementChild.dataset.checkAction = "alternar-prioridade";
-            } else {
-            acoes.appendChild(dependencias.criarBotao(
-                registro.pago ? "Desfazer recebimento" : "Marcar recebida",
-                "check-record-action",
-                null
-            ));
-            acoes.lastElementChild.dataset.checkAction = "alternar-pagamento";
-
-            if (registro.pago) {
-                acoes.lastElementChild.insertAdjacentHTML("afterbegin", `
-                    <svg width="18" height="18" viewBox="0 0 24 24"
-                        fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
-                        <path d="M9 5 L4 10 L9 15"/>
-                        <path d="M4 10 H15 A5 5 0 0 1 15 20 H11"/>
-                    </svg>
-                `);
-            }
         }
         acoes.appendChild(dependencias.criarBotao("Editar", "check-record-action", null));
         acoes.lastElementChild.dataset.checkAction = "editar";

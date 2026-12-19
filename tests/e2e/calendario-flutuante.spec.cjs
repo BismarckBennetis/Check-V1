@@ -173,8 +173,12 @@ for (const modulo of ['financeiro','estudo','rotina','compromisso','lembrete']) 
         await expect(seletor.locator('option')).toHaveCount(5);
         await estabilizarRadial(page.locator('.check-radial-menu'));
         const nomes = { financeiro: 'Financeiro', estudo: 'Estudo', rotina: 'Rotina', compromisso: 'Compromisso', lembrete: 'Lembrete' };
-        const opcao = page.getByRole('radio', { name: nomes[modulo], exact: true });
+        const opcao = page.locator('body > .check-radial-overlay')
+            .getByRole('radio')
+            .and(page.locator(`[data-modulo="${modulo}"]`));
+        await expect(opcao).toHaveCount(1);
         await expect(opcao).toBeVisible();
+        await expect(opcao).toHaveAccessibleName(new RegExp(`^${nomes[modulo]} - .+$`));
         await expect(opcao).toHaveAttribute('aria-checked', 'false');
         await expect(seletor).toHaveValue('');
         await expect(page.locator('.check-radial-confirmacao')).toHaveCount(0);
@@ -222,7 +226,7 @@ test('CAL-02.1: radial sem sobreposicao, SVGs originais, teclado e fechamento', 
     const nomes = ['Financeiro','Estudo','Rotina','Compromisso','Lembrete'];
     const cores = ['#007C38','#14B961','#25D979','#39DC83','#8AF5B8'];
     for (let i = 0; i < nomes.length; i++) {
-        const botao = menu.getByRole('radio', { name:nomes[i], exact:true });
+        const botao = menu.getByRole('radio', { name:new RegExp('^'+nomes[i]+' - ') });
         await expect(botao).toBeVisible();
         const geometria = await botao.evaluate(el => {
             const s = getComputedStyle(el), r = el.getBoundingClientRect();
@@ -237,14 +241,15 @@ test('CAL-02.1: radial sem sobreposicao, SVGs originais, teclado e fechamento', 
         expect(geometria.base).toBeLessThanOrEqual(page.viewportSize().height);
         expect(geometria.cor).toBe(cores[i]);
         const original = page.locator('#navegacao-global .botao-menu').filter({hasText:nomes[i]}).locator(':scope > svg');
-        expect(geometria.svg).toBe(await original.evaluate(el => el.outerHTML));
+        const forma = svg => [svg,...svg.querySelectorAll('*')].filter(n=>!n.closest('defs')).map(n=>[n.localName,...['viewBox','x','y','width','height','d','cx','cy','r','rx','ry','points','transform','stroke-width','stroke-linecap','stroke-linejoin'].map(a=>n.getAttribute(a))]);
+        expect(await botao.locator(':scope > svg').evaluate(forma)).toEqual(await original.evaluate(forma));
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
     await expect(page.getByRole('button', {name:'Continuar',exact:true})).toHaveCount(0);
     await expect(page.locator('.check-radial-confirmacao')).toHaveCount(0);
     await toggle.focus(); await toggle.press('End');
-    await expect(menu.getByRole('radio', {name:'Lembrete',exact:true})).toBeFocused();
-    await expect(menu.getByRole('radio', {name:'Lembrete',exact:true})).toHaveAttribute('aria-checked','false');
+    await expect(menu.getByRole('radio', {name:/^Lembrete - /})).toBeFocused();
+    await expect(menu.getByRole('radio', {name:/^Lembrete - /})).toHaveAttribute('aria-checked','false');
     await expect(page.locator('dialog:modal')).toHaveCount(0);
     await page.keyboard.press('Escape'); await estabilizarRadial(menu);
     await expect(toggle).toBeFocused(); await expect(toggle).toHaveAttribute('aria-expanded','false');
@@ -320,12 +325,21 @@ test('CAL-02.2: branco selecionado, Compromisso completo, simbolo centrado e cin
         window.__calInspecionarPreenchimento = svg => [svg, ...svg.querySelectorAll(
             'svg, g, path, rect, circle, polygon, ellipse, line, polyline'
         )].map(el => {
-            let origem = el;
-            while (origem !== svg.parentElement && !origem.hasAttribute('fill')) origem = origem.parentElement;
+            const origemEfetiva = atributo => {
+                let origem = el;
+                while (origem !== svg.parentElement && !origem.hasAttribute(atributo)) origem = origem.parentElement;
+                const valor = origem === svg.parentElement ? null : origem.getAttribute(atributo);
+                return { valor, dinamica: valor === 'currentColor' || /var\(\s*--cal-icon-paint(?:\s*[,)]|\s*$)/.test(valor || '') };
+            };
+            const fill = origemEfetiva('fill'), stroke = origemEfetiva('stroke');
             const css = getComputedStyle(el);
             return {tag:el.localName,atributo:el.getAttribute('fill'),
-                herdado:origem === svg.parentElement ? null : origem.getAttribute('fill'),
-                computado:css.fill,cor:css.color};
+                herdado:fill.valor, dinamico:fill.dinamica,
+                // tema-dark.css: .rotina-status-svg aplica fill: currentColor,
+                // herdado pelos elementos do SVG interno do Compromisso.
+                preenchimentoPorCss:el.matches('svg.rotina-status-svg, svg.rotina-status-svg *'),
+                computado:css.fill,cor:css.color,
+                traco:{herdado:stroke.valor,dinamico:stroke.dinamica,computado:css.stroke}};
         });
     });
     const nomes = ['Financeiro','Estudo','Rotina','Compromisso','Lembrete'];
@@ -333,27 +347,31 @@ test('CAL-02.2: branco selecionado, Compromisso completo, simbolo centrado e cin
         if (!(await menu.evaluate(el => el.classList.contains('is-open')))) {
             await toggle.tap(); await estabilizarRadial(menu);
         }
-        const opcao = menu.getByRole('radio', {name:nome, exact:true});
+        const opcao = menu.getByRole('radio', {name:new RegExp('^'+nome+' - ')});
         await expect(menu.locator('.is-selected')).toHaveCount(0);
         const estrutura = await opcao.evaluate(el => {
             const svg = el.querySelector('svg'), detalhe = svg.querySelector('svg');
             const original = [...document.querySelectorAll('#navegacao-global .botao-menu')]
-                .find(botao => botao.textContent.trim() === el.getAttribute('aria-label')).querySelector(':scope > svg');
+                .find(botao => botao.textContent.trim() === el.getAttribute('aria-label').split(' - ')[0]).querySelector(':scope > svg');
             let interno = null;
             if (detalhe) {
                 const s = getComputedStyle(detalhe), r = detalhe.getBoundingClientRect(), externo = svg.getBoundingClientRect();
                 interno = {viewBox:detalhe.getAttribute('viewBox'),width:detalhe.getAttribute('width'),height:detalhe.getAttribute('height'),
                     integro:s.transform === 'none' && r.width > 0 && r.height > 0 && r.left >= externo.left && r.right <= externo.right && r.top >= externo.top && r.bottom <= externo.bottom};
             }
-            return {original:original.outerHTML,radial:svg.outerHTML,interno,
+            function geometria(no) {
+                const copia=no.cloneNode(true);
+                copia.querySelectorAll('linearGradient[id^="check-cal-indicador-misto-"]').forEach(g=>g.parentElement.remove());
+                [copia,...copia.querySelectorAll('*')].forEach(n=>{n.removeAttribute('fill');n.removeAttribute('stroke');n.removeAttribute('aria-hidden');n.removeAttribute('focusable');n.removeAttribute('style');});
+                return copia.outerHTML;
+            }
+            return {original:geometria(original),radial:geometria(svg),interno,
                 preenchimentoOriginal:window.__calInspecionarPreenchimento(original),
                 preenchimentoRadial:window.__calInspecionarPreenchimento(svg)};
         });
         expect(estrutura.radial).toBe(estrutura.original);
-        const contratoPreenchimento = itens => itens.map(({computado,cor,...item}) => ({...item,
-            efetivo:item.herdado === 'currentColor' && computado === cor ? 'currentColor' : computado}));
-        expect(contratoPreenchimento(estrutura.preenchimentoRadial)).toEqual(
-            contratoPreenchimento(estrutura.preenchimentoOriginal));
+        // A pintura mudou intencionalmente; geometria e fill none continuam contratos.
+        expect(estrutura.preenchimentoRadial.map(i=>[i.tag,i.computado==='none'])).toEqual(estrutura.preenchimentoOriginal.map(i=>[i.tag,i.computado==='none']));
         await opcao.evaluate(el => {
             window.__calVisualSelecionado = null;
             // criarBotao registrou o handler de selecao antes deste listener once.
@@ -374,12 +392,20 @@ test('CAL-02.2: branco selecionado, Compromisso completo, simbolo centrado e cin
         expect(visual.preenchimento).toHaveLength(estrutura.preenchimentoOriginal.length);
         for (const [indice, item] of visual.preenchimento.entries()) {
             const original = estrutura.preenchimentoOriginal[indice];
-            expect({tag:item.tag,atributo:item.atributo,herdado:item.herdado}).toEqual(
-                {tag:original.tag,atributo:original.atributo,herdado:original.herdado});
-            expect(item.computado).toBe(original.herdado === 'currentColor'
-                ? 'rgb(255, 255, 255)' : original.computado);
+            expect(item.tag).toBe(original.tag);
+            if (original.computado === 'none') {
+                expect(item.computado).toBe('none');
+            } else {
+                expect(item.computado).toBe(item.dinamico || item.preenchimentoPorCss
+                    ? 'rgb(255, 255, 255)' : original.computado);
+            }
+            if (original.traco.computado === 'none') {
+                expect(item.traco.computado).toBe('none');
+            } else {
+                expect(item.traco.computado).toBe(item.traco.dinamico ? 'rgb(255, 255, 255)' : original.traco.computado);
+            }
         }
-        if (nome !== 'Financeiro') expect(visual.financeiro).toBe('rgb(0, 124, 56)');
+        if (nome !== 'Financeiro') expect(visual.financeiro).toBe('rgb(33, 104, 68)');
         if (nome === 'Compromisso') {
             expect(estrutura.interno).toEqual({viewBox:'0 0 8 22',width:'5.4545',height:'15',integro:true});
             expect(visual.branco).toBe(true);
@@ -439,7 +465,7 @@ test('CAL-02.3: sobreposicao sem reflow, fundo bloqueado, limites e retorno pres
     })).toEqual({opacity:'1',blur:'blur(3px)',pointer:'auto'});
     expect(await camada.evaluate(el => [...document.body.children].filter(n => n !== el).every(n => n.inert))).toBe(true);
     await toggle.focus(); await page.keyboard.press('Shift+Tab');
-    await expect(camada.getByRole('radio', {name:'Lembrete',exact:true})).toBeFocused();
+    await expect(camada.getByRole('radio', {name:/^Lembrete - /})).toBeFocused();
     for (const controle of await camada.locator('.check-radial-item, .check-radial-toggle').all()) {
         const r = await controle.boundingBox();
         expect(r.x).toBeGreaterThanOrEqual(8); expect(r.y).toBeGreaterThanOrEqual(8);
@@ -480,18 +506,22 @@ test('CAL-02.3: sobreposicao sem reflow, fundo bloqueado, limites e retorno pres
             await cdp.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x:4,y:180}]});
             await cdp.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:4,y:100}]});
             await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
+            expect(await geometria()).toEqual(antes);
+            await expect(camada).toBeVisible(); await expect(menu).toHaveClass(/is-open/);
+            // Diagnostico do alvo real, sem substituir o toque por evento artificial.
+            expect(await fundo.evaluate(el => {
+                const r = el.getBoundingClientRect();
+                const atingido = document.elementFromPoint(r.left + 4, r.top + 4);
+                return {backdrop:atingido === el,descendente:el.contains(atingido)};
+            })).toEqual({backdrop:true,descendente:true});
+            const caixa = await fundo.boundingBox();
+            expect(caixa).not.toBeNull();
+            const x = caixa.x + 4, y = caixa.y + 4;
+            if (diagnosticarBackdrop) await page.evaluate(() => { window.__calFaseBackdrop = 'toque-nativo'; });
+            await cdp.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
+            await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
+            await expect(camada).toBeHidden(); await expect(toggle).toBeFocused();
         } finally { await cdp.detach(); }
-        expect(await geometria()).toEqual(antes);
-        await expect(camada).toBeVisible(); await expect(menu).toHaveClass(/is-open/);
-        // Diagnostico do alvo real, sem substituir o toque por evento artificial.
-        expect(await fundo.evaluate(el => {
-            const r = el.getBoundingClientRect();
-            const atingido = document.elementFromPoint(r.left + 4, r.top + 4);
-            return {backdrop:atingido === el,descendente:el.contains(atingido)};
-        })).toEqual({backdrop:true,descendente:true});
-        if (diagnosticarBackdrop) await page.evaluate(() => { window.__calFaseBackdrop = 'toque-nativo'; });
-        await fundo.tap({position:{x:4,y:4}});
-        await expect(camada).toBeHidden(); await expect(toggle).toBeFocused();
     } finally {
         if (diagnosticarBackdrop) {
             const diagnostico = await page.evaluate(() => {
@@ -525,7 +555,7 @@ for (const tecla of ['Enter','Space']) {
         await expect(page.getByRole('button',{name:'Continuar',exact:true})).toHaveCount(0);
         await expect(page.locator('.check-radial-confirmacao')).toHaveCount(0);
         await toggle.press('Home'); await page.keyboard.press('ArrowRight');
-        const estudo = menu.getByRole('radio',{name:'Estudo',exact:true});
+        const estudo = menu.getByRole('radio',{name:/^Estudo - /});
         await expect(estudo).toBeFocused(); await expect(estudo).toHaveAttribute('aria-checked','false');
         await expect(page.locator('dialog:modal')).toHaveCount(0);
         await page.keyboard.press(tecla);
@@ -548,4 +578,85 @@ for (const tecla of ['Enter','Space']) {
     await expect(toggle).toBeFocused();
     expect(await toggle.evaluate(el => el.matches(':focus-visible'))).toBe(true);
     expect(await toggle.evaluate(el => ({style:getComputedStyle(el).outlineStyle,width:getComputedStyle(el).outlineWidth}))).toEqual({style:'solid',width:'2px'});
+});
+
+test('CAL-04.3: estados radiais preservam botoes, SVGs e geometria', async ({page},info) => {
+ test.skip(!['Mobile-360','Mobile-390'].includes(info.project.name),'Mobile autorizado');
+ await page.clock.setFixedTime(new Date('2026-12-09T12:00:00-04:00'));await page.goto('/');
+ const cal=page.locator('#calendario-atual'); await cal.locator('[data-date="2026-12-08"]').tap();
+ await expect(cal.locator('.check-calendario-indicador')).toHaveCount(0);
+ const plus=cal.locator('.check-calendario-adicionar'), antes=await plus.boundingBox();
+ await page.evaluate(()=>{
+  const original=CheckData;window.registrosCal042={};
+  window.CheckData=Object.assign({},original,{listar:m=>window.registrosCal042[m]||[]});
+ });
+ async function aplicar(modulos,misto=false,normal=false){await page.evaluate(({modulos,misto,normal})=>{
+  window.registrosCal042=Object.fromEntries(modulos.map(m=>{
+   const r={titulo:m,tipo:m==='estudo'?'atividade':'despesa',data:'2026-12-08',dataPrazo:'2026-12-08',horario:'09:00',pago:normal,concluida:normal,concluido:normal};
+   return [m,misto?[r,{...r,pago:true,concluida:true,concluido:true}]:[r]];
+  }));window.dispatchEvent(new CustomEvent('check:dados-alterados',{detail:{modulo:'calendario'}}));
+ },{modulos,misto,normal});}
+ await plus.tap();const menu=page.locator('.check-radial-menu');await estabilizarRadial(menu);
+ const indicadores=menu.locator('.check-radial-item');await expect(indicadores).toHaveCount(5);
+ await expect(indicadores.first()).toHaveAttribute('data-estado','ausente');
+ await indicadores.evaluateAll(ns=>{window.botoesCal043=ns;window.svgsCal043=ns.map(n=>n.querySelector('svg'));});
+ // CAL-04.3.3: estilos computados + hit-test + geometria, nao somente declaracoes.
+ async function conferirSombra(indice, cor, alphaMinimo = 0) {
+  const botao=indicadores.nth(indice);
+  await expect.poll(()=>botao.evaluate((n,{cor,alphaMinimo})=>{
+   const c=getComputedStyle(n),r=n.getBoundingClientRect();
+   const partes=c.boxShadow.split(/,(?![^()]*\))/);
+   const externa=partes.find(p=>!p.includes('inset')&&p.includes(cor));
+   const canais=externa&&externa.match(/rgba?\(([^)]+)\)/);
+   const alpha=canais ? (canais[1].split(',').length===4 ? Number(canais[1].split(',')[3]) : 1) : 0;
+   return Boolean(externa)&&alpha>=alphaMinimo&&externa.includes('6px')&&c.visibility==='visible'&&Number(c.opacity)>0&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+  },{cor,alphaMinimo})).toBe(true);
+ }
+ const caixasAntes=await indicadores.evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height];}));
+ await conferirSombra(0,'33, 104, 68',1);
+ await aplicar(['financeiro'],false,true);await expect(indicadores.nth(0)).toHaveAttribute('data-estado','normal');
+ await conferirSombra(0,'65, 237, 134');
+ await aplicar(['financeiro','estudo'],false,true);await expect(indicadores.nth(1)).toHaveAttribute('data-estado','normal');
+ await aplicar(['rotina']);await expect(indicadores.nth(2)).toHaveAttribute('data-estado','atrasado');
+ await conferirSombra(2,'240, 107, 107');
+ await aplicar(['rotina'],true);await expect(indicadores.nth(2)).toHaveAttribute('data-estado','misto');
+ // CAL-04.3.4: duas sombras externas no losango, sem halo mascarado concorrente.
+ await expect.poll(()=>indicadores.nth(2).evaluate(n=>{
+  const sombras=getComputedStyle(n).boxShadow.split(/,(?![^()]*\))/);
+  return sombras.length===2 && sombras[0].includes('65, 237, 134, 0.85') && sombras[1].includes('240, 107, 107, 0.85');
+ })).toBe(true);
+ const halo=await indicadores.nth(2).evaluate(n=>{
+  const c=getComputedStyle(n),pseudo=getComputedStyle(n,'::after'),r=n.getBoundingClientRect();
+  const sombras=c.boxShadow.split(/,(?![^()]*\))/).map(parte=>({
+   inset:parte.includes('inset'), medidas:parte.replace(/rgba?\([^)]*\)/g,'').trim().split(/\s+/).map(parseFloat)
+  }));
+  let recorte=false;
+  for(let p=n;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(['hidden','clip','scroll','auto'].includes(s.overflowX)||['hidden','clip','scroll','auto'].includes(s.overflowY))recorte=true;}
+  const matriz=new DOMMatrixReadOnly(c.transform);
+  return {sombras,conteudo:pseudo.content,gradiente:c.backgroundImage,
+   rotacao:Math.atan2(matriz.b,matriz.a)*180/Math.PI,recorte,
+   atingivel:n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
+ });
+ expect(halo.sombras).toEqual([{inset:false,medidas:[0,3,6,-1]},{inset:false,medidas:[0,-3,6,-1]}]);
+ expect(halo.conteudo).toBe('none');expect(halo.rotacao).toBeCloseTo(45,3);
+ expect(halo.gradiente).toContain('0deg');expect(halo.gradiente).toContain('65, 237, 134');expect(halo.gradiente).toContain('240, 107, 107');
+ expect(halo.recorte).toBe(false);expect(halo.atingivel).toBe(true);
+ expect(await indicadores.evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height];}))).toEqual(caixasAntes);
+ // Estado branco visual sem disparar navegacao; fluxo real permanece no CAL-02.2.
+ const selecao=await indicadores.nth(2).evaluate(n=>{n.classList.add('is-selected');try{return getComputedStyle(n.querySelector('svg')).color;}finally{n.classList.remove('is-selected');}});
+ expect(selecao).toBe('rgb(255, 255, 255)');
+
+ const ordem=['financeiro','estudo','rotina','compromisso','lembrete'];await aplicar(ordem,true);
+ expect(await indicadores.evaluateAll(ns=>ns.map(n=>n.dataset.modulo))).toEqual(ordem);
+ expect(await indicadores.evaluateAll(ns=>ns.every((n,i)=>n===window.botoesCal043[i]&&n.querySelector('svg')===window.svgsCal043[i]&&!n.disabled&&n.getAttribute('aria-label').includes('com e sem atraso')))).toBe(true);
+ const gradientes=menu.locator('linearGradient[id^="check-cal-indicador-misto-"]');await expect(gradientes).toHaveCount(5);
+ expect(await gradientes.evaluateAll(ns=>new Set(ns.map(n=>n.id)).size)).toBe(5);
+ expect(await gradientes.evaluateAll(ns=>ns.every(g=>g.getAttribute('gradientUnits')==='userSpaceOnUse'&&Number(g.getAttribute('x2'))-Number(g.getAttribute('x1'))===Number(g.getAttribute('y1'))-Number(g.getAttribute('y2'))))).toBe(true);
+ expect(await gradientes.first().locator('stop').evaluateAll(ns=>ns.map(n=>[n.getAttribute('offset'),n.getAttribute('stop-color')]))).toEqual([['0%','#41ed86'],['42%','#41ed86'],['50%','#17221d'],['58%','#f06b6b'],['100%','#f06b6b']]);
+ expect(await menu.locator('.check-radial-item').first().evaluate(n=>getComputedStyle(n).backgroundImage.includes('0deg'))).toBe(true);
+ await aplicar(ordem,true);await expect(gradientes).toHaveCount(5);
+ await expect(page.locator('.check-calendario-indicador,.check-calendario-indicadores')).toHaveCount(0);
+ await page.keyboard.press('Escape');await expect(plus).toBeVisible();
+ const depois=await plus.boundingBox();expect(depois).toEqual(antes);
+ expect(await cal.locator('.check-calendario-status').evaluate(n=>n.scrollWidth<=n.clientWidth+1)).toBe(true);
 });

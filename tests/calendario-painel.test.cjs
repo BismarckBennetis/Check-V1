@@ -648,7 +648,7 @@ test('CAL-02.1: radial reutiliza SVGs, resumo, selecao exclusiva e geometria res
             assert.ok(Math.abs(parseFloat(botao.style['--radial-x']) - Math.cos(angulo) * raio) < 0.001);
             assert.ok(Math.abs(parseFloat(botao.style['--radial-y']) - Math.sin(angulo) * raio) < 0.001);
             const svg = botao.querySelector('svg');
-            assert.equal(svg.attributes['data-original'], botao.attributes['aria-label']);
+            assert.equal(svg.attributes['data-original'], botao.attributes['aria-label'].split(' - ')[0]);
             assert.equal(botao.attributes['aria-checked'], 'false');
         });
     }
@@ -744,7 +744,7 @@ test('CAL-02.3: camada fora do painel, fundo inert, reserva e restauracao apos t
     assert.equal(camada.querySelectorAll('.check-radial-ray').length, 5);
     assert.equal(h.win.listeners.resize.length, 1);
     camada.fire('keydown', {key:'Tab',shiftKey:true});
-    assert.equal(h.document.activeElement.attributes['aria-label'], 'Lembrete');
+    assert.match(h.document.activeElement.attributes['aria-label'], /^Lembrete - /);
 });
 
 test('CAL-03.1: consultas ausentes nos cinco modulos, tempo, ano e ciclo radial', () => {
@@ -836,4 +836,43 @@ test('CAL-03.2: cancelamento externo, Escape e Voltar anulam navegacao pendente'
         await new Promise(resolve => setImmediate(resolve));
         assert.equal(camada.hidden,true); assert.equal(h.panel.inert,false); assert.deepEqual(h.navigation,[]);
     }
+});
+
+test('CAL-04.3: estados radiais isolam modulo/data sem reconstruir botoes', () => {
+ const h=setup({mobile:true}); h.select('2026-12-08');
+ const abrir=()=>h.document.querySelector('.check-calendario-adicionar').click(); abrir();
+ const opcoes=()=>h.document.querySelectorAll('.check-radial-item');
+ assert.equal(opcoes().length,5); assert.ok(opcoes().every(b=>b.dataset.estado==='ausente'));
+ assert.equal(h.document.querySelector('.check-calendario-indicador'),null);
+ for(const modulo of modules){
+  const aberto=record('atrasado',{tipo:modulo==='estudo'?'atividade':'despesa',data:'2026-12-08',dataPrazo:'2026-12-08'});
+  const concluido={...aberto,titulo:'sem atraso',pago:true,concluida:true,concluido:true};
+  const botao=opcoes()[modules.indexOf(modulo)];const listeners=botao.listeners.click.length;
+  for(const [registros,esperado] of [[[concluido],'normal'],[[aberto],'atrasado'],[[aberto,concluido],'misto']]){
+   h.setRecords({[modulo]:registros});h.event();assert.equal(opcoes()[modules.indexOf(modulo)],botao);assert.equal(botao.dataset.estado,esperado);
+  }
+  assert.equal(botao.listeners.click.length,listeners);assert.equal(botao.tagName,'button');assert.notEqual(botao.disabled,true);
+  h.select('2026-12-09');abrir();assert.ok(opcoes().every(b=>b.dataset.estado==='ausente'));h.select('2026-12-08');abrir();
+ }
+ h.setRecords(Object.fromEntries(modules.map(m=>[m,[record(m,{tipo:m==='estudo'?'atividade':'receita',data:'2026-12-08',dataPrazo:'2026-12-08',pago:false})]])));h.event();
+ assert.deepEqual(opcoes().map(b=>b.dataset.modulo),modules);assert.equal(opcoes()[0].dataset.estado,'normal');
+ h.setError('financeiro');h.event();
+ assert.equal(opcoes().length,0);
+ assert.equal(h.document.querySelectorAll('.check-radial-overlay').length,0);
+ assert.equal(h.status.querySelectorAll('.check-calendario-adicionar').length,0);
+ assert.ok(h.status.querySelector('.check-calendario-erro'));
+ h.setError('');h.event();abrir();
+ assert.equal(opcoes().length,5);
+ assert.deepEqual(opcoes().map(b=>b.dataset.modulo),modules);
+ assert.deepEqual(opcoes().map(b=>b.dataset.estado),['normal','atrasado','atrasado','atrasado','atrasado']);
+ assert.ok(opcoes().every(b=>b.dataset.estado!=='indisponivel'));
+ h.setRecords({});h.event();assert.ok(opcoes().every(b=>b.dataset.estado==='ausente'));
+});
+test('CAL-04.3: vencimento temporal atualiza radial sem novas assinaturas', () => {
+ const h=setup({mobile:true,initialTime:[2026,11,9,10,29],records:{lembrete:[record('tempo',{horario:'10:30'})]}});
+ h.select('2026-12-09');h.document.querySelector('.check-calendario-adicionar').click();
+ const botao=h.document.querySelectorAll('.check-radial-item')[4],listeners=h.win.listeners['check:tempo-alterado'].length;
+ assert.equal(botao.dataset.estado,'normal');h.setClock([2026,11,9,10,31]);h.win.CheckClock.atualizar();
+ assert.equal(botao.dataset.estado,'atrasado');assert.equal(h.document.querySelectorAll('.check-radial-item')[4],botao);
+ assert.equal(h.win.listeners['check:tempo-alterado'].length,listeners);
 });

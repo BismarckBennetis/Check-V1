@@ -1565,6 +1565,14 @@ function limitarValor(valor, minimo, maximo) {
             removerAnexo.type = "button";
             removerAnexo.hidden = true;
             removerAnexo.setAttribute("aria-label", "Remover arquivo selecionado");
+            wrapper.atualizarComprovante = function () {
+                var formulario = controle.form;
+                var removido = formulario && formulario.elements.removerComprovante &&
+                    formulario.elements.removerComprovante.checked;
+                var visivel = controle.files[0] || (!removido && wrapper.comprovanteOriginal);
+                nomeAnexo.textContent = visivel ? visivel.name || visivel.nome : "Nenhum arquivo selecionado";
+                removerAnexo.hidden = !visivel;
+            };
 
             colunaAnexo.appendChild(removerAnexo);
             colunaAnexo.appendChild(nomeAnexo);
@@ -1586,11 +1594,18 @@ function limitarValor(valor, minimo, maximo) {
                 event.stopPropagation();
 
                 controle.value = "";
+                if (wrapper.comprovanteOriginal && controle.form) {
+                    controle.form.elements.removerComprovante.checked = true;
+                }
                 nomeAnexo.textContent = "Nenhum arquivo selecionado";
                 removerAnexo.hidden = true;
             });
 
             controle.addEventListener("change", function () {
+                if (wrapper.comprovanteOriginal) {
+                    wrapper.atualizarComprovante();
+                    return;
+                }
                 nomeAnexo.textContent = controle.files.length
                     ? controle.files[0].name
                     : "Nenhum arquivo selecionado";
@@ -1992,15 +2007,15 @@ function limitarValor(valor, minimo, maximo) {
         }
         }
         if (configuracao.id === "financeiro") {
-            manager.receiptsButton = criarBotao(
+            manager.definirFiltroComprovantes = function (ativo) {
+            manager.onlyReceipts = Boolean(ativo);
+            if (manager.receiptsButton) manager.receiptsButton.setAttribute("aria-pressed", String(manager.onlyReceipts));
+        };
+        manager.receiptsButton = criarBotao(
                 "Comprovantes",
                 "check-module-receipts",
                 function () {
-                    manager.onlyReceipts = !manager.onlyReceipts;
-                    manager.receiptsButton.setAttribute(
-                        "aria-pressed",
-                        manager.onlyReceipts ? "true" : "false"
-                    );
+                    manager.definirFiltroComprovantes(!manager.onlyReceipts);
                     manager.render();
                 }
             );
@@ -2038,7 +2053,8 @@ function limitarValor(valor, minimo, maximo) {
                 "+ Adicionar",
                 "check-module-add",
                 function (evento) {
-                    manager.onlyReceipts = false;
+                    if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(false);
+            else manager.onlyReceipts = false;
                     manager.openForm(null, Object.assign({}, configuracao.defaults(), { acionador: evento.currentTarget }));
                 }
             );
@@ -2107,6 +2123,10 @@ function limitarValor(valor, minimo, maximo) {
             );
 
             manager.financeiroReceitaDialog.appendChild(manager.form);
+            manager.financeiroReceitaDialog.addEventListener("cancel", function (evento) {
+                evento.preventDefault();
+                manager.closeForm();
+            });
             raiz.appendChild(manager.financeiroReceitaDialog);
         } else {
     raiz.appendChild(manager.form);
@@ -2567,6 +2587,14 @@ function limitarValor(valor, minimo, maximo) {
         };
 
                 manager.closeForm = function () {
+            if (configuracao.id === "financeiro") {
+                if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") {
+                    atribuirStatus(manager, "Salvamento em andamento. Aguarde a conclusão.", "");
+                    return;
+                }
+                manager.financeiroOperacao = null;
+                manager.submitButton.disabled = false;
+            }
             var contextoInicio = manager.homeFormContext;
             manager.homeFormContext = null;
             var acionador = manager.formTrigger;
@@ -2574,6 +2602,11 @@ function limitarValor(valor, minimo, maximo) {
             var fechouModal = manager.formDialog && (manager.formDialog.open || Boolean(contextoInicio));
             manager.form.reset();
             manager.form.hidden = true;
+            var anexoFechado = manager.form.querySelector && manager.form.querySelector('[data-field="arquivoComprovante"]');
+            if (anexoFechado && anexoFechado.atualizarComprovante) {
+                anexoFechado.comprovanteOriginal = null;
+                anexoFechado.atualizarComprovante();
+            }
 
             if (manager.formDialog && (manager.formDialog.open || contextoInicio)) {
                 if (manager.formDialog.open) manager.formDialog.close();
@@ -2627,9 +2660,18 @@ function limitarValor(valor, minimo, maximo) {
         };
 
         manager.openForm = function (registro, opcoes) {
+            if (configuracao.id === "financeiro" && manager.financeiroOperacao) {
+                if (manager.financeiroOperacao.fase === "persistencia") {
+                    atribuirStatus(manager, "Salvamento em andamento. Aguarde a conclusão.", "");
+                    return;
+                }
+                manager.financeiroOperacao = null;
+                manager.submitButton.disabled = false;
+            }
             opcoes = opcoes || {};
             if (manager.formDialog && !manager.formDialog.open) manager.formTrigger = null;
-            manager.onlyReceipts = false;
+            if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(false);
+            else manager.onlyReceipts = false;
             var receitaExtra = configuracao.id === "financeiro" && (
             opcoes.receitaExtra === true ||
             (registro && registro.receitaExtra === true)
@@ -2691,7 +2733,7 @@ function limitarValor(valor, minimo, maximo) {
                         : "Comprovante (opcional, até 1 MB)";
                 }
             }
-            if (campoPago) campoPago.hidden = receitaExtra;
+            if (campoPago) campoPago.hidden = receitaExtra || (configuracao.id === "financeiro" && manager.form.elements.tipo.value === "receita");
 
             // Receita extra já é considerada recebida.
             if (receitaExtra) {
@@ -2738,6 +2780,17 @@ function limitarValor(valor, minimo, maximo) {
                     registro && registro.comprovante
                         ? "Comprovante anexado: " + registro.comprovante.nome
                         : "";
+                if (tipo === "receita" && typeof escopo.matchMedia === "function" &&
+                    escopo.matchMedia("(max-width: 652px)").matches) {
+                    manager.removeReceiptField.hidden = true;
+                    manager.receiptCurrent.hidden = true;
+                    manager.receiptCurrent.textContent = "";
+                }
+                if (campoComprovante && campoComprovante.atualizarComprovante) {
+                    campoComprovante.comprovanteOriginal = manager.removeReceiptField.hidden &&
+                        tipo === "receita" && registro ? registro.comprovante : null;
+                    campoComprovante.atualizarComprovante();
+                }
             }
             if (configuracao.updateForm) {
                 configuracao.updateForm(manager.form, registro);
@@ -2790,6 +2843,8 @@ manager.formDialog.showModal();
         };
 
         manager.updateFinanceFields = function () {
+            var campoRecebimento = manager.form.querySelector('[data-field="pago"]');
+            if (campoRecebimento) campoRecebimento.hidden = manager.form.elements.tipo.value === "receita";
             manager.form.elements.prioritaria.disabled =
                 manager.form.elements.tipo.value === "receita";
             if (manager.form.elements.prioritaria.disabled) {
@@ -2805,27 +2860,35 @@ manager.formDialog.showModal();
 
         manager.form.addEventListener("submit", async function (evento) {
             evento.preventDefault();
+            if (configuracao.id === "financeiro" && manager.financeiroOperacao) return;
             if (!manager.form.reportValidity()) return;
+            var operacao = configuracao.id === "financeiro"
+                ? { editingId: manager.editingId, fase: "preparacao" } : null;
+            if (operacao) manager.financeiroOperacao = operacao;
             manager.submitButton.disabled = true;
             atribuirStatus(manager, "Salvando…", "");
             try {
                 var registrosAtuais = escopo.CheckData.listar(configuracao.id);
-                var existente = manager.editingId
+                var idEdicao = operacao ? operacao.editingId : manager.editingId;
+                var existente = idEdicao
                     ? registrosAtuais.find(function (item) {
-                        return item.id === manager.editingId;
+                        return item.id === idEdicao;
                     })
                     : null;
-                if (manager.editingId && !existente) {
+                if (idEdicao && !existente) {
                     throw new Error("Este registro foi removido em outra sessão.");
                 }
                 var dados = await configuracao.prepareForm(
                     manager.form,
                     existente
                 );
-                if (manager.editingId) {
-                    escopo.CheckData.atualizar(
+                if (operacao && manager.financeiroOperacao !== operacao) return;
+                if (!operacao) idEdicao = manager.editingId;
+                if (idEdicao) {
+                    if (operacao) operacao.fase = "persistencia";
+                    var resultadoPersistencia = escopo.CheckData.atualizar(
                         configuracao.id,
-                        manager.editingId,
+                        idEdicao,
                         dados
                     );
                 } else {
@@ -2839,15 +2902,24 @@ manager.formDialog.showModal();
                             return;
                         }
                     }
-                    escopo.CheckData.adicionar(configuracao.id, dados);
+                    if (operacao) operacao.fase = "persistencia";
+                    resultadoPersistencia = escopo.CheckData.adicionar(configuracao.id, dados);
+                }
+                if (operacao) {
+                    await resultadoPersistencia;
+                    if (manager.financeiroOperacao !== operacao) return;
+                    operacao.fase = "concluida";
                 }
                 manager.closeForm();
                 manager.render();
                 atribuirStatus(manager, "Registro salvo.", "sucesso");
             } catch (erro) {
-                atribuirStatus(manager, erro.message, "erro");
+                if (!operacao || manager.financeiroOperacao === operacao) atribuirStatus(manager, erro.message, "erro");
             } finally {
-                manager.submitButton.disabled = false;
+                if (!operacao || manager.financeiroOperacao === operacao) {
+                    if (operacao) manager.financeiroOperacao = null;
+                    manager.submitButton.disabled = false;
+                }
             }
         });
 
@@ -2889,15 +2961,6 @@ manager.formDialog.showModal();
         return manager;
     }
 
-    function formatarPeriodo(periodo) {
-        var partes = periodo.split("-");
-        var data = new Date(Number(partes[0]), Number(partes[1]) - 1, 1, 12);
-        return data.toLocaleDateString("pt-BR", {
-            month: "long",
-            year: "numeric"
-        });
-    }
-
     function registrosDoMes(registros, periodo) {
         return escopo.CheckFinanceiroResumo.registrosDoMes(registros, periodo);
     }
@@ -2922,9 +2985,8 @@ manager.formDialog.showModal();
         limpar(container);
         if (erro) {
             container.appendChild(criarMetrica("Resumo", "Indisponível", "check-metric-error"));
-            return;
         }
-        var resumo = calcularResumoFinanceiro(registros, periodo);
+        var resumo = erro ? {} : calcularResumoFinanceiro(registros, periodo);
         var camposPersonalizados = container.parentElement.querySelector(
     ".financeiro-campos-personalizados"
 );
@@ -2943,7 +3005,9 @@ if (camposPersonalizados) {
         );
 
         if (campoValor) {
-            campoValor.textContent = formatarMoeda(item[1]);
+            campoValor.textContent = erro ? "—" : formatarMoeda(item[1]);
+            if (erro) campoValor.setAttribute("aria-label", "Valor indisponivel");
+            else campoValor.removeAttribute("aria-label");
         }
     });
 }
@@ -2952,10 +3016,13 @@ if (camposPersonalizados) {
 );
 
 if (barraFinanceira) {
-    barraFinanceira.setAttribute(
-        "aria-valuenow",
-        String(resumo.progresso)
-    );
+    if (erro) {
+        barraFinanceira.removeAttribute("aria-valuenow");
+        barraFinanceira.setAttribute("aria-valuetext", "Progresso indisponivel");
+    } else {
+        barraFinanceira.setAttribute("aria-valuenow", String(resumo.progresso));
+        barraFinanceira.removeAttribute("aria-valuetext");
+    }
 
     var preenchimento = barraFinanceira.querySelector(
         ".estudo-progresso-preenchimento"
@@ -2966,11 +3033,11 @@ if (barraFinanceira) {
     );
 
     if (preenchimento) {
-        preenchimento.style.width = resumo.progresso + "%";
+        preenchimento.style.width = (erro ? 0 : resumo.progresso) + "%";
     }
 
     if (percentual) {
-        percentual.textContent = resumo.progresso + "%";
+        percentual.textContent = erro ? "—" : resumo.progresso + "%";
     }
     }
     }
@@ -3044,25 +3111,26 @@ if (barraFinanceira) {
             var comprovante = existente ? existente.comprovante : null;
             if (form.elements.removerComprovante.checked) comprovante = null;
             var arquivo = form.elements.arquivoComprovante.files[0];
-            if (arquivo) comprovante = await lerArquivoComprovante(arquivo);
-            return {
+            var dados = {
                 tipo: form.elements.tipo.value,
                 receitaExtra: form.dataset.receitaExtra === "true",
                 titulo: form.elements.titulo.value,
                 descricao: form.elements.descricao.value,
                 valorCentavos: valorCentavos,
                 data: form.elements.data.value,
-                pago: form.elements.pago.checked,
+                pago: form.elements.tipo.value === "receita" || form.elements.pago.checked,
                 prioritaria: form.elements.tipo.value !== "receita" &&
                     form.elements.prioritaria.checked,
                 comprovante: comprovante
             };
+            if (arquivo) dados.comprovante = await lerArquivoComprovante(arquivo);
+            return dados;
         },
         filterRecords: function (registros, periodo, apenasComprovantes) {
             return registros.filter(function (registro) {
                 return registro.data.slice(0, 7) === periodo &&
                     (!apenasComprovantes ||
-                        (Boolean(registro.comprovante) && registro.pago));
+                        (Boolean(registro.comprovante) && (registro.tipo === "receita" || registro.pago)));
             });
         },
         sort: function (a, b) {
@@ -3080,7 +3148,7 @@ if (barraFinanceira) {
         renderSummary: renderizarResumoFinanceiro,
         renderItem: criarRegistroFinanceiro,
         handleAction: function (acao, registro) {
-            if (acao === "alternar-pagamento") {
+            if (acao === "alternar-pagamento" && registro.tipo !== "receita") {
                 escopo.CheckData.atualizar("financeiro", registro.id, {
                     pago: !registro.pago
                 });
@@ -3254,20 +3322,6 @@ var calendarioDiaInput = null;
 
 var headerDia = dashboardFinanceiro &&
     dashboardFinanceiro.querySelector(".compromisso-agenda-cabecalho");
-
-var estadoFinanceiroGeral = null;
-    if (dashboardFinanceiro && estadoFinanceiroGeral) {
-        estadoFinanceiroGeral.classList.add("check-mobile-finance-featured");
-        var cabecalhoFinanceiro = dashboardFinanceiro.querySelector(
-            ".financeiro-cabecalho"
-        );
-        if (cabecalhoFinanceiro) {
-            cabecalhoFinanceiro.insertAdjacentElement(
-                "afterend",
-                estadoFinanceiroGeral
-            );
-        }
-    }
 
         function sincronizarMesFinanceiro() {
         var competenciaAtual = obterDataCivilFinanceiro().slice(0, 7);
@@ -3648,7 +3702,6 @@ function renderizarListaDiaFinanceiro() {
         try {
             registros = escopo.CheckData.listar("financeiro");
         } catch (erro) {
-            if (estadoFinanceiroGeral) estadoFinanceiroGeral.hidden = true;
             [
                 ".financeiro-renda-texto",
                 ".financeiro-indicador-pago .financeiro-indicador-valor strong",
@@ -3674,11 +3727,6 @@ function renderizarListaDiaFinanceiro() {
         if (statusFinanceiroInicio) {
             statusFinanceiroInicio.textContent = "";
             statusFinanceiroInicio.hidden = true;
-        }
-        if (estadoFinanceiroGeral) {
-            estadoFinanceiroGeral.hidden = registros.some(function (registro) {
-                return registro.tipo === "conta";
-            });
         }
         var resumo = calcularResumoFinanceiro(registros, financeiro.filter);
         atualizarIndicador(
@@ -3812,7 +3860,8 @@ function renderizarListaDiaFinanceiro() {
         );
         if (!atalho) throw new Error("Atalho do painel " + nomes[modulo] + " não encontrado.");
         atalho.click();
-        manager.onlyReceipts = Boolean(opcoes.comprovantes);
+        if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(opcoes.comprovantes);
+        else manager.onlyReceipts = Boolean(opcoes.comprovantes);
         manager.render();
         if (opcoes.abrirFormulario) {
             var opcoesFormulario = {};
@@ -3903,7 +3952,7 @@ function renderizarListaDiaFinanceiro() {
                 if (acao === "excluir") {
                     if (!escopo.confirm("Deseja excluir este registro?")) return;
                     escopo.CheckData.remover("financeiro", id);
-                } else if (acao === "alternar-pagamento") {
+                } else if (acao === "alternar-pagamento" && registro.tipo !== "receita") {
                     escopo.CheckData.atualizar("financeiro", id, {
                         pago: !registro.pago
                     });

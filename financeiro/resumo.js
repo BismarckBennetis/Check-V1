@@ -81,9 +81,7 @@
 
         return {
             receitas: somar(receitas),
-            rendaDisponivel: somar(receitas.filter(function (item) {
-                return item.pago;
-            })),
+            rendaDisponivel: somar(receitas),
             despesas: somar(saidas),
             pagas: somar(pagas),
             pendentes: somar(pendentes),

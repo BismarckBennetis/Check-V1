@@ -645,3 +645,145 @@ CAL-02.2: raiz do SVG Rotina não declara fill; contrato corrigido somente no te
 - Homologacao tecnica aprovada com ressalvas.
 - Commit e push pendentes.
 - Merge com main nao autorizado.
+
+## CPD-07.1 - 19/12/2026
+
+Implementados somente AUD-MP-01.01/.02/.07: isolamento assincrono financeiro, recebimento preservado e cancelamento uniforme. Pendente de homologacao; nenhuma execucao de testes/check/E2E/build/sync ou publicacao. +13 unitarios e +6 E2E previstos (428/484; total912), nao resultados. DF3 PRE22/43; POS indisponivel; GPT-6.1 Medio solicitado, efetivo nao confirmado. [Detalhes, limites e cobertura](DECISOES_TECNICAS.md#cpd-071---integridade-financeira---19122026).
+
+## CPD-07.1.1 - 19/12/2026
+
+CPD-07.1 homologada conforme operador: check428/428, E2E direcionado30/30, Android9/9. Preservadas alteracoes locais. Edicao mobile de receita reutiliza fin13-anexo-nome e X existente para anexo armazenado ou novo. X altera somente removerComprovante e selecao temporaria; prepareForm/isolamento/CheckData intactos. Checkbox e texto separado ficam hidden. Cancel/reset limpa referencia temporaria; Android inalterado. Sem CSS/redesign. Um teste unitario e um E2E por viewport preparados, sem execucao: +1/+2 (429 unitarios e486 E2E previstos sobre base anterior, nao resultado). Validacao de nome longo, toque, substituicao e Voltar fisico permanece pendente do operador. Nenhum check/teste/sync/build/snapshot/commit/push. DF3 previsto +2-5/+0-1pp informado, observado/PRE/POS indisponiveis; GPT6.1 Baixo solicitado, efetivo nao confirmado.
+
+## CPD-07.2 - 19/12/2026
+
+Base operador check429/429, E2E20/20, Android9/9, total previsto915. Preservadas CPD-07.1/.1.1 locais. Corrigidos exclusivamente AUD-MP-01.04/.05/.06: erro invalida quatro valores e progresso (marcador neutro/ARIA), recuperacao restaura; definirFiltroComprovantes sincroniza booleano e aria-pressed sem render/evento extra; sincronizarQuantidadeParcelasVisual usa quantidade interna como fonte unica, inclusive edicao, troca, cancelamento e limpeza. Cancelar selecao preserva quantidade anteriormente confirmada. Sem novas gravacoes, mudanca de formula/schema/CheckData/Android/CSS ou protecoes assincronas. +3 unitarios e +2 E2E previstos:432 unitarios, total920 sobre base915 informada. Contagens estaticas, sem execucao/homologacao. Testes de resumo existentes e regra de registro unico reutilizados. Revisao estatica e diff --check apenas. DF3 previsto +5-9/+0-2pp informado; observado/PRE/POS indisponiveis. GPT6.1 Baixo solicitado, efetivo nao confirmado. CPD-07.3 nao iniciada.
+
+## CPD-07.2.1 - Correcao pontual da fixture - 19/12/2026
+
+Operador informou CHECK431/432 e todos429 anteriores aprovados. Causa confirmada: novo teste financeiro usava fields vazio; criarPainel registra change em manager.form.elements.tipo, inexistente nessa fixture. Reutilizada exatamente configuracao tipo/titulo/data e defaults do MOB-04.7.2 aprovado. Preservados helper real, clique real e assertions onlyReceipts/aria-pressed; acrescentada verificacao ARIA apos clique. Somente esse teste alterado, producao e outros testes intactos nesta etapa. Sem execucao de testes/check/sync/build/commit/push/merge. Base prevista mantida432 unitarios/920 totais; pendente reexecucao operador. Revisao estatica e git diff --check. DF3 PRE5/48 informado, previsao+1-3/+0-1pp nao consumo observado; POS indisponivel. GPT6.1 Baixo solicitado, efetivo nao confirmado.
+
+## CPD-07.2.2 - Reabertura de parcelas - 19/12/2026
+
+Operador: CHECK432/432, E2E34/34, Android7/10. Causa confirmada: abertura somente via change do tipo; input readonly visual nao possuia acionamento. Campo existente agora usa click e Enter/Espaco com role button/aria-haspopup dialog, guard parcelado/dialogo fechado e sincronizacao antes de abrir o mesmo dialogo. Quantidade confirmada nao e alterada ao abrir; cancelamento homologado preservado. Nenhum CSS/CheckData/schema/Android/outro modulo alterado. Um unitario e um E2E x2 mobile preparados com clique direto em6x, cancelar, confirmar8x, cancelar edicao e salvar; nao executados. Base prevista433 unitarios/923 totais sobre432/920. Voltar superior Android reutiliza adaptador/testes existentes e aguarda homologacao fisica. Revisao estatica e diff --check apenas; sem testes/check/sync/build/commit/push. DF3 previsto+2-5/+0-1pp informado, observado/PRE/POS indisponiveis; GPT6.1 Baixo solicitado sem confirmacao efetiva.
+
+## CPD-07.3 - Contrato financeiro definitivo - 19/12/2026
+
+Autorizacao: snapshot do operador. Base433 unitarios/490 E2E=923. SOL GPT6.1 Medio solicitado, efetivo nao confirmado. Formula saldo=receitas-despesas encontrada correta e preservada; despesas=pagas+pendentes, saldo negativo permitido. rendaDisponivel agora inclui todas receitas, inclusive legado pago=false. Sem migracao; novos cadastros/edicoes de receita persistem pago=true. Antiga preservacao pago=false AUD-MP-01.02 expressamente superada. Removidos estado/icone e acao alternar recebimento da receita e CSS exclusivo; pagamento/prioridade de despesas intactos. Campo de recebimento oculto nas receitas; propriedade compartilhada preservada. Comprovantes de receita independem de pago, despesas conservam elegibilidade anterior. CheckData/schema e protecoes assincronas/cancelamento/X intactos. Infraestrutura AUD-MP-01.03 preservada para consultas futuras: nao remover no CPD-07.4, nao restaurar interface agora.
+
+Visuais mobile: Valor Pago campo--3 label/value verde #41ed86 existente no Saldo; divisoria toolbar conserva borda1px/posicao/extensao, border-image usa exatamente stops #238d56/#72ffc0 do separador horizontal com eixo180deg; campos value usam flex0 1 92%, width/max-width92%, box-sizing border-box, margem auto: reducao nominal8%, fonte/altura/layout externo preservados. Nenhum token global alterado.
+
+Testes: adaptadas expectativas superadas de resumo, renderizadores, formulario e E2E recebimento; mantidas validacoes SVG de editar/excluir, despesas, erro/recuperacao, integridade assincrona, cancelamento e parcelas. Acrescentados2 unitarios (matriz completa e elegibilidade legado/despesa) e1 E2E por viewport (indicadores, pagamento/reversao/exclusao, legado/comprovante e overflow). Previsao435 unitarios/492 E2E=927; sem execucao. Snapshots de Financeiro/Meus Planos e cartoes de receita, comprovantes e valores podem divergir por remocao de controles/estado, verde, divisoria e largura; nenhuma atualizacao automatica. Homologacao visual/acessivel e Android pendente; valores extensos precisam verificar largura real em360/390. N3: CHECK completo, E2E direcionado, Android fisico; regressao E2E integral obrigatoria CPD-07.5. Nenhum teste, sync/build/APK/commit/push/merge/deploy executado. DF3 PRE/POS e consumo observado indisponiveis; previsao operador+8-15/+1-3pp nao e consumo medido.
+
+## CPD-07.3.1 - Refinamento visual financeiro - 19/12/2026
+
+Escopo CSS Financeiro Meus Planos mobile. Causa cor confirmada estaticamente: --3 e Valor Pago; regra vermelha .resumo .campo:not(:first-child) .valor/label possui especificidade0,4,0 e superava regra verde0,3,0 mesmo posterior. Origem FIN-03 ajustada: Saldo e --3 compartilham exatamente #41ed86 via :is; vermelho exclui --3. Override verde anterior redundante removido, sem important/tokens globais. Acoes receita ainda tinham grade legada 1fr/52px/52px; override exclusivo mobile Meus Planos define duas colunas44%, gap8px, centro e stretch; botoes100% da coluna, flex centraliza icones e preserva altura minima36px, cores/bordas/gradientes/acoes. Divisoria horizontal usa borda superior existente1px com border-image90deg, stops transparent/#238d56/#72ffc0/#238d56/transparent iguais ao separador grafico; sem nova linha, sem alterar margem/padding. Referencia nao possui box-shadow adicional: nao introduzido brilho artificial. Reducao dos campos92% e divisoria vertical CPD-07.3 preservadas. Nenhum JS/teste/funcao/armazenamento/Android modificado nesta etapa.
+
+Revisao estatica e git diff --check; nenhum teste/check/E2E/sync/build/commit/push/deploy/merge. Base435+492=927 mantida. Cor computada em runtime, alinhamento/altura e divisoria ainda aguardam Android/mobile360/390 pelo operador; causa especificidade demonstrada por fonte, sem alegar medicao de navegador. Snapshots financeiros podem divergir somente pelas tres correcoes visuais autorizadas; nao atualizados. DF3 PRE14/49 informado; previsao+2-5/+0-1pp, POS/consumo observado indisponiveis. GPT6.1 Baixo solicitado sem confirmacao efetiva. Prompt recebido termina no criterio2 incompleto; implementados os tres objetivos tecnicos completos anteriores, sem inferir criterios adicionais. CPD-07.4 nao iniciado.
+
+## CPD-07.4 - Limpeza estrutural controlada - 19/12/2026
+
+Homologacao anterior informada pelo operador: CHECK435/435; E2E38/38 consolidado em duas execucoes; Android CPD-07.3 12/12 e CPD-07.3.1 8/8; quatro snapshots atualizados pelo operador e reexecucao2/2 aprovada. Cobertura automatizada especifica dos refinamentos visuais permanece pendente para CPD-07.5, nao iniciada.
+
+Leitura localizada rg e git grep: formatarPeriodo somente na declaracao privada, sem exportacao/consumidores; estadoFinanceiroGeral somente inicializado null, sem reatribuicao. Removidos em script.js: funcao privada, declaracao e bloco de montagem inalcan?avel, guarda de erro e bloco de atualizacao igualmente inalcan?aveis;29 linhas removidas, zero acrescentadas. Nenhum listener/persistencia/servico temporal protegido nesses blocos. Os acessos dependentes tambem removidos para nao deixar identificador indefinido.
+
+CSS preservado integralmente nesta etapa:120px toolbar generica e100% toolbar contextual nao sao escopos equivalentes;120px seletor mensal protegido e100px cabecalho Rotina pertencem a elementos distintos. Nao comprovada redundancia removivel, nenhuma limpeza forcada. Infraestrutura financeiro-mes-card e consultas mensais futuras integralmente preservadas. Tres linhas de titulos em financeiro-renderizadores.test.cjs substituidas, incluindo titulo parametrizado pago=true/false; nenhuma fixture/assertion/cenario E2E alterado. Rotulo Receita recebida em financeiro-valores E2E e dado de fixture usado em selecao, nao titulo: preservado para evitar alterar contrato/evidencias.
+
+Escopo funcional:29 remocoes JS +3 linhas antigas/3 novas de titulos=32 linhas removidas/3 acrescentadas, excluindo registros documentais. Base435 unitarios+492 E2E=927 mantida, nenhum teste executado. Quatro snapshots preservados e hashes SHA256 conferidos antes/depois. Revisao estatica e git diff --check; sem check/sync/build/commit/push/deploy/merge. Risco residual: reexecucao pelo operador ainda pendente; nenhuma alteracao funcional/visual intencional. DF3 PRE/POS/consumo atual indisponiveis; previsao+2-5/+0-1pp nao consumo observado; GPT6.1 Baixo solicitado, configuracao efetiva nao confirmada.
+
+## CAL-04.1 - Simplificacao do nome do feriado - 19/12/2026
+
+Alterado somente o nome da entrada11-20 em calendario/painel.js: Dia da Consciência Negra. Tabela fixa mes-dia compartilhada pelos anos disponibilizados; preservados data, classificacao nacional, regras temporais, indicadores, cores e demais feriados. git grep encontrou uma unica ocorrencia do nome antigo, sem expectativas literais em testes; cobertura existente de11-20 preservada, nenhum teste novo. Alteracoes locais CPD-07 intactas. Sem execucao de testes/check/sync/build/commit/push/merge; revisao estatica e git diff --check. DF3 PRE/POS/consumo observado indisponiveis; GPT6.1 Baixo solicitado, efetivo nao confirmado. Pendente homologacao operador.
+
+## CAL-04.2 - Indicadores estaticos por modulo/data - 19/12/2026
+
+Mobile exclusivo, implementacao pendente de testes e homologacao visual. calendario/painel.js reutiliza buscarRegistrosDaData e registroPendente sobre a colecao ja carregada, sem leitura adicional; quatro estados por modulo (ausente/normal/atrasado/misto), ordem RADIAL_MODULES. Datas e pendencias das bolinhas intactas, receitas legadas/pagos/concluidos sem atraso. Ciclo existente dados/tempo/selecao recupera indicadores; erro remove apresentacao antiga e preserva feedback, sem inferir ausencia. Cache por assinatura evita reconstruir SVGs quando estados iguais; componentes ficam fora da reserva/overlay.
+
+clonarIconeModulo compartilhado com radial obtem SVG dos botoes #navegacao-global .botao-menu pelo nome original, sem redesenho; somente clones indicadores sao recoloridos. IDs preexistentes remapeados com referencias e sufixo de instancia; gradiente unico por modulo/instancia com coordenadas diagonais e stops0/42/50/58/100% verde#41ed86/escuro#17221d/vermelho#f06b6b. Preservados fill none, stroke none, masks/clipPath e defs; nao alterada espessura/viewBox. Span role img com nome/estado acessivel, SVG aria-hidden/focusable false, sem tabindex/click/button. CSS .check-calendario-indicadores absoluto a direita do centro, top14px, espaco26px apos centro, gap3px; icones clamp14px/4vw/16px para caber cinco. +, sua reserva e area de toque nao alterados; nenhuma altura adicional na grade.
+
+Testes preparados:2 unitarios em calendario-painel.test.cjs cobrindo todos modulos/estados/datas, cache, erro/recuperacao/exclusao/receita legada e vencimento sem assinaturas extras;1 E2E por viewport em calendario-flutuante.spec.cjs cobrindo sequencia vazia/normal/dois/atrasado/misto/cinco, ordem, semantica, gradiente/IDs, geometria, overflow e radial. Fixture E2E injeta listar em CheckData somente no navegador de teste, sem gravacoes. Base prevista437 unitarios+494 E2E=931. Nenhum snapshot criado/alterado. Sem execucao de testes/check/E2E/sync/build/commit/push/deploy/merge. Revisao estatica e git diff --check; cores/proporcoes/legibilidade e toque Android precisam homologacao real, inclusive SVGs com recortes. Feriado CAL-04.1 e CPD-07 preservados. DF3 PRE/POS/consumo indisponiveis; previsao+5-9/+1-2pp nao consumo observado; GPT6.1 Baixo solicitado nao confirmado.
+
+## CAL-04.3 - Estados transferidos ao radial - 19/12/2026
+
+Substitui integralmente a apresentacao CAL-04.2, que nao recebeu homologacao fisica integral. Removidos spans, cache/assinatura e CSS check-calendario-indicador(es); classificarEstadosRadiais mantem a mesma agregacao por modulo de buscarRegistrosDaData/registroPendente e colecao carregada. Cinco botoes sempre ativos: ausente#216844, normal#41ed86, atrasado#f06b6b, misto; falha usa indisponivel neutro/ARIA e nao ausencia. Estados e nomes acessiveis atualizados somente quando mudam. Reutilizados botoes/SVGs/listeners/foco/selecao e ciclo dados/CheckClock; resumo pode atualizar sem limpar/reconstruir radial da mesma data. Sem timers/assinantes/leituras adicionais.
+
+clonarIconeModulo e pintarIconeIndicador reaproveitados: geometria/viewBox/strokes/fill none/stroke none/masks/clipPath preservados. Gradiente userSpaceOnUse unico por SVG raiz com endpoints x/y de mesmo delta baseado no viewBox (45deg fisicos com escala uniforme); viewport interno Compromisso recebe alias herdando stops e coordenadas inversas x/y/escala meet, nao gradiente por path. IDs exclusivos uma vez na montagem, nao acumulados a cada classificacao. Pintura via custom property permite branco de selecao e restaura o estado ao desselecionar. Losango CSS gira45deg, contorno local0deg resulta45deg na tela; simbolo tem contrarrotacao original -45deg e gradiente raiz diagonal inferior esquerdo/superior direito. Misto conserva superficie escura e usa borda em camadas, com pseudo ::after luminoso derivado do mesmo gradiente, blur3px/opacidade.42, pointer-events none; sombras normais usam cor do estado. Raios, centro, backdrop, reserva, animacoes, retorno Android e navegacao mantidos.
+
+Adaptados os2 unitarios CAL-04.2 e o E2E nos2 projetos mobile; base437+494=931 mantida. Ajustados seletores acessiveis e comparacoes SVG preexistentes estritamente para contrato novo de nome/pintura, mantendo geometria, fill none, nested Compromisso, selecao branca, foco e navegacao. Correcao de sintaxe feita pelo operador preservada como expressao valida no caso adaptado. Nenhum snapshot criado/alterado. Quatro ressalvas CPD-06 CAL-02.2/.3 preservadas sem tentativa de resolver. Revisao estatica e git diff --check apenas; nao executados CHECK/unitarios/E2E/sync/build/commit/push/deploy/merge. Riscos: validar fisicamente contraste ausente, equilibrio de degrad?/luz, SVG interno e atualizacao temporal com radial aberto nas duas larguras e Android.
+
+DF3 PRE0/52 ultima leitura operador; previsao+4-8/+0-2pp nao consumo observado; POS/contexto/volumes indisponiveis. GPT6.1 Baixo solicitado, efetivo nao confirmado. Uma tentativa Node de edicao teve erro de parsing antes de qualquer escrita, corrigida sem perda de evidencias. Aguardando homologacao operador.
+
+## CAL-04.3.1 - Invalidacao do radial em erro - 19/12/2026
+
+Operador informou CHECK436/437, unica falha CAL-02.1: nova preservacao do radial em erro contrariava contrato anterior. mostrarSelecao agora preserva radial da mesma chave somente sem erroDeLeitura; erro reutiliza limparElemento -> limparMenuRadial -> fechar(false) imediato e finalizarFechamento, removendo overlay/reserva/acao central e restaurando inert anterior, assinaturas temporarias, retornoInterface e contexto/foco conforme politica existente (sem focar botao removido). Aviso check-calendario-erro permanece. Recuperacao volta a montar (+); reabertura calcula estados atuais. Atualizacoes validas da mesma data mantem botoes/SVGs e listeners.
+
+Adaptado exclusivamente trecho falha/recuperacao do teste CAL-04.3: exige zero botoes/overlay/acao, erro visivel, cinco opcoes ao recuperar e estados exatos normal/atrasado/atrasado/atrasado/atrasado da fixture. Identidade dos nos segue exigida nas atualizacoes normais; nao apos erro. CAL-02.1 intacto. Nenhum CSS/SVG/geometria/classificacao/E2E/snapshot alterado nesta etapa, CPD-07 preservado. Base437 unitarios+494 E2E=931 mantida. Revisao estatica e git diff --check; nenhum teste/CHECK/sync/build/commit/push/deploy/merge executado. Homologacao pendente: verificar restauracao efetiva de foco/inert/retorno em Android e reexecutar pelo operador; nenhuma aprovacao inferida.
+
+DF3 PRE13/54 informado; POS/consumo/contexto indisponiveis, sem metricas inventadas; GPT6.1 Baixo solicitado sem confirmacao efetiva.
+
+## CAL-04.3.2 - Compatibilidade E2E - 19/12/2026
+
+Operador confirmou CHECK437/437 e E2E15/30; estados radiais novos aprovados nos dois viewports. Evidencias lidas exclusivamente em test-evidence/cal-04-3-1-0cbb997b90144ffca207d47599e967f3, sem extracao/escrita nos artefatos. Alterado somente tests/e2e/calendario-flutuante.spec.cjs alem destes registros. CAL-03.3: seletor radio com nome exato antigo substituido por intersecao role radio e data-modulo, restrita ao body > overlay; exige contagem1, visibilidade e nome acessivel com modulo e estado. Instalado Playwright1.66.0; declaracao Locator.and confirmada no types.d.ts local. Demais seletores radiais do arquivo ja usam papel ou prefixo de nome compativel; assertions posteriores intactas.
+
+CAL-02.2: coletor agora registra origem efetiva de fill e stroke subindo ancestrais ate o limite SVG. Pintura dinamica reconhecida exclusivamente por atributo de origem currentColor ou var(--cal-icon-paint,...), inclusive herdado; nunca pela cor observada. Na selecao exige branco para pintura dinamica, none permanece none, pintura nao dinamica conserva valor original. Mantidas geometria, integridade, Compromisso aninhado, raios, centralizacao e demais estados; ampliada verificacao de stroke sem alterar producao.
+
+CAL-01.4 Mobile360: error-context registra timeout global30000ms; ultimas acoes do trace incluem cinco radios visiveis, cinco options, tap no backdrop4,4 e espera overlay hidden. Nao demonstrada incompatibilidade de nome nesse ponto. Causa nao determinada; teste preservado integralmente, sem elevar timeout/espera fixa/remocao de assertions; requer reexecucao isolada operador. CAL-02.3 nos dois traces: gesto/overlay aberto seguido tap backdrop4,4 e expect hidden falha; mesma assinatura anterior CPD-06, sem diferenca causal demonstrada. Teste e producao intocados. Aceite anterior nao homologa fisicamente versao atual.
+
+Potencialmente tratadas12 falhas (10 seletores+2 pintura), nao resultados aprovados. Restam timeout e2 backdrop para reexecucao/diagnostico autorizado. Base437+494=931 mantida. node --check executado exclusivamente no E2E alterado, exit0; git diff --check sem erros. Nenhum CHECK/unitario/E2E/sync/build/commit/push/deploy/merge; snapshots/evidencias/CPD-07 intactos. DF3 PRE15/55 informado; POS/consumo/contexto/volumes indisponiveis sem invencao; GPT6.1 Baixo solicitado nao confirmado. Homologacao pendente do operador.
+
+## CAL-04.3.3 - R01 e R02 - 19/12/2026
+
+Base operador CHECK437/437, E2E26/30, Android17/17; CPD-07 aberto. Sombra solida original restaurada, halo misto existente ajustado com centro transparente/camada abaixo SVG. E2E existente ampliado sem execucao; base931 mantida. Revisao logica R02 somente leitura, nenhuma correcao funcional; CAL-04.3.1 e CPD-07 preservados. CAL-02.2: incompatibilidade de contrato do teste; CAL-02.3: causa inconclusiva, ambos intocados. Homologacao visual pendente. DF3 PRE16/55, POS indisponivel, Medio solicitado nao confirmado. [Causas, matriz R02, evidencias, riscos e cobertura](DECISOES_TECNICAS.md#cal-0433---r01-sombra-e-r02-revisao-logica---19122026). Nenhum teste/check/sync/build/commit/push/deploy/merge.
+
+## CAL-04.3.4 - Visual residual - 19/12/2026
+
+Normal/atrasado aprovados fisicamente e preservados. Ausente recebe sombra externa solida#216844 mantendo interna; misto troca halo mascarado por sombras direcionais complementares no losango. Camada antiga removida, sem alteracao logica/SVG/geometria. Somente verificacoes de sombra CAL-04.3 adaptadas; base931 mantida. node --check E2E e diff --check aprovados, sem testes/sync/build/publicacao. DF3 atual indisponivel. Homologacao fisica pendente. [Detalhes, causas e limites](DECISOES_TECNICAS.md#cal-0434---homologacao-visual-residual---19122026).
+
+## CAL-04.3.5 - Ultima intervencao E2E - 19/12/2026
+
+CAL-02.2: trace identifica Compromisso interno com fill vindo de CSS .rotina-status-svg/currentColor, nao de atributo; expectativa ajustada por estrutura mantendo none/branco/cores nao dinamicas. Duas falhas potencialmente tratadas, sem reexecucao. CAL-02.3: touchEnd ja existe; causa inconclusiva, teste intocado. Base931 mantida; node --check E2E e diff --check aprovados, sem testes ou publicacao. DF3 atual indisponivel. [Evidencias, causa e limites](DECISOES_TECNICAS.md#cal-0435---ultima-intervencao-nas-divergencias-e2e---19122026). Aguardar quatro casos pelo operador, sem aceite automatico de ressalvas.
+
+## CAL-04.3.6 - Simulacao unificada - 19/12/2026
+
+Somente CAL-02.3: toque posterior ao gesto agora usa touchStart/touchEnd CDP na mesma sessao, no mesmo ponto4,4 relativo ao backdrop; detach em finally apos assertions. Gesto/hit-test/geometria/foco/rolagem/diagnostico preservados. CAL-02.2 e producao intocados; base931 mantida. node --check E2E e diff --check aprovados; sem testes/publicacao. Hipotese nao comprovada, duas falhas nao declaradas resolvidas; aguardar operador. DF3 atual indisponivel. [Detalhes](DECISOES_TECNICAS.md#cal-0436---unificacao-da-simulacao-de-toque---19122026).
+
+## CPD-07.5 - Homologacao integral preparada - 19/12/2026
+
+Homologacoes anteriores CPD-07.1 ate .4, complementares e CAL-04.1/.3 ate .3.6 preservadas. Cobertura visual CPD-07.3.1 ampliada no E2E financeiro existente (cor Valor Pago, simetria/centralizacao dos botoes, divisoria e overflow), sem novo caso. Base437 unitarios+494 E2E=931. node --check aprovado em7 testes alterados e git diff --check sem erros; nenhum teste/CHECK/sync/build/publicacao executado. Encerramento CPD-07 depende dos resultados integrais do operador.
+Somente CAL-02.3 Mobile360/390 com ressalvas formalmente aceitas pelo proprietario nesta etapa, nao aprovadas automaticamente: overlay aberto em simulacao apesar de Android fisico aprovado com gravacao de toques; causa inconclusiva, ultima evidencia test-evidence/cal-04-3-6-3a3f0f4dc8c24d6395226b0770174fd9. Testes intactos. CAL-02.2 resolvida/aprovada nas duas resolucoes, nao ressalva ativa; historico anterior preservado sem novos aceites implicitos.
+OBS-01 registrada como prioridade obrigatoria antes do lancamento comercial, somente planejamento: [escopo e protecoes de privacidade](FUT-IA-01.md#obs-01---observabilidade-diagnostico-e-manutencao-em-producao). [Detalhes CPD-07.5](DECISOES_TECNICAS.md#cpd-075---preparacao-da-homologacao-integral---19122026). Producao/CSS/snapshots anteriores preservados; DF3 atual indisponivel, Baixo solicitado nao confirmado.
+
+## CPD-07 - Homologacao final - 19/12/2026
+
+Homologacao tecnica e fisica aprovada pelo proprietario.
+
+- CHECK: 437/437.
+- E2E direcionado: 38/38.
+- E2E integral: 485/494.
+- Estudo, repeticao isolada: 3/3.
+- Painel de valores, revalidacao: 4/4.
+- Meus Planos Financeiro, revalidacao: 2/2.
+- E2E consolidado: 492/494.
+- Total consolidado: 929/931 (99,79%).
+- Android fisico final: 12/12.
+- APK reconstruido e atualizado.
+- 12 snapshots revisados e aprovados durante o ciclo.
+
+Resultado consolidado entre execucoes, sem duplicar casos.
+
+Ressalvas formalmente aceitas:
+CAL-02.3 Mobile-360 e Mobile-390.
+Fechamento do overlay apos gesto vertical e toque externo.
+Comportamento aprovado no Android fisico.
+Causa tecnica inconclusiva. Testes preservados.
+
+Estudo MOB-04.9.1 Mobile-360:
+Recorrencia da divergencia de rolagem de 379px.
+Revalidacao isolada 3/3 e homologacao fisica aprovada.
+Causa inconclusiva, sem declarar correcao definitiva.
+
+OBS-01 permanece obrigatoria antes do lancamento comercial.
+Nenhuma implementacao OBS-01 realizada neste ciclo.
+
+Branch feat/android-apk.
+Merge adiado.
+Homologacao concluida, aguardando commit e push.
