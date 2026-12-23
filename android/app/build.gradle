@@ -16,6 +16,17 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    flavorDimensions "ambiente"
+    productFlavors {
+        pessoal {
+            dimension "ambiente"
+        }
+        homologacao {
+            dimension "ambiente"
+            applicationIdSuffix ".test"
+            versionNameSuffix "-hom"
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
