@@ -1109,3 +1109,43 @@ Navegação mensal somente poderá ser antecipada se comprovadamente bloquear a 
 OBS-01 permanece obrigatório antes do lançamento comercial.
 
 A reorganização não constitui homologação definitiva do CPD-08.
+
+
+## CPD-08.5.8 — Navegação mensal e lista financeira Mobile
+
+- Base confirmada: feat/android-apk, HEAD 07b35ae. Implementação localizada em script.js e mobile.css, sem mudanças em regras de negócio, snapshots, arquitetura Android ou Desktop.
+- Critério de encerramento: navegação atravessa anos, filtro/ordem não mexem em indicadores, operações preservam competência e identidade, quatro controles sem overflow nos dois tamanhos e Back fecha só o seletor. [Comandos e checklist](DECISOES_TECNICAS.md#cpd-0858--consulta-mensal-mobile-em-meus-planos).
+- Novos cenários preparados, nenhuma execução de testes/build/sync por restrição desta etapa. CHECK obrigatório antes de avançar; validação pelo operador pendente. Não homologada.
+- DF3: nova linha de base 5h/semanal e PÓS indisponíveis; GPT-6.2 SOL Médio solicitado, configuração efetiva não confirmada. Contexto/capacidade, consumo, logs e retrabalho não medidos. Estimativa textual (~4 caracteres/token, sem tokenizer/faturamento): INPUT ~11500, OUTPUT visível incluindo comandos ~6500, razão ~0,57.
+
+
+## CPD-08.5.8.1 — Compatibilidade do CHECK
+
+Operador: CHECK 573/578 ante 578/578. Restaurado o centro civil padrão do seletor compartilhado, com centro explícito só no Financeiro; AT-01.9 mantém 73 meses correntes e a opção manual fora da janela. DOM simulado ampliado estritamente para o SVG de calendário financeiro, mantendo as asserções da Rotina. Sem execução de testes ou build; novo CHECK pendente, não homologada. DF3 pré/pós, modelo/effort e contexto não confirmados.
+
+## CPD-08.5.11 — Homologação funcional consolidada
+Data: 23/12/2026.
+- CPD-08.5.8 e CPD-08.5.8.1 validadas.
+- CHECK: 578/578.
+- E2E direcionado inicial: 68/70.
+- Reexecução após correções dos testes: 2/2.
+- E2E direcionado consolidado: 70/70.
+- Total automatizado desta etapa: 648/648.
+- Resultado consolidado entre execuções, não uma bateria integral.
+- Homologação física aprovada no escopo executado.
+- Parcelamento, edição individual, pagamento, reversão, exclusão, consulta mensal, filtros, ordenação e Back dos seletores validados.
+- Registros fictícios removidos; três registros preexistentes preservados durante a limpeza final.
+- HOM-085-F01 classificada como falso positivo.
+- Seletor nativo de vencimento e aviso no formulário de anexação sem arquivo não receberam nova homologação física nesta bateria.
+- Nenhum snapshot atualizado nesta etapa.
+- Navegação mensal, filtros e ordenação antecipados como dependência bloqueadora autorizada e homologados no escopo Financeiro Mobile em Meus Planos.
+- Refinamento visual da barra permanece adiado.
+- DF3: 18/57 antes da implementação; 31/60 após CPD-08.5.8; 33/60 após CPD-08.5.8.1.
+- Consumo acumulado informado: 15/3 pontos percentuais.
+- Homologação e correções finais dos testes sem consumo adicional do Codex.
+- PROT-TEST-01: impacto acumulado N3; CHECK e E2E direcionados aprovados; regressão completa obrigatória antes do fechamento da CPD-08.
+- PROT-FLUXO-01: proteção local antes da próxima implementação.
+- Próxima implementação após commit de proteção: CPD-08.6.
+- AUT-AND-01 permanece suspensa.
+- Nenhum push, merge ou deploy realizado nesta etapa.
+- DF3 atualizado em 23/12/2026: 0/60. Reset da franquia de 5 horas. Consumo historico preservado em +15/+3 pp. Nova referencia operacional: 0/60.

@@ -624,3 +624,11 @@ Pagamento no Início fora do contrato; navegação mensal segue não implementad
 ## AUT-AND-01.5.35.30 — Validação visual pendente
 
 Confirmar ausência do quadrado em ambos os tamanhos Mobile e preservação da identificação no formulário quando aplicável. [Estado](CHECKPOINT.md#aut-and-0153530--artefato-visual-no-formulário-de-despesas).
+
+## CPD-08.5.8 — Validação pendente
+
+Validar CHECK, cenários Mobile e Back físico antes de avançar. [Protocolo de homologação](DECISOES_TECNICAS.md#cpd-0858--consulta-mensal-mobile-em-meus-planos).
+
+## CPD-08.5.8.1 — CHECK pendente
+
+Confirmar retorno a 578/578 antes de avançar. [Estado](CHECKPOINT.md#cpd-08581--compatibilidade-do-check).

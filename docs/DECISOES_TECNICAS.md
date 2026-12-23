@@ -1611,3 +1611,55 @@ Dependências bloqueadoras exigem documentação e autorização antes de interr
 Falhas encontradas durante testes devem ser classificadas e tratadas sem expansão automática do escopo.
 
 A condução técnica, a sequência operacional e o controle de dependências cabem ao assistente. Regras de negócio, mudanças de escopo, aceites e publicações permanecem sob autoridade do proprietário.
+
+
+## CPD-08.5.8 — Consulta mensal Mobile em Meus Planos
+
+- Reutiliza criarMesSelect (janela móvel centrada na competência selecionada), filterRecords, o gráfico e renderizarResumoFinanceiro. A competência é de sessão no painel; o Início permanece na data civil atual. Filtro e ordem são de sessão e aplicados somente à lista por cópia, com empate por ID.
+- Os seletores usam dialog modal, foco no item atual e retorno ao acionador. A camada Android existente consome Back pelo diálogo superior; nenhuma mudança em android-back.js.
+- O resumo mantém competência de vencimento e caixa por dataPagamento; operações existentes disparam a renderização sem redefinir competência. Comprovantes, Extrato e Guardar não foram modificados.
+- Teste direcionado: financeiro-consulta.spec.cjs, com Back simulado; financeiro-integridade.spec.cjs adaptado para selecionar Receitas onde necessário. Conferência física do Back e capturas Mobile ainda pendentes. As referências visuais de Meus Planos podem divergir pela barra intencional; não atualizar automaticamente.
+
+### Validação do operador
+
+Primeiro, npm.cmd run check. Depois, somente Mobile-360 e Mobile-390, com execução exclusiva:
+
+```powershell
+$evidencia = Join-Path 'test-evidence' ('CPD-08.5.8-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $evidencia -ErrorAction Stop | Out-Null
+$env:PLAYWRIGHT_JSON_OUTPUT_FILE = Join-Path $evidencia 'resultado.json'
+try {
+    npx.cmd playwright test financeiro-consulta.spec.cjs financeiro-integridade.spec.cjs --project=Mobile-360 --project=Mobile-390 --output "$evidencia/artefatos" --reporter=list,json
+} finally {
+    Remove-Item Env:PLAYWRIGHT_JSON_OUTPUT_FILE
+}
+```
+
+Checklist físico (0/4 aprovados, 4 pendentes; repetir nos dois viewports e Android quando o pacote estiver autorizado):
+
+| ID | Local e precondição | Ação | Resultado esperado | Estado/observação |
+|---|---|---|---|---|
+| M01 | Meus Planos → Financeiro, painel aberto em 360×800 e 390×844 | Inspecionar barra após o gráfico e tocar os quatro controles | Linha esmeralda preservada, quatro controles na mesma linha, alvos acessíveis, sem corte, e estado de filtro nítido | Pendente; refinamento visual |
+| M02 | Financeiro, com parcelas de dezembro e janeiro e mês vazio conhecido | Abrir calendário, escolher janeiro, mês vazio e dezembro; alternar filtro e cada uma das quatro ordens | Painel, gráfico e progresso acompanham o mês; lista sem mistura de tipos, desempate estável e saldo independente dos controles da lista | Pendente; requisito novo |
+| M03 | Financeiro em mês diferente do atual, despesa pendente com outra parcela no cadastro | Editar, pagar, reverter e excluir um registro de teste | Competência preservada; só a parcela alvo muda; saída de caixa pela data efetiva; Início continua consulta atual, sem pagamento | Pendente; regressão funcional |
+| M04 | Financeiro Android, seletor de competência ou ordem aberto | Pressionar Voltar uma vez para cada seletor; repetir com formulário aberto | Fecha apenas a camada superior, retorna foco ao acionador e conserva filtro, ordem e contexto; cancelamento do formulário continua funcionando | Pendente; Back físico não substituído pelo teste simulado |
+
+## CPD-08.5.8.1 — Centro e seleção independentes
+
+A competência selecionada não recentra a janela compartilhada. Só o calendário financeiro passa centro explícito. [Estado](CHECKPOINT.md#cpd-08581--compatibilidade-do-check).
+
+## CPD-08.5.10 — Correções dos testes direcionados
+- Fixture de financeiro-consulta.spec.cjs corrigida com prioritaria: false nas duas operações de cadastro.
+- A validação obrigatória de prioridade do código de produção foi preservada.
+- Medição geométrica inicialmente executada durante a animação meusPlanosRotacao3D de 550 ms.
+- Teste sincronizado com a conclusão da animação específica por getAnimations e finished, sem espera fixa.
+- Todas as exigências geométricas originais preservadas.
+- Nenhuma alteração de CSS ou código de produção para resolver essas reprovações.
+- Mobile-360 e Mobile-390 aprovados na reexecução: 2/2 em 21,7 segundos.
+- Os 68 testes anteriormente aprovados foram preservados.
+### HOM-085-F01
+Falso positivo decorrente da interpretação incorreta do fluxo de pagamento.
+Marcar paga seguido de Pagar realiza pagamento direto. O aviso adicional de ausência de comprovante pertence ao formulário aberto pela opção Anexar.
+Nenhuma alteração da regra de negócio foi necessária.
+### Aceite técnico
+Homologação aprovada no escopo executado. CHECK 578/578 e E2E direcionado consolidado 70/70. A regressão integral permanece obrigatória antes do encerramento da CPD-08.

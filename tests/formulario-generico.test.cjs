@@ -106,16 +106,19 @@ class PanelNode {
     get firstChild() { return this.children[0] || null; }
     get options() { return this.tagName === 'SELECT' ? this.children : undefined; }
     set innerHTML(value) {
-        // The simulated DOM supports clearing and the static SVG of the routine reset button.
+        // O DOM simulado aceita apenas limpar ou montar os dois ícones estáticos.
         if (value === '') {
             while (this.firstChild) this.removeChild(this.firstChild);
             this.textContent = '';
             return;
         }
         assert.equal(this.tagName, 'BUTTON');
-        assert.ok(this.classList.contains('rotina-agenda-retorno'));
-        const markup = value.match(/^<svg\s+([^>]+)>((?:<path\s+[^>]+\/>)+)<\/svg>$/);
-        assert.ok(markup, 'SVG de retorno da Rotina inválido');
+        const calendarioFinanceiro = this.classList.contains('financeiro-consulta-calendario');
+        assert.ok(calendarioFinanceiro || this.classList.contains('rotina-agenda-retorno'));
+        const markup = calendarioFinanceiro
+            ? value.match(/^<svg\s+([^>]+)>(<use href="#icone-calendario-confirmacao"\s*\/>)<\/svg>$/)
+            : value.match(/^<svg\s+([^>]+)>((?:<path\s+[^>]+\/>)+)<\/svg>$/);
+        assert.ok(markup, calendarioFinanceiro ? 'SVG do calendário financeiro inválido' : 'SVG de retorno da Rotina inválido');
         const setAttributes = (node, attributes) => {
             for (const match of attributes.matchAll(/([\w:-]+)="([^"]*)"/g)) {
                 if (match[1] === 'class') node.className = match[2];
@@ -124,9 +127,9 @@ class PanelNode {
         };
         const svg = new PanelNode('svg');
         setAttributes(svg, markup[1]);
-        for (const match of markup[2].matchAll(/<path\s+([^>]+)\/>/g)) {
-            const path = svg.appendChild(new PanelNode('path'));
-            setAttributes(path, match[1]);
+        for (const match of markup[2].matchAll(/<(path|use)\s+([^>]+)\/>/g)) {
+            const parte = svg.appendChild(new PanelNode(match[1]));
+            setAttributes(parte, match[2]);
         }
         while (this.firstChild) this.removeChild(this.firstChild);
         this.textContent = '';

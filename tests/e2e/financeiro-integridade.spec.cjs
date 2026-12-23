@@ -36,6 +36,7 @@ test('CPD-07.3: editar receita legada contabiliza recebimento sem alternancia', 
         const m=CheckApp.modulos.financeiro;
         return CheckData.adicionar('financeiro',{tipo:'receita',receitaExtra:true,titulo:'Receita CPD071',valorCentavos:2000,data:m.filter+'-01',pago:false,prioritaria:false}).id;
     });
+    await page.getByRole('group',{name:'Consulta financeira'}).getByRole('button',{name:'Receitas',exact:true}).click();
     const card=page.locator('[data-record-id="'+id+'"]');
     await card.getByRole('button',{name:'Editar receita',exact:true}).click();
     const form=page.locator('.financeiro-receita-dialog form');
@@ -58,6 +59,7 @@ test('CPD-07.1: Escape receita e despesa limpa sem gravar', async ({page}) => {
 
 test('CPD-07.1.1: X temporario, cancelar preserva e salvar remove comprovante', async ({page}) => {
  const id=await page.evaluate(()=>CheckData.adicionar('financeiro',{tipo:'receita',receitaExtra:true,titulo:'Anexo CPD0711',valorCentavos:100,data:CheckApp.modulos.financeiro.filter+'-01',pago:true,prioritaria:false,comprovante:{nome:'original.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}).id);
+ await page.getByRole('group',{name:'Consulta financeira'}).getByRole('button',{name:'Receitas',exact:true}).click();
  const card=page.locator('[data-record-id="'+id+'"]');
  await card.getByRole('button',{name:'Editar receita',exact:true}).click();
  const form=page.locator('.financeiro-receita-dialog form');
@@ -120,6 +122,8 @@ test('CPD-07.3: matriz de indicadores, receita legada, comprovante e largura mob
  const valores=page.locator('#painel-financeiro .financeiro-campo-personalizado__value');
  const conferir=async esperado=>expect(await valores.evaluateAll(ns=>ns.map(n=>Number(n.textContent.replace(/[^0-9-]/g,''))))).toEqual(esperado);
  await conferir([200000,50000,0,50000]);
+ const consulta=page.getByRole('group',{name:'Consulta financeira'});
+ await consulta.getByRole('button',{name:'Receitas',exact:true}).click();
  const receita=page.locator('[data-record-id="'+ids.r+'"]');
  await expect(receita.locator('.check-record-state,[data-check-action="alternar-pagamento"]')).toHaveCount(0);
  // CPD-07.5: completar a cobertura estrutural sem novo cenario ou snapshot.
@@ -166,6 +170,7 @@ test('CPD-07.3: matriz de indicadores, receita legada, comprovante e largura mob
  await page.locator('#painel-financeiro .check-module-receipts').click();
  await expect(page.locator('.comprovantes-dialog [data-record-id="'+ids.r+'"] a.check-receipt-link')).toBeVisible();
  await page.locator('.comprovantes-dialog [data-voltar]').click();
+ await consulta.getByRole('button',{name:'Despesas',exact:true}).click();
  const despesa=page.locator('[data-record-id="'+ids.d[0]+'"]');
  await despesa.locator('[data-check-action="alternar-pagamento"]').click(); await page.locator('.financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel').click(); await conferir([180000,50000,20000,30000]);
  await expect(despesa.locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);

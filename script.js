@@ -1543,13 +1543,13 @@ function limitarValor(valor, minimo, maximo) {
         }
     }
 
-    function criarMesSelect(classe, label, formato, seletorExistente, competenciaSelecionada) {
+    function criarMesSelect(classe, label, formato, seletorExistente, competenciaSelecionada, competenciaCentral) {
     var seletor = seletorExistente || elemento("select", classe);
     if (seletorExistente) limpar(seletor);
     seletor.setAttribute("aria-label", label);
 
-    var partesHoje = obterDataCivilFinanceiro().split("-");
-    var agora = new Date(Number(partesHoje[0]), Number(partesHoje[1]) - 1, Number(partesHoje[2]), 12);
+    var partesCentro = (competenciaCentral || obterDataCivilFinanceiro().slice(0, 7)).split("-");
+    var centro = new Date(Number(partesCentro[0]), Number(partesCentro[1]) - 1, 1, 12);
 
     function adicionarOpcao(data) {
         var valor = dataISO(data).slice(0, 7);
@@ -1583,7 +1583,7 @@ function limitarValor(valor, minimo, maximo) {
     }
 
     for (var deslocamento = -36; deslocamento <= 36; deslocamento++) {
-        adicionarOpcao(new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1, 12));
+        adicionarOpcao(new Date(centro.getFullYear(), centro.getMonth() + deslocamento, 1, 12));
     }
     var selecionado = competenciaSelecionada || (financeiro ? financeiro.filter : competenciaInicialPaineis);
     if (seletorExistente && !Array.from(seletor.children).some(function (opcao) {
@@ -1799,6 +1799,92 @@ function limitarValor(valor, minimo, maximo) {
         obterCheckData: function () { return escopo.CheckData; }
     });
     function criarPainel(configuracao) {
+        function criarConsultaFinanceiraMobile(manager, raiz) {
+            var barra = elemento("div", "financeiro-consulta");
+            barra.setAttribute("role", "group");
+            barra.setAttribute("aria-label", "Consulta financeira");
+            var dialogo = elemento("dialog", "financeiro-consulta-dialog");
+            var titulo = elemento("h3", "", "");
+            titulo.id = "financeiro-consulta-titulo";
+            dialogo.setAttribute("aria-labelledby", titulo.id);
+            var opcoes = elemento("div", "financeiro-consulta-opcoes");
+            dialogo.appendChild(titulo);
+            dialogo.appendChild(opcoes);
+            dialogo.appendChild(criarBotao("Cancelar", "", function () { dialogo.close(); }));
+            var acionador;
+            dialogo.addEventListener("close", function () {
+                if (!dialogo.open) acionador.focus({ preventScroll: true });
+            });
+
+            function abrir(botao, nome, itens, selecionado, escolher) {
+                acionador = botao;
+                titulo.textContent = nome;
+                limpar(opcoes);
+                var ativo;
+                itens.forEach(function (item) {
+                    var opcao = criarBotao(item.text, "", function () {
+                        dialogo.close();
+                        escolher(item.value);
+                    });
+                    opcao.setAttribute("aria-pressed", String(item.value === selecionado));
+                    if (item.value === selecionado) ativo = opcao;
+                    opcoes.appendChild(opcao);
+                });
+                dialogo.showModal();
+                if (ativo) ativo.focus();
+            }
+
+            var ordens = [
+                { value: "recentes", text: "Mais recentes", comparar: function (a, b) { return b.data.localeCompare(a.data); } },
+                { value: "antigas", text: "Mais antigas", comparar: function (a, b) { return a.data.localeCompare(b.data); } },
+                { value: "maior", text: "Maior valor", comparar: function (a, b) { return b.valorCentavos - a.valorCentavos; } },
+                { value: "menor", text: "Menor valor", comparar: function (a, b) { return a.valorCentavos - b.valorCentavos; } }
+            ];
+            var ordem = ordens[0];
+            var tipo = "despesa";
+            var calendario = criarBotao("", "financeiro-consulta-calendario", function () {
+                var meses = criarMesSelect("", "Competência", "mes-completo-ano", null, manager.filter, manager.filter);
+                var itens = Array.from(meses.options, function (mes) {
+                    return { text: mes.title, value: mes.value };
+                });
+                abrir(calendario, "Selecionar competência", itens, manager.filter, manager.selecionarCompetenciaFinanceira);
+            });
+            calendario.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg>';
+            var receitas = criarFiltro("Receitas", "receita");
+            var despesas = criarFiltro("Despesas", "despesa");
+            var ordenar = criarBotao(ordem.text, "financeiro-consulta-ordem", function () {
+                abrir(ordenar, "Ordenar registros", ordens, ordem.value, function (valor) {
+                    ordem = ordens.find(function (item) { return item.value === valor; });
+                    ordenar.textContent = ordem.text;
+                    manager.render();
+                });
+            });
+            calendario.setAttribute("aria-haspopup", "dialog");
+            ordenar.setAttribute("aria-haspopup", "dialog");
+
+            function criarFiltro(nome, valor) {
+                return criarBotao(nome, "financeiro-consulta-" + valor, function () {
+                    tipo = valor;
+                    manager.render();
+                });
+            }
+
+            manager.filtrarConsultaMobile = function (registros) {
+                calendario.setAttribute("aria-label", "Selecionar competência: " + manager.filter);
+                receitas.setAttribute("aria-pressed", String(tipo === "receita"));
+                despesas.setAttribute("aria-pressed", String(tipo === "despesa"));
+                return registros.filter(function (registro) {
+                    return registro.tipo === tipo;
+                }).sort(function (a, b) {
+                    return ordem.comparar(a, b) || String(a.id).localeCompare(String(b.id));
+                });
+            };
+            [calendario, receitas, despesas, ordenar].forEach(function (botao) { barra.appendChild(botao); });
+            raiz.appendChild(barra);
+            raiz.appendChild(dialogo);
+            return dialogo;
+        }
+
         function protegerCicloFoco(dialogo) {
         // A reabertura pode conservar uma ancora sequencial nativa obsoleta.
         // Conter apenas as extremidades; segmentos de data/hora continuam nativos.
@@ -2312,6 +2398,15 @@ function limitarValor(valor, minimo, maximo) {
             var marcasEscala = [];
             var mesSelecionadoGrafico = null;
             var posicaoPendenteGrafico = null;
+            var periodoConsultaGrafico;
+            if (cabecalhoFinanceiroMobile) {
+                manager.selecionarCompetenciaFinanceira = function (mes) {
+                    manager.filter = mes;
+                    manager.intencaoConsultaMensal = "manual";
+                    periodoConsultaGrafico = null;
+                    manager.render();
+                };
+            }
             var dadosGraficoDisponiveis = false;
             var nomesMesesGrafico = [
                 "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
@@ -2572,8 +2667,11 @@ function limitarValor(valor, minimo, maximo) {
 
                 var atual = numeroMesGrafico(obterDataCivilFinanceiro());
                 var totais = Object.create(null);
-                var primeiro = atual - 12;
-                var ultimo = atual + 12;
+                var consulta = cabecalhoFinanceiroMobile ? numeroMesGrafico(manager.filter) : atual;
+                var mudouConsulta = cabecalhoFinanceiroMobile && periodoConsultaGrafico !== manager.filter;
+                periodoConsultaGrafico = manager.filter;
+                var primeiro = Math.min(atual - 12, consulta);
+                var ultimo = Math.max(atual + 12, consulta);
                 // Mantém o intervalo já consultado durante a sessão.
                 var primeiroAnterior = mesesGrafico.length ? mesesGrafico[0].numero : null;
                 var ultimoAnterior = mesesGrafico.length ? mesesGrafico[mesesGrafico.length - 1].numero : null;
@@ -2630,7 +2728,8 @@ function limitarValor(valor, minimo, maximo) {
                     coluna.setAttribute("aria-label", item.mes + " de " + item.ano +
                         ": " + formatarMoeda(item.centavos));
                 });
-                selecionarMesGrafico((mesSelecionadoGrafico === null ? atual : mesSelecionadoGrafico) - primeiro);
+                if (mudouConsulta) posicaoPendenteGrafico = consulta - primeiro;
+                selecionarMesGrafico((mudouConsulta || mesSelecionadoGrafico === null ? consulta : mesSelecionadoGrafico) - primeiro);
                 atualizarEscalaGrafico();
             };
 
@@ -2644,6 +2743,7 @@ function limitarValor(valor, minimo, maximo) {
             graficoFinanceiro.appendChild(areaGrafico);
             graficoFinanceiro.appendChild(elemento("span", "financeiro-grafico__previa", "Escala linear"));
             raiz.appendChild(graficoFinanceiro);
+            if (cabecalhoFinanceiroMobile) protegerCicloFoco(criarConsultaFinanceiraMobile(manager, raiz));
 
             rolagemGrafico.addEventListener("scroll", atualizarEscalaGrafico, { passive: true });
             if (typeof ResizeObserver === "function") {
@@ -2691,7 +2791,11 @@ function limitarValor(valor, minimo, maximo) {
         manager.filter,
         manager.onlyReceipts
     );
-    filtrados.sort(configuracao.sort);
+    if (manager.filtrarConsultaMobile && !manager.onlyReceipts) {
+        filtrados = manager.filtrarConsultaMobile(filtrados);
+    } else {
+        filtrados.sort(configuracao.sort);
+    }
     limpar(manager.list);
     filtrados.forEach(function (registro) {
         var item = configuracao.renderItem(registro, manager);
@@ -3860,7 +3964,9 @@ function renderizarListaDiaFinanceiro() {
             statusFinanceiroInicio.textContent = "";
             statusFinanceiroInicio.hidden = true;
         }
-        var resumo = calcularResumoFinanceiro(registros, financeiro.filter);
+        var periodoInicio = financeiro.filtrarConsultaMobile
+            ? obterDataCivilFinanceiro().slice(0, 7) : financeiro.filter;
+        var resumo = calcularResumoFinanceiro(registros, periodoInicio);
         atualizarIndicador(
             ".financeiro-renda-texto",
             resumo.saldo === null ? "Saldo indisponível: pagamentos legados sem data efetiva" : formatarMoeda(resumo.saldo)
