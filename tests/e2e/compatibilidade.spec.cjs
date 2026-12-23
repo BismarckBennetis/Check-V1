@@ -203,7 +203,7 @@ test("Compatibilidade: remover e substituir comprovantes antigos", async ({ page
         const substituido = api.atualizar(
             "financeiro",
             registros[1].id,
-            { comprovante: novoComprovante }
+            { pago: true, comprovante: novoComprovante }
         );
 
         api.remover(

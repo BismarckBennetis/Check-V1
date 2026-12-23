@@ -151,6 +151,8 @@
                 registro.tipo.charAt(0).toUpperCase() +
                 registro.tipo.slice(1) +
                 " · " + dependencias.formatarData(registro.data);
+            var parcela = descreverParcela(registro);
+            if (parcela) meta.appendChild(dependencias.elemento("span", "check-record-parcela", parcela));
         }
 
         var valor = dependencias.elemento(
@@ -221,12 +223,14 @@
 
         var acoes = dependencias.elemento("div", "check-record-actions");
         if (registro.tipo !== "receita") {
+            if (!registro.pago) {
             acoes.appendChild(dependencias.criarBotao(
-                registro.pago ? "Marcar pendente" : "Marcar paga",
+                "Marcar paga",
                 "check-record-action",
                 null
             ));
             acoes.lastElementChild.dataset.checkAction = "alternar-pagamento";
+            }
             acoes.appendChild(dependencias.criarBotao(
                 registro.prioritaria ? "Remover prioridade" : "Marcar prioritária",
                 "check-record-action",
@@ -499,7 +503,48 @@
         return artigo;
     }
 
+    function criarLinhaComprovante(registro) {
+        exigirDependencias();
+        var linha = dependencias.elemento('article', 'comprovantes-registro');
+        linha.dataset.tipo = registro.tipo;
+        linha.dataset.recordId = registro.id;
+        linha.setAttribute('role', 'listitem');
+        linha.appendChild(dependencias.elemento('h3', 'comprovantes-dia', dependencias.formatarData(registro.data)));
+        var link = criarLinkComprovante(registro.comprovante);
+        link.classList.add('comprovantes-documento');
+        link.textContent = '';
+        var icone = dependencias.elemento('span', 'comprovantes-icone');
+        icone.setAttribute('aria-hidden', 'true');
+        icone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 11h8M8 15h8"/></svg>';
+        var detalhes = dependencias.elemento('span', 'comprovantes-detalhes');
+        detalhes.appendChild(dependencias.elemento('strong', '', registro.titulo));
+        var tipo = (registro.comprovante.tipo || '').split('/')[1] || 'Documento';
+        detalhes.appendChild(dependencias.elemento('small', '', tipo.toUpperCase()));
+        link.appendChild(icone);
+        link.appendChild(detalhes);
+        link.appendChild(dependencias.elemento('strong', 'comprovantes-valor',
+            (registro.tipo === 'receita' ? '+ ' : '− ') + dependencias.formatarMoeda(registro.valorCentavos)));
+        var chevron = dependencias.elemento('span', '', '›');
+        chevron.setAttribute('aria-hidden', 'true');
+        link.appendChild(chevron);
+        linha.appendChild(link);
+        return linha;
+    }
+
+    function descreverParcela(registro) {
+        if (registro.tipoLancamento !== "parcelado") return "";
+        if (registro.grupoParcelamentoId && Number.isSafeInteger(registro.numeroParcela) &&
+            Number.isSafeInteger(registro.quantidadeParcelas) && registro.numeroParcela >= 1 &&
+            registro.numeroParcela <= registro.quantidadeParcelas) {
+            return "Parcela: " + registro.numeroParcela + " de " + registro.quantidadeParcelas;
+        }
+        return "Parcela: posição não identificada" +
+            (Number.isSafeInteger(registro.quantidadeParcelas) ? " · total " + registro.quantidadeParcelas : "");
+    }
+
     var api = Object.freeze({
+        descreverParcela: descreverParcela,
+        criarLinhaComprovante: criarLinhaComprovante,
         configurarDependencias: configurarDependencias,
         criarRegistroFinanceiro: criarRegistroFinanceiro,
         atualizarEstadosTemporais: atualizarEstadosTemporais,

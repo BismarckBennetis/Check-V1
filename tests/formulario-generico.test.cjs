@@ -262,7 +262,9 @@ function createRealPanel(config, checkData, options = {}) {
         specializedDialog: null,
         createCalls: 0
     };
+    const aberturasComprovantes = [];
     const escopo = {
+        CheckComprovantes: { abrir(manager, origem) { aberturasComprovantes.push({manager, origem}); } },
     getComputedStyle: el => ({ visibility: el.style.visibility || 'visible' }),
     ...(options.mobile ? {
         matchMedia: () => ({ matches: true })
@@ -348,7 +350,7 @@ var financeiro;
         () => {}
     );
     const manager = createPanel(config);
-    return { config, manager, panel, financeiro, document };
+    return { config, manager, panel, financeiro, document, aberturasComprovantes };
 }
 
 function prepararRegressaoFoco(id = 'estudo') {
@@ -1788,10 +1790,17 @@ test('CPD-07.2: filtro Comprovantes centralizado mantem estado e ARIA', () => {
      { name: 'titulo', label: 'Titulo', type: 'text' },
      { name: 'data', label: 'Data', type: 'date' }
  ], { tipo: 'despesa', data: '2026-12-06' }, () => {});
- const {manager}=createRealPanel(config,undefined,{mobile:true});
+ const {manager,aberturasComprovantes}=createRealPanel(config,undefined,{mobile:true});
  manager.definirFiltroComprovantes(true);
  assert.equal(manager.onlyReceipts,true); assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'true');
- manager.receiptsButton.click(); assert.equal(manager.onlyReceipts,false);
+ manager.definirFiltroComprovantes(false);
+ assert.equal(manager.onlyReceipts,false);
+ assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'false');
+ manager.receiptsButton.click();
+ assert.equal(aberturasComprovantes.length,1);
+ assert.equal(aberturasComprovantes[0].manager,manager);
+ assert.equal(aberturasComprovantes[0].origem,'meus-planos');
+ assert.equal(manager.onlyReceipts,false);
  assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'false');
  manager.definirFiltroComprovantes(true); manager.definirFiltroComprovantes(false);
  assert.equal(manager.onlyReceipts,false); assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'false');

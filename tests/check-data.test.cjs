@@ -411,3 +411,118 @@ test('Lembrete: local não textual segue a normalização do Compromisso', () =>
 
     assert.equal(api.listar('lembrete')[0].local, '');
 });
+const reciboCpd085={nome:'nota.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'};
+test('CPD-08.5: invariante na inclusao e atualizacao e reversao atomica',()=>{
+ const h=createCheckDataEnvironment();const {CheckData}=h;
+ assert.throws(()=>CheckData.adicionar('financeiro',{...exemplos.financeiro,comprovante:reciboCpd085}),/pendente com comprovante/);
+ const pendente=CheckData.adicionar('financeiro',exemplos.financeiro);
+ const antes=h.snapshotStorage();
+ assert.throws(()=>CheckData.atualizar('financeiro',pendente.id,{comprovante:reciboCpd085}),/pendente com comprovante/);
+ assert.deepEqual(h.snapshotStorage(),antes);
+ const paga=CheckData.atualizar('financeiro',pendente.id,{pago:true,comprovante:reciboCpd085});assert.equal(paga.pago,true);
+ assert.throws(()=>CheckData.atualizar('financeiro',paga.id,{pago:false}),/pendente com comprovante/);
+ const revertida=CheckData.atualizar('financeiro',paga.id,{pago:false,comprovante:null});
+ assert.equal(revertida.pago,false);assert.equal(revertida.comprovante,null);
+});
+test('CPD-08.5: legado inconsistente e preservado e bloqueia regravacao',()=>{
+ const h=createCheckDataEnvironment();const r=h.CheckData.adicionar('financeiro',exemplos.financeiro);
+ const chave='check:dados:financeiro';const envelope=JSON.parse(h.store.get(chave));
+ envelope.registros[0].comprovante=reciboCpd085;h.store.set(chave,JSON.stringify(envelope));
+ const antes=h.snapshotStorage();assert.equal(h.CheckData.listar('financeiro')[0].comprovante.nome,'nota.pdf');
+ assert.throws(()=>h.CheckData.atualizar('financeiro',r.id,{prioritaria:true}),/Decisao do proprietario/);
+ assert.deepEqual(h.snapshotStorage(),antes);
+});
+
+test('CPD-08.5.1: legado intocado nao bloqueia outro registro ou metadados',()=>{
+ const h=createCheckDataEnvironment();
+ const legado=h.CheckData.adicionar('financeiro',exemplos.financeiro);
+ const outro=h.CheckData.adicionar('financeiro',{...exemplos.financeiro,titulo:'Outra conta'});
+ const chave='check:dados:financeiro';const envelope=JSON.parse(h.store.get(chave));
+ envelope.registros.find(r=>r.id===legado.id).comprovante=reciboCpd085;
+ h.store.set(chave,JSON.stringify(envelope));
+ const original=h.CheckData.listar('financeiro').find(r=>r.id===legado.id);
+ h.CheckData.atualizar('financeiro',outro.id,{pago:true});
+ h.CheckData.definirMetadado('financeiro','cpd0851',{teste:true});
+ assert.deepEqual(h.CheckData.listar('financeiro').find(r=>r.id===legado.id),original);
+ assert.equal(h.CheckData.listar('financeiro').find(r=>r.id===outro.id).pago,true);
+ assert.throws(()=>h.CheckData.atualizar('financeiro',legado.id,{titulo:'Alterado'}),/pendente com comprovante/);
+});
+
+// CPD-08.5.3: API real e armazenamento simulado, sem execucao de browser.
+const dadosSerieCpd0853={...exemplos.financeiro,tipoLancamento:'parcelado',quantidadeParcelas:3,data:'2026-01-31',valorCentavos:10000};
+for(const [nome,cadastro,dia,esperadas] of [
+ ['antes','2026-08-05','2026-08-10',['2026-08-10','2026-09-10','2026-10-10']],
+ ['no dia','2026-08-10','2026-08-10',['2026-08-10','2026-09-10','2026-10-10']],
+ ['depois','2026-08-11','2026-08-10',['2026-09-10','2026-10-10','2026-11-10']],
+ ['virada ano','2026-12-11','2026-12-10',['2027-01-10','2027-02-10','2027-03-10']],
+ ['fevereiro comum','2026-01-05','2026-01-31',['2026-01-31','2026-02-28','2026-03-31']],
+ ['fevereiro bissexto','2028-01-05','2028-01-31',['2028-01-31','2028-02-29','2028-03-31']],
+ ['abril curto','2026-04-30','2026-01-31',['2026-04-30','2026-05-31','2026-06-30']],
+ ['fevereiro no limite','2026-02-28','2026-01-31',['2026-02-28','2026-03-31','2026-04-30']]
+])test('CPD-08.5.3: vencimentos '+nome,()=>{
+ const h=createCheckDataEnvironment();const serie=h.CheckData.adicionarParcelamento({...dadosSerieCpd0853,data:dia},cadastro);
+ assert.equal(serie.map(r=>r.data).join(','),esperadas.join(','));
+ assert.ok(serie.every((r,i)=>r.numeroParcela===i+1&&r.diaVencimentoOriginal===Number(dia.slice(-2))));
+});
+test('CPD-08.5.3: valor individual IDs grupo normalizacao e uma unica escrita',()=>{
+ const h=createCheckDataEnvironment();h.CheckData.definirMetadado('financeiro','teste-cpd0853',{manter:true});
+ const inicio=h.operations.length,eventos=h.events.length;
+ const serie=h.CheckData.adicionarParcelamento({...dadosSerieCpd0853,quantidadeParcelas:10,data:'2026-08-10'},'2026-08-05');
+ assert.equal(serie.length,10);assert.equal(new Set(serie.map(r=>r.id)).size,10);assert.equal(new Set(serie.map(r=>r.grupoParcelamentoId)).size,1);
+ assert.ok(serie.every(r=>r.valorCentavos===10000&&r.pago===false&&r.comprovante===null&&r.quantidadeParcelas===10));
+ assert.equal(serie.reduce((n,r)=>n+r.valorCentavos,0),100000);
+ assert.equal(h.operations.slice(inicio).filter(o=>o.type==='setItem').length,1);assert.equal(h.events.length-eventos,1);
+ assert.equal(JSON.stringify(h.CheckData.listar('financeiro')),JSON.stringify(serie));
+ assert.equal(h.CheckData.obterMetadado('financeiro','teste-cpd0853').manter,true);
+});
+for(const [nome,dados,cadastro] of [
+ ['data invalida',{},'2026-02-30'],['data nao civil',{},'2026-08-05T12:00:00Z'],
+ ['quantidade minima',{quantidadeParcelas:1},'2026-08-05'],['quantidade fracionaria',{quantidadeParcelas:2.5},'2026-08-05'],
+ ['valor negativo',{valorCentavos:-1},'2026-08-05'],['centavos fracionarios',{valorCentavos:10.1},'2026-08-05'],
+ ['arquivo coletivo',{comprovante:reciboCpd085},'2026-08-05']
+])test('CPD-08.5.3: rejeicao integral '+nome,()=>{
+ const h=createCheckDataEnvironment();const antes=h.snapshotStorage();
+ assert.throws(()=>h.CheckData.adicionarParcelamento({...dadosSerieCpd0853,...dados},cadastro));
+ assert.deepEqual(h.snapshotStorage(),antes);assert.equal(h.events.length,0);
+});
+test('CPD-08.5.3: quota nao deixa serie parcial e permite repetir',()=>{
+ let falhar=false;const h=createCheckDataEnvironment({beforeSetItem(){if(falhar)throw new Error('QuotaExceededError');}});
+ h.CheckData.adicionar('financeiro',exemplos.financeiro);const antes=h.snapshotStorage();const eventos=h.events.length;falhar=true;
+ assert.throws(()=>h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05'),/salvar/);
+ assert.deepEqual(h.snapshotStorage(),antes);assert.equal(h.events.length,eventos);
+ falhar=false;h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');assert.equal(h.CheckData.listar('financeiro').length,4);
+});
+test('CPD-08.5.3: edicao pagamento exclusao individual sem regenerar ou renumerar',()=>{
+ const h=createCheckDataEnvironment();const serie=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');
+ h.CheckData.atualizar('financeiro',serie[1].id,{pago:true,comprovante:reciboCpd085,data:'2027-12-15',prioritaria:true});
+ let atuais=h.CheckData.listar('financeiro');assert.equal(atuais.length,3);assert.equal(atuais[1].numeroParcela,2);
+ assert.equal(JSON.stringify(atuais[0]),JSON.stringify(serie[0]));assert.equal(JSON.stringify(atuais[2]),JSON.stringify(serie[2]));
+ h.CheckData.atualizar('financeiro',serie[1].id,{pago:false,comprovante:null});h.CheckData.remover('financeiro',serie[0].id);
+ atuais=h.CheckData.listar('financeiro');assert.equal(atuais.map(r=>r.numeroParcela).join(','),'2,3');assert.equal(atuais[0].quantidadeParcelas,3);
+});
+test('CPD-08.5.3: metadados originais nao podem ser alterados ou removidos',()=>{
+ const h=createCheckDataEnvironment();const [r]=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');const antes=h.snapshotStorage();
+ for(const alteracoes of [{numeroParcela:2},{quantidadeParcelas:4},{grupoParcelamentoId:'outro'},{diaVencimentoOriginal:15},{tipoLancamento:'mensal'},{numeroParcela:undefined,grupoParcelamentoId:undefined,diaVencimentoOriginal:undefined}]) {
+  assert.throws(()=>h.CheckData.atualizar('financeiro',r.id,alteracoes));assert.deepEqual(h.snapshotStorage(),antes);
+ }
+});
+test('CPD-08.5.3: resumo contabiliza apenas valor individual por competencia',()=>{
+ const h=createCheckDataEnvironment({Date:class extends Date{constructor(...args){super(...(args.length?args:[2026,9,5,12]));}}});const resumo=require('../financeiro/resumo.js');resumo.configurarDependencias({obterDataHoje:()=> '2028-12-31'});
+ const serie=h.CheckData.adicionarParcelamento({...dadosSerieCpd0853,quantidadeParcelas:10,data:'2026-08-10'},'2026-08-05');
+ for(const r of serie){const total=resumo.calcularResumoFinanceiro(h.CheckData.listar('financeiro'),r.data.slice(0,7));assert.equal(total.despesas,10000);assert.equal(total.saldo,0);assert.equal(total.pendentes,10000);assert.equal(total.pagas,0);}
+ h.CheckData.atualizar('financeiro',serie[2].id,{pago:true});const pago=resumo.calcularResumoFinanceiro(h.CheckData.listar('financeiro'),'2026-10');assert.equal(pago.pagas,10000);assert.equal(pago.pendentes,0);assert.equal(pago.despesas,10000);assert.equal(pago.saldo,-10000);
+});
+test('CPD-08.5.3: legado parcelado preservado sem criar grupo ou ordinal',()=>{
+ const h=createCheckDataEnvironment();const antigo=h.CheckData.adicionar('financeiro',dadosSerieCpd0853);
+ h.CheckData.adicionarParcelamento({...dadosSerieCpd0853,titulo:'Nova serie'},'2026-01-05');
+ const atual=h.CheckData.listar('financeiro').find(r=>r.id===antigo.id);assert.equal(JSON.stringify(atual),JSON.stringify(antigo));assert.equal(atual.numeroParcela,undefined);assert.equal(atual.grupoParcelamentoId,undefined);
+});
+
+test('CPD-08.5.5: data efetiva nao usa vencimento e e preservada ate reversao',()=>{
+ let instante=new Date(2027,0,5,12).getTime();class DataTeste extends Date{constructor(...args){super(...(args.length?args:[instante]));}}
+ const h=createCheckDataEnvironment({Date:DataTeste});const r=h.CheckData.adicionar('financeiro',{...exemplos.financeiro,data:'2026-12-10'});assert.equal(r.dataPagamento,null);
+ let atual=h.CheckData.atualizar('financeiro',r.id,{pago:true});assert.equal(atual.dataPagamento,'2027-01-05');
+ instante=new Date(2027,1,5,12).getTime();atual=h.CheckData.atualizar('financeiro',r.id,{valorCentavos:500,data:'2027-03-10',comprovante:reciboCpd085});assert.equal(atual.dataPagamento,'2027-01-05');
+ atual=h.CheckData.atualizar('financeiro',r.id,{pago:false,comprovante:null});assert.equal(atual.dataPagamento,null);
+ atual=h.CheckData.atualizar('financeiro',r.id,{pago:true});assert.equal(atual.dataPagamento,'2027-02-05');
+});

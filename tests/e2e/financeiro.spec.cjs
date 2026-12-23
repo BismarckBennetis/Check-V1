@@ -3,6 +3,123 @@ const { verificarLista } = require("./support/checklist-mobile.cjs");
 
 const TITULO = "Despesa sintética E2E";
 
+test('CPD-08.3: interface unica, consulta visual e retorno sem navegacao', async ({ page }, info) => {
+    test.skip(!['Mobile-360', 'Mobile-390'].includes(info.project.name), 'Escopo mobile');
+    await page.goto('/');
+    await page.evaluate(() => CheckApp.retornoInterface.retornarInicio());
+    const base = await page.evaluate(() => ({
+        pagina: document.body.classList.contains('pagina-meus-planos-ativa'),
+        dados: JSON.stringify(CheckData.listar('financeiro')),
+        filtro: CheckApp.modulos.financeiro.filter,
+        historico: history.length
+    }));
+    await page.locator('.card-financeiro .botao-comprovantes:not(.botao-extrato)').click();
+    const dialogo = page.locator('.comprovantes-dialog');
+    await expect(dialogo).toBeVisible();
+    // CPD-08.3.1: ficha flutuante e limites internos, sem snapshots.
+    const visual = await dialogo.evaluate(n => {
+        const caixa = el => { const r = el.getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom}; };
+        const lista = n.querySelector('.comprovantes-lista');
+        return {dialogo:caixa(n), voltar:caixa(n.querySelector('[data-voltar]')),
+            titulo:caixa(n.querySelector('h2')), lista:caixa(lista),
+            cabecalho:caixa(n.querySelector('header')), rodape:caixa(n.querySelector('footer')),
+            altura:innerHeight, largura:innerWidth, overflow:getComputedStyle(lista).overflowY,
+            fontes:[n,...n.querySelectorAll('button,select,input')].map(el => getComputedStyle(el).fontFamily)};
+    });
+    expect(Math.abs(visual.dialogo.x + visual.dialogo.w/2 - visual.largura/2)).toBeLessThan(2);
+    expect(Math.abs(visual.dialogo.y + visual.dialogo.h/2 - visual.altura/2)).toBeLessThan(2);
+    expect(Math.abs(visual.dialogo.h - visual.altura*0.85)).toBeLessThan(2);
+    expect(visual.dialogo.x).toBeGreaterThanOrEqual(15);
+    expect(visual.dialogo.y).toBeGreaterThanOrEqual(15);
+    expect(visual.voltar.w).toBeGreaterThanOrEqual(44);
+    expect(visual.voltar.h).toBeGreaterThanOrEqual(44);
+    expect(Math.abs(visual.titulo.x+visual.titulo.w/2-visual.largura/2)).toBeLessThan(2);
+    expect(visual.lista.y).toBeGreaterThanOrEqual(visual.cabecalho.b);
+    expect(visual.lista.b).toBeLessThanOrEqual(visual.rodape.y+1);
+    expect(visual.overflow).toBe('auto');
+    expect(visual.fontes.every(f => f.includes('Segoe UI'))).toBe(true);
+    const ajuste = await dialogo.evaluate(n => {
+        const b=n.querySelector('[data-voltar]'), r=b.getBoundingClientRect(), a=b.querySelector('svg').getBoundingClientRect();
+        const pseudo=getComputedStyle(b,'::before'), select=getComputedStyle(n.querySelector('.comprovantes-seletor-gatilho'));
+        return {w:r.width,h:r.height,pw:parseFloat(pseudo.width),ph:parseFloat(pseudo.height),raio:pseudo.borderRadius,
+            dx:Math.abs(a.x+a.width/2-r.x-r.width/2),dy:Math.abs(a.y+a.height/2-r.y-r.height/2),
+            altura:select.height,curva:select.borderRadius,
+            tracos:[...n.querySelectorAll('[data-documento] svg > [stroke]')].map(el=>getComputedStyle(el).stroke),
+            preenchimentos:[...n.querySelectorAll('[data-documento] svg > [fill="#ffffff"]')].map(el=>getComputedStyle(el).fill)};
+    });
+    expect([ajuste.w,ajuste.h,ajuste.pw,ajuste.ph]).toEqual([44,44,36,36]);
+    expect(ajuste.raio).toBe('9px'); expect(ajuste.dx).toBeLessThan(1); expect(ajuste.dy).toBeLessThan(1);
+    expect(ajuste.altura).toBe('32px'); expect(ajuste.curva).toBe('12px');
+    expect(ajuste.tracos.length).toBeGreaterThan(0);
+    expect([...ajuste.tracos,...ajuste.preenchimentos].every(c=>c==='rgb(65, 237, 134)')).toBe(true);
+    await expect(dialogo).toHaveAttribute('data-origem', 'inicio');
+    expect(await page.evaluate(() => document.body.classList.contains('pagina-meus-planos-ativa'))).toBe(base.pagina);
+    const seletor = dialogo.locator('select');
+    await expect(dialogo.locator('.comprovantes-tipos button')).toHaveText(['Todos','Receitas','Despesas','Guardar']);
+    const guardar = dialogo.locator('[data-guardar]');
+    await expect(guardar).toBeDisabled(); await expect(guardar.locator('svg')).toHaveCount(1);
+    const botoes = await dialogo.locator('.comprovantes-tipos button').evaluateAll(ns => ns.map(n => {
+        const r=n.getBoundingClientRect(), p=getComputedStyle(n,'::before');
+        return {x:r.x,right:r.right,w:r.width,h:r.height,raio:p.borderRadius,visual:parseFloat(p.height)};
+    }));
+    expect(Math.max(...botoes.map(b=>b.w))-Math.min(...botoes.map(b=>b.w))).toBeLessThan(1);
+    botoes.forEach((b,i)=>{expect(b.h).toBeGreaterThanOrEqual(44);expect(b.visual).toBe(38);expect(b.raio).toBe('11px');if(i)expect(b.x-botoes[i-1].right).toBeGreaterThanOrEqual(7);});
+    await expect(seletor).toHaveValue('recentes');
+    expect(await seletor.locator('option').evaluateAll(ns => ns.map(n => [n.value,n.textContent]))).toEqual([
+        ['recentes','Mais recentes'], ['antigos','Mais antigos'], ['maior-valor','Maior valor'], ['menor-valor','Menor valor'], ['adicionados','Adicionados']
+    ]);
+    const ids = await dialogo.locator('[data-record-id]').evaluateAll(ns => ns.map(n => n.dataset.recordId));
+    for (const valor of ['antigos','maior-valor','menor-valor','adicionados','recentes']) {
+        await dialogo.getByRole('combobox').click();
+        await dialogo.getByRole('option', {name:await seletor.locator('option[value='+valor+']').textContent(),exact:true}).click();
+        await expect(seletor).toHaveValue(valor);
+        await expect(dialogo.getByRole('combobox')).toHaveAttribute('aria-expanded','false');
+        await expect(dialogo.locator('[data-ordenacao-texto]')).toHaveText(await seletor.locator('option[value='+valor+']').textContent());
+        await expect(dialogo.locator('#comprovantes-opcao-'+valor)).toHaveAttribute('aria-selected','true');
+    }
+    const combo=dialogo.getByRole('combobox');
+    await combo.click(); await expect(combo).toHaveAttribute('aria-expanded','true');
+    await combo.press('ArrowDown'); await expect(combo).toHaveAttribute('aria-activedescendant','comprovantes-opcao-antigos');
+    await combo.press('Escape'); await expect(seletor).toHaveValue('recentes');
+    await combo.click(); await combo.press('ArrowDown'); await combo.press('Enter'); await expect(seletor).toHaveValue('antigos');
+    await combo.click(); await dialogo.locator('h2').click(); await expect(combo).toHaveAttribute('aria-expanded','false');
+    await combo.click();
+    await dialogo.evaluate(n=>n.dispatchEvent(new Event('cancel',{cancelable:true})));
+    await expect(dialogo).toBeVisible(); await expect(combo).toHaveAttribute('aria-expanded','false');
+    await combo.click(); await combo.press('Tab'); await expect(combo).toHaveAttribute('aria-expanded','false');
+    // O calendario continua nativo; homologacao manual no Android.
+    await page.evaluate(() => {
+        const input = document.querySelector('.comprovantes-dialog input');
+        input.showPicker = () => { window.calendarioCpd083 = true; };
+    });
+    await dialogo.getByRole('button', {name:'Selecionar data dos comprovantes',exact:true}).click();
+    expect(await page.evaluate(() => window.calendarioCpd083)).toBe(true);
+    await dialogo.locator('input').evaluate(input => {
+        input.value = '2026-12-19'; input.dispatchEvent(new Event('change', {bubbles:true}));
+    });
+    await expect(dialogo.locator('.comprovantes-data span')).toHaveText('Sáb, 19 de Dezembro - 2026');
+    for (const nome of ['Todos','Receitas','Despesas']) await dialogo.getByRole('button',{name:nome,exact:true}).click();
+    expect(await dialogo.locator('[data-record-id]').evaluateAll(ns => ns.map(n => n.dataset.recordId))).toEqual(ids);
+    expect(await page.evaluate(() => JSON.stringify(CheckData.listar('financeiro')))).toBe(base.dados);
+    expect(await page.evaluate(() => CheckApp.modulos.financeiro.filter)).toBe(base.filtro);
+    expect(await dialogo.evaluate(n => n.scrollWidth <= n.clientWidth)).toBe(true);
+    await dialogo.getByRole('button',{name:'Voltar',exact:true}).click();
+    await expect(dialogo).not.toBeVisible();
+    await page.locator('.card-financeiro .botao-detalhes').click();
+    await page.locator('#painel-financeiro .check-module-receipts').click();
+    await expect(dialogo).toHaveAttribute('data-origem','meus-planos');
+    await expect(dialogo).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(dialogo).not.toBeVisible();
+    await expect(page.locator('#painel-financeiro .check-module-receipts')).toHaveAttribute('aria-pressed','false');
+    await page.locator('#painel-financeiro .check-module-receipts').click();
+    await expect(dialogo).toHaveCount(1);
+    await expect(dialogo).toBeVisible();
+    await dialogo.getByRole('button',{name:'Voltar',exact:true}).click();
+    await expect(page.locator('#pagina-meus-planos')).toBeVisible();
+    expect(await page.evaluate(() => history.length)).toBe(base.historico);
+});
+
 /* CONSULTAR REGISTROS SEM MODIFICAR A BASE */
 
 async function consultarRegistros(page) {
@@ -157,6 +274,7 @@ test("Financeiro: marcar paga e reabrir", async ({ page }) => {
     await cartao(page).locator(
         '[data-check-action="alternar-pagamento"]'
     ).click();
+    await page.locator(".financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel").click();
 
     expect(
         (await consultarRegistros(page))[0].pago
@@ -166,9 +284,10 @@ test("Financeiro: marcar paga e reabrir", async ({ page }) => {
         cartao(page).locator(".check-record-state")
     ).toHaveText("Paga");
 
-    await cartao(page).locator(
-        '[data-check-action="alternar-pagamento"]'
-    ).click();
+    await expect(cartao(page).locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
+    await cartao(page).locator('[data-check-action="editar"]').click();
+    await page.locator('#financeiro-situacao-visual').selectOption('pendente');
+    await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
 
     expect(
         (await consultarRegistros(page))[0].pago

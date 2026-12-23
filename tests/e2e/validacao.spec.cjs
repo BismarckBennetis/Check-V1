@@ -351,6 +351,7 @@ test("Comprovantes: preservar formatos permitidos", async ({ page }) => {
             ({ dados, comprovante }) =>
                 window.CheckData.adicionar("financeiro", {
                     ...dados,
+                    pago: true,
                     comprovante
                 }),
             { dados, comprovante }

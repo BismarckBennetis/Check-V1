@@ -10,7 +10,7 @@ function registro(id, tipo, data, valorCentavos, pago, prioritaria = false) {
         data,
         valorCentavos,
         pago,
-        prioritaria
+        prioritaria, dataPagamento: pago && tipo !== "receita" ? data : null
     };
 }
 
@@ -144,7 +144,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
             despesas: 3501,
             pagas: 1001,
             pendentes: 2500,
-            saldo: 26502,
+            saldo: 99000,
             atrasadas: ['despesa-atrasada', 'despesa-fevereiro'],
             totalSaidas: 4,
             valorAtrasado: 5500,
@@ -250,7 +250,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
             despesas: 18,
             pagas: 7,
             pendentes: 11,
-            saldo: -15,
+            saldo: -4,
             progresso: 50
         });
     });
@@ -291,7 +291,7 @@ test('financeiro/resumo.js exige obterDataHoje e mantém os cenários de caracte
             despesas: 300,
             pagas: 100,
             pendentes: 200,
-            saldo: -300,
+            saldo: 899,
             atrasadas: ['conta-atrasada-fevereiro'],
             totalSaidas: 4,
             valorAtrasado: 300,
@@ -311,15 +311,28 @@ test('CPD-07.3: matriz definitiva usa registros e inclui receita legada sem dupl
  };
  conferir(200000,0,0,0);
  dados.push(registro('a','despesa','2026-03-02',20000,false),registro('b','despesa','2026-03-03',10000,false),registro('c','despesa','2026-03-04',20000,false));
- conferir(150000,50000,0,50000);
- dados[1].pago=true; conferir(150000,50000,20000,30000);
- dados[1].pago=false; conferir(150000,50000,0,50000);
- dados.pop(); conferir(170000,30000,0,30000);
- dados[1].pago=true; dados[1].valorCentavos=30000; conferir(160000,40000,30000,10000);
- dados[2].valorCentavos=20000; conferir(150000,50000,30000,20000);
- dados.splice(1,1); conferir(180000,20000,0,20000);
- receita.valorCentavos=10000; conferir(-10000,20000,0,20000);
- dados.shift(); conferir(-20000,20000,0,20000);
- dados.push(registro('nova','receita','2026-03-01',40000,true)); conferir(20000,20000,0,20000);
- const antes=JSON.stringify(dados); conferir(20000,20000,0,20000); assert.equal(JSON.stringify(dados),antes);
+ conferir(200000,50000,0,50000);
+ dados[1].pago=true; dados[1].dataPagamento='2026-03-15'; conferir(180000,50000,20000,30000);
+ // Reversao restaura integralmente as entradas: 200000 - nenhuma saida efetiva.
+ dados[1].pago=false; dados[1].dataPagamento=null; conferir(200000,50000,0,50000);
+ dados.pop(); conferir(200000,30000,0,30000);
+ dados[1].pago=true; dados[1].dataPagamento='2026-03-15'; dados[1].valorCentavos=30000; conferir(170000,40000,30000,10000);
+ dados[2].valorCentavos=20000; conferir(170000,50000,30000,20000);
+ dados.splice(1,1); conferir(200000,20000,0,20000);
+ receita.valorCentavos=10000; conferir(10000,20000,0,20000);
+ dados.shift(); conferir(0,20000,0,20000);
+ dados.push(registro('nova','receita','2026-03-01',40000,true)); conferir(40000,20000,0,20000);
+ const antes=JSON.stringify(dados); conferir(40000,20000,0,20000); assert.equal(JSON.stringify(dados),antes);
+});
+
+test('CPD-08.5.5: saldo caixa acumulado separa pagamento de competencia e reporta legado',()=>{
+ financeiroResumo.configurarDependencias({obterDataHoje:()=> '2027-01-10'});
+ const dados=[{id:'r',tipo:'receita',data:'2026-12-01',valorCentavos:1000},{id:'d',tipo:'despesa',data:'2026-12-10',valorCentavos:200,pago:false},{id:'f',tipo:'receita',data:'2027-02-01',valorCentavos:9999}];
+ const calc=mes=>financeiroResumo.calcularResumoFinanceiro(dados,mes);
+ assert.equal(calc('2026-12').saldo,1000);dados[1].pago=true;dados[1].dataPagamento='2027-01-05';
+ assert.equal(calc('2026-12').saldo,1000);assert.equal(calc('2026-12').pagas,200);assert.equal(calc('2027-01').saldo,800);assert.equal(calc('2027-02').saldo,800);
+ dados[1].data='2027-03-10';assert.equal(calc('2027-01').saldo,800);dados[1].valorCentavos=1200;assert.equal(calc('2027-01').saldo,-200);
+ dados[1].pago=false;dados[1].dataPagamento=null;assert.equal(calc('2027-01').saldo,1000);
+ dados[1].pago=true;assert.equal(calc('2027-01').saldo,null);assert.deepEqual(calc('2027-01').pagamentosSemData,['d']);
+ dados.splice(1,1);assert.equal(calc('2027-01').saldo,1000);assert.equal(dados.length,2);
 });

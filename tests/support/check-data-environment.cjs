@@ -34,6 +34,7 @@ function createCheckDataEnvironment(options = {}) {
                 return store.has(key) ? store.get(key) : null;
             },
             setItem(key, value) {
+                if (options.beforeSetItem) options.beforeSetItem(key, value);
                 const storedValue = String(value);
                 operations.push({
                     type: 'setItem',

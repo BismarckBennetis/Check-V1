@@ -1,4 +1,4 @@
-﻿const { test, expect } = require("@playwright/test");
+const { test, expect } = require("@playwright/test");
 
 test.use({
     locale: "pt-BR",
@@ -7,7 +7,7 @@ test.use({
 });
 
 const principal = [
-    [".financeiro-renda-texto", "receita"],
+    [".financeiro-renda-texto", "saldo"],
     [".financeiro-indicador-pago strong", "pago"],
     [".financeiro-indicador-valor-atrasado strong", "atrasado"]
 ];
@@ -97,10 +97,11 @@ for (const [sinal, receita] of [["positivo", 185432156], ["negativo", 38543210]]
         const pago = 43210987;
         const atrasado = 76543210;
         const despesas = pago + atrasado;
-        const valores = { receita, pago, atrasado, despesas, saldo: receita - despesas };
+        // No corte de 12/12, a receita de 10/12 e o pagamento efetivo de 12/12 entram no caixa.
+        const valores = { receita, pago, atrasado, despesas, saldo: receita - pago };
         await page.clock.setFixedTime(new Date("2026-12-12T12:00:00-04:00"));
         await page.goto("/");
-        const curtos = { receita: 250000, pago: 12550, atrasado: 9250 };
+        const curtos = { receita: 250000, pago: 12550, atrasado: 9250, saldo: 237450 };
         await page.evaluate(({ receita, pago, atrasado }) => {
             const registros = [
                 { titulo: "Receita recebida", tipo: "receita", valorCentavos: receita, pago: true, data: "2026-12-10" },

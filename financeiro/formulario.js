@@ -17,11 +17,14 @@
         var obrigatorias = [
             "elemento",
             "criarBotao",
+            "criarCampo",
+            "lerArquivoComprovante",
             "converterMoeda",
             "atribuirStatus",
             "obterCheckData",
             "confirmar",
             "obterDataReferenciaFormulario",
+            "obterDataCadastro",
             "document"
         ];
         if (!novasDependencias || obrigatorias.some(function (nome) {
@@ -59,6 +62,15 @@ manager.financeiroNovoDialog.setAttribute(
 );
 
 manager.financeiroNovoDialog.addEventListener("close", function () {
+    if (!manager.financeiroNovoDialog.open) {
+        manager.financeiroOperacao = null;
+        manager.financeiroEditingId = null;
+        estadoEdicao = null;
+        botaoSalvarVisual.disabled = false;
+        limparComprovante();
+        if (dialogoPagamento.open) fecharPagamento();
+        restaurarContextoPagamento();
+    }
     if (!manager.financeiroNovoDialog.open && manager.status.parentElement === manager.financeiroNovoDialog) {
         raiz.appendChild(manager.status);
     }
@@ -304,6 +316,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
         inputQuantidadeParcelasVisual.value = quantidadeParcelasFinanceiro === null ? "" : quantidadeParcelasFinanceiro + "x";
     }
     function abrirDialogoQuantidadeParcelas() {
+        if (manager.financeiroContextoPagamento || (estadoEdicao && estadoEdicao.original.grupoParcelamentoId)) return;
         inputQuantidadeParcelas.value = quantidadeParcelasFinanceiro !== null
             ? String(quantidadeParcelasFinanceiro)
             : "";
@@ -328,6 +341,7 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     }
 
     formularioQuantidadeParcelas.addEventListener("submit", function (evento) {
+        if (manager.financeiroContextoPagamento || (estadoEdicao && estadoEdicao.original.grupoParcelamentoId)) { evento.preventDefault(); return; }
         evento.preventDefault();
 
         var valorInformado = inputQuantidadeParcelas.value.trim();
@@ -364,6 +378,8 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
     });
 
     seletorTipo.addEventListener("change", function () {
+        if (manager.financeiroContextoPagamento || (estadoEdicao && estadoEdicao.original.grupoParcelamentoId)) return;
+        atualizarRotuloSalvar();
         if (seletorTipo.value === "parcelado") {
             abrirDialogoQuantidadeParcelas();
             return;
@@ -385,6 +401,21 @@ var ultimoTipoLancamentoFinanceiro = seletorTipo.value;
 
 
     manager.financeiroBody.appendChild(linhaTipoData);
+    var areaComprovante = elemento("div", "financeiro-comprovante-compartilhado");
+    var campoComprovante = dependencias.criarCampo({
+        name: "arquivoComprovante", label: "Comprovante", type: "file",
+        accept: "application/pdf,image/jpeg,image/png,image/webp"
+    });
+    var inputComprovante = campoComprovante.querySelector("input");
+    areaComprovante.appendChild(campoComprovante);
+    manager.financeiroBody.appendChild(areaComprovante);
+    function limparComprovante() {
+        inputComprovante.value = "";
+        campoComprovante.comprovanteOriginal = null;
+        campoComprovante.comprovanteRemovido = false;
+        campoComprovante.atualizarComprovante();
+        atualizarRotuloSalvar();
+    }
 
     // CAMPO INDEPENDENTE — QUANTIDADE DE PARCELAS
 var campoQuantidadeParcelasVisual = elemento(
@@ -406,6 +437,7 @@ inputQuantidadeParcelasVisual.readOnly = true;
 inputQuantidadeParcelasVisual.setAttribute("role", "button");
 inputQuantidadeParcelasVisual.setAttribute("aria-haspopup", "dialog");
 function reabrirSelecaoParcelas() {
+    if (manager.financeiroContextoPagamento || (estadoEdicao && estadoEdicao.original.grupoParcelamentoId)) return;
     if (seletorTipo.value !== "parcelado" || dialogoQuantidadeParcelas.open) return;
     sincronizarQuantidadeParcelasVisual();
     abrirDialogoQuantidadeParcelas();
@@ -578,6 +610,24 @@ linhaTipoData.appendChild(campoTipoParcelas);
 linhaTipoData.appendChild(campoVencimento);
 
 manager.financeiroBody.appendChild(linhaTipoData);
+manager.financeiroBody.appendChild(areaComprovante);
+
+    var identificacaoParcela = elemento("p", "financeiro-layout-novo__label");
+    identificacaoParcela.id = "financeiro-parcela-identificacao";
+    identificacaoParcela.hidden = true;
+    manager.financeiroBody.appendChild(identificacaoParcela);
+    var campoSituacao = elemento("label", "financeiro-layout-novo__field");
+    campoSituacao.appendChild(elemento("span", "financeiro-layout-novo__label", "Situação"));
+    var seletorSituacao = elemento("select", "financeiro-layout-novo__select");
+    seletorSituacao.id = "financeiro-situacao-visual";
+    [{value:"paga",label:"Paga"},{value:"pendente",label:"Pendente"}].forEach(function (item) {
+        var opcao = elemento("option", "", item.label); opcao.value = item.value;
+        seletorSituacao.appendChild(opcao);
+    });
+    campoSituacao.appendChild(seletorSituacao);
+    campoSituacao.hidden = true;
+    manager.financeiroBody.appendChild(campoSituacao);
+    var estadoEdicao = null;
 
     // CAMPO DESCRIÇÃO
     var campoDescricao = elemento(
@@ -645,7 +695,37 @@ botaoSalvarVisual.setAttribute(
 );
 
 // EVENTO DE SALVAMENTO
-botaoSalvarVisual.addEventListener("click", function () {
+botaoSalvarVisual.addEventListener("click", async function () {
+    if (manager.financeiroOperacao || dialogoPagamento.open) return;
+    var operacao = { fase: "preparo" };
+    manager.financeiroOperacao = operacao;
+    botaoSalvarVisual.disabled = true;
+    try {
+
+    var contextoPagamento = manager.financeiroContextoPagamento;
+    if (contextoPagamento) {
+        var camposPagamento = Object.freeze({
+            titulo: inputDespesaVisual.value.trim(), valorCentavos: converterMoeda(inputValorVisual.value),
+            data: inputVencimento.value, descricao: textareaDescricao.value.trim(), prioritaria: checkboxPrioridade.checked,
+            pago: true, comprovante: null
+        });
+        var arquivoPagamento = inputComprovante.files[0];
+        if (!arquivoPagamento) {
+            abrirAvisoFicha("sem-arquivo", contextoPagamento.original, camposPagamento, contextoPagamento);
+            return;
+        }
+        operacao.registroId = contextoPagamento.registroId;
+        var comprovantePagamento = await dependencias.lerArquivoComprovante(arquivoPagamento);
+        if (manager.financeiroOperacao !== operacao || manager.financeiroContextoPagamento !== contextoPagamento) return;
+        var contaAtual = revalidarConta(contextoPagamento.original);
+        if (contaAtual.pago || contaAtual.comprovante) throw new Error("O estado da conta mudou. Reabra o pagamento.");
+        operacao.fase = "persistencia";
+        escopo.CheckData.atualizar("financeiro", contextoPagamento.registroId,
+            Object.assign({}, camposPagamento, { comprovante: comprovantePagamento }));
+        manager.financeiroOperacao = null;
+        cancelarFormularioFinanceiro();
+        return;
+    }
 
     var camposObrigatorios = [
         inputDespesaVisual,
@@ -673,8 +753,6 @@ botaoSalvarVisual.addEventListener("click", function () {
         return;
     }
 
-    try {
-
         var dados = {
     tipo: "despesa",
     titulo: inputDespesaVisual.value.trim(),
@@ -691,6 +769,8 @@ botaoSalvarVisual.addEventListener("click", function () {
         var registrosAtuais = escopo.CheckData.listar("financeiro");
 
 var idEdicao = manager.financeiroEditingId;
+var dataCadastroParcelamento = !idEdicao && dados.tipoLancamento === "parcelado"
+    ? dependencias.obterDataCadastro() : null;
 
 var registroEmEdicao = idEdicao
     ? registrosAtuais.find(function (registro) {
@@ -700,6 +780,34 @@ var registroEmEdicao = idEdicao
 
 if (idEdicao && !registroEmEdicao) {
     throw new Error("Este registro não existe mais.");
+}
+if (registroEmEdicao) dados.tipo = registroEmEdicao.tipo;
+if (registroEmEdicao && registroEmEdicao.grupoParcelamentoId) {
+    dados.tipoLancamento = registroEmEdicao.tipoLancamento;
+    dados.quantidadeParcelas = registroEmEdicao.quantidadeParcelas;
+}
+if (idEdicao && estadoEdicao) revalidarConta(estadoEdicao.original);
+
+// Identidade, valores e arquivo capturados antes da leitura; persist?ncia ?nica.
+var arquivo = inputComprovante.files[0];
+var reverter = Boolean(estadoEdicao && estadoEdicao.original.pago && seletorSituacao.value === "pendente");
+if (reverter && arquivo) throw new Error("Remova o novo arquivo ou selecione Paga antes de salvar.");
+if (!idEdicao && dados.tipoLancamento === "parcelado" && arquivo) {
+    throw new Error("Anexe o comprovante individualmente ao pagar cada parcela.");
+}
+if (arquivo && registroEmEdicao && registroEmEdicao.pago !== true) {
+    throw new Error("Comprovante anexado em conta pendente de pagamento");
+}
+if (!idEdicao) dados.pago = Boolean(arquivo);
+if (reverter) { dados.pago = false; dados.comprovante = null; }
+if (registroEmEdicao && campoComprovante.comprovanteRemovido) dados.comprovante = null;
+var snapshot = Object.freeze(dados);
+if (arquivo) dados = Object.assign({}, snapshot, { comprovante: await dependencias.lerArquivoComprovante(arquivo) });
+if (manager.financeiroOperacao !== operacao) return;
+if (idEdicao && estadoEdicao) revalidarConta(estadoEdicao.original);
+if (reverter && estadoEdicao.original.comprovante) {
+    abrirAvisoFicha("reversao-edicao", estadoEdicao.original, Object.freeze(dados), estadoEdicao);
+    return;
 }
 
 var duplicado = registrosAtuais.some(function (registro) {
@@ -720,6 +828,9 @@ if (duplicado) {
     }
 }
 
+if (manager.financeiroOperacao !== operacao) return;
+operacao.fase = "persistencia";
+
 if (idEdicao) {
 
     escopo.CheckData.atualizar(
@@ -727,6 +838,10 @@ if (idEdicao) {
         idEdicao,
         dados
     );
+
+} else if (dados.tipoLancamento === "parcelado") {
+
+    escopo.CheckData.adicionarParcelamento(dados, dataCadastroParcelamento);
 
 } else {
 
@@ -738,6 +853,8 @@ if (idEdicao) {
 }
 
 manager.financeiroEditingId = null;
+estadoEdicao = null;
+limparComprovante();
 
 manager.financeiroNovoDialog.close();
 
@@ -757,9 +874,15 @@ manager.financeiroNovoDialog.close();
 
     } catch (erro) {
 
+        if (manager.financeiroOperacao !== operacao) return;
         atribuirStatus(manager, erro.message, "erro");
         manager.status.scrollIntoView({ block: "nearest" });
 
+    } finally {
+        if (manager.financeiroOperacao === operacao) {
+            manager.financeiroOperacao = null;
+            botaoSalvarVisual.disabled = false;
+        }
     }
 
     });
@@ -799,6 +922,212 @@ manager.financeiroNovoDialog.close();
         "Salvar"
     );
 
+    var controlesEstruturais = [seletorTipo, inputQuantidadeParcelasVisual, inputQuantidadeParcelas, seletorSituacao];
+    var estadosControles = null;
+    var estadosGrupos = null;
+    function bloquearEstruturaPagamento() {
+        estadosControles = controlesEstruturais.map(function (controle) {
+            var anterior = Boolean(controle.disabled); controle.disabled = true;
+            return { controle: controle, disabled: anterior };
+        });
+        estadosGrupos = [];
+    }
+    function atualizarRotuloSalvar() {
+        if (!textoSalvarVisual) return;
+        var pagar = Boolean(manager.financeiroContextoPagamento ||
+            (!manager.financeiroEditingId && seletorTipo.value !== "parcelado" && inputComprovante.files[0]));
+        textoSalvarVisual.textContent = pagar ? "Pagar" : "Salvar";
+        botaoSalvarVisual.setAttribute("aria-label", pagar ? "Pagar registro financeiro" : "Salvar registro financeiro");
+    }
+    function atualizarSituacao() {
+        inputComprovante.disabled = Boolean(estadoEdicao && estadoEdicao.original.pago &&
+            seletorSituacao.value === "pendente" && !manager.financeiroContextoPagamento);
+    }
+    inputComprovante.addEventListener("change", atualizarRotuloSalvar);
+    campoComprovante.querySelector(".fin13-anexo-remover").addEventListener("click", atualizarRotuloSalvar);
+    seletorSituacao.addEventListener("change", atualizarSituacao);
+    var origemPagamento = null;
+    var idOrigemPagamento = null;
+    function restaurarFocoPagamento() {
+        var destino = origemPagamento;
+        if (destino && !destino.isConnected && document.querySelectorAll && idOrigemPagamento) {
+            var artigo = Array.from(document.querySelectorAll('[data-record-id]')).find(function (item) {
+                return item.dataset.recordId === idOrigemPagamento && item.getClientRects().length;
+            });
+            destino = artigo && (artigo.querySelector('[data-check-action="alternar-pagamento"]') ||
+                artigo.querySelector('[data-check-action="editar"]'));
+        }
+        if (destino && destino.isConnected) destino.focus({ preventScroll: true });
+    }
+    function restaurarContextoPagamento() {
+        manager.financeiroContextoPagamento = null;
+        if (estadosControles) estadosControles.forEach(function (item) { item.controle.disabled = item.disabled; });
+        if (estadosGrupos) estadosGrupos.forEach(function (item) { item.grupo.inert = item.inert; });
+        estadosControles = estadosGrupos = null;
+        atualizarRotuloSalvar();
+        restaurarFocoPagamento();
+        origemPagamento = null;
+    }
+    function obterContaPagamento(id) {
+        var atual = escopo.CheckData.listar("financeiro").find(function (r) { return r.id === id; });
+        if (!atual || atual.tipo === "receita") throw new Error("A despesa não está disponível.");
+        if (!atual.pago && atual.comprovante) {
+            throw new Error("Despesa pendente com comprovante: " + id + ". Decisão do proprietário necessária; nenhum dado foi alterado.");
+        }
+        return atual;
+    }
+    function revalidarConta(original) {
+        var atual = obterContaPagamento(original.id);
+        var mudou = Object.keys(original).some(function (chave) {
+            if (chave === "comprovante") {
+                if (!atual.comprovante || !original.comprovante) return Boolean(atual.comprovante) !== Boolean(original.comprovante);
+                return ["nome", "tipo", "dados"].some(function (campo) { return atual.comprovante[campo] !== original.comprovante[campo]; });
+            }
+            return atual[chave] !== original[chave];
+        });
+        if (mudou) throw new Error("O estado da conta mudou. Cancele e reabra a ficha para tentar novamente.");
+        return atual;
+    }
+    function capturarConta(registro) {
+        return Object.freeze(Object.assign({}, registro, {
+            comprovante: registro.comprovante ? Object.freeze(Object.assign({}, registro.comprovante)) : null
+        }));
+    }
+
+    // Um unico dialogo para os dois acessos, sem navegacao ou historico artificial.
+    var dialogoPagamento = elemento("dialog", "financeiro-pagamento-dialog");
+    var tituloPagamento = elemento("h3", "financeiro-parcelas-dialog__title");
+    tituloPagamento.id = "financeiro-pagamento-titulo";
+    dialogoPagamento.setAttribute("aria-labelledby", tituloPagamento.id);
+    var mensagemPagamento = elemento("p");
+    var nomePagamento = elemento("p", "fin13-anexo-nome");
+    var erroPagamento = elemento("p", "financeiro-parcelas-dialog__error");
+    erroPagamento.setAttribute("role", "status");
+    var acoesPagamento = elemento("div", "financeiro-parcelas-dialog__actions");
+    var principalPagamento = elemento("button", "financeiro-parcelas-dialog__confirm");
+    var secundarioPagamento = elemento("button", "financeiro-parcelas-dialog__cancel");
+    principalPagamento.type = secundarioPagamento.type = "button";
+    acoesPagamento.appendChild(principalPagamento);
+    acoesPagamento.appendChild(secundarioPagamento);
+    [tituloPagamento, mensagemPagamento, nomePagamento, erroPagamento, acoesPagamento].forEach(function (el) { dialogoPagamento.appendChild(el); });
+    document.body.appendChild(dialogoPagamento);
+    var acaoPagamento = null;
+    function abrirAvisoFicha(modo, original, dados, contexto) {
+        acaoPagamento = Object.freeze({ modo: modo, registroId: original.id, original: original, dadosEdicao: dados, contexto: contexto });
+        dialogoPagamento.dataset.reversao = modo === "reversao-edicao" ? "true" : "false";
+        tituloPagamento.textContent = modo === "reversao-edicao" ? "Desfazer pagamento" : "Não foi anexado comprovante";
+        mensagemPagamento.textContent = modo === "reversao-edicao" ? "Há comprovante, deseja excluir?" : "";
+        nomePagamento.textContent = erroPagamento.textContent = "";
+        principalPagamento.hidden = false;
+        principalPagamento.textContent = modo === "reversao-edicao" ? "Confirmar" : "OK";
+        secundarioPagamento.textContent = "Cancelar";
+        secundarioPagamento.hidden = modo === "sem-arquivo";
+        dialogoPagamento.showModal();
+    }
+    function fecharPagamento() {
+        if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") return;
+        acaoPagamento = null;
+        dialogoPagamento.close();
+    }
+    dialogoPagamento.addEventListener("cancel", function (evento) { evento.preventDefault(); fecharPagamento(); });
+    dialogoPagamento.addEventListener("close", function () {
+        if (dialogoPagamento.open) return;
+        acaoPagamento = null;
+        if (!manager.financeiroContextoPagamento && origemPagamento) {
+            if (manager.financeiroNovoDialog.open) botaoSalvarVisual.focus({ preventScroll: true });
+            else { restaurarFocoPagamento(); origemPagamento = null; }
+        }
+    });
+    function confirmarPagamento(anexar) {
+        if (!acaoPagamento || manager.financeiroOperacao) return;
+        var acao = acaoPagamento;
+        try {
+            if (acao.modo) {
+                if (manager.financeiroEditingId !== acao.registroId ||
+                    (acao.modo === "sem-arquivo" ? manager.financeiroContextoPagamento : estadoEdicao) !== acao.contexto) {
+                    throw new Error("A ficha mudou. Reabra a ação.");
+                }
+                revalidarConta(acao.original);
+                if ((acao.modo === "sem-arquivo" && inputComprovante.files[0]) ||
+                    (acao.modo === "reversao-edicao" && seletorSituacao.value !== "pendente")) {
+                    throw new Error("A seleção mudou. Feche o aviso e tente novamente.");
+                }
+                manager.financeiroOperacao = { fase: "persistencia", registroId: acao.registroId };
+                escopo.CheckData.atualizar("financeiro", acao.registroId,
+                    acao.dadosEdicao);
+                manager.financeiroOperacao = null;
+                fecharPagamento();
+                cancelarFormularioFinanceiro();
+                return;
+            }
+            var atual = obterContaPagamento(acao.registroId);
+            if (atual.pago !== acao.pago || (atual.comprovante ? atual.comprovante.dados : null) !== acao.dados ||
+                (atual.comprovante ? atual.comprovante.nome : null) !== acao.nome ||
+                (atual.comprovante ? atual.comprovante.tipo : null) !== acao.tipo) {
+                throw new Error("O estado da conta mudou. Reabra a ação.");
+            }
+            if (anexar && !acao.pago) {
+                var origem = origemPagamento;
+                // Definir antes de fechar para nao restaurar foco atras do formulario.
+                manager.financeiroContextoPagamento = Object.freeze({ registroId: atual.id, modo: "pagamento", original: capturarConta(atual) });
+                fecharPagamento();
+                editarDespesaFinanceira(atual);
+                origemPagamento = origem;
+                manager.financeiroContextoPagamento = Object.freeze({ registroId: atual.id, modo: "pagamento", original: capturarConta(atual) });
+                bloquearEstruturaPagamento();
+                atualizarRotuloSalvar();
+                inputComprovante.focus();
+                return;
+            }
+            manager.financeiroOperacao = { fase: "persistencia", registroId: atual.id };
+            escopo.CheckData.atualizar("financeiro", atual.id, { pago: true, comprovante: null });
+            manager.financeiroOperacao = null;
+            fecharPagamento();
+        } catch (erro) {
+            erroPagamento.textContent = erro.message;
+        } finally {
+            if (manager.financeiroOperacao && manager.financeiroOperacao.registroId === acao.registroId) manager.financeiroOperacao = null;
+        }
+    }
+    principalPagamento.addEventListener("click", function () { confirmarPagamento(true); });
+    secundarioPagamento.addEventListener("click", function () {
+        if (!acaoPagamento || acaoPagamento.modo) fecharPagamento();
+        else confirmarPagamento(false);
+    });
+    function alternarPagamento(registro) {
+        if (manager.financeiroOperacao || dialogoPagamento.open || manager.financeiroNovoDialog.open) return;
+        origemPagamento = document.activeElement;
+        idOrigemPagamento = registro.id;
+        principalPagamento.hidden = false;
+        secundarioPagamento.hidden = false;
+        try {
+            var atual = obterContaPagamento(registro.id);
+            if (atual.pago) return;
+            origemPagamento = document.activeElement;
+            acaoPagamento = Object.freeze({ registroId: atual.id, pago: atual.pago,
+                nome: atual.comprovante ? atual.comprovante.nome : null,
+                tipo: atual.comprovante ? atual.comprovante.tipo : null,
+                dados: atual.comprovante ? atual.comprovante.dados : null });
+            dialogoPagamento.dataset.reversao = "false";
+            tituloPagamento.textContent = "Anexar Comprovante de Pagamento";
+            mensagemPagamento.textContent = "";
+            nomePagamento.textContent = atual.comprovante ? atual.comprovante.nome : "";
+            erroPagamento.textContent = "";
+            principalPagamento.textContent = "Anexar";
+            secundarioPagamento.textContent = "Pagar";
+            dialogoPagamento.showModal();
+        } catch (erro) {
+            acaoPagamento = null;
+            dialogoPagamento.dataset.reversao = "true";
+            tituloPagamento.textContent = "Pagamento indisponível";
+            mensagemPagamento.textContent = erro.message;
+            nomePagamento.textContent = erroPagamento.textContent = "";
+            principalPagamento.hidden = true;
+            secundarioPagamento.textContent = "Cancelar";
+            dialogoPagamento.showModal();
+        }
+    }
+
 // AÇÕES DO FORMULÁRIO
 var acoesFinanceiro = elemento(
     "div",
@@ -825,8 +1154,16 @@ botaoCancelarVisual.setAttribute(
 );
 
 function cancelarFormularioFinanceiro() {
+    if (manager.financeiroOperacao && manager.financeiroOperacao.fase === "persistencia") return;
+    manager.financeiroOperacao = null;
+    botaoSalvarVisual.disabled = false;
+    limparComprovante();
 
     manager.financeiroEditingId = null;
+    estadoEdicao = null;
+    seletorTipo.disabled = inputQuantidadeParcelas.disabled = inputQuantidadeParcelasVisual.disabled = false;
+    campoSituacao.hidden = true;
+    inputComprovante.disabled = false;
 
     inputDespesaVisual.value = "";
     inputValorVisual.value = "";
@@ -848,6 +1185,7 @@ function cancelarFormularioFinanceiro() {
     atribuirStatus(manager, "", "");
 
     manager.financeiroNovoDialog.close();
+    restaurarContextoPagamento();
 
 }
 botaoCancelarVisual.addEventListener("click", cancelarFormularioFinanceiro);
@@ -871,12 +1209,22 @@ manager.abrirNovoRegistroFinanceiro = function (data) {
         return;
     }
     if (manager.financeiroOperacao) manager.closeForm();
+    manager.financeiroOperacao = null;
+    botaoSalvarVisual.disabled = false;
+    limparComprovante();
+    restaurarContextoPagamento();
 
         tituloLayoutFinanceiro.textContent = "Cadastrar conta";
 
     if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(false);
     else manager.onlyReceipts = false;
     manager.financeiroEditingId = null;
+    estadoEdicao = null;
+    campoSituacao.hidden = true;
+    identificacaoParcela.hidden = true;
+    inputComprovante.disabled = false;
+    seletorTipo.disabled = inputQuantidadeParcelas.disabled = inputQuantidadeParcelasVisual.disabled = false;
+    atualizarRotuloSalvar();
 
     inputDespesaVisual.value = "";
     inputValorVisual.value = "";
@@ -920,7 +1268,18 @@ raiz.appendChild(manager.financeiroNovoDialog);
         }
         if (manager.financeiroOperacao) manager.closeForm();
             tituloLayoutFinanceiro.textContent = "Editar conta";
+        manager.financeiroOperacao = null;
+        botaoSalvarVisual.disabled = false;
+        limparComprovante();
+        restaurarContextoPagamento();
         manager.financeiroEditingId = registro.id;
+        estadoEdicao = Object.freeze({ registroId: registro.id, original: capturarConta(registro) });
+        seletorTipo.disabled = inputQuantidadeParcelas.disabled = inputQuantidadeParcelasVisual.disabled = Boolean(registro.grupoParcelamentoId);
+        campoSituacao.hidden = registro.pago !== true;
+        seletorSituacao.value = registro.pago ? "paga" : "pendente";
+        atualizarSituacao();
+        campoComprovante.comprovanteOriginal = registro.comprovante;
+        campoComprovante.atualizarComprovante();
         inputDespesaVisual.value = registro.titulo || "";
         inputValorVisual.value = typeof registro.valorCentavos === "number"
             ? (registro.valorCentavos / 100).toFixed(2).replace(".", ",")
@@ -937,6 +1296,9 @@ raiz.appendChild(manager.financeiroNovoDialog);
         atualizarDataVencimentoVisual();
         textareaDescricao.value = registro.descricao || "";
         checkboxPrioridade.checked = Boolean(registro.prioritaria);
+        identificacaoParcela.textContent = dependencias.descreverParcela(registro);
+        identificacaoParcela.hidden = !identificacaoParcela.textContent;
+        atualizarRotuloSalvar();
         atribuirStatus(manager, "Despesa carregada para edição.", "sucesso");
         manager.financeiroNovoDialog.appendChild(manager.status);
         manager.financeiroNovoDialog.showModal();
@@ -944,7 +1306,8 @@ raiz.appendChild(manager.financeiroNovoDialog);
     }
 
     manager.financeiroFormulario = {
-        editar: editarDespesaFinanceira
+        editar: editarDespesaFinanceira,
+        alternarPagamento: alternarPagamento
     };
     return manager.financeiroFormulario;
 }

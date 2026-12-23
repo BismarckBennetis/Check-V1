@@ -40,6 +40,22 @@ for (const modulo of modulos) {
             // O controle readonly de parcelas abre outro dialog; seu contrato e registrado,
             // mas nao se confunde esse fluxo com edicao de um campo de texto.
             if (descritor.readonly) continue;
+            if (modulo.id === "financeiro" && descritor.nome === "arquivoComprovante") {
+                // O input nativo é focável, mas o acionador visível recebe o toque.
+                const acionarAnexo = modal.locator(".financeiro-comprovante-compartilhado .fin13-anexo-botao");
+                await verificarAlvo(acionarAnexo);
+                const [seletor] = await Promise.all([
+                    page.waitForEvent("filechooser"),
+                    acionarAnexo.tap()
+                ]);
+                expect(await seletor.element().getAttribute("name")).toBe("arquivoComprovante");
+                await seletor.setFiles([]);
+                await expect(modal).toBeVisible();
+                await campo.focus();
+                await expect(campo).toBeFocused();
+                await campo.press("Tab");
+                continue;
+            }
             await verificarAlvo(campo);
             await campo.tap();
             await expect(campo).toBeFocused();
@@ -82,7 +98,12 @@ for (const modulo of modulos) {
         try {
             for (const campo of await campos.all()) {
                 if (!await campo.isVisible() || !await campo.isEnabled() || await campo.getAttribute("readonly") !== null) continue;
-                if (await campo.getAttribute("type") === "file") continue;
+                if (await campo.getAttribute("type") === "file") {
+                    if (modulo.id === "financeiro" && await campo.getAttribute("name") === "arquivoComprovante") {
+                        await verificarAlvo(modal.locator(".financeiro-comprovante-compartilhado .fin13-anexo-botao"));
+                    }
+                    continue;
+                }
                 await verificarAlvo(campo, {
                     areaDeEdicao: modulo.id === "financeiro" && await campo.getAttribute("id") === "financeiro-descricao-visual"
                 });

@@ -78,6 +78,11 @@
                 return total + item.valorCentavos;
             }, 0);
         }
+        var fim = periodo + "-" + String(new Date(Number(periodo.slice(0,4)), Number(periodo.slice(5,7)), 0, 12).getDate()).padStart(2,"0");
+        var limite = fim < hoje ? fim : hoje;
+        var legados = saidasTodas.filter(function (r) { return r.pago && !r.dataPagamento; }).map(function (r) { return r.id; });
+        var entradasCaixa = registros.filter(function (r) { return r.tipo === "receita" && r.data <= limite; });
+        var saidasCaixa = saidasTodas.filter(function (r) { return r.pago && r.dataPagamento && r.dataPagamento <= limite; });
 
         return {
             receitas: somar(receitas),
@@ -85,7 +90,8 @@
             despesas: somar(saidas),
             pagas: somar(pagas),
             pendentes: somar(pendentes),
-            saldo: somar(receitas) - somar(saidas),
+            saldo: legados.length ? null : somar(entradasCaixa) - somar(saidasCaixa),
+            pagamentosSemData: legados,
             atrasadas: atrasadas,
             totalSaidas: saidasTodas.length,
             valorAtrasado: somar(atrasadas),

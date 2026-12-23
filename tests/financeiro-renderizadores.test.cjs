@@ -513,12 +513,12 @@ test('Cartoes financeiros preservam estrutura de receitas legadas independenteme
     assert.equal(findByClass(recebida, 'check-record-priority'), null);
 });
 
-test('cartões de despesas preservam estados, dados, prioridade e ações', () => {
+test('cartões de despesas preservam estados, dados, prioridade e ações sem reversao direta', () => {
     const casos = [
         {
             registro: criarRegistro({ pago: true, prioritaria: true }),
             estado: 'Paga',
-            acoes: ['Marcar pendente', 'Remover prioridade', 'Editar', 'Excluir'],
+            acoes: ['Remover prioridade', 'Editar', 'Excluir'],
             prioridade: 'Conta Prioritária'
         },
         {
@@ -581,7 +581,7 @@ test('cartões de despesas preservam estados, dados, prioridade e ações', () =
             ]),
             caso.acoes.map((label, index) => [
                 label,
-                ['alternar-pagamento', 'alternar-prioridade', 'editar', 'excluir'][index]
+                (caso.registro.pago ? ['alternar-prioridade', 'editar', 'excluir'] : ['alternar-pagamento', 'alternar-prioridade', 'editar', 'excluir'])[index]
             ])
         );
         assert.equal(
@@ -940,4 +940,19 @@ test('modelos SVG são consultados sob demanda e a assinatura opcional funciona'
     const contaComModeloPreguicoso = financeiroRenderizadores.criarLinhaConta(registro);
     assert.ok(findByClass(contaComModeloPreguicoso, 'financeiro-conta-icone').children[0]);
     assert.deepEqual(solicitacoes, ['iconeContaModelo']);
+});
+
+test('CPD-08.5.2: total conhecido nao inventa ordinal nem depende da data atual',()=>{
+ const api=require('../financeiro/renderizadores.js');
+ const antiga=api.descreverParcela({tipoLancamento:'parcelado',quantidadeParcelas:5,data:'2026-10-31'});
+ const futura=api.descreverParcela({tipoLancamento:'parcelado',quantidadeParcelas:5,data:'2027-02-28'});
+ assert.equal(antiga,futura);assert.match(antiga,/total 5/);assert.doesNotMatch(antiga,/1 de 5|5 de 5/);
+ assert.equal(api.descreverParcela({tipoLancamento:'mensal'}),'');
+});
+
+test('CPD-08.5.3: ordinal usa metadados estaveis e nao depende de vencimento ou relogio',()=>{
+ const api=require('../financeiro/renderizadores.js');
+ const parcela={tipoLancamento:'parcelado',numeroParcela:3,quantidadeParcelas:10,grupoParcelamentoId:'serie-teste',diaVencimentoOriginal:31,data:'2026-10-31'};
+ assert.equal(api.descreverParcela(parcela),'Parcela: 3 de 10');assert.equal(api.descreverParcela({...parcela,data:'2027-01-10'}),'Parcela: 3 de 10');
+ assert.doesNotMatch(api.descreverParcela({...parcela,numeroParcela:11}),/11 de 10/);
 });

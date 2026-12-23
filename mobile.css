@@ -1,5 +1,97 @@
 @charset "UTF-8";
 
+/* CPD-08.3: instancia mobile compartilhada; sem interferir nos paineis de origem. */
+@media (max-width: 652px) {
+
+  :root {
+    --ci-divisoria-esmeralda: linear-gradient(90deg, transparent 0%, #238d56 20%, #72ffc0 50%, #238d56 80%, transparent 100%);
+  }
+  .comprovantes-dialog {
+    box-sizing: border-box;
+    color: #fff; overscroll-behavior: contain;
+    font-family: "Segoe UI", Arial, sans-serif; scroll-snap-type: none;
+  }
+  dialog.comprovantes-dialog[open] {
+    display: flex; flex-direction: column; gap: 18px; min-height: 0;
+    height: 85dvh;
+    max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    width: min(360px, calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    padding: 14px 12px;
+  }
+  .comprovantes-dialog > :not(.comprovantes-lista) { flex-shrink: 0; }
+  .comprovantes-dialog :is(button, input, select) { font-family: inherit; }
+  .comprovantes-dialog header { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 0; padding-bottom: 14px; border-bottom: 1px solid transparent; border-image: var(--ci-divisoria-esmeralda) 1; }
+  .comprovantes-dialog header h2 { text-align: center; }
+  .comprovantes-dialog h2 { flex: 1; margin: 0; font-size: 22px; }
+  .comprovantes-dialog header button { position: relative; isolation: isolate; background: transparent; color: #41ed86; border: 0; font-size: 32px; display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; flex-shrink: 0; padding: 0; box-sizing: border-box; transform: none; aspect-ratio: 1; }
+  .comprovantes-dialog header button::before {
+    content: ''; position: absolute; inset: 4px; width: auto; height: auto; box-sizing: border-box; pointer-events: none; z-index: -1; border-radius: 9px;
+    border: var(--ci-identidade-borda); border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base); background: var(--ci-identidade-fundo); box-shadow: var(--ci-identidade-sombra);
+  }
+  .comprovantes-dialog [data-documento] svg { width: 24px; height: 28px; color: #41ed86; }
+  .comprovantes-data { display: flex; align-items: center; gap: 10px; position: relative; padding: 8px 12px 6px; border-radius: 13px 13px 0 0; }
+  .comprovantes-data button { padding: 0; background: none; border: 0; color: #41ed86; flex-shrink: 0; }
+  .comprovantes-data svg { width: 24px; height: 24px; display: block; }
+  .comprovantes-data span { font-family: inherit; font-size: 16px; font-style: italic; color: #fff; }
+  .comprovantes-data input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .comprovantes-ordem { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 400; gap: 12px; color: #a4c4b1; margin-top: -18px; padding: 0 12px 8px; border-radius: 0 0 13px 13px; }
+  .comprovantes-data, .comprovantes-ordem { background: #09110d; border: 1px solid rgba(73, 223, 121, 0.30); }
+  .comprovantes-data, .comprovantes-ordem { box-sizing: border-box; gap: 6px; }
+  .comprovantes-dialog [data-documento] svg > [stroke="#ffffff"] { stroke: currentColor; }
+  .comprovantes-dialog [data-documento] svg > [fill="#ffffff"] { fill: currentColor; }
+  .comprovantes-data { border-bottom: 0; }
+  .comprovantes-ordem { border-top: 0; }
+  .comprovantes-seletor { position: relative; flex: 0 1 44%; width: 44%; min-width: 0; z-index: 2; }
+  .comprovantes-seletor-gatilho { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid #355040; border-radius: 12px; background: #14231b; color: #d5e3da; font: inherit; font-size: 11px; font-weight: 400; text-align: left; }
+  .comprovantes-seletor-gatilho span { min-width: 0; overflow-wrap: anywhere; }
+  .comprovantes-seletor-gatilho svg { flex-shrink: 0; transition: transform 160ms ease; }
+  .comprovantes-seletor-gatilho[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .comprovantes-seletor-opcoes { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 10; padding: 4px; box-sizing: border-box; border: 1px solid #426b51; border-radius: 12px; background: #14231b; box-shadow: 0 6px 18px rgba(0,0,0,.35); overflow-y: auto; overscroll-behavior: contain; opacity: 1; transition: opacity 160ms ease, display 160ms allow-discrete; }
+  .comprovantes-seletor-opcoes[hidden] { display: none; opacity: 0; }
+  .comprovantes-seletor-acima .comprovantes-seletor-opcoes { top: auto; bottom: calc(100% + 4px); }
+  .comprovantes-seletor-opcoes [role="option"] { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 44px; padding: 6px 8px; box-sizing: border-box; border-radius: 7px; color: #d5e3da; font: inherit; font-size: 11px; font-weight: 400; cursor: pointer; overflow-wrap: anywhere; }
+  .comprovantes-seletor-opcoes [role="option"] + [role="option"]::before { content: ''; position: absolute; inset: 0 4px auto; height: 1px; background: var(--ci-divisoria-esmeralda); opacity: .25; }
+  .comprovantes-seletor-opcoes [aria-selected="true"] { background: #254c35; color: #72ffc0; }
+  .comprovantes-seletor-opcoes [aria-selected="true"]::after { content: '✓'; color: #41ed86; }
+  .comprovantes-opcao-ativa { outline: 1px solid #41ed86; outline-offset: -1px; }
+  .comprovantes-seletor-gatilho:focus-visible { outline: 2px solid #41ed86; outline-offset: 2px; }
+  @starting-style { .comprovantes-seletor-opcoes:not([hidden]) { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .comprovantes-seletor-gatilho svg { transition: none; } .comprovantes-seletor-opcoes { transition: none; } }
+  .comprovantes-tipos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; }
+  .comprovantes-tipos button {
+    position: relative; isolation: isolate; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box;
+    padding: 4px 3px; font: inherit; font-size: 12px; font-weight: 500; color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent;
+    border-radius: 11px; overflow-wrap: anywhere;
+  }
+  .comprovantes-tipos button::before {
+    content: ''; position: absolute; inset: 3px 0; z-index: -1; pointer-events: none; box-sizing: border-box; border-radius: 11px;
+    border: var(--ci-identidade-borda); border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base); background: var(--ci-identidade-fundo); box-shadow: var(--ci-identidade-sombra);
+  }
+  .comprovantes-tipos .comprovantes-despesas::before {
+    border: var(--ci-identidade-vermelha-borda); border-top-color: var(--ci-identidade-vermelha-borda-topo);
+    border-bottom-color: var(--ci-identidade-vermelha-borda-base); background: var(--ci-identidade-vermelha-fundo); box-shadow: var(--ci-identidade-vermelha-sombra);
+  }
+  .comprovantes-tipos [data-guardar]:disabled { opacity: 1; color: #fff; cursor: default; }
+  .comprovantes-tipos [data-guardar] svg { width: 14px; height: 14px; flex-shrink: 0; color: #fff; }
+  .comprovantes-lista { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior-y: contain; background: #111e17; padding: 12px; border-radius: 10px; }
+  .comprovantes-registro { --comprovante-cor: #e06d6d; }
+  .comprovantes-registro[data-tipo="receita"] { --comprovante-cor: #41ed86; }
+  .comprovantes-dia { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: normal; color: #a4c4b1; }
+  .comprovantes-dia::after { content: ''; flex: 1; height: 1px; background: var(--ci-divisoria-esmeralda); }
+  .comprovantes-documento { display: flex; align-items: center; gap: 8px; padding: 8px 0; color: #fff; text-decoration: none; border-bottom: 1px solid #294437; }
+  .comprovantes-documento::before { content: ''; width: 3px; height: 43px; background: var(--comprovante-cor); flex-shrink: 0; }
+  .comprovantes-documento { border-bottom-color: transparent; border-image: var(--ci-divisoria-esmeralda) 1; }
+  .comprovantes-icone svg { display: block; width: 22px; height: 26px; color: #a4c4b1; }
+  .comprovantes-detalhes { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .comprovantes-detalhes strong, .comprovantes-detalhes small { display: block; }
+  .comprovantes-detalhes small { margin-top: 6px; color: #a4c4b1; }
+  .comprovantes-valor { color: var(--comprovante-cor); font-size: 14px; overflow-wrap: anywhere; max-width: 42%; }
+  .comprovantes-dialog footer { color: #a4c4b1; text-align: center; font-size: 13px; }
+}
+
 /* CAL-01.3: um ponto por estado, sem alterar a caixa ou o numero do dia. */
 @media (max-width: 652px) {
   #calendario-atual .calendario-dias .calendario-dia::before,
@@ -3745,7 +3837,7 @@ ESCOPO: SOMENTE MOBILE
 
 .card-financeiro .financeiro-acoes
 .botao-comprovantes > span:not(.comprovantes-reflexo) {
-  font-size: 14px;
+  font-size: 16px;
   transform: none;
   white-space: nowrap;
 }
@@ -7730,7 +7822,7 @@ border-image: linear-gradient(
     text-align: center;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .check-module-field-label {
     color: #edf5ef;
 font-size: 14px;
@@ -7763,7 +7855,7 @@ font-weight: 600;
 
     /* FIN-13.6 — ÍCONES DOS CAMPOS DA RECEITA EXTRA */
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .check-module-field-label::before {
     content: "";
     display: inline-block;
@@ -7795,7 +7887,7 @@ vertical-align: -4px;
   }
 
   /* Comprovante */
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   [data-field="arquivoComprovante"] {
     --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M21 11L11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6'/%3E%3C/svg%3E");
   }
@@ -7921,12 +8013,12 @@ vertical-align: -4px;
     display: none;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   [data-field="arquivoComprovante"] {
     position: relative;
   }
 
-    .check-module-form[data-receita-extra="true"]
+    :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   input[name="arquivoComprovante"] {
     position: absolute;
     width: 1px;
@@ -7935,7 +8027,7 @@ vertical-align: -4px;
     pointer-events: none;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-linha {
     display: flex;
     align-items: center;
@@ -7946,7 +8038,7 @@ vertical-align: -4px;
     background: #09170f;
   }
 
-    .check-module-form[data-receita-extra="true"]
+    :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-coluna {
     display: flex;
     flex: 1;
@@ -7958,7 +8050,7 @@ vertical-align: -4px;
 
       /* FIN-13.10.3 — BOTÃO DE REMOÇÃO DO ANEXO */
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover {
     position: relative;
     align-self: flex-end;
@@ -8003,9 +8095,9 @@ vertical-align: -4px;
     cursor: pointer;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover::before,
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover::after {
     content: "";
     position: absolute;
@@ -8018,22 +8110,22 @@ vertical-align: -4px;
     pointer-events: none;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover::before {
     transform: translate(-50%, -50%) rotate(45deg);
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover::after {
     transform: translate(-50%, -50%) rotate(-45deg);
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-remover[hidden] {
     display: none;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-botao {
     display: flex;
     align-items: center;
@@ -8057,7 +8149,7 @@ vertical-align: -4px;
     font-weight: 600;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-botao::before {
     content: "";
     width: 16px;
@@ -8066,7 +8158,7 @@ vertical-align: -4px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V3M7 8l5-5 5 5M4 15v6h16v-6'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
 .fin13-anexo-nome {
     flex: 1;
     min-width: 0;
@@ -8075,7 +8167,7 @@ vertical-align: -4px;
     overflow-wrap: anywhere;
 }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   .fin13-anexo-info {
     display: block;
     padding: 4px;
@@ -8083,7 +8175,7 @@ vertical-align: -4px;
     font-size: 11px;
   }
 
-  .check-module-form[data-receita-extra="true"]
+  :is(.check-module-form[data-receita-extra="true"], .financeiro-comprovante-compartilhado)
   [data-field="arquivoComprovante"]:focus-within
   .fin13-anexo-linha {
     outline: 1px solid #49df79;
@@ -9623,6 +9715,7 @@ svg[aria-label="Sem horário"] {
 
 @media (max-width: 652px) {
 
+  .comprovantes-dialog[open],
   .financeiro-novo-dialog[open],
 .check-module-dialog[open] {
     position: fixed;
@@ -9657,6 +9750,7 @@ svg[aria-label="Sem horário"] {
     overflow-y: auto;
   }
 
+  .comprovantes-dialog::backdrop,
   .financeiro-novo-dialog::backdrop,
 .check-module-dialog::backdrop {
     background: rgba(0, 0, 0, 0.65);
@@ -9719,14 +9813,7 @@ svg[aria-label="Sem horário"] {
 
     border-bottom: 1px solid transparent;
 
-    border-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      #238d56 20%,
-      #72ffc0 50%,
-      #238d56 80%,
-      transparent 100%
-    ) 1;
+    border-image: var(--ci-divisoria-esmeralda) 1;
   }
 
   .financeiro-novo-dialog .financeiro-layout-novo__title,
@@ -10233,7 +10320,7 @@ svg[aria-label="Sem horário"] {
 
 /* FIN-17.5 — IDENTIDADE VISUAL DA JANELA DE PARCELAS */
 
-.financeiro-parcelas-dialog[open] {
+:is(.financeiro-parcelas-dialog, .financeiro-pagamento-dialog)[open] {
   position: fixed;
   inset: 0;
   margin: auto;
@@ -10267,7 +10354,7 @@ svg[aria-label="Sem horário"] {
   font-family: "Segoe UI", sans-serif;
 }
 
-.financeiro-parcelas-dialog::backdrop {
+:is(.financeiro-parcelas-dialog, .financeiro-pagamento-dialog)::backdrop {
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(2px);
 }
@@ -10519,7 +10606,8 @@ svg[aria-label="Sem horário"] {
 
   /* SEPARADOR — PAD-UI-02 */
 
-      .financeiro-grafico__separador {
+      .financeiro-grafico__separador,
+      .meus-planos-painel[data-painel="financeiro"] .financeiro-grafico::after {
     display: block;
     width: 100%;
     height: 1px;
@@ -11050,6 +11138,13 @@ svg[aria-label="Sem horário"] {
    Fora de @layer para vencer regras visuais anteriores sem !important.
    Nao altera opacity/disabled, forma, fonte, icones, foco ou area de toque. */
 @media (max-width: 652px) {
+  /* CPD-08.2.1: amplia somente o desenho de Extrato, sem alterar o layout. */
+  .card-financeiro .financeiro-acoes
+  .botao-extrato > svg.icone-comprovantes {
+    scale: 1.25;
+    transform-origin: center;
+  }
+
   body .card-financeiro .financeiro-acoes > .botao-comprovantes,
   body .card-financeiro .financeiro-acoes > .botao-extrato,
   body .card-financeiro .financeiro-cabecalho > .botao-detalhes,
@@ -11149,4 +11244,3125 @@ svg[aria-label="Sem horário"] {
  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="misto"] svg svg { --cal-icon-paint: var(--cal-nested-base); }
  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado].is-selected svg,
  :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado]:active svg { --cal-icon-paint: #fff; }
+}
+
+@media (max-width: 652px) {
+  .comprovantes-dialog header [data-voltar] svg { position: relative; z-index: 1; display: block; flex-shrink: 0; color: #41ed86; }
+}
+
+@media (max-width: 652px) {
+  .financeiro-comprovante-compartilhado { min-width: 0; }
+  .financeiro-comprovante-compartilhado .check-module-field { min-width: 0; }
+}
+@media (max-width: 652px) {
+/* FIN-13.9.7 — ÍCONES DOS BOTÕES DA RECEITA EXTRA */
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-form-actions button::before,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save::before {
+    content: "";
+    width: 16px;
+height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icone-acao) center / contain no-repeat;
+  }
+
+  .check-module-form[data-receita-extra="true"]
+  .check-module-save,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save {
+    --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2z'/%3E%3Cpath d='M7 3v7h10V3M7 21v-7h10v7'/%3E%3C/svg%3E");
+  }
+
+  .financeiro-receita-dialog--escolha .check-module-cancel,
+  .check-module-form[data-receita-extra="true"]
+  .check-module-cancel {
+    border: 1px solid #687b70;
+    border-top-color: #aebfb5;
+    border-bottom-color: #35483d;
+
+    background: linear-gradient(
+      180deg,
+      #394940 0%,
+      #202e26 45%,
+      #0b1510 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(190, 215, 200, 0.25),
+      inset 0 -2px 6px rgba(80, 110, 92, 0.15),
+      0 0 8px rgba(130, 160, 142, 0.15),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+
+    color: #f1f7f3;
+
+    --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E");
+  }
+
+    /* FIN-16.2 — ICONE DO BOTAO CANCELAR */
+
+  .financeiro-receita-dialog--escolha .check-module-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  .financeiro-receita-dialog--escolha .check-module-cancel::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icone-acao) center / contain no-repeat;
+  }
+
+  /* MOB-092 | RESTAURAR NAVEGAÇÃO E RECORTE DAS CONTAS VENCIDAS */
+
+  @media (max-width: 999px) {
+    /* RECORTE EXTERNO */
+    .area-conteudo
+      > .grade-cards
+      > .card-financeiro
+      .financeiro-vencidas-viewport {
+      position: relative;
+      width: calc(100% - 4px);
+      max-width: calc(100% - 4px);
+      min-width: 0;
+      height: 100px;
+      min-height: 100px;
+      max-height: 100px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* LISTA COM ROLAGEM HORIZONTAL E VERTICAL */
+    .area-conteudo
+      > .grade-cards
+      > .card-financeiro
+      .financeiro-vencidas-viewport
+      > #lista-financeiro-vencidas {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 100%;
+      max-height: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    /* REATIVAR A BARRA HORIZONTAL PERSONALIZADA */
+    .area-conteudo
+      > .grade-cards
+      > .card-financeiro
+      #barra-horizontal-financeiro-vencidas[role="scrollbar"] {
+      display: block;
+    }
+  }
+
+  /* FINANCEIRO — JANELA DO NOVO CADASTRO */
+
+  @media (max-width: 652px) {
+    .financeiro-novo-dialog.check-module-panel {
+      display: block;
+
+      width: calc(100vw - 24px);
+      max-width: 420px;
+
+      max-height: calc(100dvh - 24px);
+      margin: auto;
+
+      padding: 0;
+      gap: 0;
+
+      box-sizing: border-box;
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      border: 0;
+      border-radius: 14px;
+
+      background: #101914;
+      color: #edf5ef;
+    }
+
+    .financeiro-novo-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+  }
+
+
+}
+
+/* FINANCEIRO — BOTÃO SELETOR DE DATA */
+
+.card-financeiro
+  > .financeiro-agenda-hoje-wrap
+  .compromisso-agenda-cabecalho
+  h3
+  .check-finance-day-label {
+  appearance: none;
+  -webkit-appearance: none;
+
+  display: inline;
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  color: #23dc78;
+  font: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: inherit;
+
+  cursor: pointer;
+}
+
+/* DESTAQUE DE ACESSIBILIDADE AO NAVEGAR PELO TECLADO */
+.card-financeiro
+  > .financeiro-agenda-hoje-wrap
+  .compromisso-agenda-cabecalho
+  h3
+  .check-finance-day-label:focus-visible {
+  outline: 1px solid #23dc78;
+  outline-offset: 3px;
+}
+
+/* CAMPO DE DATA — INVISÍVEL, MAS FUNCIONAL */
+.card-financeiro
+  > .financeiro-agenda-hoje-wrap
+  .compromisso-agenda-cabecalho
+  .check-finance-day-picker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 1px;
+  height: 1px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* FINANCEIRO — OCULTAR DIÁLOGO QUANDO ESTIVER FECHADO */
+
+dialog.financeiro-novo-dialog.check-module-panel:not([open]) {
+  display: none;
+}
+
+/* ORG-02.2: retain the original row composition and existing delegated actions. */
+
+/* ROTINA — RETORNO À DATA PADRÃO */
+#painel-rotina .rotina-agenda-retorno {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+
+  color: #4cf29a;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    filter 140ms ease;
+}
+
+#painel-rotina .rotina-agenda-retorno[hidden] {
+  display: none;
+}
+
+#painel-rotina .rotina-agenda-retorno-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  overflow: visible;
+}
+
+#painel-rotina .rotina-agenda-retorno-arco,
+#painel-rotina .rotina-agenda-retorno-seta {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#painel-rotina .rotina-agenda-retorno:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 3px rgba(76, 242, 154, 0.28));
+}
+
+#painel-rotina .rotina-agenda-retorno:active {
+  transform: scale(0.95);
+}
+
+#painel-rotina .rotina-agenda-retorno:focus-visible {
+  outline: 1px solid #39d879;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+#painel-rotina #card-agenda-hoje .rotina-agenda-seta {
+  display: none;
+}
+
+#painel-rotina .rotina-item-horario,
+#painel-rotina .rotina-pendencia-item {
+  position: relative;
+}
+#painel-rotina .rotina-linha-acao {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+#painel-rotina .rotina-linha-acao:focus-visible {
+  outline: 2px solid #41ed86;
+  outline-offset: -2px;
+}
+#painel-rotina .rotina-status-neutro {
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+}
+#painel-rotina .rotina-status-pendente {
+  background: #eaf3ec;
+  border-color: #89978f;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.45),
+    inset -2px -2px 3px rgba(50, 65, 55, 0.35);
+}
+#painel-rotina .rotina-status-pendente.check-routine-overdue {
+  background: #e50914;
+  border-color: #c80d16;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.3),
+    inset -2px -2px 3px rgba(75, 0, 0, 0.45);
+}
+#painel-rotina .rotina-pendencia-status.rotina-status {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #ff7b83;
+}
+
+@media (max-width: 600px) {
+  .area-conteudo > .grade-cards > #painel-rotina {
+    padding: 12px;
+    gap: 14px;
+  }
+  #painel-rotina .rotina-cabecalho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-rows: 34px 17px;
+    grid-template-areas:
+      "ident detalhes"
+      "progresso progresso";
+    height: 61px;
+    min-height: 61px;
+    gap: 10px 8px;
+  }
+
+  #painel-rotina .rotina-identificacao {
+    grid-area: ident;
+    gap: 6px;
+  }
+  #painel-rotina .rotina-identificacao h2 {
+    font-size: 22px;
+  }
+
+  #painel-rotina .rotina-cabecalho > .botao-detalhes {
+    grid-area: detalhes;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 5px 22px 5px 9px;
+    font-size: 11px;
+    margin: 0;
+  }
+  #painel-rotina .rotina-progresso {
+    grid-area: progresso;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+  #painel-rotina .rotina-conteudo {
+    display: grid;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 0;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 60px 42px 192px 197px minmax(100px, 1fr);
+    gap: 8px;
+    overflow: visible;
+    transform: none;
+  }
+  #painel-rotina .rotina-coluna-semanal {
+    display: contents;
+  }
+  #painel-rotina #card-rotina-semanal {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    transform: none;
+  }
+  #painel-rotina .rotina-coluna-periodos {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #painel-rotina .rotina-periodo-card {
+    grid-area: auto;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    height: 42px;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 8px;
+    inset: auto;
+    transform: none;
+  }
+  /* TEST-13.2.4.10: deficit textual medido de 0,765625px em Manha.
+     A regra posterior <=375px conserva padding-inline:3px em 360px. */
+  #painel-rotina .rotina-periodo-manha {
+    padding-right: 7px;
+  }
+  #painel-rotina .rotina-periodo-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  #painel-rotina #card-agenda-hoje {
+    grid-area: 3 / 1;
+  }
+  #painel-rotina #card-agenda-ontem {
+    grid-area: 4 / 1;
+  }
+  #painel-rotina :is(#card-agenda-hoje, #card-agenda-ontem) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    width: 100%;
+    min-width: 0;
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+    margin: 0;
+    padding: 9px;
+    overflow: visible;
+  }
+
+  /* ROTINA — CABEÇALHOS PADRONIZADOS */
+
+  #painel-rotina .rotina-card-agenda > .rotina-agenda-cabecalho {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    max-width: 100%;
+    height: 30px;
+    min-height: 30px;
+
+    display: grid;
+    grid-template-columns: 26px 100px 28px;
+    grid-template-rows: 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+    padding: 0;
+    margin: 0;
+    transform: none;
+    translate: none;
+
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    isolation: isolate;
+    box-sizing: border-box;
+  }
+
+  /* FUNDO NEUMÓRFICO FIXO */
+
+  #painel-rotina .rotina-card-agenda > .rotina-agenda-cabecalho::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+    right: auto;
+
+    width: 182px;
+    height: 30px;
+
+    transform: translateX(-50%);
+    border-radius: 7px;
+    background: transparent;
+
+    box-shadow:
+      -2px -2px 5px rgba(220, 255, 232, 0.055),
+      -1px -1px 2px rgba(220, 255, 232, 0.025),
+      2px 2px 5px rgba(0, 0, 0, 0.38),
+      1px 1px 2px rgba(0, 0, 0, 0.22);
+
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* CALENDÁRIO — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > .rotina-agenda-icone {
+    grid-area: 1 / 1;
+    position: relative;
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    margin: 0;
+    transform: none;
+    translate: none;
+  }
+
+  /* TÍTULO E DATA — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > h3 {
+    grid-area: 1 / 2;
+    position: static;
+    inset: auto;
+
+    width: 100px;
+    min-width: 100px;
+    margin: 0;
+    padding: 0;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center;
+    white-space: nowrap;
+
+    transform: none;
+    translate: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* RETORNO — COLUNA FIXA */
+
+  #painel-rotina .rotina-agenda-cabecalho > .rotina-agenda-retorno {
+    grid-area: 1 / 3;
+    position: static;
+    justify-self: center;
+    align-self: center;
+    margin: 0;
+  }
+
+  /* OCULTAR SETAS DE NAVEGAÇÃO ANTIGAS */
+
+  #painel-rotina .rotina-agenda-cabecalho .rotina-agenda-seta {
+    display: none;
+  }
+
+  /* PRESERVAR BOTÃO DE CADASTRO */
+
+  #painel-rotina .rotina-agenda-cabecalho .rotina-botao-adicionar {
+    position: absolute;
+    inset: calc(50% - 4px) 6px auto auto;
+    translate: 0 -50%;
+    flex: none;
+
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+
+  #painel-rotina .rotina-pendencia-horario {
+    font-weight: 700;
+  }
+  #painel-rotina #card-rotina-pendente {
+    align-self: end;
+  }
+  /* The existing date input stays keyboard-accessible over its calendar icon. */
+  #painel-rotina .rotina-agenda-cabecalho .check-routine-date-picker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    min-width: 0;
+    height: 30px;
+    min-height: 30px;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  #painel-rotina .check-routine-date-picker::-webkit-calendar-picker-indicator {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #painel-rotina #card-rotina-pendente {
+    grid-area: 5 / 1;
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+
+    margin-top: 10px;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem, #lista-pendencias-rotina) {
+    position: relative;
+    inset: auto;
+    translate: none;
+    transform: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: max-content;
+    align-content: start;
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) {
+    height: 110px;
+    row-gap: 9px;
+  }
+  #painel-rotina #lista-pendencias-rotina {
+    height: 69px;
+    row-gap: 6px;
+    padding-top: 8px;
+    box-sizing: border-box;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    > .rotina-item-horario {
+    width: 110%;
+    min-width: 0;
+    max-width: none;
+    justify-self: stretch;
+    box-sizing: border-box;
+    height: 30px;
+    min-height: 30px;
+    grid-template-columns: 12px minmax(25px, max-content) max-content;
+    padding: 4px 7px;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) .rotina-horario,
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    .rotina-atividade {
+    transform: none;
+    margin-left: 0;
+  }
+  #painel-rotina :is(#lista-agenda-hoje, #lista-agenda-ontem) .rotina-horario {
+    text-align: center;
+  }
+  #painel-rotina
+    :is(#lista-agenda-hoje, #lista-agenda-ontem)
+    .rotina-atividade {
+    padding-left: 18px;
+    overflow: visible;
+  }
+  #painel-rotina #lista-pendencias-rotina > .rotina-pendencia-item {
+    width: calc(100% + 30px);
+    min-width: 0;
+    max-width: none;
+    justify-self: start;
+    box-sizing: border-box;
+    height: 26px;
+    min-height: 26px;
+    grid-template-columns: 13px 48px 69px minmax(100px, max-content);
+    text-indent: 0;
+  }
+  #painel-rotina #lista-pendencias-rotina > .rotina-pendencia-item > * {
+    transform: none;
+    text-indent: 0;
+  }
+  #painel-rotina
+    #lista-pendencias-rotina
+    > .rotina-pendencia-item
+    > .rotina-pendencia-dia {
+    padding-inline: 10px;
+  }
+  #painel-rotina #lista-pendencias-rotina .rotina-pendencia-status {
+    color: #ff7b83;
+  }
+  #painel-rotina .rotina-barra-horizontal {
+    display: block;
+    flex: none;
+    width: 100%;
+    margin: 8px 0 0;
+    transform: none;
+  }
+  #painel-rotina :is(#barra-agenda-hoje, #barra-agenda-ontem) {
+    height: 12px;
+    min-height: 12px;
+  }
+  #painel-rotina #barra-pendencias-rotina {
+    height: 6px;
+    min-height: 6px;
+    margin-top: 5px;
+  }
+  #painel-rotina
+    .rotina-barra-horizontal[aria-disabled="true"]
+    .rotina-barra-cursor {
+    visibility: hidden;
+  }
+  #painel-rotina [data-rotina-modelo] .rotina-status {
+    background: transparent;
+    box-shadow: none;
+    color: transparent;
+  }
+}
+@media (max-width: 375px) {
+  /* Keep the original type and icon; 8px padding clips Manhã at 360px. */
+  #painel-rotina .rotina-periodo-card {
+    padding-inline: 3px;
+  }
+}
+
+/* ORG-02.3: original commitment regions; current forms and actions retained. */
+@media (max-width: 600px) {
+  #painel-compromisso .compromisso-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 60px 40px 197.5px 213.5px;
+    gap: 10px;
+    min-height: 0;
+    overflow: visible;
+  }
+
+      #painel-compromisso .compromisso-agenda-data-texto,
+  #painel-lembrete .compromisso-agenda-data-texto {
+    font-weight: 400;
+  }
+  #painel-compromisso .compromisso-coluna-lateral {
+    display: contents;
+  }
+  #painel-compromisso .compromisso-prioridade-slot {
+    grid-area: 1/1;
+    width: 100%;
+    height: 60px;
+    min-height: 60px;
+  }
+  #painel-compromisso .compromisso-prioridade-adicionar {
+    grid-area: 2/1;
+    top: -50px;
+    left: 4px;
+  }
+  #painel-compromisso #agenda-compromissos-hoje {
+    grid-area: 3/1;
+    position: relative;
+    top: 1px;
+    left: -8px;
+    width: 100%;
+    min-height: 0;
+  }
+  #painel-compromisso .compromisso-pendencias {
+    grid-area: 4/1;
+    position: relative;
+    top: -12px;
+    left: -8px;
+    min-height: 0;
+    align-self: start;
+    width: 100%;
+    height: 225px;
+    margin: 0;
+    padding: 10px;
+    transform: none;
+    translate: none;
+  }
+  #painel-compromisso .compromisso-prioridade-slot > .compromisso-prioridade {
+    top: -22px;
+    width: 96%;
+    max-width: 96%;
+  }
+  #painel-compromisso
+    .compromisso-prioridade
+    > :not(.estudo-prioridade-rotulo) {
+    translate: none;
+    min-width: 0;
+  }
+  #painel-compromisso .compromisso-prioridade .estudo-prioridade-texto {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #painel-compromisso .compromisso-categorias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 30px;
+    width: 96%;
+    gap: 8px;
+  }
+  #painel-compromisso .check-mobile-priority-empty {
+    display: none;
+  }
+  #painel-compromisso
+    .compromisso-prioridade.check-has-empty-priority
+    > :not(.check-mobile-priority-empty) {
+    display: revert;
+  }
+
+  /* Reuse the Financeiro empty-state cleanup inside the existing commitment viewports. */
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    > .check-mobile-empty-state {
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 12px 8px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    gap: 6px;
+    align-content: center;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    > .check-mobile-empty-state::before,
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    > .check-mobile-empty-state::after {
+    display: none;
+    content: none;
+  }
+  #painel-compromisso #lista-compromissos-hoje > .check-mobile-empty-state {
+    color: #f0fff4;
+  }
+  #painel-compromisso
+    #lista-compromissos-pendentes
+    > .check-mobile-empty-state {
+    color: #ffd7da;
+  }
+  #painel-compromisso
+    #lista-compromissos-pendentes
+    > .check-mobile-empty-state
+    .check-mobile-empty-description {
+    color: #d8b5b8;
+  }
+  #painel-compromisso .check-mobile-empty-icon {
+    display: none;
+  }
+  #painel-compromisso .check-mobile-empty-title {
+    font-size: 13px;
+  }
+  #painel-compromisso .check-mobile-empty-description {
+    font-size: 12px;
+  }
+    #painel-compromisso .compromisso-agenda-cabecalho h3 strong,
+  #painel-lembrete .compromisso-agenda-cabecalho h3 strong {
+    color: #39d879;
+    font-weight: 900;
+  }
+  #painel-compromisso .check-dashboard-actions {
+    margin-top: 6px;
+  }
+  #painel-compromisso .check-dashboard-action {
+    border: 1px solid #1d7142;
+    border-radius: 8px;
+    background: #103a23;
+    color: #eaffef;
+    padding: 3px 8px;
+    font: inherit;
+  }
+  #painel-compromisso .compromisso-evento-anotacoes {
+    font-size: 12px;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-cabecalho {
+    align-items: center;
+    gap: 7px;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-titulo {
+    min-width: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  #painel-compromisso
+    #lista-compromissos-pendentes
+    > .compromisso-pendencia-item
+    > .compromisso-evento-dados {
+    column-gap: 8px;
+    row-gap: 10px;
+    align-items: stretch;
+  }
+  #painel-compromisso
+    #lista-compromissos-pendentes
+    > .compromisso-pendencia-item
+    > .compromisso-evento-dados
+    > .compromisso-evento-dado {
+    padding: 5px 3px 2px;
+    margin: 0;
+    transform: none;
+  }
+
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-dado
+    > strong {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    left: 0;
+    top: 0;
+    transform: none;
+    padding: 0 2px;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+    #painel-compromisso .compromisso-pendencias > h3,
+  #painel-lembrete #card-lembrete-pendencias > h3.compromisso-pendencias-rotulo {
+    position: relative;
+    inset: auto;
+    transform: none;
+
+    width: 35%;
+    margin: 12px auto 8px;
+    translate: 0 -5px;
+    display: block;
+
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff8791;
+  }
+  #painel-lembrete #card-lembrete-pendencias > h3.compromisso-pendencias-rotulo {
+    translate: 0 -10px;
+    margin: 0 auto 8px;
+}
+  #painel-compromisso [role="scrollbar"] {
+    flex-shrink: 0;
+  }
+
+  /* Original two-part notice, with existing green/red fields and no outer field frame. */
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-dados {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-areas: "local local local local local local data data data data" "horario horario horario aviso aviso aviso aviso aviso aviso aviso";
+    column-gap: 8px;
+    row-gap: 10px;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-dados
+    > .compromisso-evento-aviso {
+    grid-area: aviso;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-aviso::before,
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-evento-aviso::after {
+    content: none;
+    display: none;
+  }
+
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-aviso-campo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    padding: 5px 3px 2px;
+
+    transform: none;
+    border: none;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-aviso-campo
+    > span {
+    left: 7px;
+    top: -6px;
+    transform: none;
+    font-size: 9px;
+    line-height: 10px;
+  }
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    .compromisso-aviso-campo
+    > strong {
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0 2px;
+    transform: none;
+    text-align: left;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  #painel-compromisso #barra-vertical-compromisso-conteudo {
+    display: none;
+  }
+  #painel-compromisso
+.compromisso-prioridade.check-has-empty-priority
+> :is(.estudo-prioridade-data, .estudo-prioridade-horario) {
+    font-size: 9px;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+}
+}
+
+@media (max-width: 600px) {
+    #painel-compromisso > .compromisso-cabecalho,
+    #painel-compromisso .compromisso-prioridade-slot {
+        translate: 0 -18px;
+    }
+
+}
+
+#painel-compromisso .compromisso-prioridade
+svg[aria-label="Sem data"],
+#painel-compromisso .compromisso-prioridade
+svg[aria-label="Sem horário"] {
+    position: relative;
+    top: 4px;
+}
+
+/* COMPROMISSO — TELA DE VISUALIZAÇÃO DIÁRIA */
+
+:is(#compromisso-hoje-dialog, #lembrete-hoje-dialog):not([open]) {
+  display: none;
+}
+
+@media (max-width: 999px) {
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[open] {
+    position: fixed;
+    inset: auto 0 15px;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 96%;
+    max-width: 96%;
+    height: 580px;
+    max-height: 80dvh;
+
+    margin: 0 auto;
+    padding: 14px 14px 22px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: linear-gradient(
+      160deg,
+      #101c16,
+      #080f0c 65%
+    );
+
+    color: #edf5ef;
+    font-family: "Segoe UI", sans-serif;
+
+    border: 1px solid #365047;
+    border-bottom: 1px solid #365047;
+    border-radius: 26px;
+
+    box-shadow: 0 -8px 35px rgba(0, 0, 0, .55);
+
+    animation: compromisso-hoje-subir 280ms ease-out;
+  }
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)::backdrop {
+    background: rgba(0, 0, 0, .60);
+  }
+
+  @keyframes compromisso-hoje-subir {
+    from {
+      transform: translateY(100%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* PUXADOR SUPERIOR */
+
+  .compromisso-hoje-puxador {
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 4px;
+
+    margin: 0 auto 12px;
+
+    background: #91aaa0;
+    border-radius: 999px;
+  }
+
+  /* CABEÇALHO */
+
+  .compromisso-hoje-cabecalho {
+    position: relative;
+    flex-shrink: 0;
+
+    margin-bottom: 20px;
+    padding: 0 24px;
+
+    text-align: center;
+  }
+
+  :is(#compromisso-hoje-titulo, #lembrete-hoje-titulo) {
+    margin: 0;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #64efa0;
+  }
+
+  :is(#compromisso-hoje-data, #lembrete-hoje-data) {
+    margin: 6px 0 0;
+
+    font-size: 14px;
+    color: #a8bdb3;
+  }
+
+  /* BOTÃO FECHAR */
+
+  .compromisso-hoje-fechar {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    font-size: 28px;
+    line-height: 32px;
+    color: #b8cbc2;
+
+    cursor: pointer;
+  }
+
+  /* ÁREA DE ROLAGEM */
+
+  .compromisso-hoje-conteudo {
+    position: relative;
+
+    display: flex;
+    flex: 1;
+
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  :is(#compromisso-hoje-lista, #lembrete-hoje-lista) {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0 18px 12px 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  /* CARTÕES DOS PERÍODOS */
+
+  .compromisso-hoje-periodo {
+    margin-bottom: 14px;
+
+    overflow: hidden;
+
+    background: rgba(5, 16, 11, .65);
+
+    border: 1px solid #285440;
+    border-radius: 14px;
+  }
+
+  .compromisso-hoje-periodo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0;
+    padding: 12px 16px;
+
+    background: linear-gradient(
+      135deg,
+      #123523,
+      #0c2519
+    );
+
+    border-radius: 13px;
+
+    font-size: 18px;
+    font-weight: 700;
+    color: #64efa0;
+  }
+
+  .compromisso-hoje-periodo-titulo svg {
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    stroke: currentColor;
+  }
+
+  /* LINHA DO TEMPO */
+
+  .compromisso-hoje-atividades {
+    margin: 0;
+    padding: 12px 16px;
+
+    list-style: none;
+  }
+
+  .compromisso-hoje-atividade {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 14px 58px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+
+    min-height: 34px;
+  }
+
+  .compromisso-hoje-atividade::before {
+    content: "";
+
+    position: absolute;
+    top: calc(50% - 3.5px);
+    left: 3px;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #64efa0;
+
+    z-index: 1;
+  }
+
+  .compromisso-hoje-atividade:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 6px;
+
+    width: 1px;
+    height: 100%;
+
+    background: #376b50;
+  }
+
+  /* HORÁRIO */
+
+  .compromisso-hoje-horario {
+    grid-column: 2;
+
+    padding: 3px 5px;
+
+    background: #123a26;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+
+    color: #64efa0;
+  }
+
+  /* NOME DA ATIVIDADE */
+
+  .compromisso-hoje-atividade-nome {
+    grid-column: 3;
+
+    min-width: 0;
+
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    color: #edf5ef;
+  }
+
+  /* ESTADO VAZIO */
+
+  .compromisso-hoje-vazio {
+    padding: 16px;
+
+    font-size: 13px;
+    text-align: center;
+    color: #91a99c;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[open] {
+    animation: none;
+  }
+}
+
+/* COMPROMISSO — SELETOR SEMANAL */
+
+@media (max-width: 999px) {
+
+  .compromisso-semanal-dias[hidden] {
+    display: none;
+  }
+
+  .compromisso-semanal-dias:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    flex-shrink: 0;
+
+    gap: 4px;
+    margin: 0 0 16px;
+    padding: 0;
+  }
+
+  .compromisso-semanal-dia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+    min-width: 0;
+    height: 48px;
+    padding: 4px 0;
+
+    background: #0c2016;
+    border: 1px solid #285440;
+    border-radius: 9px;
+
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #edf5ef;
+    cursor: pointer;
+  }
+
+  .compromisso-semanal-dia-numero {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .compromisso-semanal-dia[aria-pressed="true"] {
+    background: linear-gradient(
+      145deg,
+      #45efa0,
+      #20ce70
+    );
+
+    border-color: #64efa0;
+    color: #07190e;
+
+    box-shadow: 0 0 8px rgba(45, 225, 125, .15);
+  }
+
+}
+
+/* COMPROMISSO — VISUALIZAÇÃO MENSAL */
+
+@media (max-width: 999px) {
+
+  /* NAVEGAÇÃO ENTRE MESES */
+
+  .compromisso-agenda-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .compromisso-mensal-seta[hidden] {
+    display: none;
+  }
+
+  .compromisso-mensal-seta:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+
+    background: transparent;
+    border: 1px solid #718b7e;
+    border-radius: 8px;
+
+    color: #edf5ef;
+    cursor: pointer;
+  }
+
+  .compromisso-mensal-seta svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .compromisso-mensal-seta:active {
+    background: #123a26;
+    border-color: #64efa0;
+  }
+
+  /* CABEÇALHO MENSAL */
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    :is(#compromisso-hoje-data, #lembrete-hoje-data) {
+    min-width: 145px;
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+
+    color: #edf5ef;
+  }
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    .compromisso-agenda-navegacao {
+    margin-top: 8px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #365047;
+  }
+
+  /* CABEÇALHO DOS DIAS */
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    .compromisso-hoje-periodo-titulo {
+    gap: 10px;
+    padding: 6px 10px;
+
+    font-size: 15px;
+  }
+
+  /* NÚMERO DO DIA */
+
+  .compromisso-mensal-dia-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 28px;
+
+    background: #20573b;
+    border: 1px solid #398b60;
+    border-radius: 7px;
+
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    color: #edf5ef;
+  }
+
+  /* ESPAÇAMENTO ENTRE OS DIAS */
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    .compromisso-hoje-periodo {
+    margin-bottom: 10px;
+  }
+
+  :is(#compromisso-hoje-dialog, #lembrete-hoje-dialog)[data-modo="mensal"]
+    .compromisso-hoje-atividades {
+    padding: 8px 16px;
+  }
+
+}
+
+/* FIN-17.1 — MOLDURA E CABEÇALHO DO CADASTRO DE CONTAS */
+
+@media (max-width: 652px) {
+
+  .comprovantes-dialog[open],
+  .financeiro-novo-dialog[open],
+.check-module-dialog[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(360px, calc(100% - 32px));
+    max-width: 360px;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+
+    padding: 0;
+    box-sizing: border-box;
+
+    border: 1px solid #41ffac;
+    border-top-color: #b5ffdf;
+    border-bottom-color: #25cf87;
+    border-radius: 14px;
+
+    background: linear-gradient(
+      180deg,
+      #15271c,
+      #09150e
+    );
+
+    box-shadow:
+      inset 0 2px 8px rgba(91, 255, 137, 0.15),
+      0 0 12px rgba(39, 216, 91, 0.18),
+      0 8px 24px rgba(0, 0, 0, 0.45);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .comprovantes-dialog::backdrop,
+  .financeiro-novo-dialog::backdrop,
+.check-module-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo,
+.check-module-dialog > .check-module-form {
+    width: 100%;
+    min-height: 0;
+    padding: 14px 12px;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__body {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .check-module-dialog {
+    color: var(--ci-text, #edf5ef);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #38794e transparent;
+}
+
+.check-module-dialog > .check-module-form {
+    box-sizing: border-box;
+}
+
+.check-module-dialog > .check-module-feedback {
+    margin: 0;
+    padding: 0 12px 14px;
+}
+
+.check-module-dialog > .check-module-feedback:empty {
+    display: none;
+}
+
+ .financeiro-novo-dialog .financeiro-layout-novo__header,
+.check-module-dialog > .check-module-form > h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid transparent;
+
+    border-image: var(--ci-divisoria-esmeralda) 1;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__title,
+.check-module-dialog > .check-module-form > h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 0;
+    transform: none;
+
+    color: #ff525c;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* PAD-FORM-01.2 — CABEÇALHO COMPARTILHADO */
+
+.check-module-dialog > .check-module-form > h3 {
+    color: #41ed86;
+    margin: 0 0 4px;
+}
+
+/* ÍCONE DO FORMULÁRIO ESTUDO */
+
+.check-module-dialog > .check-module-form > h3::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 26px;
+
+    border-right: 1px solid currentColor;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7C9 4 5 4 2 5v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 2zM12 7v14M5 9h3M5 13h3M16 9h3M16 13h3'/%3E%3C/svg%3E")
+        left center / 28px 26px no-repeat;
+}
+
+  .financeiro-novo-dialog .financeiro-layout-novo__title::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 26px;
+
+    border-right: 1px solid #ff525c;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23ff525c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 29H4V3h15l6 6v7M19 3v7h6M8 9h6M8 15h10M8 21h7'/%3E%3Ccircle cx='24' cy='24' r='7'/%3E%3Cpath d='M24 19v10M27 21h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-4'/%3E%3C/svg%3E")
+      left center / 28px 26px no-repeat;
+  }
+}
+
+/* FIN-17.2 — CAMPOS DO CADASTRO DE CONTAS */
+
+@media (max-width: 652px) {
+
+  .financeiro-novo-dialog .financeiro-layout-novo__body {
+    display: grid;
+    gap: 12px;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__row-principal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 0;
+    transform: none;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field,
+.check-module-dialog .check-module-field {
+    min-width: 0;
+    gap: 6px;
+}
+
+  .financeiro-novo-dialog .financeiro-layout-novo__label,
+.check-module-dialog .check-module-field-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin: 0;
+    transform: none;
+
+    color: #edf5ef;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* CAMPOS DE PREENCHIMENTO */
+
+  .financeiro-novo-dialog
+.financeiro-layout-novo__field input[type="text"],
+.financeiro-novo-dialog .financeiro-layout-novo__select,
+.financeiro-novo-dialog .financeiro-layout-novo__date-wrap,
+.financeiro-novo-dialog .financeiro-layout-novo__textarea,
+.check-module-dialog .check-module-field > :is(
+    input:not([type="checkbox"]),
+    select,
+    textarea
+) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    height: 44px;
+
+    box-sizing: border-box;
+    padding: 0 10px;
+    transform: none;
+
+    border: 1px solid rgba(73, 223, 121, 0.30);
+    border-radius: 10px;
+
+    background: #09110d;
+    box-shadow: none;
+
+    color: #f1f7f3;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .financeiro-novo-dialog input::placeholder,
+  .financeiro-novo-dialog textarea::placeholder {
+    color: #82948a;
+    font-size: 13px;
+    opacity: 1;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__field input[type="text"]:focus,
+  .financeiro-novo-dialog .financeiro-layout-novo__select:focus,
+  .financeiro-novo-dialog .financeiro-layout-novo__textarea:focus,
+  .financeiro-novo-dialog .financeiro-layout-novo__date-wrap:focus-within {
+    border-color: #49df79;
+    outline: none;
+    box-shadow: 0 0 6px rgba(39, 216, 91, 0.20);
+  }
+
+  /* TIPO, PARCELAS E VENCIMENTO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__row-tipo-data {
+    align-items: start;
+    width: 100%;
+    margin: 0;
+    transform: none;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__select {
+    padding: 0 22px 0 8px;
+    font-size: 13px;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__field--tipo::after {
+    top: 16px;
+    bottom: auto;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+  }
+
+  .financeiro-novo-dialog
+  #financeiro-quantidade-parcelas-visual {
+    padding: 0 4px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__date-display {
+    font-size: 13px;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__calendar-icon {
+    width: 16px;
+    height: 15px;
+  }
+
+  /* DESCRIÇÃO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--descricao {
+    margin: 0;
+  }
+
+ .financeiro-novo-dialog .financeiro-layout-novo__textarea,
+.check-module-dialog .check-module-field[data-field="descricao"] > textarea {
+    min-height: 85px;
+    height: 85px;
+    padding: 12px 10px;
+    line-height: 1.4;
+}
+
+/* PAD-FORM-01.3.1 — ORGANIZAÇÃO COMPARTILHADA DOS CAMPOS */
+
+.check-module-dialog .check-module-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+}
+
+/* CAMPOS COM LARGURA INTEGRAL */
+
+.check-module-dialog .check-module-fields > .check-module-field {
+    grid-column: 1 / -1;
+}
+
+/* ESTUDO — DATAS, HORÁRIO E HORAS DIÁRIAS */
+
+.meus-planos-painel[data-painel="estudo"]
+.check-module-dialog .check-module-fields > :is(
+    [data-field="dataInicio"],
+    [data-field="dataPrazo"],
+    [data-field="horario"],
+    [data-field="horasDiarias"]
+) {
+    grid-column: auto;
+}
+
+  /* PRIORIDADE */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__priority {
+    margin: 2px 0 0;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__priority-label {
+    font-size: 14px;
+    font-family: "Segoe UI", sans-serif;
+  }
+}
+
+/* FIN-17.3 — ICONES DOS ROTULOS FINANCEIROS */
+
+@media (max-width: 652px) {
+
+  .financeiro-novo-dialog .financeiro-layout-novo__label::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+
+    background-color: #41ed86;
+    mask: var(--icone-campo) center / contain no-repeat;
+  }
+
+  /* DESPESA */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--despesa {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M3 3h9l9 9-9 9-9-9z'/%3E%3Ccircle cx='8' cy='8' r='1.5'/%3E%3C/svg%3E");
+  }
+
+  /* VALOR */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--valor {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Cellipse cx='12' cy='5' rx='8' ry='3'/%3E%3Cpath d='M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0'/%3E%3C/svg%3E");
+  }
+
+  /* TIPO DE LANÇAMENTO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--tipo-parcelas {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2 22 7 12 12 2 7zM2 12l10 5 10-5M2 17l10 5 10-5'/%3E%3C/svg%3E");
+  }
+
+  /* VENCIMENTO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--vencimento {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M7 2v6M17 2v6M3 10h18'/%3E%3C/svg%3E");
+  }
+
+  /* DESCRIÇÃO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__field--descricao {
+    --icone-campo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 2h10l5 5v15H5zM15 2v6h5M8 12h9M8 16h9'/%3E%3C/svg%3E");
+  }
+}
+
+/* FIN-17.2.1 — CORREÇÃO DO ALINHAMENTO TIPO E VENCIMENTO */
+
+@media (max-width: 652px) {
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__row-tipo-data {
+    align-items: start;
+    margin: 0;
+    transform: none;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__row-tipo-data
+  .financeiro-layout-novo__label {
+    transform: none;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    gap: 6px;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__row-tipo-data
+  .financeiro-layout-novo__select,
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__row-tipo-data
+  .financeiro-layout-novo__date-wrap,
+
+  .financeiro-novo-dialog
+  #financeiro-quantidade-parcelas-visual {
+    transform: none;
+    margin: 0;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__field--tipo {
+    position: relative;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__field--tipo::after {
+    top: 17px;
+    bottom: auto;
+    right: 10px;
+  }
+
+  .financeiro-novo-dialog
+  .financeiro-layout-novo__row-tipo-parcelas {
+    align-items: start;
+  }
+}
+
+/* FIN-17.4 — BOTOES METALICOS DO CADASTRO DE CONTAS */
+
+@media (max-width: 652px) {
+
+  .financeiro-novo-dialog .financeiro-layout-novo__footer-actions,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px 0 0;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__save,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save,
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 140px;
+    flex: 0 1 140px;
+    min-width: 0;
+    height: 38px;
+    min-height: 38px;
+
+    padding: 0 10px;
+    border-radius: 10px;
+
+    color: #f1f7f3;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* SALVAR — METALICO VERDE */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__save,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-save {
+    border: 1px solid #49df79;
+    border-top-color: #9bffbd;
+    border-bottom-color: #239d48;
+
+    background: linear-gradient(
+      180deg,
+      #145629 0%,
+      #092b17 45%,
+      #071b0e 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(91, 255, 137, 0.25),
+      inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+      0 0 8px rgba(39, 216, 91, 0.22),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* CANCELAR — METALICO ESCURO */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel {
+    border: 1px solid #687b70;
+    border-top-color: #aebfb5;
+    border-bottom-color: #35483d;
+
+    background: linear-gradient(
+      180deg,
+      #394940 0%,
+      #202e26 45%,
+      #0b1510 100%
+    );
+
+    box-shadow:
+      inset 0 2px 7px rgba(190, 215, 200, 0.25),
+      inset 0 -2px 6px rgba(80, 110, 92, 0.15),
+      0 0 8px rgba(130, 160, 142, 0.15),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ICONES DAS ACOES */
+
+  .financeiro-novo-dialog .financeiro-layout-novo__save svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__cancel::before,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog button.check-module-cancel::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    background-color: currentColor;
+
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}
+
+/* PAD-FORM-01.4 - DIAS DE ESTUDO E CAIXAS DE SELECAO */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-field-weekdays {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    gap: 6px 4px;
+  }
+
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-weekday,
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-field-checkbox {
+    box-sizing: border-box;
+    border: 1px solid var(--ci-border, rgba(100, 145, 116, 0.22));
+    cursor: pointer;
+  }
+
+  .meus-planos-painel[data-painel="estudo"] .check-module-dialog .check-module-weekday {
+    align-content: center;
+    gap: 6px;
+    min-height: 58px;
+    color: var(--ci-text, #edf5ef);
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    margin: 0;
+    accent-color: var(--ci-green-bright, #41ed86);
+    cursor: pointer;
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog :is(.check-module-weekday, .check-module-field-checkbox):has(input:checked) {
+    border-color: var(--ci-green-bright, #41ed86);
+    background: #092b17;
+  }
+
+  .meus-planos-painel:is([data-painel="estudo"], [data-painel="rotina"], [data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog :is(button, input[type="checkbox"]):focus-visible {
+    outline: 2px solid var(--ci-green-bright, #41ed86);
+    outline-offset: 3px;
+  }
+}
+
+/* PAD-FORM-01.7.1 - ROTINA: ICONE E CAMPOS DE DATA/HORARIO */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="rotina"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="compromisso"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M8 3v4m8-4v4M3 10h18m-13 5 3 3 5-5'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="lembrete"] .check-module-dialog > .check-module-form > h3::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341ed86' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9M10 21h4'/%3E%3C/svg%3E");
+  }
+
+  .meus-planos-painel[data-painel="rotina"] .check-module-dialog .check-module-fields > :is([data-field="data"], [data-field="horario"]),
+  .meus-planos-painel:is([data-painel="compromisso"], [data-painel="lembrete"]) .check-module-dialog .check-module-fields > :is([data-field="data"], [data-field="horario"], [data-field="dataAviso"], [data-field="horarioAviso"]) {
+    grid-column: auto;
+  }
+}
+
+/* FIN-17.5 — IDENTIDADE VISUAL DA JANELA DE PARCELAS */
+
+:is(.financeiro-parcelas-dialog, .financeiro-pagamento-dialog)[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+
+  width: min(320px, calc(100% - 32px));
+  max-width: 320px;
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+
+  box-sizing: border-box;
+  padding: 16px;
+  overflow-y: auto;
+
+  border: 1px solid #41ffac;
+  border-top-color: #b5ffdf;
+  border-bottom-color: #25cf87;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    180deg,
+    #15271c,
+    #09150e
+  );
+
+  box-shadow:
+    inset 0 2px 8px rgba(91, 255, 137, 0.15),
+    0 0 12px rgba(39, 216, 91, 0.18),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+
+  color: #f1f7f3;
+  font-family: "Segoe UI", sans-serif;
+}
+
+:is(.financeiro-parcelas-dialog, .financeiro-pagamento-dialog)::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.financeiro-parcelas-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+/* CABEÇALHO — PAD-UI-02 */
+
+.financeiro-parcelas-dialog__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 0;
+  padding-bottom: 12px;
+
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #238d56 20%,
+    #72ffc0 50%,
+    #238d56 80%,
+    transparent 100%
+  ) 1;
+
+  color: #41ed86;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.financeiro-parcelas-dialog__title::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+
+  background-color: #41ed86;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2 22 7 12 12 2 7zM2 12l10 5 10-5M2 17l10 5 10-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* CAMPO NUMÉRICO */
+
+.financeiro-parcelas-dialog__label {
+  display: block;
+  color: #edf5ef;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.financeiro-parcelas-dialog input[type="number"] {
+  display: block;
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  padding: 0 12px;
+
+  border: 1px solid rgba(73, 223, 121, 0.30);
+  border-radius: 10px;
+
+  background: #09110d;
+  color: #f1f7f3;
+
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+.financeiro-parcelas-dialog input[type="number"]:focus {
+  border-color: #49df79;
+  outline: none;
+  box-shadow: 0 0 6px rgba(39, 216, 91, 0.20);
+}
+
+.financeiro-parcelas-dialog input::placeholder {
+  color: #82948a;
+  font-weight: 400;
+}
+
+/* MENSAGEM DE VALIDAÇÃO */
+
+.financeiro-parcelas-dialog__error {
+  margin: -5px 0 0;
+  color: #ff7777;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.financeiro-parcelas-dialog__error[hidden] {
+  display: none;
+}
+
+/* AÇÕES — PAD-UI-01 */
+
+.financeiro-parcelas-dialog__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.financeiro-parcelas-dialog__actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  flex: 1 1 0;
+  min-width: 0;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 10px;
+
+  color: #f1f7f3;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.financeiro-parcelas-dialog__confirm {
+  border: 1px solid #49df79;
+  border-top-color: #9bffbd;
+  border-bottom-color: #239d48;
+
+  background: linear-gradient(
+    180deg,
+    #145629 0%,
+    #092b17 45%,
+    #071b0e 100%
+  );
+
+  box-shadow:
+    inset 0 2px 7px rgba(91, 255, 137, 0.25),
+    inset 0 -2px 6px rgba(39, 216, 91, 0.15),
+    0 0 8px rgba(39, 216, 91, 0.22),
+    0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+.financeiro-parcelas-dialog__cancel {
+  border: 1px solid #687b70;
+  border-top-color: #aebfb5;
+  border-bottom-color: #35483d;
+
+  background: linear-gradient(
+    180deg,
+    #394940 0%,
+    #202e26 45%,
+    #0b1510 100%
+  );
+
+  box-shadow:
+    inset 0 2px 7px rgba(190, 215, 200, 0.25),
+    inset 0 -2px 6px rgba(80, 110, 92, 0.15),
+    0 0 8px rgba(130, 160, 142, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ÍCONES DOS BOTÕES */
+
+.financeiro-parcelas-dialog__actions button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: var(--icone-acao) center / contain no-repeat;
+}
+
+.financeiro-parcelas-dialog__confirm {
+  --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m7 12 3 3 7-7'/%3E%3C/svg%3E");
+}
+
+.financeiro-parcelas-dialog__cancel {
+  --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E");
+}
+
+/* FIN-18.1 — GRAFICO FINANCEIRO MENSAL */
+
+@media (max-width: 652px) {
+
+  .financeiro-grafico {
+    transform: translateY(-10px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 6px 4px;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    font-family: "Segoe UI", sans-serif;
+  }
+
+    /* CABECALHO COMPACTO DO GRAFICO */
+
+    .financeiro-grafico__cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+
+    width: 100%;
+    white-space: nowrap;
+
+    padding: 6px 0;
+    box-sizing: border-box;
+  }
+
+    .financeiro-grafico__total,
+  .financeiro-grafico__vencimento {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .financeiro-grafico__valor {
+    color: #ff525c;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .financeiro-grafico__data {
+    color: #41ed86;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* SEPARADOR — PAD-UI-02 */
+
+      .financeiro-grafico__separador,
+      .meus-planos-painel[data-painel="financeiro"] .financeiro-grafico::after {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin: 6px 0 0;
+
+    transform: translateY(4px);
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #238d56 20%,
+      #72ffc0 50%,
+      #238d56 80%,
+      transparent 100%
+    );
+  }
+
+  /* AREA DO GRAFICO — SEM MOLDURA INTERNA */
+
+    .financeiro-grafico__area {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+
+    --altura-grafico: 100px;
+  }
+  .financeiro-grafico__area {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+
+    --altura-grafico: 100px;
+  }
+
+  /* EIXO VERTICAL */
+
+  .financeiro-grafico__eixo-valores {
+    position: relative;
+    height: var(--altura-grafico);
+
+    color: #aebfb5;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .financeiro-grafico__eixo-valores span {
+    position: absolute;
+    right: 7px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+
+    .financeiro-grafico__eixo-valores span:nth-child(1) {
+    top: 0;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(2) {
+    top: 33.3333%;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(3) {
+    top: 66.6667%;
+  }
+
+  .financeiro-grafico__eixo-valores span:nth-child(4) {
+    top: 100%;
+  }
+
+  /* EIXO HORIZONTAL */
+
+  .financeiro-grafico__eixo-meses {
+    position: relative;
+    display: flex;
+    gap: 5px;
+
+    min-width: 0;
+    padding: 0 4px;
+  }
+
+  .financeiro-grafico__eixo-meses::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--altura-grafico);
+
+    box-sizing: border-box;
+
+    border-top: 1px dashed #456457;
+    border-left: 1px solid #849f90;
+    border-bottom: 1px solid #849f90;
+
+    pointer-events: none;
+  }
+
+    .financeiro-grafico__eixo-meses::after {
+    content: "";
+    position: absolute;
+
+    top: calc(var(--altura-grafico) / 3);
+    height: calc(var(--altura-grafico) / 3);
+
+    left: 0;
+    right: 0;
+
+    border-top: 1px dashed #456457;
+    border-bottom: 1px dashed #456457;
+
+    box-sizing: border-box;
+    pointer-events: none;
+  }
+
+  /* COLUNAS MENSAIS */
+
+  .financeiro-grafico__coluna {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .financeiro-grafico__trilho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: var(--altura-grafico);
+  }
+
+  /* BARRAS ESMERALDA */
+
+  .financeiro-grafico__barra {
+  width: 62%;
+  max-width: 20px;
+  border-radius: 6px 6px 0 0;
+
+  background: linear-gradient(
+    180deg,
+    #00e998 0%,
+    #08a769 48%,
+    #06583b 100%
+  );
+
+  box-shadow:
+    inset 0 1px 2px rgba(160, 255, 210, 0.25);
+}
+
+  .financeiro-grafico__coluna.selecionado
+  .financeiro-grafico__barra {
+    background: linear-gradient(
+      180deg,
+      #54ffc0 0%,
+      #00cb7d 48%,
+      #08794e 100%
+    );
+  }
+
+  /* ROTULOS DOS MESES */
+
+  .financeiro-grafico__mes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 20px;
+    border-radius: 10px;
+
+    color: #b5c7bd;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .financeiro-grafico__coluna.selecionado
+  .financeiro-grafico__mes {
+    background: #086343;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  /* IDENTIFICACAO TEMPORARIA DO PROTOTIPO */
+
+  .financeiro-grafico__previa {
+    color: #82948a;
+    font-size: 10px;
+    text-align: center;
+  }
+}
+
+/* FIN-18.2 — ROLAGEM E INTERATIVIDADE DO GRAFICO */
+
+@media (max-width: 652px) {
+
+  /* ROLAGEM HORIZONTAL INDEPENDENTE */
+
+  .financeiro-grafico__rolagem {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .financeiro-grafico__rolagem::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* EIXO VERTICAL FIXO */
+
+  .financeiro-grafico__eixo-valores {
+    box-sizing: border-box;
+    border-right: 1px solid #849f90;
+  }
+
+  .financeiro-grafico__eixo-meses {
+    box-sizing: border-box;
+  }
+
+  .financeiro-grafico__eixo-meses::before {
+    border-left: none;
+  }
+
+  /* COLUNAS INTERATIVAS */
+
+  .check-module-panel button.financeiro-grafico__coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: pointer;
+  }
+
+  .check-module-panel button.financeiro-grafico__coluna:hover {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .check-module-panel button.financeiro-grafico__coluna:focus-visible {
+    outline: 1px solid #41ed86;
+    outline-offset: -1px;
+    border-radius: 5px;
+  }
+}
+
+/* FIN-19.1 — INDICADORES FINANCEIROS VERDE GRAFITE */
+@media (max-width: 652px) {
+
+  .financeiro-resumo-visual
+  .financeiro-campo-personalizado__value {
+
+    background: linear-gradient(
+      180deg,
+      #303b35 0%,
+      #232e28 100%
+    );
+
+    border-color: #47564d;
+
+    box-shadow: none;
+  }
+
+}
+
+/* TEST-08.8.4.1 - Espacamento dos controles de comprovante nas despesas. */
+@media (max-width: 652px) {
+  .check-financial-record:not([data-tipo="receita"]) .check-record-receipt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* TEST-10.4.2 - Foco das tres regioes de rolagem acessiveis por teclado. */
+@media (max-width: 652px) {
+  :is(#lista-financeiro-vencidas, #lista-financeiro-hoje, #lista-estudo-atividades):focus-visible {
+    outline: 2px solid var(--ci-green-bright, #41ed86);
+    outline-offset: -2px;
+  }
+}
+
+/* TEST-13.2.3 — Crescimento intrinseco localizado, sem reduzir fontes.
+   Mantem os minimos do desenho; texto maior participa do fluxo e das rolagens. */
+@media (max-width: 652px) {
+  /* O deslocamento original era apenas do cabecalho (-4px).
+     Reservar essa area na agenda evita recortar o cabecalho pelo proprio pai.
+     A margem inferior do cabecalho conserva a origem e a altura util da lista. */
+  #container-agenda-financeiro-hoje > #agenda-financeiro-hoje {
+    /* Recuo optico original das setas; reservar a area sem deslocar a lista. */
+    --financeiro-recuo-setas: 2px;
+    height: calc(100% + 4px + var(--financeiro-recuo-setas));
+    max-height: none;
+    margin-top: calc(-4px - var(--financeiro-recuo-setas));
+  }
+
+  #container-agenda-financeiro-hoje
+    > #agenda-financeiro-hoje
+    > .compromisso-agenda-cabecalho {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    padding-inline: calc(11% + 3px);
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 28px;
+    margin-top: var(--financeiro-recuo-setas);
+    margin-bottom: 4px;
+    transform: none;
+  }
+
+  #agenda-financeiro-hoje > .compromisso-agenda-cabecalho h3 {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1;
+    grid-area: 1 / 2;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow {
+    position: static;
+    inset: auto;
+    transform: translateY(calc(0px - var(--financeiro-recuo-setas)));
+    height: auto;
+    min-height: 0;
+    line-height: 1;
+    grid-row: 1;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow:first-child {
+    grid-column: 1;
+  }
+
+  #agenda-financeiro-hoje .check-finance-day-arrow:last-child {
+    grid-column: 3;
+  }
+
+  /* TEST-13.2.4.8: superar a regra estrutural de 725px com a mesma
+     especificidade, somente na Rotina. O piso conserva o desenho normal. */
+  .area-conteudo > .grade-cards > #painel-rotina {
+    height: auto;
+    min-height: 725px;
+    max-height: none;
+  }
+
+  #painel-rotina .rotina-conteudo {
+    /* Nao comprimir a grade na altura restante do painel flex. */
+    flex: 1 0 auto;
+    min-height: 624px;
+    grid-template-rows: 60px minmax(max-content, max-content) 192px 197px minmax(100px, 1fr);
+  }
+
+  #painel-rotina .rotina-coluna-periodos {
+    height: max-content;
+    grid-template-rows: max-content;
+  }
+
+  #painel-rotina #card-rotina-pendente {
+    /* 100px + 7px - 6px = 101px de contribuicao externa.
+       align-self:end e a margem inferior homologada permanecem intactos. */
+    margin-top: 7px;
+  }
+
+  #painel-rotina .rotina-periodo-card {
+    height: max-content;
+    min-height: 42px;
+    /* Linha original de 33px + padding 4/3px + bordas 2px = 42px.
+       Conserva a origem interna e a caixa do icone, sem reduzir fontes. */
+    padding-bottom: 3px;
+  }
+
+  #painel-rotina .rotina-periodo-card h3 {
+    min-width: auto;
+    margin-inline: 0;
+    max-width: 100%;
+    white-space: normal;
+    /* Como no desenho homologado, a quebra de emergencia nao participa
+       da largura min-content; ainda pode quebrar texto ampliado na caixa. */
+    overflow-wrap: break-word;
+  }
+
+  #painel-compromisso
+    :is(#lista-compromissos-hoje, #lista-compromissos-pendentes)
+    > .check-mobile-empty-state {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 100%;
+    max-height: none;
+  }
+
+  #painel-compromisso .compromisso-agenda-cabecalho h3,
+  #painel-lembrete .compromisso-agenda-cabecalho h3 {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: normal;
+  }
+
+  #painel-lembrete #card-lembrete-hoje > .compromisso-agenda-cabecalho {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 30px;
+    top: -4px;
+  }
+
+  /* TEST-13.2.5.2: ritmo original 28px/15px, herdavel pelo texto ampliado. */
+  #painel-lembrete .compromisso-agenda-cabecalho h3 {
+    line-height: calc(28 / 15);
+  }
+
+  #painel-lembrete #card-lembrete-pendencias > h3.estudo-campo-rotulo {
+    height: auto;
+    min-height: 30px;
+    width: max-content;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: calc(28 / 18);
+  }
+
+  /* Somente Lembrete: liberar o teto ancestral, mantendo a referencia normal. */
+  .area-conteudo > .grade-cards > #painel-lembrete {
+    height: auto;
+    min-height: 725px;
+    max-height: none;
+  }
+
+  #painel-lembrete .lembrete-resumo-grade {
+    flex: 1 0 auto;
+    min-height: 427px;
+    grid-template-rows: minmax(min-content, 48fr) minmax(min-content, 50fr);
+  }
+
+  #painel-lembrete :is(#card-lembrete-hoje, #card-lembrete-pendencias) {
+    min-height: min-content;
+    overflow: visible;
+  }
+
+  #painel-lembrete :is(#lista-lembrete-hoje-1, #lista-lembrete-pendencias-1) {
+    /* Viewports normais medidos: 151,17/166,83px. Piso 150px comporta
+       o registro ampliado medido (139,59px) e padding vertical de 6px.
+       A lista continua rolavel, sem exigir todos os registros no painel. */
+    height: auto;
+    min-height: 150px;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  .financeiro-novo-dialog .financeiro-layout-novo__title,
+  .financeiro-novo-dialog .financeiro-layout-novo__label {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .financeiro-novo-dialog #financeiro-parcela-identificacao[hidden] {
+    display: none;
+  }
+
+  /* Coluna textual encolhivel, mantendo a coluna existente do icone. */
+  .financeiro-novo-dialog .financeiro-layout-novo__label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  /* Vence o nowrap especifico de FIN-17.3, sem alterar as duas colunas normais. */
+  .financeiro-novo-dialog
+    .financeiro-layout-novo__row-tipo-data
+    .financeiro-layout-novo__label {
+    white-space: normal;
+  }
+}
+
+/* MOB-02: encadeamento nativo, sem alterar geometria ou recortes. */
+@layer responsive {
+  @media (max-width: 999px) {
+    .check-module-panel,
+    #card-rotina-pendente #lista-pendencias-rotina,
+    #card-agenda-ontem #lista-agenda-ontem,
+    #card-agenda-hoje #lista-agenda-hoje,
+    #container-agenda-financeiro-hoje #lista-financeiro-hoje,
+    :is(#compromisso-hoje-lista, #lembrete-hoje-lista) {
+      overscroll-behavior-y: auto;
+    }
+
+    /* Somente o trilho visivel captura o arraste personalizado. */
+    .ci-scrollbar-vertical::before,
+    .rotina-barra-horizontal::before {
+      pointer-events: none;
+    }
+
+    #card-rotina-pendente .rotina-barra-horizontal,
+    #card-agenda-ontem .rotina-barra-horizontal,
+    #card-agenda-hoje .rotina-barra-horizontal,
+    #barra-horizontal-financeiro-vencidas,
+    #barra-horizontal-proximos-lembretes {
+      touch-action: pan-y pinch-zoom;
+    }
+  }
+}
+
+/* MOB-04.1 a MOB-04.3: identidade dos botoes autorizados Financeiro, Estudo e Rotina.
+   Fora de @layer para vencer regras visuais anteriores sem !important.
+   Nao altera opacity/disabled, forma, fonte, icones, foco ou area de toque. */
+@media (max-width: 652px) {
+  /* CPD-08.2.1: amplia somente o desenho de Extrato, sem alterar o layout. */
+  .card-financeiro .financeiro-acoes
+  .botao-extrato > svg.icone-comprovantes {
+    scale: 1.25;
+    transform-origin: center;
+  }
+
+  body .card-financeiro .financeiro-acoes > .botao-comprovantes,
+  body .card-financeiro .financeiro-acoes > .botao-extrato,
+  body .card-financeiro .financeiro-cabecalho > .botao-detalhes,
+  body .card-financeiro .botao-nova-despesa,
+  body .card-financeiro .botao-nova-despesa:hover,
+  body .card-estudo .estudo-botao-metas,
+  body .card-central.card-estudo .estudo-botao-metas,
+  body .card-central.card-estudo .estudo-botao-metas:is(:hover, :active),
+  body .card-estudo .estudo-botao-adicionar,
+  body .card-estudo .estudo-botao-adicionar:hover,
+  body .card-estudo .estudo-cabecalho > .botao-detalhes,
+  #painel-rotina .rotina-coluna-periodos > .rotina-periodo-card,
+  #painel-rotina .rotina-coluna-periodos > .rotina-periodo-card:is(:hover, :active),
+  #painel-rotina #card-agenda-hoje .rotina-botao-adicionar,
+  #painel-rotina #card-agenda-hoje .rotina-botao-adicionar:hover,
+  #painel-rotina .rotina-cabecalho > .botao-detalhes {
+    border: var(--ci-identidade-borda);
+    border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base);
+    background: var(--ci-identidade-fundo);
+    box-shadow: var(--ci-identidade-sombra);
+  }
+}
+
+/* MOB-04.7.2: Receita habilitada conserva a identidade verde em todos os estados. */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-module-add,
+  .meus-planos-painel[data-painel="financeiro"] .check-module-header .check-finance-header-actions > .check-module-add:is(:hover, :active, :focus, :focus-visible) {
+    border: var(--ci-identidade-borda);
+    border-top-color: var(--ci-identidade-borda-topo);
+    border-bottom-color: var(--ci-identidade-borda-base);
+    background: var(--ci-identidade-fundo);
+    box-shadow: var(--ci-identidade-sombra);
+  }
+}
+
+/* CPD-07.3: refinamentos exclusivos do resumo mobile. */
+@media (max-width: 652px) {
+  .check-module-panel .financeiro-resumo-visual .check-finance-toolbar {
+    border-left-color: transparent;
+    border-image: linear-gradient(180deg, transparent 0%, #238d56 20%, #72ffc0 50%, #238d56 80%, transparent 100%) 1;
+  }
+  .financeiro-resumo-visual .financeiro-campo-personalizado__value {
+    flex: 0 1 92%;
+    width: 92%;
+    max-width: 92%;
+    box-sizing: border-box;
+    margin-inline: auto;
+  }
+}
+
+/* CPD-07.3.1: duas acoes simetricas e divisoria existente, somente mobile. */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="receita"] .check-record-actions {
+    grid-template-columns: repeat(2, minmax(0, 44%));
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    border-image: linear-gradient(90deg, transparent 0%, #238d56 20%, #72ffc0 50%, #238d56 80%, transparent 100%) 1;
+  }
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="receita"] .check-record-actions > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* CAL-04.3: estados nos losangos existentes. */
+@media (max-width: 652px) {
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado] {
+  --cal-icon-paint: var(--cal-paint-base, currentColor);
+  --cal-state-color: #216844;
+  border-color: var(--cal-state-color); color: var(--cal-state-color); --cal-glow: rgba(33,104,68,.28);
+  box-shadow: 0 0 6px var(--cal-glow), inset 0 0 5px color-mix(in srgb, var(--cal-inset-glow, var(--cal-glow)) 20%, transparent);
+ }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="ausente"] { --cal-glow: #216844; --cal-inset-glow: rgba(33,104,68,.28); }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="normal"] { --cal-state-color: #41ed86; --cal-glow: #41ed86; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="atrasado"] { --cal-state-color: #f06b6b; --cal-glow: #f06b6b; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="indisponivel"] { --cal-state-color: #99a39d; --cal-glow: transparent; }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="misto"] {
+  /* Rotacao +45deg do losango: gradiente local 0deg -> 45deg na tela. */
+  --cal-gradiente: linear-gradient(0deg,#41ed86 0%,#41ed86 42%,#17221d 50%,#f06b6b 58%,#f06b6b 100%);
+  border-color: transparent;
+  background: linear-gradient(var(--radial-surface),var(--radial-surface)) padding-box, var(--cal-gradiente) border-box;
+  /* Eixo Y local +45deg na tela: +Y aponta inferior esquerdo; -Y superior direito. */
+  box-shadow: 0 3px 6px -1px rgba(65,237,134,.85),
+              0 -3px 6px -1px rgba(240,107,107,.85);
+ }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado].is-selected,
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado]:active { --cal-icon-paint: #fff; color: #fff; }
+}
+
+@media (max-width: 652px) {
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado="misto"] svg svg { --cal-icon-paint: var(--cal-nested-base); }
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado].is-selected svg,
+ :is(#calendario-atual, .check-radial-overlay) .check-radial-menu .check-radial-item[data-estado]:active svg { --cal-icon-paint: #fff; }
+}
+
+@media (max-width: 652px) {
+  .comprovantes-dialog header [data-voltar] svg { position: relative; z-index: 1; display: block; flex-shrink: 0; color: #41ed86; }
+}
+
+@media (max-width: 652px) {
+  .financeiro-comprovante-compartilhado { min-width: 0; }
+  .financeiro-comprovante-compartilhado .check-module-field { min-width: 0; }
+}
+
+/* CPD-08.5.1: superficie, titulo e botoes reutilizam FIN-17.5. */
+@media (max-width: 652px) {
+  .financeiro-pagamento-dialog p { white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; }
+  .financeiro-pagamento-dialog .financeiro-parcelas-dialog__actions button { min-height: 44px; }
+  .financeiro-pagamento-dialog:not([data-reversao="true"]) .financeiro-parcelas-dialog__title::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M21 11L11 21a6 6 0 0 1-8-8L14 2a4 4 0 0 1 6 6L9 19a2 2 0 0 1-3-3L16 6'/%3E%3C/svg%3E");
+  }
+  .financeiro-pagamento-dialog:not([data-reversao="true"]) .financeiro-parcelas-dialog__confirm {
+    --icone-acao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 16V3M7 8l5-5 5 5M4 15v6h16v-6'/%3E%3C/svg%3E");
+  }
+  .financeiro-pagamento-dialog[data-reversao="true"] .financeiro-parcelas-dialog__title {
+    color: #ff6b6b;
+    border-image: linear-gradient(90deg, transparent, #ff6b6b, transparent) 1;
+  }
+  .financeiro-pagamento-dialog[data-reversao="true"] .financeiro-parcelas-dialog__title::before {
+    background-color: #ff6b6b;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M12 3 22 21H2L12 3zM12 9v5m0 3v1'/%3E%3C/svg%3E");
+  }
+  .financeiro-pagamento-dialog[data-reversao="true"] .financeiro-parcelas-dialog__confirm {
+    border: var(--ci-identidade-vermelha-borda, 1px solid #ff6b6b);
+    background: var(--ci-identidade-vermelha-fundo, linear-gradient(180deg, #7b2530, #351018));
+    box-shadow: var(--ci-identidade-vermelha-sombra, inset 0 2px 7px #ff6b6b40);
+  }
+  .financeiro-pagamento-dialog button[hidden] { display: none; }
+  .check-record-parcela { display: block; font-size: inherit; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .financeiro-grafico::after {
+    content: "";
+    flex-shrink: 0;
+  }
 }

@@ -91,10 +91,15 @@ function inlineFunction(property) {
 }
 
 class FormElement {
+    get value() { return this._value || ''; }
+    set value(value) {
+        this._value = value;
+        if (this.type === 'file' && value === '') this.files = [];
+    }
     constructor(tagName) {
         this.tagName = tagName; this.children = []; this.listeners = Object.create(null);
         this.attributes = Object.create(null); this.dataset = Object.create(null); this.style = {};
-        this.className = ''; this.value = ''; this.textContent = ''; this.checked = false; this.hidden = false; this.open = false;
+        this.files = []; this.className = ''; this.value = ''; this.textContent = ''; this.checked = false; this.hidden = false; this.open = false;
         this.classList = {
             add: (...names) => { this.className = `${this.className} ${names.join(' ')}`.trim(); },
             toggle: (name, enabled) => { this[name] = enabled; }
@@ -156,10 +161,14 @@ function createSpecificSubmit(CheckData, options = {}) {
     const sharedStatus = new Function(`return (${extractNamedFunction('atribuirStatus')});`)();
     FormularioFinanceiro.configurarDependencias({
         elemento: sharedElement, criarBotao: sharedButton, converterMoeda: sharedMoney,
+        criarCampo: new Function('elemento', `return (${extractNamedFunction('criarCampo')});`)(sharedElement),
+        lerArquivoComprovante: options.reader || createReaderEnvironment(),
+        descreverParcela: require("../financeiro/renderizadores.js").descreverParcela,
         atribuirStatus: (target, message, type) => { status.push({ message, type }); sharedStatus(target, message, type); },
         obterCheckData: () => CheckData,
         confirmar: (message) => { confirms.push(message); return options.confirm ?? true; },
-        obterDataReferenciaFormulario: options.obterDataReferenciaFormulario || (() => '2026-12-06'), document
+        obterDataReferenciaFormulario: options.obterDataReferenciaFormulario || (() => '2026-12-06'),
+        obterDataCadastro: options.obterDataCadastro || (() => '2026-12-06'), document
     });
     FormularioFinanceiro.criarFormulario(manager, root);
     manager.status.className = 'check-module-feedback';
@@ -756,15 +765,15 @@ test('estados financeiros: cadastro e edição abertos preservam data e dados ap
 });
 
 for (const tipoLancamento of ['avista', 'mensal', 'parcelado']) {
-    test(`lançamento ${tipoLancamento} salva uma única data sem expandir recorrência ou parcelas`, () => {
+    test(`lançamento ${tipoLancamento} preserva recorrencia fixa e gera somente parcelas autorizadas`, () => {
         const environment = createCheckDataEnvironment({ Date: FinancialDate });
         const h = createSpecificSubmit(environment.CheckData, {
             tipoLancamento, quantidadeParcelas: 3, data: '2027-01-31'
         });
         h.submit();
         const [record] = environment.CheckData.listar('financeiro');
-        assert.equal(environment.CheckData.listar('financeiro').length, 1);
-        assert.equal(record.data, '2027-01-31');
+        assert.equal(environment.CheckData.listar('financeiro').length, tipoLancamento === 'parcelado' ? 3 : 1);
+        assert.equal(record.data, tipoLancamento === 'parcelado' ? '2026-12-31' : '2027-01-31');
         assert.equal(record.valorCentavos, 12590);
         assert.equal(record.tipoLancamento, tipoLancamento);
         assert.equal(record.quantidadeParcelas, tipoLancamento === 'parcelado' ? 3 : null);
@@ -853,6 +862,7 @@ test('parcelamento real aceita quantidade inteira e persiste o valor escolhido',
     form.chooseType('parcelado'); form.setQuantity('12');
     assert.equal(form.fields.inputQuantidadeParcelasVisual.value, '12x'); form.submit();
     assert.equal(CheckData.listar('financeiro')[0].quantidadeParcelas, 12);
+    assert.equal(CheckData.listar('financeiro').length, 12);
 });
 
 for (const valor of ['', '1', '1.5']) {
@@ -1117,13 +1127,13 @@ test('prepareForm genérico preserva, remove e substitui comprovante sem mudar o
         }
     });
 
-    const preserved = await prepareGenericForm(form(), { comprovante: existingReceipt });
+    const preserved = await prepareGenericForm(form(), { pago: true, comprovante: existingReceipt });
     assert.deepEqual(preserved.comprovante, existingReceipt);
-    assert.deepEqual(await prepareGenericForm(form(null, true), { comprovante: existingReceipt }).then((data) => data.comprovante), null);
+    assert.deepEqual(await prepareGenericForm(form(null, true), { pago: true, comprovante: existingReceipt }).then((data) => data.comprovante), null);
 
     const replacement = await prepareGenericForm(
         form({ name: 'novo.png', type: 'image/png', size: 10 }),
-        { comprovante: existingReceipt }
+        { pago: true, comprovante: existingReceipt }
     );
     assert.deepEqual(replacement.comprovante, {
         nome: 'novo.png', tipo: 'image/png', dados: 'data:image/png;base64,QUJD'
@@ -1134,7 +1144,7 @@ test('prepareForm genérico preserva, remove e substitui comprovante sem mudar o
 test('CheckData real continua dono da validação, esquema e persistência do comprovante', () => {
     const { CheckData, store, operations } = createCheckDataEnvironment();
     const receipt = { nome: 'recibo.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QQ==' };
-    const saved = CheckData.adicionar('financeiro', financialRecord({ comprovante: receipt }));
+    const saved = CheckData.adicionar('financeiro', financialRecord({ pago: true, comprovante: receipt }));
     assert.deepEqual(JSON.parse(JSON.stringify(saved.comprovante)), receipt);
     assert.equal(operations.filter((operation) => operation.type === 'setItem').length, 1);
     assert.match(store.get('check:dados:financeiro'), /"versaoEsquema":1/);
@@ -1198,10 +1208,16 @@ test('feedback financeiro: erro fica no modal, preserva campos e retorna sem dup
     assert.equal(contar(root) + contar(document.body), 1);
 });
 
-test('formulário especializado não cria input de arquivo; fluxo genérico mantém o campo declarado', () => {
+test('formulario especializado reutiliza comprovante opcional e preserva contrato declarado', () => {
     const { CheckData } = createCheckDataEnvironment();
     const form = createSpecificSubmit(CheckData);
-    assert.equal(findElement(form.root, (node) => node.tagName === 'input' && node.type === 'file'), null);
+    const arquivo = findElement(form.root, (node) => node.tagName === 'input' && node.type === 'file');
+    assert.ok(arquivo);
+    assert.equal(Boolean(arquivo.required), false);
+    assert.equal(arquivo.name, 'arquivoComprovante');
+    assert.equal(arquivo.accept, 'application/pdf,image/jpeg,image/png,image/webp');
+    assert.equal(CheckData.listar('financeiro').length, 0);
+    assert.equal(form.byClass('financeiro-comprovante-compartilhado').querySelector('input'), arquivo);
     assert.match(script, /name:\s*["']arquivoComprovante["'][\s\S]*?type:\s*["']file["']/);
 });
 
@@ -1284,17 +1300,23 @@ test('CPD-07.1: persistencia iniciada bloqueia cancelamento e submit ate conclui
 });
 test('CPD-07.1: prepareForm captura todos os campos antes da leitura do anexo', async () => {
     const espera = promessaControlada();
-    const preparar = new Function('converterMoeda', 'lerArquivoComprovante', 'return (' + inlineFunction('prepareForm') + ');')(() => 1999, () => espera.promise);
+    const arquivo = {name:'capturado.pdf'};
+    let arquivoLido;
+    const preparar = new Function('converterMoeda', 'lerArquivoComprovante', 'return (' + inlineFunction('prepareForm') + ');')(() => 1999, file => { arquivoLido = file; return espera.promise; });
     const elements = Object.fromEntries(['tipo','titulo','descricao','data'].map(n => [n, {value: n}]));
     Object.assign(elements, { valor: {value:'19,99'}, pago:{checked:false}, prioritaria:{checked:true}, removerComprovante:{checked:false}, arquivoComprovante:{files:[{}]} });
     const form = {dataset:{receitaExtra:'true'}, elements};
+    elements.tipo.value = 'receita';
+    elements.arquivoComprovante.files = [arquivo];
     const pendente = preparar(form, null);
     for (const campo of Object.values(elements)) { campo.value = 'alterado'; campo.checked = true; }
+    elements.arquivoComprovante.files = [{name:'outro.pdf'}];
     form.dataset.receitaExtra = 'false'; espera.resolver({nome:'capturado.pdf'});
     const dados = await pendente;
     assert.equal(dados.titulo, 'titulo'); assert.equal(dados.data, 'data');
-    assert.equal(dados.tipo, 'tipo'); assert.equal(dados.descricao, 'descricao');
-    assert.equal(dados.pago, false); assert.equal(dados.receitaExtra, true);
+    assert.equal(dados.tipo, 'receita'); assert.equal(dados.descricao, 'descricao');
+    assert.equal(dados.pago, true); assert.equal(dados.receitaExtra, true);
+    assert.equal(dados.prioritaria, false); assert.equal(arquivoLido, arquivo);
     assert.equal(dados.valorCentavos, 1999); assert.equal(dados.comprovante.nome, 'capturado.pdf');
 });
 test('CPD-07.1: Escape e Cancelar despesa limpam os mesmos estados sem gravar', () => {
@@ -1383,4 +1405,328 @@ test('CPD-07.3: comprovante receita legada independe de pago e despesa mantem re
  const comprovante={nome:'nota.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'};
  const registros=[financialRecord({id:'r',tipo:'receita',pago:false,comprovante}),financialRecord({id:'d',pago:false,comprovante}),financialRecord({id:'p',pago:true,comprovante})];
  assert.deepEqual(filtrar(registros,'2026-12',true).map(r=>r.id),['r','p']);
+});
+
+// CPD-08.4: reaproveita builder, leitor e CheckData reais; sem Playwright.
+test('CPD-08.4: despesa mensal persiste pagamento e anexo juntos', async () => {
+ const {CheckData}=createCheckDataEnvironment(); const h=createSpecificSubmit(CheckData);
+ const input=h.byClass('financeiro-comprovante-compartilhado').querySelector('input');
+ input.files=[{name:'nota.pdf',type:'application/pdf',size:3}]; h.submit();
+ await new Promise(resolve=>setImmediate(resolve));
+ const [r]=CheckData.listar('financeiro');
+ assert.equal(r.comprovante.nome,'nota.pdf'); assert.equal(r.pago,true);
+ assert.equal(r.valorCentavos,12590); assert.equal(h.manager.financeiroOperacao,null);
+});
+for (const arquivo of [{name:'ruim.txt',type:'text/plain',size:3},{name:'grande.pdf',type:'application/pdf',size:1048577}]) {
+ test('CPD-08.4: rejeita '+arquivo.name+' e libera nova tentativa',async()=>{
+  const {CheckData}=createCheckDataEnvironment();const h=createSpecificSubmit(CheckData);
+  const input=h.byClass('financeiro-comprovante-compartilhado').querySelector('input');
+  input.files=[arquivo];h.submit();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(CheckData.listar('financeiro').length,0);assert.equal(h.manager.financeiroOperacao,null);
+  input.files=[];h.submit();assert.equal(CheckData.listar('financeiro').length,1);
+ });
+}
+test('CPD-08.4: cadastro parcelado rejeita associacao coletiva',()=>{
+ const {CheckData}=createCheckDataEnvironment(); const h=createSpecificSubmit(CheckData,{tipoLancamento:'parcelado',quantidadeParcelas:3});
+ h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'nota.pdf',type:'application/pdf',size:3}];
+ h.submit();assert.equal(CheckData.listar('financeiro').length,0);assert.match(h.status.at(-1).message,/individualmente/);
+});
+
+test('CPD-08.4: cancelar invalida leitura tardia e falha permite tentar novamente',async()=>{
+ const {CheckData}=createCheckDataEnvironment(); let resolver;
+ const h=createSpecificSubmit(CheckData,{reader:()=>new Promise(resolve=>{resolver=resolve;})});
+ h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'nota.pdf',type:'application/pdf',size:3}];
+ h.submit();h.submit();h.cancel();resolver({nome:'nota.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'});
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(CheckData.listar('financeiro').length,0);
+ const retry=createSpecificSubmit(CheckData,{reader:()=>Promise.reject(new Error('Falha de leitura'))});
+ const input=retry.byClass('financeiro-comprovante-compartilhado').querySelector('input');input.files=[{name:'nota.pdf'}];
+ retry.submit();await new Promise(resolve=>setImmediate(resolve));assert.equal(retry.manager.financeiroOperacao,null);
+ input.files=[];retry.submit();assert.equal(CheckData.listar('financeiro').length,1);
+});
+
+test('CPD-08.5: edicao pendente rejeita anexo e paga permite remover sem desfazer pagamento',async()=>{
+ const {CheckData}=createCheckDataEnvironment();const r=CheckData.adicionar('financeiro',financialRecord());
+ const h=createSpecificSubmit(CheckData,{editingId:r.id});h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'a.pdf',type:'application/pdf',size:3}];
+ h.submit();await new Promise(resolve=>setImmediate(resolve));assert.match(h.status.at(-1).message,/conta pendente de pagamento/);
+ assert.equal(CheckData.listar('financeiro')[0].comprovante,null);
+ CheckData.atualizar('financeiro',r.id,{pago:true,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+ const paga=createSpecificSubmit(CheckData,{editingId:r.id});paga.byClass('fin13-anexo-remover').dispatch('click',{stopPropagation(){}});paga.submit();
+ assert.equal(CheckData.listar('financeiro')[0].pago,true);assert.equal(CheckData.listar('financeiro')[0].comprovante,null);
+});
+
+// CPD-08.5.1: controlador real e formulario existente, sem browser.
+function prepararPagamentoCpd0851(options={}) {
+ const env=createCheckDataEnvironment();
+ const conta=env.CheckData.adicionar('financeiro',financialRecord({titulo:'Parcela alvo',tipoLancamento:'parcelado',quantidadeParcelas:3}));
+ const outra=env.CheckData.adicionar('financeiro',financialRecord({titulo:'Outra parcela',tipoLancamento:'parcelado',quantidadeParcelas:3}));
+ const h=createSpecificSubmit(options.api ? options.api(env.CheckData) : env.CheckData,{reader:options.reader});
+ h.manager.financeiroFormulario.alternarPagamento(conta);
+ return {...h,env,conta,outra,escolher:()=>h.byClass('financeiro-pagamento-dialog').querySelector('.financeiro-parcelas-dialog__confirm').dispatch('click'),
+ pagarDireto:()=>h.byClass('financeiro-pagamento-dialog').querySelector('.financeiro-parcelas-dialog__cancel').dispatch('click')};
+}
+test('CPD-08.5.1: popup nao grava e Pagar paga somente a parcela selecionada',()=>{
+ const h=prepararPagamentoCpd0851();const antes=h.env.CheckData.listar('financeiro');
+ assert.equal(antes[0].pago,false);h.pagarDireto();
+ const depois=h.env.CheckData.listar('financeiro');assert.equal(depois[0].pago,true);assert.equal(depois[0].comprovante,null);
+ assert.deepEqual(depois[1],antes[1]);assert.equal(depois.length,2);
+});
+function assertCampoEfetivamenteHabilitado(campo) {
+ assert.equal(Boolean(campo.disabled),false);
+ for(let atual=campo;atual;atual=atual.parentElement){
+  assert.equal(Boolean(atual.inert),false);
+  assert.notEqual(atual.attributes && atual.attributes['aria-disabled'],'true');
+  if(String(atual.tagName).toLowerCase()==='fieldset')assert.equal(Boolean(atual.disabled),false);
+ }
+}
+test('CPD-08.5.1: contexto sem arquivo avisa e com arquivo paga sem alterar estrutura',async()=>{
+ const h=prepararPagamentoCpd0851();h.escolher();
+ assert.equal(h.manager.financeiroContextoPagamento.registroId,h.conta.id);
+ assertCampoEfetivamenteHabilitado(h.fields.inputValorVisual);
+ h.submit();assert.equal(h.byClass('financeiro-pagamento-dialog').open,true);
+ h.byClass('financeiro-pagamento-dialog').dispatch('cancel');assert.equal(h.env.CheckData.listar('financeiro')[0].pago,false);
+ const input=h.byClass('financeiro-comprovante-compartilhado').querySelector('input');
+ input.files=[{name:'parcela.pdf',type:'application/pdf',size:3}];
+ const antes=h.env.CheckData.listar('financeiro');h.submit();h.submit();await new Promise(resolve=>setImmediate(resolve));
+ const depois=h.env.CheckData.listar('financeiro');assert.equal(depois.length,2);
+ assert.equal(depois[0].pago,true);assert.equal(depois[0].comprovante.nome,'parcela.pdf');
+ for(const chave of ['valorCentavos','data','tipoLancamento','quantidadeParcelas','prioritaria','titulo']) assert.equal(depois[0][chave],antes[0][chave]);
+ assert.deepEqual(depois[1],antes[1]);assert.equal(h.manager.financeiroContextoPagamento,null);
+ assert.equal(h.byClass('financeiro-layout-novo__save-label').textContent,'Salvar');
+});
+for(const modo of ['cancel','cancelar leitura','falha leitura','falha persistencia']) {
+ test('CPD-08.5.1: '+modo+' preserva pagamento e permite nova tentativa',async()=>{
+  let resolver;let falhar=true;
+  const h=prepararPagamentoCpd0851({reader:modo==='cancelar leitura'?()=>new Promise(r=>resolver=r):modo==='falha leitura'?()=>Promise.reject(new Error('Falha leitura')):undefined,
+   api:modo==='falha persistencia'?api=>({...api,atualizar(...args){if(falhar)throw new Error('Falha persistencia');return api.atualizar(...args);}}):undefined});
+  const antes=h.env.snapshotStorage();h.escolher();
+  const input=h.byClass('financeiro-comprovante-compartilhado').querySelector('input');input.files=[{name:'a.pdf',type:'application/pdf',size:3}];
+  if(modo==='cancel')h.manager.financeiroNovoDialog.dispatch('cancel');
+  else {h.submit();if(modo==='cancelar leitura'){h.cancel();resolver({nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'});}}
+  await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(h.env.snapshotStorage(),antes);assert.equal(h.manager.financeiroOperacao,null);
+  if(modo==='falha persistencia'){falhar=false;h.submit();await new Promise(resolve=>setImmediate(resolve));assert.equal(h.env.CheckData.listar('financeiro')[0].pago,true);}
+ });
+}
+test('CPD-08.5.1: reversao personalizada cancelar confirma e nao replica',()=>{
+ const h=prepararPagamentoCpd0851();h.pagarDireto();
+ h.env.CheckData.atualizar('financeiro',h.conta.id,{comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+ const antes=h.env.snapshotStorage();abrirReversaoCpd0852(h);
+ h.byClass('financeiro-pagamento-dialog').dispatch('cancel');assert.deepEqual(h.env.snapshotStorage(),antes);
+ abrirReversaoCpd0852(h);h.escolher();
+ const [alvo,outra]=h.env.CheckData.listar('financeiro');assert.equal(alvo.pago,false);assert.equal(alvo.comprovante,null);assert.deepEqual(outra,h.outra);
+});
+
+test('CPD-08.5.1: reversao com falha de escrita preserva arquivo e permite repetir',()=>{
+ let falhar=false;const h=prepararPagamentoCpd0851({api:api=>({...api,atualizar(...args){if(falhar)throw new Error('Falha escrita');return api.atualizar(...args);}})});
+ h.pagarDireto();h.env.CheckData.atualizar('financeiro',h.conta.id,{comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+ const antes=h.env.snapshotStorage();falhar=true;abrirReversaoCpd0852(h);h.escolher();
+ assert.deepEqual(h.env.snapshotStorage(),antes);assert.equal(h.manager.financeiroOperacao,null);
+ falhar=false;h.escolher();assert.equal(h.env.CheckData.listar('financeiro')[0].pago,false);
+});
+test('CPD-08.5.1: callback obsoleto nao paga outra parcela',async()=>{
+ let resolver;const h=prepararPagamentoCpd0851({reader:()=>new Promise(r=>resolver=r)});h.escolher();
+ h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'a.pdf',type:'application/pdf',size:3}];h.submit();h.cancel();
+ h.manager.financeiroFormulario.alternarPagamento(h.outra);h.escolher();
+ resolver({nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'});await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(h.manager.financeiroContextoPagamento.registroId,h.outra.id);
+ assert.ok(h.env.CheckData.listar('financeiro').every(r=>!r.pago&&!r.comprovante));
+});
+for(const modo of ['cancel','cancelar','invalido']) {
+ test('CPD-08.5.1: edicao paga '+modo+' preserva original',async()=>{
+  const {CheckData}=createCheckDataEnvironment();const r=CheckData.adicionar('financeiro',financialRecord({pago:true,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}));
+  const h=createSpecificSubmit(CheckData,{editingId:r.id});
+  if(modo==='invalido'){h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'ruim.txt',type:'text/plain',size:3}];h.submit();await new Promise(resolve=>setImmediate(resolve));}
+  else {h.byClass('fin13-anexo-remover').dispatch('click',{stopPropagation(){}});if(modo==='cancel')h.manager.financeiroNovoDialog.dispatch('cancel');else h.cancel();}
+  assert.deepEqual(CheckData.listar('financeiro')[0],r);
+ });
+}
+
+test('CPD-08.5.1: edicao paga preserva original e substitui sem alterar pagamento',async()=>{
+ const {CheckData}=createCheckDataEnvironment();const r=CheckData.adicionar('financeiro',financialRecord({pago:true,tipoLancamento:'parcelado',quantidadeParcelas:3,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}));
+ const h=createSpecificSubmit(CheckData,{editingId:r.id});h.submit();assert.deepEqual(CheckData.listar('financeiro')[0].comprovante,r.comprovante);
+ h.manager.financeiroFormulario.editar(CheckData.listar('financeiro')[0]);
+ h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'novo.pdf',type:'application/pdf',size:3}];h.submit();await new Promise(resolve=>setImmediate(resolve));
+ const atual=CheckData.listar('financeiro')[0];assert.equal(atual.pago,true);assert.equal(atual.comprovante.nome,'novo.pdf');assert.equal(atual.quantidadeParcelas,3);
+});
+
+function abrirReversaoCpd0852(h) {
+ h.manager.financeiroFormulario.editar(h.env.CheckData.listar('financeiro').find(r=>r.id===h.conta.id));
+ const situacao=h.byId('financeiro-situacao-visual');situacao.value='pendente';situacao.dispatch('change');h.submit();
+}
+test('CPD-08.5.2: novo cadastro alterna rotulo e selecao nao grava',()=>{
+ const env=createCheckDataEnvironment();const h=createSpecificSubmit(env.CheckData);
+ const input=h.byClass('financeiro-comprovante-compartilhado').querySelector('input');
+ assert.equal(h.byClass('financeiro-layout-novo__save-label').textContent,'Salvar');
+ input.files=[{name:'a.pdf',type:'application/pdf',size:3}];input.dispatch('change');
+ assert.equal(h.byClass('financeiro-layout-novo__save-label').textContent,'Pagar');assert.equal(env.CheckData.listar('financeiro').length,0);
+ input.files=[];h.byClass('fin13-anexo-remover').dispatch('click',{stopPropagation(){}});
+ assert.equal(h.byClass('financeiro-layout-novo__save-label').textContent,'Salvar');
+});
+test('CPD-08.5.2: contexto sem arquivo confirma por OK e preserva outra parcela',()=>{
+ const h=prepararPagamentoCpd0851();const antes=h.env.CheckData.listar('financeiro');h.escolher();h.submit();
+ assert.equal(h.env.CheckData.listar('financeiro')[0].pago,false);h.escolher();
+ const depois=h.env.CheckData.listar('financeiro');assert.equal(depois[0].pago,true);assert.equal(depois[0].comprovante,null);assert.deepEqual(depois[1],antes[1]);
+ assert.equal(h.manager.financeiroNovoDialog.open,false);
+});
+for(const modo of ['cancel','cancelar'])test('CPD-08.5.2: reversao X e '+modo+' preserva ficha e original',()=>{
+ const h=prepararPagamentoCpd0851();h.pagarDireto();h.env.CheckData.atualizar('financeiro',h.conta.id,{comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+ h.manager.financeiroFormulario.editar(h.env.CheckData.listar('financeiro')[0]);const antes=h.env.snapshotStorage();
+ h.byClass('fin13-anexo-remover').dispatch('click',{stopPropagation(){}});h.byId('financeiro-situacao-visual').value='pendente';h.byId('financeiro-situacao-visual').dispatch('change');h.submit();
+ assert.equal(h.byClass('financeiro-pagamento-dialog').open,true);
+ if(modo==='cancel')h.byClass('financeiro-pagamento-dialog').dispatch('cancel');else h.byClass('financeiro-pagamento-dialog').querySelector('.financeiro-parcelas-dialog__cancel').dispatch('click');
+ assert.deepEqual(h.env.snapshotStorage(),antes);assert.equal(h.manager.financeiroNovoDialog.open,true);assert.equal(h.byId('financeiro-situacao-visual').value,'pendente');
+ h.cancel();assert.deepEqual(h.env.snapshotStorage(),antes);
+});
+test('CPD-08.5.2: situacao pendente sem original salva sem aviso e retorno para paga preserva arquivo',()=>{
+ const h=prepararPagamentoCpd0851();h.pagarDireto();h.manager.financeiroFormulario.editar(h.env.CheckData.listar('financeiro')[0]);
+ h.byId('financeiro-situacao-visual').value='pendente';h.submit();assert.equal(h.env.CheckData.listar('financeiro')[0].pago,false);
+ const recibo={nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'};
+ h.env.CheckData.atualizar('financeiro',h.conta.id,{pago:true,comprovante:recibo});h.manager.financeiroFormulario.editar(h.env.CheckData.listar('financeiro')[0]);
+ const select=h.byId('financeiro-situacao-visual');select.value='pendente';select.dispatch('change');assert.equal(h.byClass('financeiro-comprovante-compartilhado').querySelector('input').disabled,true);
+ select.value='paga';select.dispatch('change');h.submit();assert.deepEqual(JSON.parse(JSON.stringify(h.env.CheckData.listar('financeiro')[0].comprovante)),recibo);
+});
+test('CPD-08.5.2: reversao confirma edicao conjunta e detecta alteracao externa',()=>{
+ const h=prepararPagamentoCpd0851();h.pagarDireto();h.env.CheckData.atualizar('financeiro',h.conta.id,{comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+ h.manager.financeiroFormulario.editar(h.env.CheckData.listar('financeiro')[0]);h.fields.textareaDescricao.value='Nova descricao';h.byId('financeiro-situacao-visual').value='pendente';h.submit();
+ h.env.CheckData.atualizar('financeiro',h.conta.id,{prioritaria:true});h.escolher();assert.equal(h.env.CheckData.listar('financeiro')[0].pago,true);h.byClass('financeiro-pagamento-dialog').dispatch('cancel');h.cancel();
+ abrirReversaoCpd0852(h);h.escolher();assert.equal(h.env.CheckData.listar('financeiro')[0].pago,false);assert.equal(h.env.CheckData.listar('financeiro')[0].comprovante,null);
+});
+test('CPD-08.5.2: controles e auxiliares bloqueiam parcela e restauram estado anterior',()=>{
+ const h=prepararPagamentoCpd0851();const antes=h.env.snapshotStorage();h.escolher();
+ for(const key of ['seletorTipo','inputQuantidadeParcelasVisual','inputQuantidadeParcelas'])assert.equal(h.fields[key].disabled,true);
+ for(const key of ['inputDespesaVisual','inputValorVisual','inputVencimento','textareaDescricao','checkboxPrioridade'])assertCampoEfetivamenteHabilitado(h.fields[key]);
+ assertCampoEfetivamenteHabilitado(h.byClass('financeiro-comprovante-compartilhado').querySelector('input'));
+ h.fields.inputQuantidadeParcelasVisual.dispatch('click');assert.equal(h.fields.dialogoParcelas.open,false);h.fields.inputQuantidadeParcelasVisual.dispatch('keydown',{key:'Enter'});assert.equal(h.fields.dialogoParcelas.open,false);
+ h.cancel();assertCampoEfetivamenteHabilitado(h.fields.inputValorVisual);
+ h.manager.abrirNovoRegistroFinanceiro();
+ assertCampoEfetivamenteHabilitado(h.fields.seletorTipo);
+ assertCampoEfetivamenteHabilitado(h.fields.inputQuantidadeParcelasVisual);
+ h.chooseType('parcelado');h.setQuantity('4');
+ assert.equal(h.fields.inputQuantidadeParcelasVisual.value,'4x');h.cancel();
+ assert.deepEqual(h.env.snapshotStorage(),antes);
+});
+
+test('CPD-08.5.3: formulario gera serie uma vez e edita somente a parcela alvo',()=>{
+ const env=createCheckDataEnvironment();const h=createSpecificSubmit(env.CheckData,{obterDataCadastro:()=> '2026-12-11',data:'2026-12-10',tipoLancamento:'parcelado',quantidadeParcelas:3});
+ h.submit();h.submit();let serie=env.CheckData.listar('financeiro');assert.equal(serie.length,3);assert.equal(serie[0].data,'2027-01-10');
+ assert.equal(env.operations.filter(o=>o.type==='setItem').length,1);
+ const antes=JSON.parse(JSON.stringify(serie));h.manager.financeiroFormulario.editar(serie[1]);
+ assert.equal(h.byId('financeiro-parcela-identificacao').textContent,'Parcela: 2 de 3');assert.equal(h.fields.seletorTipo.disabled,true);assert.equal(h.fields.inputQuantidadeParcelasVisual.disabled,true);
+ h.fields.inputQuantidadeParcelasVisual.dispatch('click');assert.equal(h.fields.dialogoParcelas.open,false);
+ h.fields.inputValorVisual.value='99,00';h.fields.inputVencimento.value='2027-03-15';h.submit();serie=env.CheckData.listar('financeiro');
+ assert.equal(serie.length,3);assert.equal(serie[1].valorCentavos,9900);assert.equal(serie[1].numeroParcela,2);assert.equal(serie[1].quantidadeParcelas,3);
+ assert.equal(JSON.stringify(serie[0]),JSON.stringify(antes[0]));assert.equal(JSON.stringify(serie[2]),JSON.stringify(antes[2]));
+ h.manager.abrirNovoRegistroFinanceiro();assert.equal(h.fields.seletorTipo.disabled,false);h.cancel();
+});
+
+test('CPD-08.5.5: cadastro20/12 com dia10 gera janeiro a marco pelo formulario real',()=>{
+ const h=createCheckDataEnvironment();const form=createSpecificSubmit(h.CheckData,{obterDataCadastro:()=> '2026-12-20',data:'2026-12-10',tipoLancamento:'parcelado',quantidadeParcelas:3});form.submit();
+ assert.equal(h.CheckData.listar('financeiro').map(r=>r.data).join(','),'2027-01-10,2027-02-10,2027-03-10');assert.equal(h.operations.filter(o=>o.type==='setItem').length,1);
+});
+test('CPD-08.5.5: pagamento captura campos individuais antes da leitura sem propagar parcela',async()=>{
+ let resolver;const h=prepararPagamentoCpd0851({reader:()=>new Promise(r=>resolver=r)});h.escolher();h.fields.inputValorVisual.value='99,00';h.fields.inputDespesaVisual.value='Editada no pagamento';h.fields.inputVencimento.value='2027-01-10';
+ h.byClass('financeiro-comprovante-compartilhado').querySelector('input').files=[{name:'a.pdf',type:'application/pdf',size:3}];h.submit();h.fields.inputValorVisual.value='500,00';
+ resolver({nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'});await new Promise(r=>setImmediate(r));
+ const [alvo,outra]=h.env.CheckData.listar('financeiro');assert.equal(alvo.valorCentavos,9900);assert.equal(alvo.titulo,'Editada no pagamento');assert.equal(alvo.data,'2027-01-10');assert.equal(alvo.pago,true);assert.ok(alvo.dataPagamento);assert.deepEqual(outra,h.outra);
+});
+
+// BUG-AND04-01: eventos DOM somente; não representa picker/Back físico Android.
+// O dispatch simples da infraestrutura não propaga: esta simulação local preserva
+// target e sobe pelos proprietários reais, respeitando stopPropagation.
+function propagarCancelPicker(input) {
+    let interrompido = false;
+    const evento = { target: input, preventDefault() {}, stopPropagation() { interrompido = true; } };
+    for (let atual = input; atual; atual = atual.parentElement) {
+        atual.dispatch('cancel', evento);
+        if (interrompido) break;
+    }
+}
+
+for (const caso of ['despesa sem comprovante', 'despesa com comprovante', 'receita sem comprovante']) {
+    test('BUG-AND04-01: cancel isolado, campos e seleção posterior — ' + caso, () => {
+        const env = createCheckDataEnvironment();
+        const CheckData = { ...env.CheckData };
+        let dialogo, campo, campos, fechar;
+        if (caso.startsWith('despesa')) {
+            const registro = caso === 'despesa com comprovante'
+                ? CheckData.adicionar('financeiro', financialRecord({ pago: true, comprovante: {
+                    nome: 'anterior.pdf', tipo: 'application/pdf', dados: 'data:application/pdf;base64,QUJD'
+                } })) : null;
+            const h = createSpecificSubmit(CheckData, registro ? { editingId: registro.id } : {});
+            if (!registro) h.manager.abrirNovoRegistroFinanceiro();
+            dialogo = h.manager.financeiroNovoDialog;
+            campo = h.byClass('financeiro-comprovante-compartilhado').querySelector('input').parentElement;
+            campos = Object.values(h.fields).filter(item => item && ['input', 'textarea', 'select'].includes(item.tagName));
+            h.fields.inputDespesaVisual.value = 'Rascunho preservado';
+            h.fields.inputValorVisual.value = '42,35';
+            h.fields.textareaDescricao.value = 'Não gravar ao cancelar picker';
+            fechar = () => dialogo.dispatch('cancel'); // mesmo cancel emitido pela hierarquia existente
+        } else {
+            const elementoReal = new Function('document', `return (${extractNamedFunction('elemento')});`)({
+                createElement: tag => new FormElement(tag)
+            });
+            const criarCampoReal = new Function('elemento', `return (${extractNamedFunction('criarCampo')});`)(elementoReal);
+            campo = criarCampoReal({ name: 'arquivoComprovante', type: 'file', label: 'Comprovante' });
+            dialogo = new FormElement('dialog'); dialogo.showModal();
+            const form = new FormElement('form'); dialogo.appendChild(form); form.appendChild(campo);
+            const titulo = new FormElement('input'); titulo.value = 'Receita rascunho'; form.appendChild(titulo);
+            campos = [titulo];
+            const manager = { closeForm() { dialogo.close(); } };
+            dialogo.addEventListener('cancel', new Function('manager',
+                'return (' + extractFunctionAfter('manager.financeiroReceitaDialog.addEventListener("cancel",') + ');')(manager));
+            fechar = () => dialogo.dispatch('cancel');
+        }
+        const input = campo.querySelector('input');
+        const original = campo.comprovanteOriginal;
+        const antes = env.snapshotStorage();
+        const valores = campos.map(item => [item.value, item.checked]);
+        let persistencias = 0;
+        for (const nome of ['adicionar', 'atualizar', 'excluir']) {
+            CheckData[nome] = () => { persistencias++; throw new Error('Persistência indevida: ' + nome); };
+        }
+        for (let rodada = 0; rodada < 3; rodada++) {
+            propagarCancelPicker(input);
+            assert.equal(dialogo.open, true);
+            assert.deepEqual(campos.map(item => [item.value, item.checked]), valores);
+            assert.equal(campo.comprovanteOriginal, original);
+            assert.equal(persistencias, 0);
+            assert.deepEqual(env.snapshotStorage(), antes);
+        }
+        const arquivo = { name: 'novo.png', type: 'image/png', size: 3 };
+        input.files = [arquivo]; input.dispatch('change');
+        assert.equal(campo.querySelector('.fin13-anexo-nome').textContent, 'novo.png');
+        propagarCancelPicker(input); // cancelar substituição mantém seleção anterior
+        assert.equal(input.files[0], arquivo);
+        input.files = [{ name: 'substituto.pdf', type: 'application/pdf', size: 3 }]; input.dispatch('change');
+        assert.equal(campo.querySelector('.fin13-anexo-nome').textContent, 'substituto.pdf');
+        assert.equal((input.listeners.cancel || []).length, 1);
+        assert.equal(dialogo.open, true);
+        assert.equal(persistencias, 0);
+        assert.deepEqual(env.snapshotStorage(), antes);
+        campo.querySelector('.fin13-anexo-remover').dispatch('click', { stopPropagation() {} });
+        assert.equal(input.files.length, 0);
+        assert.equal(campo.querySelector('.fin13-anexo-remover').hidden, true);
+        assert.equal(persistencias, 0);
+        assert.deepEqual(env.snapshotStorage(), antes);
+        fechar();
+        assert.equal(dialogo.open, false); // próximo cancel legítimo não é consumido
+    });
+}
+
+test('BUG-AND04-01: cancel do arquivo não interfere em outro formulário nem acumula estado', () => {
+    const elementoReal = new Function('document', `return (${extractNamedFunction('elemento')});`)({
+        createElement: tag => new FormElement(tag)
+    });
+    const criarCampoReal = new Function('elemento', `return (${extractNamedFunction('criarCampo')});`)(elementoReal);
+    const dialogs = [new FormElement('dialog'), new FormElement('dialog')];
+    const inputs = dialogs.map(dialogo => {
+        dialogo.showModal(); dialogo.addEventListener('cancel', () => dialogo.close());
+        const campo = criarCampoReal({ name: 'arquivoComprovante', type: 'file', label: 'Comprovante' });
+        dialogo.appendChild(campo); return campo.querySelector('input');
+    });
+    propagarCancelPicker(inputs[0]);
+    dialogs[1].dispatch('cancel');
+    assert.equal(dialogs[0].open, true); assert.equal(dialogs[1].open, false);
+    dialogs[1].showModal(); propagarCancelPicker(inputs[1]); dialogs[0].dispatch('cancel');
+    assert.equal(dialogs[0].open, false); assert.equal(dialogs[1].open, true);
+    dialogs[1].dispatch('cancel'); assert.equal(dialogs[1].open, false);
 });

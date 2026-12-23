@@ -368,6 +368,10 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
     await filtro.click();
     await expect(filtro).toHaveAttribute("aria-pressed", "true");
     await expect(painel.locator(".check-financial-record")).toHaveCount(0);
+    const dialogo = page.locator('.comprovantes-dialog');
+    await expect(dialogo).toBeVisible();
+    await expect(dialogo).toHaveAttribute('data-origem','meus-planos');
+    await expect(dialogo.locator('.comprovantes-registro')).toHaveCount(0);
     const evidencias = [];
 
     async function capturar(alvo, estado) {
@@ -376,7 +380,7 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
         if (estado === "lista-vazia-filtro-ativo") {
             await alvo.evaluate(el => {
                 el.scrollTop = 0;
-                el.querySelector(".check-module-panel").scrollTop = 0;
+                el.querySelector(".comprovantes-lista").scrollTop = 0;
             });
         }
         await alvo.screenshot({
@@ -420,8 +424,9 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
         evidencias.push({ estado, problemas });
     }
 
-    await capturar(painel, "lista-vazia-filtro-ativo");
-    await filtro.click();
+    await capturar(dialogo, "lista-vazia-filtro-ativo");
+    await dialogo.locator("[data-voltar]").click();
+    await expect(dialogo).not.toBeVisible();
     await expect(filtro).toHaveAttribute("aria-pressed", "false");
 
     const registros = await prepararRegistros(page, "despesa",
@@ -440,16 +445,18 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
     await capturar(painel, "filtro-desativado");
     await filtro.click();
     await expect(filtro).toHaveAttribute("aria-pressed", "true");
-    await expect(painel.locator(".check-financial-record")).toHaveCount(3);
-    await expect(localizarCartao(painel, registros[2])).toHaveCount(0);
-    await capturar(painel, "filtro-ativo");
+    await expect(dialogo).toBeVisible();
+    await expect(dialogo).toHaveAttribute("data-origem", "meus-planos");
+    await expect(dialogo.locator(".comprovantes-registro")).toHaveCount(3);
+    await expect(dialogo.locator(`[data-record-id="${registros[2].id}"]`)).toHaveCount(0);
+    await capturar(dialogo, "filtro-ativo");
 
     for (const [registro, estado] of [
         [registros[0], "despesa-disponivel"],
         [registros[1], "despesa-indisponivel"],
         [receita, "receita-disponivel"]
     ]) {
-        const cartao = localizarCartao(painel, registro);
+        const cartao = dialogo.locator(`[data-record-id="${registro.id}"]`);
         if (estado.includes("indisponivel")) {
             await expect(cartao.locator("span.check-receipt-link")).toHaveAttribute("aria-disabled", "true");
             await expect(cartao.locator("a.check-receipt-link")).toHaveCount(0);
@@ -459,7 +466,8 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
         }
         await capturar(cartao, estado);
     }
-    await filtro.click();
+    await dialogo.locator("[data-voltar]").click();
+    await expect(dialogo).not.toBeVisible();
     await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await expect(painel.locator(".check-financial-record")).toHaveCount(4);
     expect(await page.evaluate(chave => localStorage.getItem(chave), CHAVE)).toBe(antes);
