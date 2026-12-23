@@ -89,3 +89,20 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 ## CPD-08.5.5 - Contrato financeiro aprovado
 - Saldo derivado da colecao integral por caixa: receitas pela data e despesas pagas por dataPagamento, limitado ao dia atual ou fim historico do mes. Indicadores mensais continuam pela competencia do vencimento. Regra anterior receitas menos despesas foi substituida expressamente.
 - Pagamentos legados sem data efetiva nao recebem data inventada: saldo deve informar indisponibilidade e exigir decisao do proprietario, sem bloquear operacoes independentes.
+
+
+## PROT-FLUXO-01 - Continuidade e encerramento
+
+- Manter somente uma tarefa em execução por vez.
+- Não iniciar outra tarefa antes de concluir, adiar ou cancelar formalmente a atual.
+- Admitir interrupção somente por dependência realmente bloqueadora, documentada e autorizada pelo proprietário.
+- Não transformar automaticamente falhas de testes em novas frentes de desenvolvimento.
+- Proibir expansão de escopo sem autorização.
+- Definir critérios objetivos de encerramento antes da implementação.
+- Aplicar PROT-TEST-01 com proporcionalidade, evitando revalidações desnecessárias.
+- Preservar o progresso mediante commits locais coerentes.
+- Registrar justificativas, pendências e condições de retomada.
+- Alertar sobre violações deste protocolo, inclusive quando decorrentes de recomendações do próprio assistente.
+- Manter PROT-MOBILE-01 e PROT-PROMPT-01.
+- Codex deve priorizar implementação. Execução de testes somente quando autorizada.
+- Commit local não equivale a homologação, push, merge ou deploy.

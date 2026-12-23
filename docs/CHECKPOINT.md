@@ -1062,3 +1062,50 @@ Aprovada conforme resultado do operador: **4/4 em 17,3 s**. E2E consolidado: **5
 - Correção CSS Mobile limitada ao ID quando hidden. Identificação visível, controles do comprovante, foco, cancelamento, validação e persistência permanecem intactos. Sem alteração em Renda Mensal, testes, snapshots ou evidências.
 - Somente git diff --check. Validação visual 360×800 e 390×844 pendente pelo operador; não homologada.
 - DF3 PRÉ **12/57**, último confirmado. PÓS, modelo/effort, contexto/capacidade, consumo observado e logs em bytes indisponíveis. Estimativa textual (~4 caracteres/token, não faturamento): INPUT ~4000, OUTPUT visível ~1500, razão ~0,38; imagens não quantificadas e retrabalho não medido.
+
+
+## ORG-01 - Reorganização técnica de 23/12/2026
+
+CPD-08 permanece aberto.
+Branch: feat/android-apk.
+Última referência remota conhecida: e05d3b5.
+HEAD anterior à formalização: 35fb960.
+
+Preservação concluída:
+- abc5bea: isolamento Android, 7 arquivos.
+- e717455: automação Android, 13 arquivos.
+- 7abc312: Financeiro e testes, 58 arquivos.
+- 35fb960: documentação, 5 arquivos.
+- Total: 83 arquivos versionados localmente.
+- Relatório check-cpd0853.txt arquivado em ../Check-V1-Evidencias, com integridade SHA-256 confirmada.
+- Nenhum arquivo original perdido.
+- Nenhum push, merge ou deploy realizado.
+
+Últimas evidências de validação acumulada:
+- CHECK: 578/578.
+- Última execução integral E2E: 543/550.
+- E2E consolidado com reexecuções direcionadas: 546/550.
+- Total consolidado: 1124/1128.
+- AND01 e AND02 homologados.
+- AND04: validação manual do seletor de arquivos e correção do cancelamento aprovadas; automação ainda pendente.
+- Rotina e Lembrete Mobile-360: falhas reproduzidas, pendentes.
+- Financeiro e Estudo Mobile-390: divergências não reproduzidas isoladamente.
+- Stress/Heap Mobile-360: ocorrência recorrente, causa indeterminada.
+- Duas ressalvas CAL-02.3 permanecem aceitas.
+- Nenhum novo aceite concedido durante a reorganização.
+
+Fila única de retomada:
+1. Concluir ORG-01 e formalizar PROT-FLUXO-01.
+2. Concluir homologação funcional CPD-08.5.
+3. Implementar e homologar CPD-08.6.
+4. Resolver falhas reproduzidas de responsividade.
+5. Validar e encerrar CPD-08.
+6. Retomar AUT-AND-01.
+
+Navegação mensal, filtros, ordenação, Guardar, Extrato, MOB-03, acessibilidade e demais melhorias permanecem no backlog.
+
+Navegação mensal somente poderá ser antecipada se comprovadamente bloquear a homologação financeira e mediante autorização.
+
+OBS-01 permanece obrigatório antes do lançamento comercial.
+
+A reorganização não constitui homologação definitiva do CPD-08.

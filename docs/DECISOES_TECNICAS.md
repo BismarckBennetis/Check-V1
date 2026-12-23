@@ -1589,3 +1589,25 @@ Por decisão expressa do proprietário, o painel principal do Financeiro no Iní
 ## AUT-AND-01.5.35.30 — Respeitar hidden na identificação da parcela
 
 Restringir a correção Mobile à identificação marcada como hidden, sem mudar a regra compartilhada dos rótulos ou a aparência do input de arquivo. [Evidências e estado](CHECKPOINT.md#aut-and-0153530--artefato-visual-no-formulário-de-despesas).
+
+
+## PROT-FLUXO-01 - Decisão de governança técnica
+
+Data: 23/12/2026.
+Estado: aprovado pelo proprietário.
+
+Motivação: evitar dispersão de tarefas, acúmulo de alterações não versionadas, consumo desproporcional de recursos e perda de continuidade.
+
+Decisão: estabelecer fila única de resolução, com critérios objetivos de encerramento, controle de dependências, preservação incremental e validação proporcional ao impacto.
+
+Estados operacionais:
+- Em execução: tarefa ativa.
+- Concluída: critérios de aceite satisfeitos e progresso preservado.
+- Adiada: justificativa, progresso e condição de retomada registrados.
+- Cancelada: decisão autorizada e justificada.
+
+Dependências bloqueadoras exigem documentação e autorização antes de interromper a tarefa ativa.
+
+Falhas encontradas durante testes devem ser classificadas e tratadas sem expansão automática do escopo.
+
+A condução técnica, a sequência operacional e o controle de dependências cabem ao assistente. Regras de negócio, mudanças de escopo, aceites e publicações permanecem sob autoridade do proprietário.
