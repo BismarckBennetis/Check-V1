@@ -787,3 +787,278 @@ Nenhuma implementacao OBS-01 realizada neste ciclo.
 Branch feat/android-apk.
 Merge adiado.
 Homologacao concluida, aguardando commit e push.
+
+## CPD-08.1 - Tipografia Financeiro - 19/12/2026
+
+Textos Comprovantes/Extrato: 14px para 16px em uma declaracao existente de mobile.css; demais propriedades intocadas. Alteracao local, impacto visual baixo; homologacao Mobile-360/390 e ampliacao pendente. Validacao limitada a git diff --check; sem testes ou publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-081---ajuste-tipografico-financeiro---19122026).
+
+## CPD-08.2 - Extrato opcao 12 - 19/12/2026
+
+SVG de Extrato substituido em index.html pelo documento com lupa aprovado, viewBox 26x26 e traco 1.35; sem alteracao de CSS, dimensoes externas ou estado desabilitado. CPD-08.1 preservado e homologado pelo proprietario conforme autorizacao recebida. Impacto visual baixo; CPD-08.2 aguarda homologacao Mobile-360/390. Validacao restrita a git diff --check, sem testes/publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-082---extrato-opcao-12-consulta-financeira---19122026).
+
+## CPD-08.2.1 - Escala visual Extrato - 19/12/2026
+
+mobile.css: escala visual1.35 com origem central apenas no SVG de Extrato, no escopo existente ate652px; caixa18x22px e HTML intocados. CPD-08.1/.2 preservados; impacto baixo, homologacao Mobile-360/390 pendente do proprietario. Validacao exclusiva git diff --check; sem testes/publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-0821---equilibrio-visual-do-icone-extrato---19122026).
+
+## CPD-08.3 - Comprovantes unificados - 19/12/2026
+
+Implementacao mobile local: dialogo unico por dois acessos, retorno sem redirecionar inicio, consulta mensal/elegibilidade e links existentes preservados. Data e ordenacao somente visuais; filtros por tipo e consultas novas adiados. CPD08.1 e Extrato escala manual1.25 preservados. Testes preparados, nao executados; homologacao visual/funcional Mobile360/390 e controles nativos pelo operador pendente. [Arquitetura, limites e DF3](DECISOES_TECNICAS.md#cpd-083---interface-unificada-de-comprovantes---19122026).
+## CPD-08.3.1 - Refinamento visual - 19/12/2026
+
+Seis ajustes mobile somente CSS: ficha flutuante85dvh no padrao cadastro, controles em superficie comum, icone esmeralda, Voltar MOB04 com toque44px, Segoe UI e divisorias homologadas existentes. JS/HTML, navegacao, fonte16px e escala Extrato1.25 intocados; acesso Meus Planos fora do escopo. Assertions ampliadas no E2E existente, sem execucao; somente diff --check, homologacao fisica pendente. DF3 PRE11/2 informado, demais metricas indisponiveis. [Detalhes e limites](DECISOES_TECNICAS.md#cpd-0831---refinamento-visual-comprovantes---19122026).
+
+## CPD-08.3.2 - Correcoes visuais
+CPD08.3.1 parcial5/10, POS13/2 e +2pp/0pp informados. CPD08.3.2 PRE13/2: controles compactos, cor SVG efetiva corrigida e Voltar44/36px com seta SVG; homologacao fisica pendente, sem testes executados. [Detalhes](DECISOES_TECNICAS.md#cpd-0832---correcoes-visuais---19122026).
+
+
+## CPD-08.3.3 - Hierarquia da ordenacao
+Select44% alinhado a direita, rotulo14px/400 e texto11px/400; somente CSS mobile. Altura32px e demais componentes preservados. CPD08.3.2 POS14/2, +1pp/0pp informado, sem homologacao integral; CPD08.3.3 PRE14/2, homologacao fisica pendente. Somente diff --check; testes intocados e nao executados. [Detalhes e DF3](DECISOES_TECNICAS.md#cpd-0833---hierarquia-visual-da-ordenacao---19122026).
+
+
+## CPD-08.3.4 - Guardar e controles
+Guardar visual disabled, quatro botoes iguais36px/toque44px, quinta opcao Adicionados sem efeitos. Teste existente adaptado nao executado; somente diff --check. Homologacao pendente. DF3 atual indisponivel, ultima leitura14/2 CPD08.3.2. [Detalhes](DECISOES_TECNICAS.md#cpd-0834---guardar-e-controles).
+
+
+## CPD-08.3.5 - Seletor personalizado
+Combobox/listbox sincronizado ao select oculto; retorno prioritario via cancel existente, sem efeitos financeiros. Teste adaptado nao executado, homologacao fisica pendente. DF3 conjunto08.3.3/.4:14/2 para17/3,+3pp/+1pp, individuais indisponiveis; PRE08.3.5 17/3. [Detalhes](DECISOES_TECNICAS.md#cpd-0835---seletor-personalizado).
+
+
+## CPD-08.3.6 - Botoes Comprovantes
+Gap8, fonte12/500, raio11 e superficie38/toque44; apenas CSS e assertions geometricas existentes. N1, E2E isolado dispensado, validacao acumulada obrigatoria e homologacao fisica pendente. CPD08.3.5 POS18/3,+1pp/0pp; CPD08.3.6 PRE18/3, estimativa+1-2pp/0-1pp, POS indisponivel. [Detalhes e limites](DECISOES_TECNICAS.md#cpd-0836---refinamento-dos-quatro-botoes).
+
+
+## CPD-08.3.7 - Correcao acumulada
+F01 fixture injeta contrato Comprovantes e separa filtro/delegacao; F02 E2E usa ficha modal real; F03 pointerdown preserva foco para confirmar selecao. Visual Android anterior30/30 preservado; CHECK anterior436/437 e E2E40/44, reexecucao pendente. CPD08.3.6 POS19/3,+1pp/0pp; PRE08.3.7 19/3 estimativa+3-6pp/0-1pp. [Causas, snapshots e limites](DECISOES_TECNICAS.md#cpd-0837---correcao-tecnica-acumulada).
+
+
+## CPD-08.4 - Comprovante no cadastro de despesas - 20/12/2026
+CPD-08.3.7 homologada pelo operador: CHECK 437/437; E2E direcionado consolidado 44/44; total automatizado 481/481; snapshots 8/8 revisados e aprovados; fisico 8/8 apos correcao e anterior 30/30. DF3 PRE19/3 POS22/3, consumo +3pp/0pp; nenhuma nova ressalva.
+Implementacao local N2: builder criarCampo e leitor compartilhados entre receitas/despesas; campo entre lancamento/vencimento e Descricao. Anexo opcional salvo na mesma operacao CheckData; cancel/back invalida leitura. Parcelado com novo anexo bloqueado ate definicao do proprietario, sem replica automatica. E2E direcionado e validacao fisica Mobile360/390 obrigatorios pelo operador; snapshots nao atualizados. DF3 PRE22/3, estimativa +3-5pp/+0-1pp, POS indisponivel. Validacao final restrita a git diff --check; CHECK/E2E/build/sync nao executados.
+
+
+## CPD-08.5 - Correcao da invariante - 20/12/2026
+Regra CPD08.4 de despesa pendente com anexo revogada. Novo cadastro nao parcelado: sem anexo pendente, com anexo valido pago na mesma operacao. Edicao pendente rejeita novo arquivo fora do pagamento; paga permite adicionar/substituir/remover sem mudar pago. Parcelado continua sem associacao coletiva, usando fluxo existente sem mudar geracao.
+Validacao automatizada/fisica pendente. Nao existe nesta versao local um novo pop-up de pagamento ou fluxo dedicado de anexacao individual: nao foram inventados; anexacao individual no pagamento permanece limitacao a resolver com o proprietario. Legados nao migrados nem excluidos.
+
+
+## CPD-08.5.1 - Pagamento e comprovantes individuais - 20/12/2026
+CPD08.5 corrigido pelo operador: PRE5/14 POS9/15, +4pp/+1pp, implementacao parcial e homologacao pendente. CPD08.5.1 PRE9/15; estimativa operador+6-10pp/+1-2pp, SOL GPT-6.1 Medio solicitado (configuracao efetiva nao confirmada), triagem7.4, impactoN3; POS indisponivel.
+F01-F04 implementados localmente: um controlador atende Inicio/Meus Planos, dialogos personalizados de pagamento/reversao e formulario existente em contexto temporario Pagar. Gravacao individual de pago/comprovante, campos estruturais bloqueados; cancelamento invalida leitura. Legado intocado nao bloqueia outra conta ou metadados. Android-back, geracao de parcelas, receitas, consulta e snapshots preservados. Testes preparados sem execucao; apenas git diff --check ao final. Homologacao automatizada/fisica Mobile360/390 pendente.
+
+
+## CPD-08.5.2 - Consolidacao funcional - 20/12/2026
+CPD08.5.1 PRE9/15 POS18/16, +9pp/+1pp informado pelo operador, dentro da estimativa+6-10pp/+1-2pp. Implementacao local concluida e homologacao parcial interrompida:7 aprovados,9 reprovados,2 bloqueados,19 pendentes,total37. Nao extrapolar aprovacao.
+CPD08.5.2 ultima leitura18/16; PRE efetivo nao confirmado, POS indisponivel; estimativa operador+7-12pp/+1-3pp, SOL GPT-6.1 Medio solicitado sem confirmacao da configuracao efetiva, triagem7.8,N3.
+Requisitos substituidos: cadastro novo nao parcelado alterna Salvar/Pagar ao selecionar/remover arquivo; popup Anexar/Pagar; contexto sem arquivo abre aviso OK; reversao somente por edicao/Situacao, com confirmacao curta se original tinha arquivo, mesmo apos X. Bloqueio disabled/inert e guardas nos auxiliares; snapshots de ficha e revalidacao de estado antes de escrever. PROT-HOM-01 formalizado em AGENTS.md.
+Limite identificado e comunicado: cadastro parcelado local grava um registro com quantidadeParcelas; nao localizado gerador mensal, indice ordinal ou identificador de grupo nos caminhos consultados. Nenhum indice inventado, nenhum gerador novo; cartao/ficha informam posicao nao identificada e total conhecido. Ordinal estavel e transicao de competencias permanecem pendentes de fonte/definicao do proprietario, nao concluidos por esta implementacao. Demais regras implementadas localmente, testes nao executados; unica validacao final git diff --check.
+
+
+## CPD-08.5.3 - Geracao mensal independente - 20/12/2026
+CPD08.5.2 corrigido pelo operador: PRE5/19 POS18/20, consumo+13pp/+1pp; estimativa+7-12pp/+1-3pp. Franquia5h ficou1pp acima do maximo previsto; semanal dentro da previsao. Implementacao parcial, ordinal nao concluido naquela etapa, homologacao pendente.
+CPD08.5.3 ultima leitura18/20, PRE efetivo/POS atuais nao medidos; estimativa operador+8-14pp/+1-3pp, SOL GPT-6.1 Medio solicitado sem confirmacao efetiva, triagem8.4,N3.
+Causa confirmada: cadastro parcelado anterior chamava adicionar uma vez; nenhum gerador mensal equivalente. CheckData.adicionarParcelamento agora monta N despesas em memoria, normaliza e grava a colecao uma vez. Valor informado e individual; primeiro vencimento usa data local do cadastro e dia escolhido, com ajuste ao ultimo dia e retorno ao dia original em meses seguintes. grupoParcelamentoId, numeroParcela, quantidadeParcelas e diaVencimentoOriginal estaveis, IDs individuais existentes; cartao/fichas exibem ordinal. Edicao nao regenera e bloqueia identidade/total, pagamento/exclusao independentes. Legados nao migrados e mantem posicao nao identificada. Testes preparados, nao executados; somente git diff --check ao final. Homologacao conjunta08.5.2/.3 pelo operador pendente; PROT-HOM-01 preservado e CPD08.6 intocada.
+
+
+## CPD-08.5.4 - Tres falhas do CHECK
+CPD08.5.3 PRE18/20 POS28/22, +10pp/+2pp dentro estimativa8-14pp/1-3pp; CHECK operador487/490,3 falhas,0 cancelados/ignorados/TODO, homologacao pendente. CPD08.5.4 PRE referencia28/22, estimativa3-6pp/0-1pp, SOL Baixo solicitado nao confirmado, triagem5.8,N2 com acumuladoN3.
+F01 expectativa obsoleta substituida por comprovante opcional compartilhado; F02 fixture usa receita valida e verifica arquivo capturado; F03 abertura media652 restaurada no trecho FIN13.9.7. Nenhum teste executado; meta490/490 depende do operador. E2E completo obrigatorio antes de encerrar CPD08; PROT-HOM-01 preservado.
+
+
+## CPD-08.5.5 - Caixa e sincronizacao
+CHECK operador490/490 sem falhas/skips/TODO; CPD08.5.4 PRE28/22 POS31/23 +3pp/+1pp. HOM08.5:54 criterios,40 aprovados,2 reprovados,11 bloqueados,1 pendente; nao concluida. CPD08.5.5 PRE referencia31/23 estimativa12-20pp/2-4pp SOL Medio solicitado nao confirmado, complexidade9/10 triagem9.1,N3.
+Implementacao local: campos individuais editaveis no pagamento, estrutura bloqueada, dataPagamento centralizada e saldo de caixa acumulado com legado explicitamente indisponivel. Snapshot financeiro compartilhado no assinante existente. Regressao automatizada/fisica pendente, causas fisicas A03/A06-A08 nao confirmadas em runtime; testar antes de declarar resolucao. HOM50/51 reservados, CPD08.6 nao iniciado; E2E completo obrigatorio encerramento.
+
+
+## CPD-08.5.6 - Tres falhas direcionadas do CHECK
+CPD08.5.5 operador: DF331/23 para41/24,+10pp/+1pp; CHECK491/494,3 falhas,0 cancelados/skipped/TODO,10132.3774ms, sintaxe e quatro novos testes aprovados. Homologacao pendente. CPD08.5.6 PRE41/24, previsao+2-4pp/+0-1pp, Baixo solicitado sem confirmacao de configuracao efetiva, complexidade3.5 triagem3.8, impacto isoladoN1 (somente testes/documentacao), acumuladoN3.
+F01/F02 mock FormElement nao inicializa disabled; campos individuais habilitados recebiam undefined. Assertivas dirigidas normalizadas por Boolean com verificacao adicional de inert/aria-disabled/fieldset ancestral. Estruturais continuam exigindo true; cancelamento e proximo cadastro/quantidade verificados sem gravacao. F03 matriz tinha expectativa antiga de saldo na reversao; corrigida para200000 e datas efetivas explicitas. Producao intocada. Previsao494 testes; meta494/494 nao executada. Somente git diff --check; operador executa npm.cmd run check.
+
+
+## AUT-AND-01.3 - Variante Android isolada
+Operador confirmou CHECK494/494 e AUT-AND01.1/.2 aprovadas: Samsung M55 SM-M556B Android16, ADB WiFi, Node26.13.1 NPM11.20 Java21.0.13 Appium4.1 UiAutomator2 10.8.8 e Doctor sem correcoes obrigatorias. CPD08/HOM08.5.6 permanecem abertos. PRE44/25, previsao4-7pp/0-2pp; GPT6.1 Medio solicitado, configuracao efetiva nao confirmada; POS indisponivel.
+Flavors ambiente pessoal/homologacao implementados em android/app/build.gradle, mantendo base com.checking.app, namespace/MainActivity/buildTypes/assinatura existentes. Homologacao usa sufixo.test e nome Check.ing Test, recursos/backup/provider exclusivos. Guarda reutilizavel fora do aplicativo aceita somente com.checking.app.test. Nenhum build/sync/ADB/instalacao/limpeza/reset/desinstalacao executado. Texto recebido interrompido na secao8 em npm.cmd; restante solicitado ao operador, compatibilidade de compilacao ainda nao validada.
+
+
+## AUT-AND-01.4 - Mapeamento de cobertura - 21/12/2026
+AUT-AND01.3 homologada pelo operador: CHECK495/495,sync aprovado,build pessoal19s e homologacao11s, IDs dos APKs confirmados, instalacao simultanea e isolamento fisico5/5. DF3 PRE44/25 POS48/25 +4/+0pp. Nao confundir com sessao Appium, ainda nao validada. CPD08 aberto, HOM08.5.6 parcial.
+AUT-AND01.4 PRE48/25, previsao2-5pp/0-1pp, GPT6.1 Baixo solicitado sem confirmacao efetiva; POS indisponivel.
+Matriz docs/AUT-AND-01-MATRIZ.md criada por leitura dirigida de assercoes:24 grupos A7/B6/C8/D2/E1;8 cenarios Appium propostos, nao implementados. Node concentra regras, Playwright fluxos HTML, Android complementa fronteiras reais. Guardar/futuros Comprovantes bloqueados; estetica/percepcao humanas. Apenas documentacao, nenhum teste/runner/funcional alterado ou executado.
+
+
+## AUT-AND-01.5.2 - Executor tecnico hibrido - 21/12/2026
+AUT-AND01.4 concluida:24 grupos A7/B6/C8/D2/E1 e8 cenarios futuros, DF348/25 para56/26,+8/+1pp operador. AUT-AND01.5.1 homologada9/9 pelo operador, sem intervencao Codex ou nova medicao DF3 na sessao manual. Samsung SM-M556B Android16 API36,1080x2400,450dpi; Appium4.1.0 UiAutomator2 10.8.8 WebView159.0.8154.107 Chromedriver159.0.8154.112. Sessao local127.0.0.1:4723, NATIVE_APP e WEBVIEW_com.checking.app.test, troca bidirecional, titulo Check.ing/origemhttps://localhost confirmados. Contagens96/52 somente historicas. Timeout DevTools superado por reinicio exclusivo test, causa indeterminada; download anterior autorizado por uiautomator2:chromedriver_autodownload. Evidencias fisicas informadas por relato, sem caminhos de artefatos fornecidos. CHECK anterior495/495, CPD08 aberto.
+PRE referencia56/26, previsao6-10pp/1-2pp, triagem7.05, SOL GPT6.1 Medio solicitado sem confirmacao efetiva, POS indisponivel.
+Cliente fetch privado, runner CLI e SMOKE-ANDROID01 implementados fora do aplicativo, sem dependencias novas. Guarda pacote/UDID, servidorfixo e capabilities fechadas; validacao de identidade/contexto, encerramento exclusivo, relatorio JSON em finally. Captura suprimida em superficies potencialmente sensiveis; decisao documentada em AUT-AND-01-EXECUTOR.md.28 unitarios adicionados (18cliente/10runner), nao executados;523 CHECK previsto se base495 inalterada. Nenhuma sessao/Appium/ADB/check/E2E/Gradle/sync/build/publicacao executada. Homologacao do executor depende de CHECK e smoke reais em AUT-AND01.5.3;8 cenarios completos nao implementados.
+
+
+## AUT-AND-01.5.4 - Timeouts e diagnostico - 21/12/2026
+Operador: CHECK523/523 aprovado. Smoke fisico no Samsung: validacao/ready/sessao aprovados(3.744s), NATIVE_APP aprovado, descoberta/selecao BLOQUEADA por TIMEOUT em10.014s, captura secundaria~10s, teardown aprovado, identidadeConfirmada=true, estadoRemotoDesconhecido=false, total24.548s. WebView159.0.8154.107 e Chromedriver159.0.8154.112 previamente homologados em01.5.1(9/9). Causa real da demora indeterminada; aumento do limite nao e prova de resolucao.
+AUT01.5.2 POS14/29 informado, semanal+3pp; delta5h indeterminado por possivel reset, nao calcular56 para14 como consumo. AUT01.5.4 PRE referencia14/29, previsao2-4pp/0-1pp, Baixo solicitado nao confirmado, triagem3.3; POS indisponivel.
+Separadas descobrirWebViewHomologacao e selecionarWebViewHomologacao; smoke registra descobrir/selecionar/confirmar sem redescobrir. GETcontexts usa restante do deadline60s; POSTcontext90s; HTTPgenerico30s e criacao120s mantidos. Diagnostico por metodo/endpoint sanitizado/duracao, erros Chromedriver apenas quando servidor menciona explicitamente. Timeout bloqueia novos comandos de recuperacao; captura suprimida apos falhas de contexto, mantendo DELETE da sessao propria/finally.10 unitarios novos preparados,533 CHECK previsto; nenhum teste ou dispositivo executado.
+
+
+## AUT-AND-01.5.7 - AND01
+Operador confirmou CHECK533/533 e cinco smokes fisicos consecutivos aprovados; Appium4.1.0/UiAutomator2 10.8.8, executor e isolamento homologados. Causa inicial da demora WebView permanece indeterminada. AND01 ainda nao homologado. PRE22/30, SOL GPT6.1 Baixo solicitado sem confirmacao efetiva; POS/previsao nao informados nesta etapa, sem inferencia.
+AND01 integrado por --cenario AND01; ausencia de parametro mantem smoke. Ciclo usa Back real, Cancelar/Fechar, app_state e reativacao exclusiva test. Timeouts anteriores intactos, sem forceAppLaunch. Quatro unitarios novos preparados (537 previstos), nao executados. Apenas git diff --check final; nenhuma operacao no dispositivo/publicacao.
+
+
+## AUT-AND-01.5.8 - Inicializacao e reconexao - 21/12/2026
+Referencia operador CHECK537/537, cinco smokes anteriores aprovados, CPD08 aberto. PRE30/31, SOL GPT6.1 Medio solicitado sem confirmacao efetiva; POS aguardando operador, previsao nao fornecida.
+Driver instalado inspecionado: adotados forceAppLaunch=true para inicio e recreateChromeDriverSessions=true (GLOBAL) para conexoes Chromedriver, mantendo noReset/fullReset e timeouts30/120/60/90s. Interface reativada valida identidade,titulo,origem,body e ausencia do dialogo; uma recuperacao de leitura permitida somente para janela encerrada. Classificacao W3C segura e captura suprimida com referencia invalida.9 unitarios novos preparados,546 CHECK previsto; nenhuma execucao. Homologacao exige CHECK,smoke e3 AND01 consecutivos mais nova execucao apos reinicio do servidor.
+
+
+## AUT-AND-01.5.9 — AND02 — 21/12/2026
+AUT-AND01.5.8/AND01 homologados pelo proprietário21/12: CHECK546/546,smoke sem reinício manual,três AND01 consecutivos e quarto após reiniciar servidor,preservação de dados e reconexão confirmadas,sem intervenção manual no app. DF330/31→42/33,+12/+2pp,previsão anterior5-9/1-2pp. Causa raiz da indisponibilidade inicial WebView continua indeterminada; solução homologada nas condições testadas. Referência publicada e05d3b5aa537a489497ecbf9d97e7bafa5b33cfe; alterações locais preservadas, CPD08 aberto.
+AND02 PRE42/33,previsão5-8pp/1-2pp,complexidade7/transversalidade6/abrangência6/triagem6.4,N2 isolado/N3 acumulado. Baixo solicitado sem confirmação efetiva de modelo; POS aguardando operador.
+AND02 implementado no registro fechado de cenários, aguardando homologação. Menu,Meus Planos,cadastro financeiro,diálogo de parcelas,segundo Back,edição própria,quatro módulos,raiz/saída-Cancelar; não executa AND01 completo como preparação. Registro único sintético criado pela UI,identidade exata e exclusão UI condicionada; ambiguidade/timeout preserva limpeza PENDENTE.10 novos unitários preparados,556 CHECK previsto; nenhum executado. Somente git diff --check final; AND03–08 não implementados.
+
+
+## AUT-AND-01.5.10 — Retorno após exclusão
+Operador confirmou CHECK556/556. Primeiro AND02 físico:00–06 aprovados,descarte comprovado,limpeza concluída,falha posterior BACK_HIERARQUIA_INVALIDA,etapa agregada70112ms,sem timeoutHTTP,teardown aprovado,07–09 bloqueados. PRE59/36,previsão3–6pp/1–2pp,Baixo solicitado sem confirmação efetiva,triagem3.4,N2 isolado/N3 acumulado. POS aguardando operador.
+Separadas limpeza e navegação. Estado booleano de painel/principal/dialogo/ficha/menu/IME/saída registrado antes/depois; camadas residuais bloqueiam antes de Back. IME reconferido em nativo imediatamente antes da ação. Uma tentativa de Back,sem retry nem aumento de limites. Causa física não comprovada; corrigida lacuna de pré-condição do executor.4 novos testes preparados,total560 previsto,não executado. CPD08 aberto.
+
+
+### AUT-AND-01.5.10 - Sequencia refinada pelo operador
+Aplicado pseudocodigo fornecido: exigir limpeza CONCLUIDA, capturar DOM sem troca de contexto, validar camadas, confirmar identidade em nativo, consultar IME/foreground, enviar um Back, verificar foreground/IME, reconectar WebView e comprovar transicao DOM. Removida a consulta nativo-WebView inicial redundante do snapshot, que podia invalidar a observacao de foco antes da acao. Teclado null no snapshot significa nao consultado, nunca falso inferido; valores nativos reais sao acrescentados no checkpoint e aposBack. Sem retry ou aumento de limites. Testes existentes adaptados e ordem DOM-identidade-IME-Back-WebView explicitamente verificada; quantidade560 prevista mantida, sem execucao. Causa fisica anterior continua indeterminada. Sem nova medicao DF3 fornecida para esta continuacao; referencia anterior59/36 nao tratada como nova leitura.
+
+## AUT-AND-01.5.13 - Diagnostico dirigido - 21/12/2026
+Regularizacao incremental: o refinamento anteriormente rotulado como continuacao AUT-AND-01.5.10 corresponde a AUT-AND-01.5.11. Preservado o historico; DF3 operador .10 59/36 -> 64/36; .11 00/36 -> 18/39. AUT-AND-01.5.12 ocorreu sem acionamento do Codex e reuniu diagnosticos fisicos; nao atribuir implementacao a essa etapa.
+Evidencias informadas pelo operador: HOM-AND02-01 (exclusao/Back manuais), DIAG-01 (segunda tentativa valida, exclusao manual/um ADB Back), DIAG-02 (exclusao manual/Appium ativo/voltarNativo) APROVADOS. DIAG-03 (cadastro manual/exclusao automatizada/retornarAposLimpeza) REPROVADO com limpeza CONCLUIDA, um Back, BACK_HIERARQUIA_INVALIDA; DIAG-04 Back ADB apos encerrar sessao APROVADO sem reiniciar app; DIAG-05 exclusao automatizada/ADB Back/sessao ativa REPROVADO, limpeza confirmada, CONDICAO_AUSENTE. DIAG-06 NAO EXECUTADO.
+DIAG-03: meusPlanos=true/principal=false antes/depois; dialogo/formulario/menu/saida=false; IME=false, foreground=true, sem timeout HTTP/estado remoto desconhecido. Falha isolada, nao exclusivamente press_keycode nem leitura DOM; ADB nao resolveu. Foreground nao prova foco e dialog[open] nao observa confirmacao nativa.
+Leitura tecnica: excluirRegistroExecucao aceita uma vez /alert/accept no contexto WebView e nao comprova encerramento nativo. script.js confirma, remove e atualiza status, sem retorno automatico. MainActivity apenas herda BridgeActivity. android-back.js prioriza dialogos, managers com formulario visivel, retornoInterface.menuAberto e Meus Planos. Executor usa classe body.menu-lateral-aberto; mobile.js usa painelLateral.hidden. Divergencia de observacao comprovada, nao causa fisica comprovada. Driver Android instalado context/exports.ts:174-181 encerra Chromedriver ao sair da WebView com recreateChromeDriverSessions=true. Sucesso da troca nao prova entrega do Back. Codigo de proxy Chromedriver nao prova estado interno do binario/WebView.
+Decisao: causa raiz INDETERMINADA; hipoteses restantes confirmacao nativa/foco/estado Chromedriver-WebView. Sem correcao especulativa, mudanca de producao, APK, dependencias, capacidades ou timeouts globais. Excluir/confirmar permanece em Meus Planos; um Back deve retornar a principal sem camada superior.
+Novo scripts/android/diagnostico-confirmacao.cjs e opt-in, isolado do AND02 completo: smoke/identidade, cadastro sintetico pela UI, exclusao original com marcador/ID, comprovacao independente de limpeza e retornarAposLimpeza original. Nenhum Back de preparacao: IME residual bloqueia pelo contrato existente. Sem retries ou recuperacao mutavel. Falha preserva limpeza e registro pendente; finally encerra somente sessao propria, sem excluir novamente. Nao captura telas. Pasta UUID exclusiva em test-evidence/aut-and-diagnostico, report.json e foco.json com flag wx. Incluir nos backups.
+Coleta read-only ADB dumpsys window windows antes/depois de accept, troca de contexto e Back, apenas foco/appFocado HOMOLOGACAO/OUTRO/NULO/INDISPONIVEL; nao salva dumpsys, titulos, IDs de janelas ou mensagens remotas. Falha de coleta nao substitui erro original. Limite local5s por leitura, sem sleeps. Coleta altera timing e consome parte do deadline HTTP existente: nao usar como homologacao nem inferir causa de resultado isolado. Foco HOMOLOGACAO nao diferencia janela de confirmacao do mesmo pacote.
+Evidencia ainda necessaria: foco efetivo sincronizado com accept/context/Back, ausencia real de confirmacao nativa e rastreio da entrega do unico Back ao Capacitor. Este diagnostico cobre somente o primeiro item; nenhum mecanismo confiavel de observacao dos outros dois foi comprovado nesta leitura. Se o foco continuar HOMOLOGACAO, nao repetir ADB/Back como correcao; avaliar captura dirigida do fluxo nativo/Chromium sob nova autorizacao. Nao afirmar que falta de alerta DOM resolve esses itens.
+Lacuna separada capturarTela(): pacote e verificado antes de screenshot, mas nao atomicamente junto a captura nem identidade da janela/Activity; possivel TOCTOU, nao incidente comprovado. Politica atual nao alterada e nao ampliada nesta intervencao.
+CHECK560/560 e referencia informada, nao executada pelo agente. Nenhum teste adicionado/adaptado, pois nao ha correcao comprovada; testes existentes preservados. Novo diagnostico apenas revisado estaticamente, execucao pendente do operador. CPD08 permanece aberto. Sem teste/Appium/ADB/Gradle/build/commit/push/merge pelo agente.
+DF3 PRE00/39 operador; POS nao fornecido. SOL6.1 Baixo solicitado, modelo/effort efetivos nao confirmados. X/Y/Z completo, capacidade/contexto/crescimento liquido, consumo5h/semanal e logs bytes indisponiveis. INPUT~18000/OUTPUT visivel~15000 tokens, razao~0,83: estimativa manual de ordem de grandeza do texto/comandos/saidas, nao tokenizer/faturamento; logs nao somados. Zero causas corrigidas, zero novas homologacoes; retrabalho quantitativo indisponivel.
+
+## AUT-AND-01.5.14 — Retorno Android após exclusão
+Branch feat/android-apk confirmada; CHECK 560/560 histórico; CPD-08 aberto. Causa raiz indeterminada. A rodada .13.1 bloqueou antes de mutação e não reproduziu a falha original. [Relatório técnico, matriz H01–H11 e proposta DIAG-AND02-06](DECISOES_TECNICAS.md#aut-and-01514--investigação-do-back-android). Nenhuma nova sessão/Back/teste; experimento e correção aguardam autorização específica.
+
+
+## AUT-AND-01.5.15 — DIAG-AND02-06 preparado
+Branch feat/android-apk confirmada. A/B opt-in implementado, quatro testes preparados, nenhum teste ou ensaio físico executado. [Comando e procedimento](AUT-AND-01-EXECUTOR.md#aut-and-01515--diag-and02-06). Aguardar autorização física específica; causa raiz não estabelecida, CPD-08 aberto.
+
+
+## AUT-AND-01.5.17 — Sonda de foco
+Branch feat/android-apk confirmada; CHECK 564/564 informado, 570 esperados após seis testes dirigidos não executados. Sonda DIAG-AND02-06 usa a consulta completa e preserva bloqueio por indeterminação. [Procedimento](AUT-AND-01-EXECUTOR.md#aut-and-01517--consulta-de-foco-do-diag-and02-06). CPD-08 aberto, execução física pendente de autorização.
+
+
+## AUT-AND-01.5.19 — Bloqueio técnico da confirmação nativa
+Branch feat/android-apk confirmada, CPD-08 aberto, CHECK 570/570 informado. O contraste confirma a janela residual exclusiva de B neste ensaio, não o mecanismo interno. Não há prova de acesso à mesma confirmação nativa pendente após troca; [decisão e próxima evidência](DECISOES_TECNICAS.md#aut-and-01519--confirmação-nativa-bloqueio-de-implementação). Somente documentação; sem mudança no executor, testes ou rodada física.
+
+
+## AUT-AND-01.5.20/.21 — Confirmação nativa
+.20 evidência física do operador, consumo Codex zero: alerta sobrevive à mudança de contexto e os três seletores nativos foram comprovados; cancelamento manual, sem clique automatizado. .21 caminho operacional nativo implementado, W3C comparativo separado. [Decisão e limitações](DECISOES_TECNICAS.md#aut-and-01521--confirmação-nativa-operacional). CPD-08 aberto; CHECK 570/570 histórico, 574 esperados, sem execução; DF3 PRÉ 50/47, PÓS indisponível.
+
+## AUT-AND-01.5.24 — CKP de encerramento da sessão — 22/12/2026
+
+- Branch: feat/android-apk. CPD-08 permanece aberto.
+- CHECK informado pelo operador: 574/574, zero falhas.
+- AND01 homologado.
+- AND02: quatro execuções físicas aprovadas, incluindo uma após reiniciar o Appium. Confirmação nativa automatizada estável nas execuções homologadas.
+- Causa interna da falha W3C permanece indeterminada.
+- DF3 último informado: 61/49; nenhuma nova medição inferida.
+- Pendentes: consolidação dos relatórios, AND03–AND08 e regressão acumulada.
+- Ponto exato de retomada: **AUT-AND-01.5.25 — Consolidação documental e encerramento formal do AND02.**
+- Não repetir testes ou diagnósticos aprovados. Este registro não equivale ao encerramento formal do AND02.
+
+Atualização exclusivamente documental; histórico anterior preservado. Nenhum código de produção alterado, teste ou diagnóstico executado, commit, push ou merge realizado nesta intervenção.
+
+## AUT-AND-01.5.25 — Encerramento formal do AND02 — 22/12/2026
+
+- Escopo exclusivamente documental e Mobile; branch `feat/android-apk`, HEAD `e05d3b5`, conforme confirmação do operador. Histórico e alterações anteriores preservados; este registro atualiza o estado da .24 sem apagá-lo.
+- **AND02 formalmente homologado** pelo operador: quatro execuções físicas aprovadas, incluindo uma após reinicialização do Appium; confirmação nativa operacional aprovada. AND01 e AND02 homologados: **2/8 cenários**.
+- CHECK informado: **574/574 aprovados**, zero falhas, cancelamentos, skips ou TODO; duração **12885,5942 ms**. Resultado anterior consolidado, não reexecutado nesta intervenção.
+- [Consolidação das quatro evidências e métricas](AUT-AND-01-EXECUTOR.md#aut-and-01525--evidências-homologadas-do-and02); [decisão e limites](DECISOES_TECNICAS.md#aut-and-01525--homologação-formal-do-and02).
+- CPD-08 permanece aberto; AND03–AND08 e regressão acumulada permanecem pendentes. [Próxima etapa e dependências preservadas](AUT-AND-01-MATRIZ.md#aut-and-01525--estado-consolidado-e-próxima-etapa), sem autorização implícita para iniciá-la.
+- PROT-TEST-01: impacto isolado **N1 documental**; E2E dispensado nesta intervenção, sem dispensar a regressão acumulada do CPD-08. Somente `git diff --check` como validação; sem testes, diagnósticos, Appium, APK, instalação/exclusão de aplicativos, commit, push ou merge.
+- DF3 PRÉ **00/54**, informado pelo operador; DF3 PÓS não informado. Modelo/effort efetivo não confirmado; X/Y/Z, capacidade de contexto, INPUT/OUTPUT/proporção, logs em bytes, consumo observado, crescimento e retrabalho sem medição confiável nesta intervenção; não inferidos.
+
+## AUT-AND-01.5.27 — BUG-AND04-01 — 22/12/2026
+
+Correção local implementada, **aguardando validação; não homologada**. Branch `feat/android-apk` informada pelo operador; alterações acumuladas preservadas. CPD-08 aberto; **AND04 bloqueado até aprovação da correção**. Evidência física informada: cancelamento do picker encerra formulário em 3/3 casos (despesa com/sem comprovante e receita sem comprovante), sem gravação indevida observada.
+
+Causa funcional identificada: `cancel` do input file alcança handlers `cancel` dos diálogos financeiros, que tratam qualquer origem como cancelamento do formulário. Contenção localizada em `criarCampo`, compartilhado por receita e despesa, sem controle adicional de ciclo de vida. [Evidência no código, cobertura, checklist e comandos do operador](DECISOES_TECNICAS.md#aut-and-01527--bug-and04-01-cancelamento-do-picker).
+
+Quatro testes de lógica DOM preparados, não executados; validação física nativa permanece necessária. Somente `git diff --check` como verificação estática nesta intervenção; nenhum teste, diagnóstico físico, Appium, build, sync, commit, push, merge ou deploy executado. CHECK e regressão devem ser executados pelo operador antes de avançar, por determinação expressa desta autorização; nenhum resultado anterior constitui aceite desta correção. AND01/AND02 e suas hierarquias não alterados.
+
+DF3 PRÉ **02/54**, informado; PÓS não informado nem inferido. Modelo/effort efetivo não confirmado. Estimativa por volume textual, não tokenizer/faturamento: INPUT ~12–18 mil tokens; OUTPUT visível incluindo comandos ~6–9 mil; razão estimada ~0,33–0,75. Logs em bytes, X/Y/Z, capacidade/ocupação e crescimento de contexto, consumo observado e retrabalho quantitativo indisponíveis; logs não somados ao OUTPUT. Escopo localizado; uma causa funcional tratada, zero novas homologações.
+
+## AUT-AND-01.5.28.1 — BUG-AND04-01 — correção exclusiva de fixture
+
+CHECK anterior executado pelo operador: **577/578 aprovados, 1 falha, zero cancelamentos/skips/TODO**, duração **10453.1776 ms**. Falha na preparação do caso “despesa com comprovante” em [financeiro-formulario.test.cjs](../tests/financeiro-formulario.test.cjs): a fixture herdava `pago: false`; CheckData rejeitou corretamente despesa pendente com comprovante, sem alterar dados.
+
+Correção restrita à fixture: acrescentado `pago: true`, mantendo o comprovante PDF válido e todas as asserções. Não é necessário fornecer `dataPagamento` manualmente: `CheckData.adicionar` chama `prepararDataPagamento(entrada, null)`, que atribui a data civil atual à nova despesa paga, conforme contrato e teste equivalente existente. Nenhum código de produção, invariante ou cobertura alterado; total previsto preservado em **578 testes**, sem remoção/skip/TODO.
+
+Correção implementada, aguardando novo CHECK do operador; **não homologada**. AND04 permanece bloqueado e CPD-08 aberto. Somente `git diff --check` como verificação estática; nenhum teste, build, sync, commit, push, merge ou deploy executado. Alterações locais acumuladas preservadas.
+
+DF3 PRÉ **06/54**, informado; PÓS não informado nem inferido. Modelo/effort efetivo e demais medições de contexto/consumo indisponíveis. Estimativa textual desta intervenção, não tokenizer/faturamento: INPUT ~2–4 mil tokens, OUTPUT visível incluindo comandos ~1–2 mil, razão ~0,25–1; logs em bytes não medidos nem somados ao OUTPUT. Um defeito de fixture corrigido, zero novas homologações.
+
+
+## AUT-AND-01.5.35.2 — Saneamento E2E de comprovantes
+
+- Mobile-360 e Mobile-390: no teste de compatibilidade, a substituição tentava gravar um novo comprovante em despesa legada pendente. O seed via localStorage permanece intacto; só a substituição passou a enviar pagamento e comprovante na mesma atualização. Remoção do comprovante e exclusão do registro preservadas.
+- No teste de formatos permitidos, o cadastro herdava `pago: false`. Agora inclui `pago: true` com o comprovante. Asserções de conteúdo, exclusão e persistência mantidas; produção, snapshots e evidências intocados.
+- Somente `git diff --check` como verificação estática; nenhum CHECK, E2E ou build executado. Validação Mobile pelo operador pendente; **não homologada**.
+- DF3 PRÉ **00/55** informado pelo operador; PÓS, contexto/capacidade, modelo/effort efetivo, consumo observado e logs em bytes indisponíveis. Estimativa textual aproximada por caracteres (~4 por token; não tokenizer/faturamento): INPUT ~6.000, OUTPUT visível com comandos ~2.000, razão ~0,33; logs não somados. Duas incompatibilidades de fixture corrigidas; retrabalho não medido.
+
+## AUT-AND-01.5.35.3 — Homologação direcionada
+
+Aprovada conforme resultado do operador: **4/4 em 17,3 s**. E2E consolidado: **522/550**, com **28 falhas** remanescentes.
+
+## AUT-AND-01.5.35.4 — Saneamento E2E do saldo financeiro
+
+- A fixture usa 12/12/2026 como data civil de corte: receita em 10/12, pagamento efetivo em 12/12 (vencimento em 11/12) e despesa vencida pendente fora do caixa. O painel principal verifica saldo, não receita bruta; Meus Planos mantém as despesas por competência.
+- Oráculo independente em centavos: curto 250000 − 12550 = 237450; positivo longo 185432156 − 43210987 = 142221169; negativo 38543210 − 43210987 = −4667777. Curto e negativo coincidem com os valores informados pelo operador.
+- Mobile-360 e Mobile-390: divergência informada no snapshot negativo do painel principal; revisar também os baselines curto, positivo principal e positivo/negativo em Meus Planos, sem presumir divergência nesses casos. Nenhum snapshot alterado.
+- Correção somente em teste, sem regressão de produção identificada nos valores observados. Apenas git diff --check; CHECK/E2E/build não executados. **Não homologada**.
+- DF3 PRÉ **02/55** informado; PÓS, modelo/effort, contexto/capacidade e consumo observado indisponíveis. INPUT ~5000, OUTPUT visível incluindo comandos ~1500, razão ~0,30 (estimativa textual a ~4 caracteres/token, não tokenizer/faturamento); logs em bytes e retrabalho não medidos.
+
+## AUT-AND-01.5.35.5 a .8 — Homologação do saldo
+
+- Operador: .3 aprovado (4/4 em 17,3 s, conforme registro anterior); .5 sem falhas funcionais reportadas, com dez snapshots divergentes; .6 dez revisados e aprovados; .7 dez substituídos pelo operador e verificados por hash; .8 aprovado (4/4 em 13,3 s). Consolidado: **526/550**, 24 falhas remanescentes.
+- DF3 da .4: **02/55 → 04/55**, variação **+2/+0 p.p.**, informado pelo operador.
+
+## AUT-AND-01.5.35.9 — Integridade dos formulários financeiros
+
+- A (CPD-08.4): identificação de parcela e situação são nós intermediários. Verificação geométrica exige linha de tipo/quantidade/vencimento → comprovante → descrição; anexação, remoção, substituição, escala e persistência preservadas.
+- B (CPD-08.5.1): o Início renderiza cartões de agenda e contas vencidas sem a ação de pagamento, apesar do handler e do contrato anterior para essa origem. Possível regressão de produção; cobertura do Início bloqueada, teste e assertions preservados sem skip nem desvio para Meus Planos.
+- C (CPD-08.5.3): seletor mensal removido. Relógio fixo + reload abrem a competência civil corrente; pagamentos com e sem anexo e reversão continuam pela interface real. Vencimentos 31/12, 31/01 e 28/02, ordinais, IDs, indicadores, isolamento e persistência verificados pelo teste. Homologação de navegação mensal fica bloqueada até a funcionalidade existir.
+- Somente git diff --check; sem CHECK, E2E, build ou alteração em produção, snapshots e evidências. A e C aguardam validação do operador; .9 não homologada.
+- DF3 PRÉ **04/55** informado; PÓS, modelo/effort, contexto/capacidade e consumo observado indisponíveis. Estimativa textual (~4 caracteres por token, não tokenizer/faturamento): INPUT ~7500, OUTPUT visível ~2400, razão ~0,32. Logs em bytes e retrabalho não medidos.
+
+## AUT-AND-01.5.35.10 a .14 — Pagamento somente em Meus Planos
+
+- .9: DF3 **04/55 → 07/56**, variação **+3/+1 p.p.**
+- .10: comprovantes **14/14 em 40 s**; parcelamento inicialmente **0/2**, pela comparação entre -0 e 0. .11: expectativa corrigida pelo operador, sem consumo Codex.
+- .12: parcelamento **2/2 em 27,5 s**. Consolidado **530/550**; **12/32** falhas originais resolvidas.
+- .13: decisão expressa do proprietário: pagamento apenas em Meus Planos. O painel principal do Início é de consulta; a ausência da ação deixa de ser tratada como possível regressão. Navegação mensal ainda não implementada.
+- .14: teste do Início substituído por consulta sem ação, popup ou gravação, com ambas as parcelas visíveis por ID e título. Todas as assertions de Meus Planos e o total de testes foram preservados. Somente git diff --check; sem CHECK, E2E ou build. Mobile-360/390 pendentes; não homologada.
+- .14 DF3 PRÉ **07/56**. PÓS, modelo/effort, contexto, capacidade, consumo observado e logs em bytes indisponíveis. Estimativa textual (~4 caracteres/token, não tokenizer/faturamento): INPUT ~3600, OUTPUT visível incluindo comandos ~2200, razão ~0,61; retrabalho não medido.
+
+## AUT-AND-01.5.35.15 a .16 — Checklist funcional do Financeiro
+
+- .14 DF3 **07/56 → 09/56**, variação **+2/+0 p.p.** .15 homologada pelo operador: Início **2/2 em 6,4 s**, Meus Planos **2/2 em 8,2 s**. Consolidado **532/550**: **14/32** falhas originais resolvidas, **18** restantes.
+- .16: traces e contextos da execução integral em test-results confirmam, nos dois projetos Mobile, falha de atingibilidade no input nativo de comprovante (1 px, invisível ao toque por desenho). O checklist agora toca o acionador visível, verifica o filechooser associado ao input correto, sem anexar arquivo, e mantém as verificações de foco, rótulo, rolagem e persistência. O acionador também é verificado no viewport reduzido.
+- Sem regressão de produção identificada na primeira falha; etapas posteriores aguardam validação do operador. Somente git diff --check; .16 não homologada.
+- DF3 PRÉ **09/56**; PÓS, modelo/effort, contexto/capacidade, logs em bytes e consumo observado indisponíveis. Estimativa textual (~4 caracteres/token; não tokenizer/faturamento): INPUT ~4400, OUTPUT visível ~1800, razão ~0,41; retrabalho não medido.
+
+
+## AUT-AND-01.5.35.17 e .18 — Checklist e CSP
+
+- .16 DF3 **09/56 → 10/56** (+1/+0 p.p.); .17 aprovada pelo operador: **4/4 em 28,4 s**, duas falhas originais resolvidas e duas verificações de regressão aprovadas. CHECK anterior **578/578**; E2E consolidado **534/550**, **16/32** falhas originais resolvidas e **16** restantes.
+- .18: a evidência preservada aponta [csp-meta.spec.cjs](../tests/e2e/csp-meta.spec.cjs#L314), não o spec de compatibilidade. Única falha no trace Mobile-360: igualdade binária dos PNGs do Financeiro com/sem CSP. Comparação em memória dos anexos existentes: 2.388 pixels diferentes, x=9–341 e y=612–799, em 360×800. Demais painéis preservados.
+- A meta CSP observada corresponde à expectativa fixa; os SHA-256 dos dois scripts inline do HTML local, com finais de linha normalizados para LF, coincidem com os autorizados. O trace não registra falha na verificação de violações legítimas nem no bloqueio do script não autorizado. Nenhum impacto de segurança identificado.
+- Causa da diferença visual e da ocorrência só em Mobile-360 indeterminada. Proposta: operador executar apenas o spec CSP em ambos os projetos Mobile, em saída exclusiva, preservando pares de PNG/trace e correlacionando a região inferior com estado/rolagem da agenda nas duas capturas. Sem alterar produção, testes, tolerâncias ou snapshots; somente git diff --check; não homologada.
+- DF3 PRÉ **10/56**; PÓS, modelo/effort, contexto/capacidade, consumo observado e logs em bytes indisponíveis. Estimativa textual (~4 caracteres/token, não tokenizer/faturamento): INPUT ~4200, OUTPUT visível ~1700, razão ~0,40; retrabalho não medido.
+
+
+## AUT-AND-01.5.35.30 — Artefato visual no formulário de despesas
+
+- Os seis PNGs do formulário da .28 mostram o quadrado verde de 16 px nos dois actuals, ausente nos expected e marcado nos diffs. O nó entre comprovante e descrição é a identificação da parcela: seu hidden perdia para o display do rótulo; o ::before desenhava o bloco verde sem máscara. Não é o input nativo do comprovante.
+- Correção CSS Mobile limitada ao ID quando hidden. Identificação visível, controles do comprovante, foco, cancelamento, validação e persistência permanecem intactos. Sem alteração em Renda Mensal, testes, snapshots ou evidências.
+- Somente git diff --check. Validação visual 360×800 e 390×844 pendente pelo operador; não homologada.
+- DF3 PRÉ **12/57**, último confirmado. PÓS, modelo/effort, contexto/capacidade, consumo observado e logs em bytes indisponíveis. Estimativa textual (~4 caracteres/token, não faturamento): INPUT ~4000, OUTPUT visível ~1500, razão ~0,38; imagens não quantificadas e retrabalho não medido.

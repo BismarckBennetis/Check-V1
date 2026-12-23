@@ -505,3 +505,122 @@ Cobertura visual estrutural CPD-07.3.1 acrescentada ao cenario financeiro existe
 - Excluir valores financeiros, comprovantes e conteudo pessoal dos registros tecnicos.
 
 Escopo sem escolha antecipada de fornecedor ou autorizacao de instrumentacao; implementacao depende de etapa futura propria.
+
+## CPD-08.1 - Tipografia Financeiro - 19/12/2026
+
+Textos Comprovantes/Extrato: 14px para 16px em uma declaracao existente de mobile.css; demais propriedades intocadas. Alteracao local, impacto visual baixo; homologacao Mobile-360/390 e ampliacao pendente. Validacao limitada a git diff --check; sem testes ou publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-081---ajuste-tipografico-financeiro---19122026).
+
+## CPD-08.2 - Extrato opcao 12 - 19/12/2026
+
+SVG de Extrato substituido em index.html pelo documento com lupa aprovado, viewBox 26x26 e traco 1.35; sem alteracao de CSS, dimensoes externas ou estado desabilitado. CPD-08.1 preservado e homologado pelo proprietario conforme autorizacao recebida. Impacto visual baixo; CPD-08.2 aguarda homologacao Mobile-360/390. Validacao restrita a git diff --check, sem testes/publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-082---extrato-opcao-12-consulta-financeira---19122026).
+
+## CPD-08.2.1 - Escala visual Extrato - 19/12/2026
+
+mobile.css: escala visual1.35 com origem central apenas no SVG de Extrato, no escopo existente ate652px; caixa18x22px e HTML intocados. CPD-08.1/.2 preservados; impacto baixo, homologacao Mobile-360/390 pendente do proprietario. Validacao exclusiva git diff --check; sem testes/publicacao. [Registro tecnico e DF3](DECISOES_TECNICAS.md#cpd-0821---equilibrio-visual-do-icone-extrato---19122026).
+
+## CPD-08.3 - Comprovantes unificados - 19/12/2026
+
+Implementacao mobile local: dialogo unico por dois acessos, retorno sem redirecionar inicio, consulta mensal/elegibilidade e links existentes preservados. Data e ordenacao somente visuais; filtros por tipo e consultas novas adiados. CPD08.1 e Extrato escala manual1.25 preservados. Testes preparados, nao executados; homologacao visual/funcional Mobile360/390 e controles nativos pelo operador pendente. [Arquitetura, limites e DF3](DECISOES_TECNICAS.md#cpd-083---interface-unificada-de-comprovantes---19122026).
+## CPD-08.3.1 - Refinamento visual - 19/12/2026
+
+Seis ajustes mobile somente CSS: ficha flutuante85dvh no padrao cadastro, controles em superficie comum, icone esmeralda, Voltar MOB04 com toque44px, Segoe UI e divisorias homologadas existentes. JS/HTML, navegacao, fonte16px e escala Extrato1.25 intocados; acesso Meus Planos fora do escopo. Assertions ampliadas no E2E existente, sem execucao; somente diff --check, homologacao fisica pendente. DF3 PRE11/2 informado, demais metricas indisponiveis. [Detalhes e limites](DECISOES_TECNICAS.md#cpd-0831---refinamento-visual-comprovantes---19122026).
+
+## CPD-08.3.2 - Correcoes visuais
+CPD08.3.1 parcial5/10, POS13/2 e +2pp/0pp informados. CPD08.3.2 PRE13/2: controles compactos, cor SVG efetiva corrigida e Voltar44/36px com seta SVG; homologacao fisica pendente, sem testes executados. [Detalhes](DECISOES_TECNICAS.md#cpd-0832---correcoes-visuais---19122026).
+
+
+## CPD-08.3.3 - Hierarquia da ordenacao
+Select44% alinhado a direita, rotulo14px/400 e texto11px/400; somente CSS mobile. Altura32px e demais componentes preservados. CPD08.3.2 POS14/2, +1pp/0pp informado, sem homologacao integral; CPD08.3.3 PRE14/2, homologacao fisica pendente. Somente diff --check; testes intocados e nao executados. [Detalhes e DF3](DECISOES_TECNICAS.md#cpd-0833---hierarquia-visual-da-ordenacao---19122026).
+
+
+## CPD-08.3.4 - Guardar e controles
+Guardar visual disabled, quatro botoes iguais36px/toque44px, quinta opcao Adicionados sem efeitos. Teste existente adaptado nao executado; somente diff --check. Homologacao pendente. DF3 atual indisponivel, ultima leitura14/2 CPD08.3.2. [Detalhes](DECISOES_TECNICAS.md#cpd-0834---guardar-e-controles).
+
+
+## CPD-08.3.5 - Seletor personalizado
+Combobox/listbox sincronizado ao select oculto; retorno prioritario via cancel existente, sem efeitos financeiros. Teste adaptado nao executado, homologacao fisica pendente. DF3 conjunto08.3.3/.4:14/2 para17/3,+3pp/+1pp, individuais indisponiveis; PRE08.3.5 17/3. [Detalhes](DECISOES_TECNICAS.md#cpd-0835---seletor-personalizado).
+
+
+## CPD-08.3.6 - Botoes Comprovantes
+Gap8, fonte12/500, raio11 e superficie38/toque44; apenas CSS e assertions geometricas existentes. N1, E2E isolado dispensado, validacao acumulada obrigatoria e homologacao fisica pendente. CPD08.3.5 POS18/3,+1pp/0pp; CPD08.3.6 PRE18/3, estimativa+1-2pp/0-1pp, POS indisponivel. [Detalhes e limites](DECISOES_TECNICAS.md#cpd-0836---refinamento-dos-quatro-botoes).
+
+
+## CPD-08.3.7 - Correcao acumulada
+F01 fixture injeta contrato Comprovantes e separa filtro/delegacao; F02 E2E usa ficha modal real; F03 pointerdown preserva foco para confirmar selecao. Visual Android anterior30/30 preservado; CHECK anterior436/437 e E2E40/44, reexecucao pendente. CPD08.3.6 POS19/3,+1pp/0pp; PRE08.3.7 19/3 estimativa+3-6pp/0-1pp. [Causas, snapshots e limites](DECISOES_TECNICAS.md#cpd-0837---correcao-tecnica-acumulada).
+
+
+## CPD-08.4 - 20/12/2026
+CPD-08.3.7 homologada pelo operador: CHECK 437/437; E2E direcionado consolidado 44/44; total automatizado 481/481; snapshots 8/8 revisados e aprovados; fisico 8/8 apos correcao e anterior 30/30. DF3 PRE19/3 POS22/3, consumo +3pp/0pp; nenhuma nova ressalva.
+Componente compartilhado de anexo integrado ao cadastro mensal/avista; regras financeiras e CPD08.3 preservadas. Pendente: proprietario definir associacao parcelada antes de liberar anexos nessa modalidade; executar CHECK/E2E direcionado com output exclusivo test-evidence por execucao, revisar snapshots afetados sem atualizacao automatica e homologar Android360/390 incluindo ampliacao e rolamento. PRE22/3, estimativa +3-5pp/+0-1pp, POS indisponivel. Nao homologado.
+
+
+## CPD-08.5 - Correcao da invariante - 20/12/2026
+Regra CPD08.4 de despesa pendente com anexo revogada. Novo cadastro nao parcelado: sem anexo pendente, com anexo valido pago na mesma operacao. Edicao pendente rejeita novo arquivo fora do pagamento; paga permite adicionar/substituir/remover sem mudar pago. Parcelado continua sem associacao coletiva, usando fluxo existente sem mudar geracao.
+Validacao automatizada/fisica pendente. Nao existe nesta versao local um novo pop-up de pagamento ou fluxo dedicado de anexacao individual: nao foram inventados; anexacao individual no pagamento permanece limitacao a resolver com o proprietario. Legados nao migrados nem excluidos.
+
+
+## CPD-08.5.1 - Pagamento e comprovantes individuais - 20/12/2026
+CPD08.5 corrigido pelo operador: PRE5/14 POS9/15, +4pp/+1pp, implementacao parcial e homologacao pendente. CPD08.5.1 PRE9/15; estimativa operador+6-10pp/+1-2pp, SOL GPT-6.1 Medio solicitado (configuracao efetiva nao confirmada), triagem7.4, impactoN3; POS indisponivel.
+Limitacao anterior de ausencia do fluxo individual superada pela implementacao local em financeiro/formulario.js. Nao homologado: operador deve executar CHECK, E2E direcionado e Android fisico, revisar snapshots afetados sem atualizar automaticamente. Legados exigem decisao do proprietario; nenhuma migracao ou exclusao automatica. Comandos e garantias em DECISOES_TECNICAS.md, secao CPD08.5.1.
+
+
+## CPD-08.5.2 - Consolidacao funcional - 20/12/2026
+CPD08.5.1 PRE9/15 POS18/16, +9pp/+1pp informado pelo operador, dentro da estimativa+6-10pp/+1-2pp. Implementacao local concluida e homologacao parcial interrompida:7 aprovados,9 reprovados,2 bloqueados,19 pendentes,total37. Nao extrapolar aprovacao.
+CPD08.5.2 ultima leitura18/16; PRE efetivo nao confirmado, POS indisponivel; estimativa operador+7-12pp/+1-3pp, SOL GPT-6.1 Medio solicitado sem confirmacao da configuracao efetiva, triagem7.8,N3.
+CPD08.5.2: homologacao automatizada/fisica pendente. PROT-HOM-01 registrado; assistente de homologacao elaborara novo checklist apos esta intervencao. Informacao ordinal bloqueada pela ausencia do gerador/indice na base atual: confirmar fonte/metadados ou definir geracao em escopo proprio, sem inventar agrupamento legado nem alterar valores financeiros. Referencia tecnica e comandos em DECISOES_TECNICAS.md.
+CPD-08.6 futura: redesign dos cartoes de despesas conforme referencia visual aprovada pelo proprietario. Nao implementado nem autorizado como parte da CPD08.5.2.
+
+
+## CPD-08.5.3 - Geracao mensal independente - 20/12/2026
+CPD08.5.2 corrigido pelo operador: PRE5/19 POS18/20, consumo+13pp/+1pp; estimativa+7-12pp/+1-3pp. Franquia5h ficou1pp acima do maximo previsto; semanal dentro da previsao. Implementacao parcial, ordinal nao concluido naquela etapa, homologacao pendente.
+CPD08.5.3 ultima leitura18/20, PRE efetivo/POS atuais nao medidos; estimativa operador+8-14pp/+1-3pp, SOL GPT-6.1 Medio solicitado sem confirmacao efetiva, triagem8.4,N3.
+Limite estrutural da CPD08.5.2 resolvido localmente para novos cadastros pela geracao autorizada de parcelas mensais independentes com ordinal permanente. Legados nao convertidos: nao inferir grupo, indice ou parcelas anteriores/futuras. Cada valor e individual, sem compra-total adicional ou multiplicacao no mes. Falta validar CHECK/E2E direcionado e homologacao fisica conjunta08.5.2/.3 conforme PROT-HOM-01; nenhum resultado presumido. CPD08.6 continua futura e nao implementada. Comandos em DECISOES_TECNICAS.md.
+
+
+## CPD-08.5.4 - Tres falhas do CHECK
+CPD08.5.3 PRE18/20 POS28/22, +10pp/+2pp dentro estimativa8-14pp/1-3pp; CHECK operador487/490,3 falhas,0 cancelados/ignorados/TODO, homologacao pendente. CPD08.5.4 PRE referencia28/22, estimativa3-6pp/0-1pp, SOL Baixo solicitado nao confirmado, triagem5.8,N2 com acumuladoN3.
+F01 expectativa obsoleta substituida por comprovante opcional compartilhado; F02 fixture usa receita valida e verifica arquivo capturado; F03 abertura media652 restaurada no trecho FIN13.9.7. Nenhum teste executado; meta490/490 depende do operador. E2E completo obrigatorio antes de encerrar CPD08; PROT-HOM-01 preservado.
+
+
+## CPD-08.5.5 - Caixa e sincronizacao
+CHECK operador490/490 sem falhas/skips/TODO; CPD08.5.4 PRE28/22 POS31/23 +3pp/+1pp. HOM08.5:54 criterios,40 aprovados,2 reprovados,11 bloqueados,1 pendente; nao concluida. CPD08.5.5 PRE referencia31/23 estimativa12-20pp/2-4pp SOL Medio solicitado nao confirmado, complexidade9/10 triagem9.1,N3.
+Implementacao local: campos individuais editaveis no pagamento, estrutura bloqueada, dataPagamento centralizada e saldo de caixa acumulado com legado explicitamente indisponivel. Snapshot financeiro compartilhado no assinante existente. Regressao automatizada/fisica pendente, causas fisicas A03/A06-A08 nao confirmadas em runtime; testar antes de declarar resolucao. HOM50/51 reservados, CPD08.6 nao iniciado; E2E completo obrigatorio encerramento.
+
+
+## AUT-AND-01.3 - Variante Android isolada
+Operador confirmou CHECK494/494 e AUT-AND01.1/.2 aprovadas: Samsung M55 SM-M556B Android16, ADB WiFi, Node26.13.1 NPM11.20 Java21.0.13 Appium4.1 UiAutomator2 10.8.8 e Doctor sem correcoes obrigatorias. CPD08/HOM08.5.6 permanecem abertos. PRE44/25, previsao4-7pp/0-2pp; GPT6.1 Medio solicitado, configuracao efetiva nao confirmada; POS indisponivel.
+Pendente AUT-AND01.3: receber restante da secao8 e restricoes/comandos finais; validar tarefas/APKs, manifests merged e coexistencia no dispositivo antes de homologar. Toda futura limpeza/reset/desinstalacao deve invocar validarPacoteHomologacao no ponto de execucao, sem fallback pessoal; helper sozinho nao restringe comandos ADB manuais. CPD08 preservado, nenhuma automacao no dispositivo iniciada.
+
+## AUT-AND-01.5.13 - Pendencia Android
+Causa do Back apos exclusao automatizada ainda indeterminada. Diagnosticos fisicos e limites registrados em [DECISOES_TECNICAS](DECISOES_TECNICAS.md#aut-and-01513---diagnostico-dirigido---21122026). Coleta opt-in de foco preparada, nao executada; ainda faltam prova de encerramento da confirmacao nativa e entrega do unico Back ao Capacitor. Sem navegacao automatica apos excluir, sem nova homologacao. CapturarTela: possivel lacuna temporal entre identidade e captura registrada separadamente, fora da correcao. CPD08 aberto.
+
+## AUT-AND-01.5.14 — Evidência Android pendente
+Observar janela nativa, foco e sinal do Capacitor na comparação de confirmação manual e W3C, com o mesmo clique automatizado e Back único. [Protocolo e condição de autorização](DECISOES_TECNICAS.md#aut-and-01514--investigação-do-back-android). Não iniciar homologação nem alterar produção/capacidades com base na .13.1.
+
+
+## AUT-AND-01.5.15 — Validação pendente do contraste
+Validar compatibilidade da janela/foco e executar A/B apenas após autorização física. Usar [roteiro do operador](AUT-AND-01-EXECUTOR.md#aut-and-01515--diag-and02-06); nenhum resultado antecipado.
+
+
+## AUT-AND-01.5.17 — Validação física pendente
+Validar a correlação da janela na consulta completa durante DIAG-AND02-06 somente após autorização. [Procedimento e limites](AUT-AND-01-EXECUTOR.md#aut-and-01517--consulta-de-foco-do-diag-and02-06).
+
+## AUT-AND-01.5.35.2 — Validação Mobile pendente
+
+Validação dos dois cenários pelo operador, em execução autorizada com evidência exclusiva. [Escopo e estado](CHECKPOINT.md#aut-and-015352--saneamento-e2e-de-comprovantes).
+
+## AUT-AND-01.5.35.4 — Validação Mobile pendente
+
+Revalidar os dois cenários nos dois projetos Mobile pelo operador, com evidências exclusivas; revisar os baselines atingidos sem atualizar snapshots nesta intervenção. [Estado](CHECKPOINT.md#aut-and-015354--saneamento-e2e-do-saldo-financeiro).
+
+## AUT-AND-01.5.35.9 — Cobertura pendente dos formulários
+
+Validação Mobile de A e C pelo operador; pagamento iniciado no Início e navegação mensal continuam bloqueados conforme [checkpoint](CHECKPOINT.md#aut-and-015359--integridade-dos-formulários-financeiros).
+
+## AUT-AND-01.5.35.14 — Cobertura vigente
+
+Pagamento no Início fora do contrato; navegação mensal segue não implementada. Validação Mobile da adequação pendente pelo operador. [Estado](CHECKPOINT.md#aut-and-0153510-a-14--pagamento-somente-em-meus-planos).
+
+## AUT-AND-01.5.35.30 — Validação visual pendente
+
+Confirmar ausência do quadrado em ambos os tamanhos Mobile e preservação da identificação no formulário quando aplicável. [Estado](CHECKPOINT.md#aut-and-0153530--artefato-visual-no-formulário-de-despesas).

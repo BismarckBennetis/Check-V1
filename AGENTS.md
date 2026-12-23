@@ -70,3 +70,22 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Manter SOL 1 Baixo como padrao.
 - Distinguir codigo publicado de alteracoes locais nao verificadas.
 - Preservar o protocolo de execucao de testes pelo operador.
+
+
+## CPD-08.3 - Contrato mobile de Comprovantes
+- Manter unica instancia financeiro/comprovantes.js para inicio e Meus Planos, sem navegacao artificial; retorno preserva origem e onlyReceipts/aria-pressed.
+- Consulta mensal, elegibilidade e validacao de links permanecem existentes. Data, ordenacao e botoes por tipo nao aplicam filtros novos nem persistem preferencias nesta etapa.
+- Preservar fonte16px CPD08.1 e escala manual1.25 Extrato. Testes preparados somente pelo agente, execucao pelo operador com evidencias exclusivas; homologacao pendente.
+
+
+## PROT-HOM-01 - Homologacao fisica estruturada
+- Cada criterio deve conter identificador individual, local exato, pre-condicao, acao do operador, resultado esperado detalhado e observacoes.
+- Organizar em sequencia logica, reutilizando registros de teste e distinguindo mudanca de requisito, refinamento visual e defeito de implementacao.
+- Usar estados Aprovado, Reprovado, Pendente e Bloqueado; permitir envio parcial e exibir contadores de progresso.
+- Na apresentacao interativa, organizar etapas expansiveis. Nao declarar aprovacao de criterios nao executados.
+- O assistente responsavel pela homologacao prepara o novo checklist apos a implementacao; execucao fisica e Playwright continuam exclusivos do operador.
+- CPD08.5.1: rodada interrompida para consolidar requisitos, com7 aprovados,9 reprovados,2 bloqueados,19 pendentes, total37. Nao equivale a homologacao da CPD08.5.2.
+
+## CPD-08.5.5 - Contrato financeiro aprovado
+- Saldo derivado da colecao integral por caixa: receitas pela data e despesas pagas por dataPagamento, limitado ao dia atual ou fim historico do mes. Indicadores mensais continuam pela competencia do vencimento. Regra anterior receitas menos despesas foi substituida expressamente.
+- Pagamentos legados sem data efetiva nao recebem data inventada: saldo deve informar indisponibilidade e exigir decisao do proprietario, sem bloquear operacoes independentes.
