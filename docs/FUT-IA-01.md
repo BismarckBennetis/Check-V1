@@ -671,3 +671,57 @@ Consulta financeira Mobile usa input date nativo e converte o dia em competênci
 
 ## CPD-08.7.4.10 — homologação concluída
 O proprietário informou a homologação funcional e visual aprovada do calendário mensal Mobile, com ressalvas de método registradas em [checkpoint](CHECKPOINT.md#cpd-087410--homologação-do-calendário-mensal-encerrada). Permanecem oito falhas da regressão integral; fila B gráfico, C snapshots, D heap, A calendário flutuante. Aguardar autorização antes do Grupo B.
+
+## CPD-09.01.2 — validação pendente
+Correção do gráfico Mobile preparada e não homologada; CHECK e E2E Mobile-360 aguardam autorização e operador. Não avançar as demais falhas; ver [checkpoint](CHECKPOINT.md#cpd-09012--seleção-do-gráfico-financeiro-mobile).
+
+## CPD-09.01.5 — validação pendente
+Posicionamento da seleção preservada ajustado, não homologado; operador deverá executar CHECK e E2E Mobile-360 após autorização, sem atualizar snapshots. Ver [checkpoint](CHECKPOINT.md#cpd-09015--posicionamento-horizontal-mobile).
+
+## CPD-09.01.7 — Mobile-360 aprovado
+Primeira falha encerrada após aceite do proprietário da homologação automatizada; física dispensada nesta etapa isolada. Próxima tarefa: CPD-09.02, gráfico Mobile-390, não iniciada. Resultados e evidências no [checkpoint](CHECKPOINT.md#cpd-09017--encerramento-da-primeira-falha).
+
+## CPD-09.02.2 — Mobile-390 aprovado
+Segunda falha encerrada após aceite do proprietário da homologação automatizada; física dispensada nesta etapa isolada. Próxima tarefa: CPD-09.03, snapshot Meus Planos Mobile-360, não iniciada. Ver [checkpoint](CHECKPOINT.md#cpd-09022--encerramento-da-segunda-falha).
+
+## CPD-09.03.5 — snapshots Mobile-360 aprovados
+Terceira falha encerrada com aceite do proprietário e dispensa física nesta etapa isolada; preservadas as ressalvas da inspeção programática. Próxima tarefa CPD-09.04 snapshot Meus Planos/Financeiro Mobile-390, não iniciada; ver [checkpoint](CHECKPOINT.md#cpd-09035--encerramento-da-terceira-falha).
+
+## CPD-09.04.5 — quarta falha encerrada
+CPD-09.04 encerrada com aceite do proprietário. Progresso de 4/8 (50%). Manter prioridade de automação na próxima tarefa, CPD-09.05 — Snapshot da tela principal do Financeiro Mobile-390, ainda não iniciada. Preservar a recomendação de homologação física acumulada antes da publicação e a pendência histórica do CSV. Ver [checkpoint](CHECKPOINT.md#cpd-09045--encerramento-da-quarta-falha).
+
+## CPD-09.05.3 — quinta falha encerrada
+Encerramento aceito por não reprodução consistente, com causa original indeterminada. Progresso de 5/8 (62,5%). Próxima tarefa CPD-09.06 — Stress/Heap Mobile-390, não iniciada. Manter prioridade de automação, recomendação de homologação física acumulada antes da publicação e pendência histórica do CSV. Ver [checkpoint](CHECKPOINT.md#cpd-09053--encerramento-da-quinta-falha).
+
+## CPD-09.06.3 — correção metodológica pendente
+CPD-09.06 ativa. A correção do Heap aguarda decisão sobre extensão de duração e timeout para garantir exposição efetiva mínima por fase. Sexta falha permanece aberta. Ver [checkpoint](CHECKPOINT.md#cpd-09063--diagnóstico-metodológico-do-heap).
+
+## CPD-09.06.4 — implementação aguardando decisão
+Extensão e timeout autorizados. A implementação aguarda decisão sobre revisão do gerador diagnóstico, dependente de marcadores e expectativas do agendamento anterior. Ver [checkpoint](CHECKPOINT.md#cpd-09064--dependência-do-gerador-de-diagnóstico).
+
+## CPD-09.06.5 — homologação pendente
+Implementação Heap e gerador adaptados, com verificação estática concluída. O operador executará a homologação Mobile-390 e Mobile-360. Sexta falha aberta. Ver [checkpoint](CHECKPOINT.md#cpd-09065--implementação-metodológica-heap).
+
+## CPD-09.06.10 — sexta falha encerrada
+Aceite automatizado formal do proprietário nas duas resoluções, com ressalvas e dispensa física restrita a esta etapa. Progresso 6/8 (75%), CPD-09 aberta. Próximas tarefas não iniciadas, CPD-09.07 calendário flutuante Mobile-360 e CPD-09.08 Mobile-390. A avaliação cumulativa antes do próximo CPD de publicação permanece obrigatória. Ver [checkpoint](CHECKPOINT.md#cpd-090610--encerramento-formal-da-sexta-falha).
+
+## CPD-09.07.5 — sétima falha encerrada administrativamente
+Aceite funcional direto do proprietário, com risco residual conhecido e homologação automatizada inconclusiva. Progresso 7/8 (87,5%). CPD-09 permanece aberta e CPD-09.08 calendário flutuante Mobile-390 não foi iniciada. Ver [checkpoint](CHECKPOINT.md#cpd-09075--encerramento-formal-da-sétima-falha).
+
+## CPD-09.08.2 — oito ocorrências encerradas administrativamente
+Seis ocorrências encerradas com validações automatizadas satisfatórias e ressalvas, duas por aceite funcional com risco residual conhecido. CPD-09 permanece aberta para validação acumulada e encerramento técnico. A ocorrência Mobile-390 conserva resultado automatizado 0/1. Ver [checkpoint](CHECKPOINT.md#cpd-09082--encerramento-administrativo-da-oitava-falha).
+
+## CPD-09.10.3 — validação do acionador pendente
+Implementada a alternância imediata mobile durante transições e preparada cobertura de toques rápidos. O operador executará os testes e a verificação obrigatória `npm.cmd run check`. Ver [checkpoint](CHECKPOINT.md#cpd-09103--acionador-radial-durante-transições).
+
+## CPD-09.10.6 — validação unitária pendente
+Contrato unitário ajustado após CHECK 577/578 informado pelo operador. Execução e confirmação permanecem com o operador. Ver [checkpoint](CHECKPOINT.md#cpd-09106--adequação-do-contrato-unitário-radial).
+
+## CPD-09.10.12 — erro 10 encerrado
+Nove de nove ocorrências funcionalmente homologadas, sem pendências de aceite funcional. Identificador 09 não atribuído. CPD-09 permanece aberta para regressão acumulada e encerramento definitivo. Ver [checkpoint](CHECKPOINT.md#cpd-091012--encerramento-formal-do-erro-10).
+
+## CPD-09.14.3 — homologação Android acumulada pendente
+Consolidação Mobile registrada. CPD-09 permanece aberta exclusivamente para homologação acumulada Android e encerramento definitivo. Ver [checkpoint](CHECKPOINT.md#cpd-09143--consolidação-da-regressão-mobile).
+
+## CPD-09.16.1 — preparada para encerramento
+Homologação acumulada Android concluída, com 6/6 blocos e 53/53 etapas. CPD-09 tecnicamente preparada para encerramento, aguardando autorização de commit e push. Ver [checkpoint](CHECKPOINT.md#cpd-09161--consolidação-final-da-homologação-android).

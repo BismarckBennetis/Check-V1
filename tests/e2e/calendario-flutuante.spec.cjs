@@ -3,6 +3,53 @@ async function estabilizarRadial(menu) {
     await expect.poll(() => menu.evaluate(el => el.getAnimations({ subtree: true }).some(a =>
         a.playState === 'running' && ['height', 'top', 'transform'].includes(a.transitionProperty)))).toBe(false);
 }
+test('CAL-02.3: acionador reverte durante transicoes rapidas mobile', async ({ page }, info) => {
+    test.skip(!['Mobile-360', 'Mobile-390'].includes(info.project.name), 'Escopo mobile');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.clock.setFixedTime(new Date('2026-12-09T12:00:00-04:00'));
+    await page.goto('/');
+    await page.locator('#calendario-atual [data-date="2026-12-09"]').tap();
+    const toggle = page.locator('.check-calendario-adicionar');
+    await toggle.scrollIntoViewIfNeeded();
+    const antes = page.url();
+    await page.evaluate(() => { window.__calInertAntes = [...document.body.children].map(el => [el, el.inert]); });
+    for (const intervalo of [100, 150, 250]) {
+        await toggle.tap();
+        const caixa = await toggle.boundingBox();
+        const tocar = () => page.touchscreen.tap(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+        await page.waitForTimeout(intervalo);
+        await tocar();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        await page.waitForTimeout(intervalo);
+        await tocar();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await page.waitForTimeout(intervalo);
+        await tocar();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        const camada = page.locator('body > .check-radial-overlay');
+        await expect(camada).toHaveCount(1);
+        await expect(camada).toBeHidden();
+        await expect(toggle).toBeFocused();
+        await expect(page.locator('.check-radial-reserva .check-radial-toggle')).toHaveCount(1);
+        expect(await page.evaluate(() => window.__calInertAntes.every(([el, valor]) => el.inert === valor))).toBe(true);
+        expect(page.url()).toBe(antes);
+    }
+    await toggle.tap();
+    const caixa = await toggle.boundingBox();
+    const tocar = () => page.touchscreen.tap(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+    await page.waitForTimeout(100);
+    await tocar();
+    await page.waitForTimeout(100);
+    await tocar();
+    await estabilizarRadial(page.locator('.check-radial-menu'));
+    await expect(page.locator('body > .check-radial-overlay')).toBeVisible();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toBeFocused();
+    await tocar();
+    await expect(page.locator('body > .check-radial-overlay')).toBeHidden();
+    expect(await page.evaluate(() => window.__calInertAntes.every(([el, valor]) => el.inert === valor))).toBe(true);
+    expect(page.url()).toBe(antes);
+});
 test('CAL-01.4: selecao explicita, painel integrado e navegacao', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-12-09T12:00:00-04:00'));
     await page.goto('/');

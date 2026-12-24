@@ -379,6 +379,7 @@
         function definirAberto(aberto, devolverFoco, imediato) {
             var atual = ++versao;
             devolverFocoAoFechar = devolverFoco;
+            if (aberto) navegacaoAoFechar = null;
             if (aberto && camada.hidden) {
                 origem = { x: eventTarget.scrollX, y: eventTarget.scrollY, painel: status.scrollTop };
                 camada.hidden = false;
@@ -395,7 +396,6 @@
                     elemento.inert = true;
                     return item;
                 });
-                acionador.focus({ preventScroll: true });
             }
             menu.classList.toggle("is-open", aberto);
             camada.classList.toggle("is-open", aberto);
@@ -408,6 +408,7 @@
             });
             dataCriacaoPlano = chave;
             if (aberto) {
+                acionador.focus({ preventScroll: true });
                 eventTarget.removeEventListener("resize", reposicionar);
                 eventTarget.addEventListener("resize", reposicionar);
                 if (eventTarget.visualViewport) {
@@ -487,7 +488,8 @@
             },
             fechar: function (foco) { navegacaoAoFechar = null; definirAberto(false, foco, true); },
             alternar: function () {
-                if (!emTransicao()) definirAberto(!menu.classList.contains("is-open"), true);
+                navegacaoAoFechar = null;
+                definirAberto(!menu.classList.contains("is-open"), true);
             }
         };
         menuRadial.aplicarEstados();

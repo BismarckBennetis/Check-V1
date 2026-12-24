@@ -1786,3 +1786,57 @@ O proprietário aceitou temporariamente as oito falhas para consolidar o progres
 
 ## CPD-08.8.5 — encerramento formal com pendências preservadas
 O proprietário encerra formalmente CPD-08, com comprovantes e calendário mensal nativo homologados, filtros e ordenações validados e aceites funcionais/visuais preservados. Android MediaStore, limitação Android 7–9, primeira concessão sem aviso retroativo, ocorrências históricas não reproduzidas e demais ressalvas de método permanecem como documentadas no [checkpoint](CHECKPOINT.md#cpd-0885--encerramento-formal-da-cpd-08-e-continuidade). O aceite das oito falhas é temporário, não correção ou aceite definitivo. Commit de proteção 3531190b38dcd6bddbd41ac09525c97f54dcb7e5 publicado em feat/android-apk, última divergência 0/0; esta atualização documental é posterior e local. CHECK integral 578/578, E2E integral 602/610, consolidado histórico 1180/1188 (99,33%); homologações direcionadas não são somadas. Pendências e critérios de continuidade B 2, C 3, D 1, A 2 no checkpoint; execução depende de autorização. PROT-TEST-01 N3 acumulado, sem dispensa automática para merge/deploy. DF3 .1–.4 acumulado +9/+1 pp, .5 PRÉ 37/70 e PÓS pendente conforme operador.
+
+## CPD-09.01.2 — intenção do gráfico Mobile
+Seleção manual por coluna é distinta da intenção da consulta mensal. A virada automática preserva mês e posição manual do gráfico; sem seleção manual, acompanha a competência. Seleção explícita pelo calendário mensal sincroniza novamente o gráfico, mantendo os filtros e ordenação. Alteração limitada ao Mobile; implementação e teste preparado ainda não foram executados nem homologados. CHECK e E2E Mobile-360 aguardam autorização e execução pelo operador; não declarar falha resolvida.
+
+## CPD-09.01.5 — rolagem na virada Mobile
+Preservar a posição existente se a coluna manual estiver integralmente visível após compensação de intervalo; caso contrário, usar a centralização existente. Caminhos automático e calendário explícito permanecem inalterados. Implementação não executada nem homologada: snapshot janeiro e rótulos Jul/Fev devem ser conferidos no E2E Mobile-360 sem atualizar referências ou tolerâncias. Histórico CPD-09.01.3: CHECK 578/578 e E2E 1/2; ver [checkpoint](CHECKPOINT.md#cpd-09015--posicionamento-horizontal-mobile).
+
+## CPD-09.01.7 — primeira falha homologada em Mobile-360
+Proprietário aprovou a homologação automatizada e dispensou a física nesta etapa isolada. CPD-09.01.6: CHECK 578/578 (12915,3844 ms), E2E 2/2 (11,9 s), ambos exit 0 informados; consolidado dirigido 580/580. Snapshot janeiro passou sem atualização, quatro inspeções visuais sem problemas e regra B preservada. Evidências test-evidence/CPD-09.01.6-20261224-050349. CPD-09.01 encerrada: 1/8 falhas (12,5%); CPD-09.02 Mobile-390 é a próxima tarefa e não foi iniciada. DF3 .5 50/72→52/72 (+2/+0 pp), acumulado 42/71→52/72 (+10/+1 pp), conforme operador; PÓS desta intervenção indisponível.
+
+## CPD-09.02.2 — segunda falha homologada em Mobile-390
+O proprietário aprovou a homologação automatizada e dispensou a física nesta etapa isolada. CPD-09.02.1: E2E 2/2 (100%), 10,4 s, E2E_EXIT=0 informado; quatro inspeções sem problemas, snapshots sem atualização e regra B preservada. Nenhuma implementação adicional necessária. Consolidado dirigido em execuções distintas: CHECK 578/578, Mobile-360 2/2, Mobile-390 2/2, total 582/582; não é nova regressão integral. Evidências test-evidence/CPD-09.02.1-20261224-050907. CPD-09.02 encerrada, 2/8 falhas (25%); próxima CPD-09.03 snapshot Meus Planos Mobile-360, não iniciada. DF3 CPD-09.01.7 52/72→54/73 (+2/+1 pp), acumulado 42/71→54/73 (+12/+2 pp); CPD-09.02.2 PRÉ 54/73, PÓS pendente. Inconsistências históricas do CSV preservadas.
+
+## CPD-09.03.5 — homologação dos snapshots Mobile-360
+O proprietário aprovou a homologação automatizada e dispensou homologação física nesta etapa isolada. Diferenças .1 vazio/preenchido 1758/2244 pixels; reteste diagnóstico .2 1758/2243 e 0/1 esperado. Operador executou .2–.4; .3 validou 1/1, oito critérios geométricos, 10,4 s, exit 0, com rolagem programática de até 92/789 px; mensagem, quatro controles e três títulos visíveis. Gestos físicos e totalidade dos elementos internos dos cartões não foram comprovados. .4 atualizou somente os dois snapshots Mobile-360 com autorização, backup e hashes 2/2; reteste 1/1, 3,2 s, exit 0, tolerâncias e asserções preservadas. Evidências e detalhes no [checkpoint](CHECKPOINT.md#cpd-09035--encerramento-da-terceira-falha). Consolidado dirigido em execuções distintas 584/584; 3/8 falhas encerradas, próxima CPD-09.04 Mobile-390 não iniciada.
+
+## CPD-09.04.5 — homologação dos snapshots Mobile-390
+O proprietário aceitou a homologação automatizada de Meus Planos/Financeiro Mobile-390. A localização das diferenças na barra de consulta, os oito critérios geométricos aprovados e o reteste visual após atualização autorizada das duas referências fundamentam o encerramento. A dispensa física vale apenas para esta etapa. Recomenda-se homologação física acumulada antes da publicação, considerando os limites da verificação dos cartões e dos gestos no APK. Ver [checkpoint](CHECKPOINT.md#cpd-09045--encerramento-da-quarta-falha).
+
+## CPD-09.05.3 — aceite por não reprodução consistente
+O proprietário aceitou o encerramento após seis execuções consecutivas aprovadas, com causa original indeterminada e dispensa física nesta etapa isolada. O resultado não demonstra correção específica nem estabilidade absoluta. Recomenda-se homologação física acumulada antes da publicação. Detalhes e evidências no [checkpoint](CHECKPOINT.md#cpd-09053--encerramento-da-quinta-falha).
+
+## CPD-09.06.3 — exposição mínima do Heap
+A garantia de quatro blocos separados por trabalho efetivo em cada fase não decorre de um prazo fixo, pois o tempo dos ciclos e do aquecimento varia. A proposta de prazo mínimo com extensão condicionada a três intervalos por fase e timeout compatível depende de decisão do proprietário antes de implementação. Diagnóstico e alternativa de execução inconclusiva no [checkpoint](CHECKPOINT.md#cpd-09063--diagnóstico-metodológico-do-heap).
+
+## CPD-09.06.4 — gerador dependente do agendamento
+O proprietário autorizou extensão até 15 minutos e timeout de 17 minutos. O gerador de diagnóstico contém marcadores literais e expectativas históricas que dependem do cenário anterior. A revisão dessa dependência aguarda decisão antes da ampliação de escopo. Ver [checkpoint](CHECKPOINT.md#cpd-09064--dependência-do-gerador-de-diagnóstico).
+
+## CPD-09.06.5 — amostragem por trabalho concluído
+Amostras por ciclo, mínimo de cinco minutos úteis por fase e limite total autorizado substituem o agendamento histórico global. Critérios estatísticos preservados. A comparação diagnóstica entre transportes permanece inconclusiva enquanto a equivalência de exposição e ciclos não for verificada. Ver [checkpoint](CHECKPOINT.md#cpd-09065--implementação-metodológica-heap).
+
+## CPD-09.06.10 — aceite Heap nas duas resoluções
+O proprietário aprovou os resultados automatizados e os alertas, dispensando a homologação física apenas nesta etapa. A insuficiência metodológica foi resolvida com critérios estatísticos e cobertura funcional preservados. Permanecem as ressalvas sobre suspensão Android, limite extremo e comparação experimental, além da recomendação de homologação física acumulada. Ver [checkpoint](CHECKPOINT.md#cpd-090610--encerramento-formal-da-sexta-falha).
+
+## CPD-09.07.5 — aceite funcional do fechamento
+O proprietário validou diretamente o fechamento do calendário Mobile-360 e aceitou o risco residual. O diagnóstico automatizado registrou 0/5 e o Android 5/6, com uma falha após arraste e nove tentativas não executadas. A homologação automatizada permanece inconclusiva, sem aprovação dos testes reprovados. A ausência de click após arraste foi confirmada e a causa técnica definitiva permanece indeterminada. Ver [checkpoint](CHECKPOINT.md#cpd-09075--encerramento-formal-da-sétima-falha).
+
+## CPD-09.08.2 — extensão do aceite funcional
+O proprietário aplicou à ocorrência Mobile-390 o diagnóstico e o tratamento da CPD-09.07, estendendo o aceite funcional. Há forte evidência de origem compartilhada, com causa definitiva indeterminada. O resultado automatizado Mobile-390 foi 0/1, sem nova homologação física específica. Ver [checkpoint](CHECKPOINT.md#cpd-09082--encerramento-administrativo-da-oitava-falha).
+
+## CPD-09.10.3 — reversão do acionador radial
+O acionador mobile deixa de depender da conclusão de `emTransicao()`, mantendo as proteções dos demais controles e o versionamento dos fechamentos. Uma reabertura cancela navegação pendente e recupera foco. As transições CSS existentes realizam a reversão. Ver [checkpoint](CHECKPOINT.md#cpd-09103--acionador-radial-durante-transições).
+
+## CPD-09.10.6 — contrato unitário de alternância
+O teste foi atualizado para refletir a alternância imediata do acionador e manter as proteções dos módulos e as verificações históricas. O CHECK anterior foi 577/578, conforme informado pelo operador. Ver [checkpoint](CHECKPOINT.md#cpd-09106--adequação-do-contrato-unitário-radial).
+
+## CPD-09.10.12 — homologação e encerramento do erro 10
+O proprietário aprovou os cinco critérios táteis e visuais do Bloco 05. O CHECK posterior à adequação foi 578/578, o E2E direcionado 2/2 e o Android programático 36/36, com integridade 5/5. Os tempos de processamento programático não medem latência tátil real. Detalhes e evidências no [checkpoint](CHECKPOINT.md#cpd-091012--encerramento-formal-do-erro-10).
+
+## CPD-09.14.3 — decisão sobre a regressão Mobile
+A divergência visual de Compromisso Mobile-360 foi encerrada por não reprodução em seis retestes, com causa indeterminada. Os erros 07 e 08 permanecem encerrados funcionalmente por decisão definitiva do proprietário, sem reabrir a investigação do toque externo ou alterar o resultado dos testes reprovados. Ver [checkpoint](CHECKPOINT.md#cpd-09143--consolidação-da-regressão-mobile).
+
+## CPD-09.16.1 — preparação técnica para encerramento
+Homologação acumulada Android 6/6 blocos e 53/53 etapas. A avaliação acumulada N3 inclui CHECK, E2E Mobile e homologação Android. CPD-09 está tecnicamente preparada para encerramento e aguarda autorização de commit e push. Evidências e ressalvas no [checkpoint](CHECKPOINT.md#cpd-09161--consolidação-final-da-homologação-android).

@@ -7,9 +7,10 @@ const { instalarMonitor, estadoMonitor, estabilizar, medirBloco, avaliarHeap, de
 test.use({ locale: "pt-BR", timezoneId: "America/Campo_Grande", reducedMotion: "reduce" });
 const DURACAO_REAL_MS = 10 * 60 * 1000;
 const CADENCIA_MS = 30 * 1000;
+const FASE_MINIMA_MS = 300000, SESSAO_MAXIMA_MS = 900000;
 
 test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context }, info) => {
-    test.setTimeout(DURACAO_REAL_MS + 120000); // Dez minutos reais + preparacao, GC e verificacao final.
+    test.setTimeout(1020000);
     const excecoes = [];
     page.on("pageerror", erro => excecoes.push(String(erro)));
     const amostras = [], operacoes = [], fasesHeap = [];
@@ -17,10 +18,12 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
     let marcos = [0];
     let decorrido = 0, ciclos = 0;
     const marcosPorFase = [];
+    const telemetria = { duracaoMinimaMs: DURACAO_REAL_MS, duracaoMaximaMs: SESSAO_MAXIMA_MS, fases: [], transicaoMs: null, aquecimentoMs: null, motivoEncerramento: "em andamento", insuficienciaMetodologica: null };
+    let inicioReal, faseAtual;
     const concluirFase = () => {
         const analise = avaliarHeap(blocosFase); fasesHeap.push(analise);
         expect.soft(analise.incrementos.length, "Tres intervalos por fase").toBeGreaterThanOrEqual(3);
-        marcosPorFase.push([...marcos, ciclos]);
+        marcosPorFase.push([...marcos]);
         marcos = [ciclos];
         if (analise.sinalPersistente) info.annotations.push({
             type: "heap-tendencia", description: blocosFase[0].etapa + ": " + analise.crescimentoBytes + " bytes"
@@ -78,9 +81,16 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
         amostras.push(referencia); blocosFase = [referencia];
         expect(referencia.monitor.timersTempo).toBe(1);
         expect(referencia.monitor.assinaturasTempo).toBeGreaterThan(0);
-        const inicioReal = performance.now(); // Relogio do runner, nao alterado por page.clock.
-        let virou = false, proximaAmostra = 2 * 60000;
-        while (performance.now() - inicioReal < DURACAO_REAL_MS) {
+        inicioReal = performance.now(); // Relogio do runner.
+        let virou = false;
+        let inicioFase = inicioReal;
+        const iniciarFase = () => {
+            faseAtual = { inicioMs: inicioFase - inicioReal, duracaoMs: 0, ciclos: 0, marcosTemporaisMs: [inicioFase - inicioReal],
+                marcosTrabalho: [ciclos], blocos: 1, intervalos: 0, extensaoMs: 0, motivoExtensao: null };
+            telemetria.fases.push(faseAtual);
+        };
+        iniciarFase();
+        while (performance.now() - inicioReal < SESSAO_MAXIMA_MS) {
             const inicioCiclo = performance.now();
             const antes = await estadoMonitor(page);
             await navegar();
@@ -90,13 +100,29 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
             await operar(modulos[ciclos % modulos.length]);
             expect(await consultar(), "IDs, contagens e conteudo originais preservados").toEqual(base);
             ciclos++;
+            faseAtual.ciclos++;
             decorrido = performance.now() - inicioReal;
-            if (!virou && decorrido >= DURACAO_REAL_MS / 2) {
-                const fimFase = await medirBloco(page, cdp, "final-antes-da-virada");
-                amostras.push(fimFase); blocosFase.push(fimFase);
-                compararRecursos(referencia, fimFase); concluirFase();
+            if (decorrido >= SESSAO_MAXIMA_MS) break;
+            const amostra = await medirBloco(page, cdp, "sessao-" + ciclos);
+            amostras.push(amostra); blocosFase.push(amostra);
+            marcos.push(ciclos);
+            faseAtual.marcosTrabalho.push(ciclos);
+            faseAtual.marcosTemporaisMs.push(performance.now() - inicioReal);
+            faseAtual.blocos = blocosFase.length;
+            faseAtual.intervalos = blocosFase.length - 1;
+            compararRecursos(referencia, amostra);
+            faseAtual.duracaoMs = performance.now() - inicioFase;
+            if (performance.now() - inicioReal >= SESSAO_MAXIMA_MS) break;
+            if (faseAtual.duracaoMs >= FASE_MINIMA_MS && faseAtual.intervalos >= 3) {
+                faseAtual.extensaoMs = Math.max(0, faseAtual.duracaoMs - FASE_MINIMA_MS);
+                if (faseAtual.extensaoMs > 0 && !faseAtual.motivoExtensao) faseAtual.motivoExtensao = "conclusao do ciclo e coleta apos o minimo temporal";
+                concluirFase();
+                if (virou) {
+                    telemetria.motivoEncerramento = "exposicao e trabalho suficientes";
+                    break;
+                }
+                const inicioTransicao = performance.now();
                 const antesVirada = await estadoMonitor(page);
-                // Salto civil controlado; nao acelera os dez minutos reais do teste.
                 await page.clock.setFixedTime(new Date("2026-12-13T00:01:00-04:00"));
                 await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
                 await expect.poll(async () => (await estadoMonitor(page)).data).toBe("2026-12-13");
@@ -108,30 +134,34 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
                 expect(aposVirada.timersTempo).toBe(1);
                 expect(aposVirada.assinaturasTempo).toBe(referencia.monitor.assinaturasTempo);
                 expect(await consultar()).toEqual(base);
-                // Aquecer a nova data antes de comparar estados equivalentes, nao comparar DOMs de dias distintos.
+                const inicioAquecimento = performance.now();
                 await navegar();
                 for (const modulo of modulos) await operar(modulo);
                 await navegar();
                 referencia = await medirBloco(page, cdp, "referencia-apos-virada");
+                telemetria.aquecimentoMs = performance.now() - inicioAquecimento;
                 amostras.push(referencia); blocosFase = [referencia];
+                inicioFase = performance.now();
+                telemetria.transicaoMs = inicioFase - inicioTransicao;
                 virou = true;
-            } else if (decorrido >= proximaAmostra) {
-                const amostra = await medirBloco(page, cdp, "sessao-" + ciclos);
-                marcos.push(ciclos);
-                amostras.push(amostra); blocosFase.push(amostra); compararRecursos(referencia, amostra);
-                proximaAmostra += 2 * 60000;
+                iniciarFase();
+            } else if (faseAtual.duracaoMs >= FASE_MINIMA_MS) {
+                faseAtual.motivoExtensao = "ciclos e intervalos insuficientes";
             }
             expect.soft(excecoes, "Excecoes nao tratadas").toEqual([]);
-            // Cadencia intencional de uso: descanso real entre acoes permite exercitar timers e GC.
-            // Nao e espera para satisfazer assercoes; acoes usam seus proprios sinais de conclusao.
-            const restante = Math.min(CADENCIA_MS - (performance.now() - inicioCiclo), DURACAO_REAL_MS - (performance.now() - inicioReal));
+            const restante = Math.min(CADENCIA_MS - (performance.now() - inicioCiclo), SESSAO_MAXIMA_MS - (performance.now() - inicioReal));
             if (restante > 0) await new Promise(resolve => setTimeout(resolve, restante));
         }
         decorrido = performance.now() - inicioReal;
+        if (telemetria.motivoEncerramento !== "exposicao e trabalho suficientes") {
+            telemetria.motivoEncerramento = "limite da sessao atingido";
+            telemetria.insuficienciaMetodologica = "Exposicao temporal ou trabalho insuficiente dentro do limite";
+            if (faseAtual) faseAtual.duracaoMs = Math.max(0, Math.min(decorrido - faseAtual.inicioMs, SESSAO_MAXIMA_MS - faseAtual.inicioMs));
+            throw new Error("Heap: insuficiencia metodologica no limite da sessao");
+        }
         expect(decorrido).toBeGreaterThanOrEqual(DURACAO_REAL_MS);
         expect(virou).toBe(true);
-        const final = await medirBloco(page, cdp, "final-antes-do-reload");
-        amostras.push(final); blocosFase.push(final); compararRecursos(referencia, final); concluirFase();
+        const final = amostras.at(-1);
         expect(fasesHeap).toHaveLength(2);
         decisaoHeap = decidirHeap(fasesHeap, marcosPorFase, Buffer.byteLength(JSON.stringify(base)));
         expect.soft(decisaoHeap.reprovar, "Heap: crescimento material ou acumulativo na sessao").toBe(false);
@@ -149,9 +179,13 @@ test("Estresse: sessao integrada mobile de dez minutos", async ({ page, context 
         expect(excecoes).toEqual([]);
         expect(retomada.rejeicao).toBeNull();
     } finally {
+        if (inicioReal !== undefined) {
+            telemetria.duracaoEfetivaMs = performance.now() - inicioReal;
+            if (telemetria.motivoEncerramento === "em andamento") telemetria.motivoEncerramento = "falha durante execucao";
+        }
         await info.attach("estresse-sessao.json", { contentType: "application/json", body: JSON.stringify({
             projeto: info.project.name, duracaoRealMs: decorrido, duracaoPlanejadaMs: DURACAO_REAL_MS,
-            ciclos, fasesHeap, marcosPorFase, decisaoHeap, limiteHistoricoNaoAplicadoMiB: LIMITE_HEAP_RESIDUAL_MIB, amostras, operacoes, excecoes,
+            ciclos, fasesHeap, marcosPorFase, decisaoHeap, telemetria, limiteHistoricoNaoAplicadoMiB: LIMITE_HEAP_RESIDUAL_MIB, amostras, operacoes, excecoes,
             limites: "CPU/heap via CDP Chromium; eventos de retomada sinteticos nao homologam suspensao real do sistema." }, null, 2) });
         await cdp.detach();
     }

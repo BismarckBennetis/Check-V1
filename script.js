@@ -2399,12 +2399,14 @@ function limitarValor(valor, minimo, maximo) {
             var colunasGrafico = [];
             var marcasEscala = [];
             var mesSelecionadoGrafico = null;
+            var selecaoManualGrafico = false;
             var posicaoPendenteGrafico = null;
             var periodoConsultaGrafico;
             if (cabecalhoFinanceiroMobile) {
                 manager.selecionarCompetenciaFinanceira = function (mes) {
                     manager.filter = mes;
                     manager.intencaoConsultaMensal = "manual";
+                    selecaoManualGrafico = false;
                     periodoConsultaGrafico = null;
                     manager.render();
                 };
@@ -2640,6 +2642,7 @@ function limitarValor(valor, minimo, maximo) {
                     coluna.appendChild(trilho);
                     coluna.appendChild(elemento("span", "financeiro-grafico__mes", item.mes));
                     coluna.addEventListener("click", function () {
+                        if (cabecalhoFinanceiroMobile) selecaoManualGrafico = true;
                         selecionarMesGrafico(indice);
                     });
                     colunasGrafico.push(coluna);
@@ -2730,8 +2733,22 @@ function limitarValor(valor, minimo, maximo) {
                     coluna.setAttribute("aria-label", item.mes + " de " + item.ano +
                         ": " + formatarMoeda(item.centavos));
                 });
-                if (mudouConsulta) posicaoPendenteGrafico = consulta - primeiro;
-                selecionarMesGrafico((mudouConsulta || mesSelecionadoGrafico === null ? consulta : mesSelecionadoGrafico) - primeiro);
+                var acompanharConsulta = mudouConsulta && (!cabecalhoFinanceiroMobile || !selecaoManualGrafico);
+                var selecao = acompanharConsulta || mesSelecionadoGrafico === null ? consulta : mesSelecionadoGrafico;
+                if (mudouConsulta) {
+                    var indiceSelecao = selecao - primeiro;
+                    var colunaSelecionada = colunasGrafico[indiceSelecao];
+                    var preservarPosicao = cabecalhoFinanceiroMobile && selecaoManualGrafico &&
+                        colunaSelecionada && rolagemGrafico.clientWidth > 0;
+                    if (preservarPosicao) {
+                        var areaVisivel = rolagemGrafico.getBoundingClientRect();
+                        var colunaVisivel = colunaSelecionada.getBoundingClientRect();
+                        preservarPosicao = colunaVisivel.left >= areaVisivel.left &&
+                            colunaVisivel.right <= areaVisivel.right;
+                    }
+                    posicaoPendenteGrafico = preservarPosicao ? null : indiceSelecao;
+                }
+                selecionarMesGrafico(selecao - primeiro);
                 atualizarEscalaGrafico();
             };
 

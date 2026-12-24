@@ -114,3 +114,57 @@ test("Grafico financeiro: meses, selecao, navegacao e rolagem", async ({ page },
     console.log(JSON.stringify({ projeto: info.project.name, evidencias }));
     expect.soft(evidencias.flatMap(item => item.problemas)).toEqual([]);
 });
+
+test("Grafico mobile: intencao manual, virada automatica e consulta mensal", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-12T12:00:00-04:00"));
+    await page.goto("/");
+    await page.evaluate(registros => {
+        for (const registro of registros) {
+            window.CheckData.adicionar("financeiro", {
+                tipo: "despesa", tipoLancamento: "avista", pago: false, prioritaria: false, ...registro
+            });
+        }
+    }, registros);
+    await page.locator("#navegacao-global .botao-menu").filter({ hasText: "Financeiro" }).click();
+    await page.locator(".card-financeiro .botao-detalhes").click();
+    const painel = page.locator('.meus-planos-painel[data-painel="financeiro"]');
+    const grafico = painel.locator(".financeiro-grafico");
+    const barra = painel.getByRole("group", { name: "Consulta financeira" });
+    const selecionado = grafico.locator('.financeiro-grafico__coluna[aria-pressed="true"]');
+    const coluna = (mes, ano) => grafico.getByRole("button", { name: new RegExp("^" + mes + " de " + ano + ":") });
+
+    await expect(selecionado).toHaveAccessibleName(/^Dez de 2026:/);
+    await page.clock.setFixedTime(new Date("2027-01-12T12:00:00-04:00"));
+    await page.evaluate(() => window.CheckClock.atualizar());
+    await expect(selecionado).toHaveAccessibleName(/^Jan de 2027:/);
+    await expect(grafico.locator(".financeiro-grafico__valor")).toHaveText("R$ 900,00");
+
+    await barra.getByRole("button", { name: "Receitas" }).click();
+    await barra.locator(".financeiro-consulta-ordem").click();
+    await page.locator(".financeiro-consulta-dialog").getByRole("button", { name: "Menor valor" }).click();
+    await coluna("Nov", 2026).scrollIntoViewIfNeeded();
+    await coluna("Nov", 2026).click();
+    await page.clock.setFixedTime(new Date("2027-02-12T12:00:00-04:00"));
+    await page.evaluate(() => window.CheckClock.atualizar());
+    await expect(selecionado).toHaveAccessibleName(/^Nov de 2026:/);
+    await expect(grafico.locator(".financeiro-grafico__valor")).toHaveText("R$ 1.200,00");
+    await expect(barra.getByRole("button", { name: "Receitas" })).toHaveAttribute("aria-pressed", "true");
+    await expect(barra.locator(".financeiro-consulta-ordem")).toHaveText("Menor valor");
+    expect(await selecionado.evaluate(el => {
+        const item = el.getBoundingClientRect(), area = el.closest('.financeiro-grafico__rolagem').getBoundingClientRect();
+        return item.left >= area.left - 1 && item.right <= area.right + 1;
+    })).toBe(true);
+
+    await barra.locator('input[type="date"]').fill("2027-01-24");
+    await expect(selecionado).toHaveAccessibleName(/^Jan de 2027:/);
+    await expect(barra.getByRole("button", { name: "Receitas" })).toHaveAttribute("aria-pressed", "true");
+    await expect(barra.locator(".financeiro-consulta-ordem")).toHaveText("Menor valor");
+    await coluna("Nov", 2026).scrollIntoViewIfNeeded();
+    await coluna("Nov", 2026).click();
+    await page.evaluate(() => window.CheckData.adicionar("financeiro", {
+        titulo: "Atualização de dados", data: "2027-02-15", valorCentavos: 100,
+        tipo: "despesa", tipoLancamento: "avista", pago: false, prioritaria: false
+    }));
+    await expect(selecionado).toHaveAccessibleName(/^Nov de 2026:/);
+    await expect(grafico.locator(".financeiro-grafico__valor")).toHaveText("R$ 1.200,00");
+});

@@ -1219,3 +1219,151 @@ Proteção concluída no commit publicado 3531190b38dcd6bddbd41ac09525c97f54dcb7
 Retomada sequencial, mediante autorização por etapa: B gráfico 2 (decidir preservação histórica versus sincronização da competência e validar ambos viewports); C snapshots 3 (revisar diferenças intencionais e barra de rolagem antes de aprovar referências); D heap 1 (obter amostras suficientes em ambas as fases sem reduzir rigor); A calendário flutuante 2 (diagnóstico do toque CDP e foco sem desconsiderar aceite físico anterior). Critério comum: evidência específica, correção autorizada quando aplicável, testes proporcionais e ausência de regressões no escopo autorizado; nenhuma falha é dada como resolvida. PROT-FLUXO-01, PROT-TEST-01 e PROT-CKP-01 permanecem vigentes; risco acumulado N3, dispensa excepcional anterior de novo E2E restrita à proteção, não a merge/deploy. Próximo passo: aguardar autorização e decisão funcional para B; não iniciar grupo automaticamente.
 
 DF3 informado: CPD-08.8.1 28/69→30/69 (+2/+0 pp), .2 30/69→31/69 (+1/+0), .3 31/69→33/69 (+2/+0), .4 33/69→37/70 (+4/+1); acumulado +9/+1 pp. CPD-08.8.5 PRÉ 37/70; PÓS pendente do operador. Esta consolidação documental permanece local, não incluída no commit publicado; sem testes, staging ou publicação nesta etapa.
+
+## CPD-09.01.2 — seleção do gráfico financeiro Mobile
+Implementação local autorizada e não homologada: clique de coluna marca intenção manual do gráfico, independente da consulta mensal; virada automática preserva seleção manual e posição, enquanto gráfico automático acompanha a competência. Calendário explícito sincroniza novamente gráfico e consulta; atualização de dados preserva seleção manual. Desktop, calendário nativo e comprovantes não alterados. Mantida expectativa original de novembro R$ 1.200,00; preparado teste dirigido Mobile-360 para automático/manual, calendário, filtros, ordenação, rolagem e atualização de dados. Sem testes, build, instalação, staging, commit ou push; CHECK após JavaScript e E2E dirigido dependem de autorização e execução pelo operador. Grupo B não considerado resolvido; demais falhas não iniciadas. CPD-09.01.1 DF3 PRÉ 42/71, PÓS 44/71, +2/+0 pp informados; CPD-09.01.2 PRÉ 44/71, PÓS indisponível. N3 acumulado; próxima ação: validar Mobile-360 após autorização, com evidência exclusiva.
+
+## CPD-09.01.5 — posicionamento horizontal Mobile
+Na virada, seleção manual integralmente visível preserva a posição horizontal existente; se não estiver visível ou a largura for indisponível, mantém-se reposicionamento existente. Ajuste de deslocamento ao reconstruir intervalo, acompanhamento automático e calendário explícito preservados; sem CSS ou testes alterados nesta etapa. Resultado histórico informado CPD-09.01.3: CHECK 578/578, E2E Mobile-360 1/2, consolidado 579/580. Diagnóstico CPD-09.01.4: snapshot janeiro 8126 pixels e rótulos Jul/Fev cortados na posição observada; não atualizar snapshot nem declarar correção homologada. DF3 CPD-09.01.2 44/71→47/71 (+3/+0 pp), CPD-09.01.4 47/71→50/72 (+3/+1 pp), informados; CPD-09.01.5 PRÉ 50/72, PÓS indisponível. CHECK integral após alteração JS e E2E Mobile-360 2/2 aguardam execução pelo operador após autorização; Mobile-390 e demais falhas fora da etapa. Sem testes, build, staging, commit ou publicação.
+
+## CPD-09.01.7 — encerramento da primeira falha
+O proprietário aprovou expressamente a homologação automatizada do gráfico Mobile-360 e dispensou homologação física nesta etapa isolada. CPD-09.01.6: CHECK 578/578 em 12915,3844 ms, E2E Mobile-360 2/2 em 11,9 s, consolidado dirigido 580/580; CHECK_EXIT=0 e E2E_EXIT=0 informados pelo operador. Snapshot de janeiro aprovado sem atualização da referência; inspeções de dezembro, novembro, janeiro e julho sem problemas, preservada regra funcional B. Evidências test-evidence/CPD-09.01.6-20261224-050349. CPD-09.01 encerrada: primeira falha 1/8 (12,5%); próxima tarefa CPD-09.02 gráfico Mobile-390, não iniciada. DF3 CPD-09.01.5 50/72→52/72 (+2/+0 pp), acumulado 42/71→52/72 (+10/+1 pp) informado; CPD-09.01.7 PRÉ 52/72, PÓS indisponível. Não confundir consolidado dirigido com nova regressão integral; PROT-TEST-01 e fila preservados.
+
+## CPD-09.02.2 — encerramento da segunda falha
+O proprietário aprovou expressamente a homologação automatizada Mobile-390 e dispensou a física nesta etapa isolada. CPD-09.02.1: E2E 2/2 (100%), 10,4 segundos, E2E_EXIT=0 informado; quatro inspeções visuais sem problemas, snapshots aprovados sem atualização e regra B preservada. Nenhuma implementação adicional necessária. Evidências test-evidence/CPD-09.02.1-20261224-050907. Consolidado dirigido em execuções distintas: CHECK 578/578, Mobile-360 2/2, Mobile-390 2/2, total 582/582; não confundir com regressão integral. CPD-09.02 encerrada: 2/8 falhas (25%); próxima CPD-09.03 snapshot Meus Planos Mobile-360, não iniciada. DF3 CPD-09.01.7 52/72→54/73 (+2/+1 pp); acumulado 42/71→54/73 (+12/+2 pp), conforme operador; CPD-09.02.2 PRÉ 54/73, PÓS pendente. Inconsistências históricas do CSV permanecem para etapa futura; nenhuma correção histórica autorizada aqui.
+
+## CPD-09.03.5 — encerramento da terceira falha
+O proprietário aprovou a homologação automatizada dos snapshots Meus Planos/Financeiro Mobile-360 e dispensou a física nesta etapa isolada. Diagnóstico .1: diferenças históricas de 1758 pixels no vazio e 2244 no preenchido relacionadas à barra de consulta homologada. O operador executou .2, .3 e .4 sem execução adicional do Codex: reteste .2 reproduziu 1758/2243 pixels e E2E 0/1, esperado no diagnóstico; .3 automação complementar 1/1, oito critérios geométricos aprovados, 10,4 s, exit 0. Mensagem vazia, quatro controles e três títulos integralmente visíveis após rolagem programática; capacidade 92 px vazio e 789 px preenchido; teste temporário removido. Não comprovados todos os elementos internos dos cartões nem gestos físicos de toque. Em .4, somente dois snapshots Mobile-360 foram atualizados com autorização; backup das referências anteriores, integridade SHA-256 2/2 e reteste visual 1/1, 3,2 s, exit 0, sem alteração de tolerâncias/asserções. Evidências: test-evidence/CPD-09.03.2-20261224-051909, test-evidence/CPD-09.03.3-20261224-053106 e test-evidence/CPD-09.03.4-20261224-053222.
+
+Consolidado dirigido informado em execuções distintas: 584/584; não é nova regressão integral. CPD-09.03 encerrada: 3/8 falhas (37,5%); próxima CPD-09.04 snapshot Meus Planos/Financeiro Mobile-390, não iniciada. Priorizar automação PowerShell/Playwright e Appium/ADB quando adequada e critérios objetivos; inspeção manual quando comprovadamente necessária. DF3 .02.2 54/73→56/73 (+2/+0 pp), .03.1 56/73→58/73 (+2/+0 pp), acumulado 42/71→58/73 (+16/+2 pp); .03.5 PRÉ 58/73, PÓS pendente. Inconsistências históricas do CSV preservadas para etapa futura.
+
+## CPD-09.04.5 — encerramento da quarta falha
+
+O proprietário aprovou a homologação automatizada de Meus Planos/Financeiro Mobile-390 e dispensou a homologação física apenas nesta etapa. Mantém-se a recomendação de homologação física acumulada antes da publicação. O operador executou integralmente CPD-09.04.1 a CPD-09.04.4 via PowerShell/Playwright, sem consumo adicional do Codex.
+
+- **CPD-09.04.1** — Reteste diagnóstico E2E 0/1, exit 1 esperado. Divergiram 1.698 pixels no estado vazio e 2.020 no preenchido. Referências preservadas. Evidência em `test-evidence/CPD-09.04.1-20261224-053653`.
+- **CPD-09.04.2** — PowerShell/System.Drawing confirmou as contagens do Playwright nas imagens de 374 × 500 px, totalizando 3.718 pixels. Em ambas, os limites foram X 20–359 e Y 450–489. As diferenças ficaram exclusivamente na faixa inferior de 40 px iniciada a 90% da altura, compatíveis com a alteração já homologada da barra de consulta. Repositório inalterado. Evidência em `test-evidence/CPD-09.04.1-20261224-053653/analise-diferencas.json`.
+- **CPD-09.04.3** — E2E geométrico 1/1 em 8,2 s. Oito critérios aprovados após rolagem programática, com acesso à mensagem de estado vazio, calendário, Receitas, Despesas, ordenação e três títulos de registros. Capacidade de rolagem de 95 px no vazio e 792 px no preenchido. O título do registro concluído exibiu 23,609375 de 24 px, dentro da tolerância de 1 px. Nenhum recorte horizontal nos elementos testados. Arquivo temporário removido. A execução não comprovou todos os elementos internos dos cartões nem gestos físicos no APK. Evidência em `test-evidence/CPD-09.04.3-20261224-053928`.
+- **CPD-09.04.4** — Com autorização expressa, o operador atualizou somente os dois snapshots Mobile-390 após salvar as referências anteriores. Integridade SHA-256 4/4 entre backups e novas referências. Reteste visual 1/1 em 4,1 s, exit 0. Código, tolerâncias e asserções preservados. Git diff --check sem erros reportados. Evidência em `test-evidence/CPD-09.04.4-20261224-054147`.
+
+CPD-09.04 encerrada. Quatro snapshots homologados entre Mobile-360 e Mobile-390. Progresso de 4/8 falhas encerradas (50%). O consolidado dirigido de 586/586 reúne execuções distintas aprovadas, sem nova execução da suíte integral. Próxima tarefa ainda não iniciada, CPD-09.05 — Snapshot da tela principal do Financeiro Mobile-390. Manter prioridade de automação.
+
+DF3 CPD-09.03.5 passou de 58/73 para 2/73. Provável reinício da janela de cinco horas, consumo exato indeterminado e variação semanal de 0 pp. CPD-09.04.5 com PRÉ 2/73 e PÓS pendente. Inconsistências históricas do CSV preservadas para tratamento futuro.
+
+## CPD-09.05.3 — encerramento da quinta falha
+
+O proprietário aprovou a homologação automatizada por não reprodução consistente, aceitou a causa original indeterminada e dispensou a homologação física nesta etapa isolada. Recomenda-se homologação física acumulada antes da publicação. Não se atribui o resultado a uma correção específica nem se afirma estabilidade absoluta.
+
+- CPD-09.05.1, executada pelo operador via PowerShell/Playwright, retestou Visual: Financeiro preenchido em `tests/e2e/visual.spec.cjs:189`, Mobile-390. A divergência histórica era de 944 pixels, predominantemente na região da barra de rolagem. Resultado atual 1/1, 3,0 s individual, 6,1 s total, exit 0. Snapshot original, tolerâncias, asserções e trace preservados. Evidência `test-evidence/CPD-09.05.1-20261224-054846`.
+- CPD-09.05.2, também executada pelo operador, repetiu o mesmo teste cinco vezes com um worker, zero retries e atualização de snapshots desabilitada. Resultado 5/5, tempos individuais 2,0; 2,1; 2,0; 2,0; 2,0 s, média 2,02 s, duração total 14,9 s, exit 0. Nenhuma alteração permanente. Evidência `test-evidence/CPD-09.05.2-20261224-055037`.
+
+As seis execuções consecutivas incluem o reteste diagnóstico. CPD-09.05 encerrada, com 5/8 falhas encerradas (62,5%). O consolidado dirigido reúne 587/587 validações distintas e 5/5 repetições adicionais, totalizando 592/592 execuções aprovadas. As repetições não são novos casos e o consolidado não constitui nova suíte integral. Próxima tarefa CPD-09.06 — Stress/Heap Mobile-390, ainda não iniciada. Inconsistências históricas do CSV permanecem pendentes.
+
+DF3 CPD-09.04.5 2/73 → 2/73, variações 0/0 pp. CPD-09.05.1 e CPD-09.05.2 ocorreram sem utilização adicional do Codex. CPD-09.05.3 PRÉ 2/73, PÓS pendente.
+
+## CPD-09.06.3 — diagnóstico metodológico do Heap
+CPD-09.06 é a única tarefa ativa. O operador realizou .1 e .2 sem utilização adicional do Codex. A evidência `test-evidence/CPD-09.06.2-20261224-055521/estresse-historico.json` tem SHA-256 CC2692392B3C02E42E715DC93C7924C16661A131F67E05B1F16A39E4DF3FF5F0. Mobile-390, 600008,7995 ms, 900 registros, 11 ciclos, zero exceções não tratadas. Primeira fase com quatro blocos e marcos [0,5,9,10], medianas 5057616, 5117416, 5135260 e 5139456 bytes, crescimento 81840 bytes e sinalPersistente=true. Segunda fase com três blocos, medianas 5158272, 5159648 e 5159648 bytes, crescimento 1376 bytes. A decisão Heap não foi calculada. O sinal isolado não prova vazamento nem reprovação. A segunda fase indica possível estabilização, sem exposição suficiente para decisão definitiva.
+
+A coleta periódica depende do tempo global e de ciclos concluídos. O aquecimento após a virada consome parte do tempo restante e a coleta final pode repetir o marco da última periódica. Garantir quatro blocos por fase com trabalho real exige pelo menos três ciclos concluídos após cada referência. Em duração fixa, a quantidade de ciclos depende da velocidade real do ambiente, inclusive em Mobile-360 e Mobile-390. A correção foi interrompida antes de alterar o teste, pois garantir esse mínimo pode exigir prolongar a duração ou o timeout. Proposta pendente de decisão do proprietário: manter dez minutos como mínimo, coletar após ciclos efetivos, só encerrar cada fase após três intervalos reais e ajustar o timeout para acomodar a extensão, preservando critérios e sinalPersistente. A alternativa de manter prazo fixo pode resultar em execução inconclusiva por exposição insuficiente e não garante os quatro blocos.
+
+DF3 CPD-09.05.3 2/73 → 3/74, variações +1/+1 pp. CPD-09.06.3 PRÉ 3/74, PÓS pendente. A sexta falha permanece aberta.
+
+## CPD-09.06.4 — dependência do gerador de diagnóstico
+O proprietário autorizou sessão de até 900000 ms e timeout total de 1020000 ms. A inspeção estática identificou que `tests/e2e/preparar-diagnostico-heap.cjs` depende de trechos literais do agendamento anterior e que o modo pré-virada fixa marcos e quantidade de ciclos históricos. A alteração do agendamento pode invalidar a geração ou suas expectativas. A implementação aguarda decisão sobre a revisão desse gerador, fora do arquivo inicialmente autorizado. Não houve alteração no teste nem execução de testes. A sexta falha permanece aberta.
+
+DF3 CPD-09.06.3 3/74 → 4/74, +1/+0 pp. CPD-09.06.4 PRÉ 4/74, PÓS pendente.
+
+## CPD-09.06.5 — implementação metodológica Heap
+O proprietário autorizou até 900000 ms de sessão, timeout total de 1020000 ms e adaptação do gerador. Cada fase exige 300000 ms úteis e três intervalos entre ciclos concluídos. A transição e o aquecimento são medidos separadamente. O cenário coleta um bloco após cada ciclo, usa o último como final e não repete marco. Após o limite não inicia outro ciclo, conclui a operação em andamento e informa insuficiência metodológica caso os mínimos não tenham sido atingidos. Os 900 registros, a cadência nominal, as verificações funcionais e os critérios de Heap existentes foram preservados. A telemetria registra fases, ciclos, marcos, extensão e encerramento. A decisão Heap só é calculada após as duas fases válidas.
+
+O gerador foi adaptado para Controle, Sondas e Pré-virada CDP/Playwright. A comparação pré-virada é registrada como inconclusiva até confirmação de exposição e ciclos equivalentes. As cópias foram verificadas estaticamente sem navegador. Os resultados históricos usaram agendamento temporal global e não são diretamente equivalentes aos novos blocos por ciclo. A execução e a homologação permanecem com o operador, a sexta falha continua aberta. DF3 CPD-09.06.4 4/74 → 4/74, +0/+0 pp. CPD-09.06.5 PRÉ 4/74, PÓS pendente.
+
+## CPD-09.06.10 — encerramento formal da sexta falha
+
+O proprietário aprovou a homologação automatizada Heap Mobile-360 e Mobile-390, aceitou os alertas estatísticos e as ressalvas residuais, dispensou a homologação física exclusivamente nesta etapa isolada e autorizou o encerramento da sexta falha. A insuficiência metodológica original foi resolvida sem redução dos critérios estatísticos ou da cobertura funcional.
+
+| Indicador | Mobile-360 | Mobile-390 |
+| --- | ---: | ---: |
+| E2E / exit | 1/1 / 0 | 1/1 / 0 |
+| Tempo externo (s) | 652,3184739 | 648,5983402 |
+| Sessão real (ms) | 632287,767 | 632899,1377 |
+| Fase 1 / fase 2 (ms) | 302609,2137 / 324076,7791 | 302624,9093 / 324968,4415 |
+| Ciclos / blocos / leituras pós-GC | 22 / 24 / 72 | 22 / 24 / 72 |
+| Intervalos por fase / operações / exceções | 11/11 / 32 / 0 | 11/11 / 32 / 0 |
+| Crescimento fase 1 / fase 2 (bytes) | 95596 / -75484 | 96932 / 18388 |
+| Crescimento somado / comum (bytes) | 20112 / 0 | 115320 / 528 |
+| Limite material / ruído ocioso (bytes) | 294617 / 30152 | 294617 / 30152 |
+| Material / acumulativo / reprovar | false / false / false | false / false / false |
+| Alerta | true | true |
+
+Consolidado E2E 2/2, 44 ciclos, 48 blocos, 144 leituras pós-GC, 64 operações e zero exceções. Não houve insuficiência metodológica. Os marcos foram estritamente crescentes nas duas fases e resoluções, com encerramento por exposição e trabalho suficientes.
+
+O alerta pré-virada ocorreu nas duas resoluções, sem sinal persistente pós-virada. O alerta não constitui reprovação nem prova de vazamento e os resultados não demonstram ausência absoluta de vazamentos. A suspensão física do Android não foi homologada pelo cenário Chromium/CDP. O limite extremo de 900 segundos não foi exercitado e uma operação iniciada antes do limite pode terminar depois. O gerador foi validado estaticamente e a comparação experimental CDP versus Playwright permanece inconclusiva. Recomenda-se homologação física acumulada antes da publicação. A dispensa de testes desta etapa documental não substitui a avaliação cumulativa obrigatória antes do próximo CPD de publicação.
+
+Evidência Mobile-390 `test-evidence/CPD-09.06.6-Mobile-390-20261224-060833/heap-validado.json`, SHA-256 BFEA527BEE9F05928ACEF50EC0E5DED8B2C918A873CA373C8B7DED30B0AE41B6. Evidência Mobile-360 `test-evidence/CPD-09.06.8-Mobile-360-20261224-062433/heap-validado.json`, SHA-256 8AAF999F6BB16A4DC82E679D4065A38D313319C9C0E63332B10C5CFB7884D471. Ambos os hashes foram conferidos localmente.
+
+CPD-09.06 encerrada. Progresso de 6/8 falhas (75%). Validações direcionadas acumuladas 589/589 e repetições adicionais 5/5, em execuções distintas, sem nova regressão integral. CPD-09 permanece aberta. Próximas tarefas não iniciadas, CPD-09.07 — Calendário flutuante Mobile-360 e CPD-09.08 — Calendário flutuante Mobile-390.
+
+DF3 CPD-09.06.5 4/74 → 5/74, +1/+0 pp. CPD-09.06.6 a CPD-09.06.9 executadas pelo operador via PowerShell sem utilização adicional do Codex, último DF3 informado 5/74. CPD-09.06.10 PRÉ 5/74, PÓS pendente. Modelo efetivo gpt-6.1-terra, effort indisponível. Inconsistências históricas do CSV permanecem pendentes.
+
+## CPD-09.07.5 — encerramento formal da sétima falha
+
+O proprietário aprovou diretamente a homologação funcional do fechamento do calendário Mobile-360, declarando: “Eu declaro validado, eu testei a essência natural de um usuário, e cheguei à conclusão que está ótimo o fechamento.” O encerramento ocorre por aceite funcional do proprietário, com risco residual conhecido.
+
+O diagnóstico comparativo automatizado Mobile-360 registrou 0/5. No Android, 5/6 aprovados, uma falha após arraste e nove tentativas não executadas. A homologação automatizada permaneceu inconclusiva. Foi confirmada a ausência do evento click após arraste, com causa técnica definitiva indeterminada. Os testes reprovados não foram aprovados pelo aceite funcional.
+
+A integridade da evidência `test-evidence/CPD-09.07.4.3-20261224-065630/resultados.json` foi confirmada localmente, SHA-256 BCFF22212BF7CA7103C9CF9604F2E721104304F174BBD15D0EC6A38EE04CDE4B. Sete das oito falhas encerradas administrativamente (87,5%). CPD-09 permanece aberta e CPD-09.08 não iniciada.
+
+DF3 CPD-09.07.5 PRÉ 6/74, PÓS pendente. Modelo efetivo gpt-6.1-terra, effort efetivo indisponível. O PÓS da CPD-09.06.10 permanece pendente, pois o ponto informado não identifica quando ocorreu a variação intermediária.
+
+## CPD-09.08.2 — encerramento administrativo da oitava falha
+
+O proprietário decidiu aplicar à CPD-09.08 o mesmo diagnóstico e tratamento da CPD-09.07, estendendo o aceite funcional anterior à ocorrência Mobile-390. A manifestação é equivalente à observada no Mobile-360 e fornece forte evidência de origem compartilhada. A causa definitiva permanece indeterminada. Este aceite não representa aprovação automatizada nem uma nova homologação física específica do Mobile-390.
+
+Na CPD-09.08.1, cenário CAL-02.3 Mobile-390, o resultado foi 0/1 em 10,7 segundos, EXIT_CODE=1. A asserção `toBeHidden()` falhou na linha 523, pois o overlay permaneceu visível após 14 verificações durante 5.000 ms. Evidência `test-evidence/CPD-09.08.1-Mobile-390-20261224-070343`.
+
+As oito ocorrências estão encerradas administrativamente. Seis foram encerradas mediante validações automatizadas satisfatórias, com suas respectivas ressalvas. Duas foram encerradas por aceite funcional e risco residual conhecido. CPD-09 permanece aberta para validação acumulada e encerramento técnico, sem declaração de aprovação automatizada integral.
+
+DF3 informado pelo proprietário regulariza CPD-09.06.10 de 5/74 para 6/74 e CPD-09.07.5 de 6/74 para 7/74, ambas com variação +1/+0 pp. CPD-09.08.2 PRÉ 7/74, PÓS pendente.
+
+## CPD-09.10.3 — acionador radial durante transições
+
+No calendário mobile, `alternar()` descartava comandos enquanto uma transição de transformação estivesse ativa. O acionador agora alterna imediatamente o estado, inclusive durante abertura e fechamento, permitindo a reversão pelas transições CSS existentes. A navegação pendente é cancelada ao alternar ou reabrir e o foco retorna ao acionador na abertura. O versionamento e as proteções dos módulos, backdrop, Escape e retorno Android permanecem. Durações e atrasos CSS não foram alterados, assim como o fluxo desktop.
+
+Foi adicionado cenário mobile para toques nativos em intervalos de 100, 150 e 250 ms, verificando estado final, camada única, foco, restauração de inert e URL. Testes históricos preservados. Execução automatizada e homologação pendentes com o operador. O `npm.cmd run check` também permanece pendente porque inclui testes e o proprietário proibiu sua execução nesta etapa. DF3 CPD-09.10.3 PRÉ 7/74, PÓS pendente. CPD-09.08.2 mantém PÓS pendente por ausência de informação atribuída expressamente à etapa.
+
+## CPD-09.10.6 — adequação do contrato unitário radial
+
+O operador informou CHECK 577/578, com única falha em `tests/calendario-painel.test.cjs:680`. A asserção histórica exigia que o acionador ignorasse comandos durante a animação, em conflito com a alternância imediata adotada na CPD-09.10. O teste unitário foi adequado para verificar fechamento durante abertura, reabertura durante fechamento, proteção dos módulos em transição e cancelamento de navegação pendente sem duplicação. O estado é restabelecido antes das verificações históricas de teclado, foco, Escape, Voltar e transitioncancel, que permanecem no teste.
+
+Nenhum teste foi executado nesta etapa. A validação pelo operador está pendente. DF3 PRÉ e PÓS da CPD-09.10.6 não informados, preservados em branco.
+
+## CPD-09.10.12 — encerramento formal do erro 10
+
+O proprietário homologou expressamente os cinco critérios táteis e visuais do Bloco 05. O CHECK histórico foi 577/578 e, após a adequação contratual do teste unitário, passou a 578/578. O E2E direcionado Mobile-360 e Mobile-390 registrou 2/2 em 27,5 segundos, exit code 0. A compilação e a instalação do APK de homologação foram aprovadas.
+
+No Android, os acionamentos programáticos tiveram resultado 36/36, com processamento síncrono de 0,4 a 84,1 ms e integridade 5/5. Esses tempos medem processamento programático e não estabelecem latência tátil real. A homologação física pelo proprietário aprovou 5/5 critérios. Evidências em `test-evidence/CPD-09.10.8-20261224-071743` e `test-evidence/CPD-09.10.11-B04-20261224-072450`.
+
+Erro 10 formalmente encerrado. Consolidado de 9/9 ocorrências funcionalmente homologadas, sem pendências de aceite funcional. Resultados automatizados históricos permanecem registrados sem conversão retroativa em aprovações. O identificador 09 permanece não atribuído. CPD-09 continua aberta para regressão acumulada e encerramento definitivo. Valores DF3 não informados permanecem em branco.
+
+## CPD-09.14.3 — consolidação da regressão Mobile
+
+Auditoria acumulada informada com 7/7 critérios aprovados e 15 arquivos modificados esperados. CHECK completo 578/578. E2E completo 611/614, duração de 58 minutos e exit code 1.
+
+A divergência visual de Compromisso Mobile-360 registrou 1.286 pixels e não foi reproduzida em seis retestes consecutivos, 1/1 e 5/5. A divergência é encerrada por não reprodução consistente, com causa indeterminada.
+
+Os erros 07 e 08 permanecem encerrados funcionalmente em definitivo pelo proprietário. Não reabrir investigação do toque externo. Os resultados automatizados reprovados permanecem registrados sem conversão em aprovações.
+
+O consolidado original é 1189/1192 (99,75%). Considerando o reteste de Compromisso, o consolidado é 1190/1192 (99,83%). CPD-09 permanece aberta exclusivamente para homologação acumulada Android e encerramento definitivo. Valores DF3 desconhecidos permanecem em branco.
+
+## CPD-09.16.1 — consolidação final da homologação Android
+
+Homologação acumulada Android informada com 6/6 blocos aprovados. ADB autorizado, Appium 4.1.0 disponível e integridade SHA-256 do APK local e instalado confirmada. Os três relatórios identificam o pacote `com.checking.app.test` com identidade confirmada.
+
+- AND01, 16/16 em 24,715 s. `test-evidence/aut-and/2026-12-24T12-46-16-375Z-ebbc6bd3-3fd9-40b8-9c6a-4124d8888d00/report.json`, SHA-256 `830E041C9CE39AB85796E4B199FF52B4E5FD77262183E0E279DBB792B1F67D07`.
+- AND02, 26/26 em 192,977 s. `test-evidence/aut-and/2026-12-24T12-47-17-492Z-a1480c12-4419-4aac-bf7e-326e62bd8e64/report.json`, SHA-256 `691D1E6F9A2B140DF128BC8F3A04DE7CD44E8A205FD2B4BC0DEB597EF978D80C`.
+- SMOKE-ANDROID-01, 11/11 em 9,269 s. `test-evidence/aut-and/2026-12-24T12-50-53-890Z-1b31f073-9736-4fc5-b9c9-48fd1c3ed798/report.json`, SHA-256 `CBC5E17798DFABBB19E9D73C3EE24A0536305CD7E5D6A70F66E9A70E41CACAAF`.
+
+Android consolidado 53/53, sem falhas, erros secundários, timeouts ou estados remotos desconhecidos. Consolidado original CHECK + E2E 1189/1192, ou 1190/1192 considerando o reteste de Compromisso. Agregado com Android 1243/1245, sem deduplicação entre plataformas. Os erros 07 e 08 mantêm encerramento funcional definitivo e seus resultados automatizados históricos inalterados.
+
+PROT-TEST-01 com impacto acumulado N3. CHECK completo, E2E completo Mobile e homologação Android executados. DF3 atual confirmado 11/75, sem atribuir a variação acumulada de 7/74 a 11/75 a uma única execução. CPD-09 tecnicamente preparada para encerramento, aguardando autorização de commit e push.

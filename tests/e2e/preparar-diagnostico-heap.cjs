@@ -60,21 +60,14 @@ function gerar(sondas) {
                 referencia = await medirBloco(page, cdp, "referencia-apos-virada");
                 // Registrar a referencia existente, sem coleta extra neste marco.
                 diagnostico.eventos.push({ etapa: 'referencia-oficial-pos-virada', ciclo: ciclos, timestampRunner: Date.now(), bloco: referencia });`);
-    source = trocar(source, '    } finally {\n        await info.attach("estresse-sessao.json"', `    } finally {
+    source = trocar(source, '    } finally {\n        if (inicioReal !== undefined) {', `    } finally {
         await info.attach('diagnostico-heap.json', { contentType: 'application/json', body: JSON.stringify(diagnostico, null, 2) });
-        await info.attach("estresse-sessao.json"`);
+        if (inicioReal !== undefined) {`);
     new vm.Script(source); // Somente compilacao, sem executar cenario ou navegador.
     return source;
 }
 function gerarPreVirada(transporte) {
-    // Mesma primeira fase oficial, inclusive pausas, GC e assercoes. So o
-    // transporte das consultas dos ciclos muda; a base e independente dele.
-    const fonte = fonteIsolada();
-    const inicioVirada = fonte.indexOf('                const antesVirada = await estadoMonitor(page);');
-    const proximaAmostra = fonte.indexOf('            } else if (decorrido >= proximaAmostra)', inicioVirada);
-    const fimLoop = fonte.indexOf('        decorrido = performance.now() - inicioReal;\n        expect(decorrido)', proximaAmostra);
-    if (inicioVirada < 0 || proximaAmostra < 0 || fimLoop < 0) throw Error('Fase oficial mudou; revisar recorte');
-    let copia = fonte.slice(0, inicioVirada) + '                break;\n' + fonte.slice(proximaAmostra, fimLoop);
+    let copia = fonteIsolada();
     copia = trocar(copia, 'Estresse: sessao integrada mobile de dez minutos', 'Diagnostico pre-virada: ' + transporte);
     const leitura = 'ids => Object.fromEntries(ids.map(id => [id, window.CheckData.listar(id)]))';
     const consulta = '    const consultar = () => page.evaluate(' + leitura + ', ids);';
@@ -85,29 +78,32 @@ function gerarPreVirada(transporte) {
         if (resposta.exceptionDetails || !resposta.result.value) throw Error('Consulta integral CDP falhou');
         return resposta.result.value;
     }`;
-    copia = trocar(copia, consulta, consulta + '\n    const consultarCiclo = ' + alternativa + ';\n    const temposConsultaMs = [];');
-    copia = trocar(copia, '            expect(await consultar(), "IDs, contagens e conteudo originais preservados").toEqual(base);', `
-            const inicioConsulta = performance.now();
-            const atual = await consultarCiclo();
-            temposConsultaMs.push(performance.now() - inicioConsulta);
-            expect(atual, "IDs, contagens e conteudo originais preservados").toEqual(base);`);
-    copia += `
-        expect(excecoes).toEqual([]);
-        expect(fasesHeap).toHaveLength(1);
-        expect(amostras.map(b => b.etapa)).toEqual([
-            'referencia-antes-da-virada', 'sessao-5', 'sessao-9', 'final-antes-da-virada'
-        ]);
-        expect(ciclos).toBe(11);
-    } finally {
+    copia = trocar(copia, consulta, consulta + '\n    const consultarCiclo = ' + alternativa + ';');
+    copia = trocar(copia, '            expect(await consultar(), "IDs, contagens e conteudo originais preservados").toEqual(base);',
+        '            expect(await consultarCiclo(), "IDs, contagens e conteudo originais preservados").toEqual(base);');
+    copia = trocar(copia, '                concluirFase();\n                if (virou) {',
+        '                concluirFase();\n                if (!virou) break;\n                if (virou) {');
+    copia = trocar(copia, '        decorrido = performance.now() - inicioReal;\n        if (telemetria.motivoEncerramento',
+        `        decorrido = performance.now() - inicioReal;
+        if (!virou && fasesHeap.length === 1) {
+            expect(faseAtual.duracaoMs).toBeGreaterThanOrEqual(FASE_MINIMA_MS);
+            expect(faseAtual.blocos).toBeGreaterThanOrEqual(4);
+            expect(faseAtual.intervalos).toBeGreaterThanOrEqual(3);
+            expect(faseAtual.marcosTrabalho.every((n, i, a) => !i || n > a[i - 1])).toBe(true);
+            expect(await consultar()).toEqual(base);
+            telemetria.motivoEncerramento = 'diagnostico pre-virada concluido';
+            telemetria.comparacao = 'inconclusiva ate verificar exposicao temporal e ciclos equivalentes no par CDP/Playwright';
+            return;
+        }
+        if (telemetria.motivoEncerramento`);
+    copia = trocar(copia, '    } finally {\n        if (inicioReal !== undefined) {',
+        `    } finally {
         await info.attach('pre-virada.json', { contentType: 'application/json', body: JSON.stringify({
-            transporte: '${transporte}', navegador: context.browser().version(),
-            origem: '${crypto.createHash('sha256').update(original).digest('hex')}',
-            ciclos, decorrido, cadenciaMs: CADENCIA_MS, temposConsultaMs, blocosFase, fasesHeap, operacoes, excecoes,
-            limite: 'Primeira fase apenas. Comparar callbacks e recursos antes de interpretar o sinal.'
+            transporte: '${transporte}', fonteSHA256: '${crypto.createHash('sha256').update(original).digest('hex')}',
+            ciclos, decorrido, fasesHeap, marcosPorFase, telemetria, operacoes, excecoes,
+            comparacao: 'inconclusiva ate verificar exposicao temporal e ciclos equivalentes no par CDP/Playwright'
         }, null, 2) });
-        await cdp.detach();
-    }
-});`;
+        if (inicioReal !== undefined) {`);
     new vm.Script(copia);
     return copia;
 }
@@ -133,7 +129,7 @@ module.exports = { ...base, testDir: __dirname, testMatch: /heap-(${preVirada ? 
     fs.writeFileSync(path.join(dir, 'manifesto.json'), JSON.stringify({ fonte: originalPath,
         sha256: crypto.createHash('sha256').update(original).digest('hex'), arquivos: Object.keys(fontes),
         duracaoOriginalMs: 600000, cargaOriginal: 900, cadenciaOriginalMs: 30000,
-        diagnostico: preVirada ? { ciclosEsperados: 11, cadenciaMs: 30000, amostras: [0, 5, 9, 11], ordem: ['cdp', 'playwright'] } : null,
+        diagnostico: preVirada ? { cadenciaMs: 30000, ordem: ['cdp', 'playwright'], comparacao: 'inconclusiva sem exposicao e ciclos equivalentes' } : null,
         limites: preVirada
             ? 'Par pre-virada nao oficial. Base inicial comum via page.evaluate; transporte varia apenas nos ciclos. Nao substitui a sessao de dez minutos.'
             : 'Cenarios diagnosticos separados, nao adicionados ao inventario oficial; carga/duracao planejadas e assercoes preservadas. Sondas podem reduzir ciclos dentro da mesma janela temporal.' }, null, 2), { flag: 'wx' });

@@ -666,7 +666,7 @@ test('CAL-02.1: radial reutiliza SVGs, resumo, selecao exclusiva e geometria res
     assert.equal(h.win.listeners.resize.length, 1);
 });
 
-test('CAL-02.1: teclado, foco, Voltar e bloqueio de acionamentos concorrentes', () => {
+test('CAL-02.1: teclado, foco, Voltar e acionamentos durante transicoes', async () => {
     const h = setup({ mobile: true }); h.select('2026-12-09');
     let lateral = true, fechamentos = 0;
     const retorno = { menuAberto: () => lateral, fecharMenu: () => { lateral = false; fechamentos++; }, retornarInicio() {} };
@@ -676,10 +676,34 @@ test('CAL-02.1: teclado, foco, Voltar e bloqueio de acionamentos concorrentes', 
     const opcoes = menu.querySelectorAll('.check-radial-item');
     assert.equal(h.document.querySelector('.check-calendario-acao'), null);
     menu.getAnimations = () => [{ playState: 'running', transitionProperty: 'transform' }];
-    toggle.click(); opcoes[4].click();
-    assert.equal(menu.classList.contains('is-open'), true);
+    opcoes[4].click();
     assert.equal(h.document.querySelector('select').value, ''); assert.equal(h.navigation.length, 0);
+    toggle.click();
+    assert.equal(menu.classList.contains('is-open'), false);
+    assert.equal(toggle.attributes['aria-expanded'], 'false');
+    opcoes[4].click();
+    assert.equal(h.document.querySelector('select').value, ''); assert.equal(h.navigation.length, 0);
+    toggle.click();
+    assert.equal(menu.classList.contains('is-open'), true);
+    assert.equal(toggle.attributes['aria-expanded'], 'true');
+    opcoes[4].click();
+    assert.equal(h.document.querySelector('select').value, ''); assert.equal(h.navigation.length, 0);
+    let concluir;
+    const finished = new Promise(resolve => { concluir = resolve; });
+    menu.getAnimations = () => menu.classList.contains('is-open') ? [] : [{ playState: 'running', transitionProperty: 'transform', finished }];
+    opcoes[0].click();
+    assert.equal(menu.classList.contains('is-open'), false); assert.equal(h.navigation.length, 0);
+    toggle.click();
+    assert.equal(menu.classList.contains('is-open'), true);
+    concluir();
+    await Promise.all([finished]);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(menu.classList.contains('is-open'), true);
+    assert.equal(h.document.querySelector('.check-radial-overlay').hidden, false);
+    assert.equal(h.navigation.length, 0);
     menu.getAnimations = () => [];
+    h.document.querySelector('select').value = '';
+    h.document.querySelector('select').fire('change');
     h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'End'}); assert.equal(opcoes[4].attributes['aria-checked'], 'false'); assert.equal(opcoes[4].focused, true);
     h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'ArrowRight'}); assert.equal(h.document.activeElement, opcoes[0]);
     h.document.querySelector('.check-radial-overlay').fire('keydown', {key:'ArrowLeft'}); assert.equal(h.document.activeElement, opcoes[4]);
