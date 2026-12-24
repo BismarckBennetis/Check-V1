@@ -89,12 +89,75 @@
 
         link.rel = "noopener";
 
+        var capacitor = typeof window !== "undefined" && window.Capacitor;
+        if (capacitor && typeof capacitor.isNativePlatform === "function" &&
+            typeof capacitor.getPlatform === "function" &&
+            capacitor.isNativePlatform() && capacitor.getPlatform() === "android") {
+            var salvando = false;
+            link.addEventListener("click", async function (evento) {
+                evento.preventDefault();
+                if (salvando) return;
+                salvando = true;
+                try {
+                    var plugin = capacitor.Plugins && capacitor.Plugins.ComprovantesDownload;
+                    if (!plugin || typeof plugin.salvar !== "function") {
+                        throw new Error("Salvamento indisponível nesta versão do aplicativo.");
+                    }
+                    await plugin.salvar({ nome: link.download, mime: partes[1], dados: partes[2] });
+                } catch (erro) {
+                    window.alert(erro && erro.message || "Não foi possível salvar o comprovante.");
+                } finally {
+                    salvando = false;
+                }
+            });
+        }
+
         return link;
     }
+
+    var iconeComprovante = `
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                    fill="none" stroke="#65ef96" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M6 3 H14 L20 9 V21 H6 Z"/>
+                    <path d="M14 3 V9 H20"/>
+                    <path d="M9 13 H17"/>
+                    <path d="M9 17 H15"/>
+                </svg>
+            `;
+
+    var iconeEditar = `
+                <svg width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="#65ef96" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M15 5 L19 9"/>
+                    <path d="M4 20 L5 15 L16 4
+                            Q18 2 20 4
+                            Q22 6 20 8
+                            L9 19 Z"/>
+                </svg>
+            `;
+
+    var iconeExcluir = `
+            <svg width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M3 6 H21"/>
+                <path d="M8 6 V3 H16 V6"/>
+                <path d="M5 6 L6 21 H18 L19 6"/>
+                <path d="M10 10 V17"/>
+                <path d="M14 10 V17"/>
+            </svg>
+        `;
 
     function criarRegistroFinanceiro(registro, manager) {
         exigirDependencias();
 
+        var mobile = typeof matchMedia === "function" && matchMedia("(max-width: 652px)").matches;
+        var despesaMobile = registro.tipo === "despesa" && mobile;
         var hoje = dependencias.obterDataHoje();
         var artigo = dependencias.elemento("article", "check-record check-financial-record");
         artigo.dataset.recordId = registro.id;
@@ -105,7 +168,16 @@
         if (registro.tipo !== "receita") {
             var estado = registro.pago ? "Paga" : (registro.data < hoje ? "Atrasada" : "Pendente");
             artigo.dataset.estado = estado;
-            cabecalho.appendChild(dependencias.elemento("span", "check-record-state", estado));
+            var indicador = dependencias.elemento("span", "check-record-state", despesaMobile ? "" : estado);
+            if (despesaMobile) {
+                var trajeto = registro.pago ? "m8 12 2.5 2.5 5.5-5.5" : "m9 9 6 6M15 9l-6 6";
+                indicador.insertAdjacentHTML("afterbegin",
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+                    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+                    '<circle cx="12" cy="12" r="9"/><path d="' + trajeto + '"/></svg>');
+                indicador.appendChild(dependencias.elemento("span", "check-record-state-text", estado));
+            }
+            cabecalho.appendChild(indicador);
         }
         artigo.appendChild(cabecalho);
         var meta = dependencias.elemento(
@@ -147,21 +219,32 @@
         `);
 
         } else {
-            meta.textContent =
-                registro.tipo.charAt(0).toUpperCase() +
-                registro.tipo.slice(1) +
-                " · " + dependencias.formatarData(registro.data);
-            var parcela = descreverParcela(registro);
-            if (parcela) meta.appendChild(dependencias.elemento("span", "check-record-parcela", parcela));
+            var parcela = descreverParcela(registro, despesaMobile);
+            if (despesaMobile) {
+                var tiposMobile = { avista: "Único", mensal: "Fixo" };
+                meta.appendChild(dependencias.elemento("span", parcela ? "check-record-parcela" : "",
+                    parcela || tiposMobile[registro.tipoLancamento] || "Tipo não identificado"));
+                var vencimento = dependencias.elemento("span", "",
+                    "Vencimento: " + dependencias.formatarData(registro.data));
+                vencimento.insertAdjacentHTML("afterbegin",
+                    '<svg width="16" height="16" viewBox="0 0 512 512" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg>');
+                meta.appendChild(vencimento);
+            } else {
+                meta.textContent =
+                    registro.tipo.charAt(0).toUpperCase() +
+                    registro.tipo.slice(1) +
+                    " · " + dependencias.formatarData(registro.data);
+                if (parcela) meta.appendChild(dependencias.elemento("span", "check-record-parcela", parcela));
+            }
         }
 
         var valor = dependencias.elemento(
             "strong",
             "check-record-amount",
-            dependencias.formatarMoeda(registro.valorCentavos)
+            dependencias.formatarMoeda(despesaMobile ? -Math.abs(registro.valorCentavos) : registro.valorCentavos)
         );
 
-        if (registro.tipo === "receita") {
+        if (registro.tipo === "receita" || despesaMobile) {
             artigo.appendChild(valor);
             artigo.appendChild(meta);
         } else {
@@ -177,13 +260,25 @@
                if (registro.comprovante && registro.tipo === "receita") {
             var linkComprovante = criarLinkComprovante(registro.comprovante);
 
-            if (linkComprovante.href) {
+            if (mobile && linkComprovante.href) {
+                linkComprovante = dependencias.elemento("span", "check-receipt-link", "1 COMPROVANTE");
+            } else if (linkComprovante.href) {
     linkComprovante.textContent = "1 COMPROVANTE";
     linkComprovante.title = "Baixar comprovante";
 }
 
             artigo.appendChild(linkComprovante);
 
+        } else if (registro.comprovante && despesaMobile) {
+            var linkMobile = criarLinkComprovante(registro.comprovante);
+            if (linkMobile.href) {
+                linkMobile = dependencias.elemento("span", "check-receipt-link", "1 COMPROVANTE");
+                linkMobile.insertAdjacentHTML("afterbegin",
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+                    '<path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 13l2 2 4-4"/></svg>');
+            }
+            artigo.appendChild(linkMobile);
         } else if (registro.comprovante) {
             var recibo = dependencias.elemento("div", "check-record-receipt");
             recibo.appendChild(criarLinkComprovante(registro.comprovante));
@@ -196,27 +291,24 @@
             recibo.appendChild(removerComprovante);
             artigo.appendChild(recibo);
         } else {
-            artigo.appendChild(dependencias.elemento(
+            var semComprovante = dependencias.elemento(
                 "p",
                 "check-record-receipt-empty",
-                "Sem comprovante"
-            ));
+                mobile ? "Sem Comprovante" : "Sem comprovante"
+            );
+            if (despesaMobile) {
+                semComprovante.insertAdjacentHTML("afterbegin",
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+                    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+                    '<path d="M6 3h8l4 4v14H6z M14 3v4h4 M9.5 11l5 5m0-5-5 5"/></svg>');
+            }
+            artigo.appendChild(semComprovante);
         }
 
         if (registro.tipo === "receita") {
             var comprovante = artigo.lastElementChild;
 
-            comprovante.insertAdjacentHTML("afterbegin", `
-                <svg width="16" height="16" viewBox="0 0 24 24"
-                    fill="none" stroke="#65ef96" stroke-width="1.6"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M6 3 H14 L20 9 V21 H6 Z"/>
-                    <path d="M14 3 V9 H20"/>
-                    <path d="M9 13 H17"/>
-                    <path d="M9 17 H15"/>
-                </svg>
-            `);
+            comprovante.insertAdjacentHTML("afterbegin", iconeComprovante);
 
             meta.appendChild(comprovante);
         }
@@ -246,18 +338,7 @@
             botaoEditar.setAttribute("aria-label", "Editar receita");
             botaoEditar.title = "Editar receita";
 
-            botaoEditar.innerHTML = `
-                <svg width="20" height="20" viewBox="0 0 24 24"
-                    fill="none" stroke="#65ef96" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="M15 5 L19 9"/>
-                    <path d="M4 20 L5 15 L16 4
-                            Q18 2 20 4
-                            Q22 6 20 8
-                            L9 19 Z"/>
-                </svg>
-            `;
+            botaoEditar.innerHTML = iconeEditar;
         }
         acoes.appendChild(dependencias.criarBotao("Excluir", "check-record-action check-record-delete", null));
         acoes.lastElementChild.dataset.checkAction = "excluir";
@@ -267,21 +348,19 @@
         botaoExcluir.setAttribute("aria-label", "Excluir receita");
         botaoExcluir.title = "Excluir receita";
 
-        botaoExcluir.innerHTML = `
-            <svg width="20" height="20" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">
-                <path d="M3 6 H21"/>
-                <path d="M8 6 V3 H16 V6"/>
-                <path d="M5 6 L6 21 H18 L19 6"/>
-                <path d="M10 10 V17"/>
-                <path d="M14 10 V17"/>
-            </svg>
-        `;
+        botaoExcluir.innerHTML = iconeExcluir;
     }
 
         artigo.appendChild(acoes);
+        if (despesaMobile) {
+            [["editar", "Editar", iconeEditar.replace("#65ef96", "currentColor")],
+                ["excluir", "Excluir", iconeExcluir]].forEach(function (acao) {
+                var botao = acoes.querySelector('[data-check-action="' + acao[0] + '"]');
+                botao.setAttribute("aria-label", acao[1]);
+                botao.title = acao[1];
+                botao.innerHTML = acao[2];
+            });
+        }
         return artigo;
     }
 
@@ -295,10 +374,12 @@
             if (!registro || registro.tipo === "receita" || registro.pago) return;
             var alvo = cartao.querySelector(".check-record-state");
             var texto = registro.data < hoje ? "Atrasada" : "Pendente";
-            if (alvo && alvo.textContent !== texto) {
-            alvo.textContent = texto;
-            cartao.dataset.estado = texto;
-        }
+            if (!alvo) return;
+            var rotulo = alvo.querySelector(".check-record-state-text") || alvo;
+            if (rotulo.textContent !== texto) {
+                rotulo.textContent = texto;
+                cartao.dataset.estado = texto;
+            }
         });
     }
 
@@ -531,13 +612,14 @@
         return linha;
     }
 
-    function descreverParcela(registro) {
+    function descreverParcela(registro, rotuloMobile) {
         if (registro.tipoLancamento !== "parcelado") return "";
         if (registro.grupoParcelamentoId && Number.isSafeInteger(registro.numeroParcela) &&
             Number.isSafeInteger(registro.quantidadeParcelas) && registro.numeroParcela >= 1 &&
             registro.numeroParcela <= registro.quantidadeParcelas) {
-            return "Parcela: " + registro.numeroParcela + " de " + registro.quantidadeParcelas;
+            return (rotuloMobile ? "Parcelado: " : "Parcela: ") + registro.numeroParcela + " de " + registro.quantidadeParcelas;
         }
+        if (rotuloMobile) return "Parcelado";
         return "Parcela: posição não identificada" +
             (Number.isSafeInteger(registro.quantidadeParcelas) ? " · total " + registro.quantidadeParcelas : "");
     }

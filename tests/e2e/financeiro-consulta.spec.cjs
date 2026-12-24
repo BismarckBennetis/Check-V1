@@ -33,7 +33,7 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
     await inicio.locator(".botao-detalhes").click();
     const painel = page.locator("#painel-financeiro");
     const barra = painel.getByRole("group", { name: "Consulta financeira" });
-    const calendario = barra.getByRole("button", { name: /^Selecionar competência:/ });
+    const calendario = barra.locator('input[type="date"]');
     const receitas = barra.getByRole("button", { name: "Receitas" });
     const despesas = barra.getByRole("button", { name: "Despesas" });
     const dialogo = page.locator(".financeiro-consulta-dialog");
@@ -42,9 +42,9 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
     const ler = () => page.evaluate(() => CheckData.listar("financeiro"));
     const saldo = painel.locator('[data-campo-financeiro="campo-1"] .financeiro-campo-personalizado__value');
     const escolherMes = async nome => {
-        await calendario.click();
-        await dialogo.getByRole("button", { name: nome, exact: true }).click();
-        await expect(dialogo).not.toBeVisible();
+        const datas = { "novembro de 2026": "2026-11-24", "dezembro de 2026": "2026-12-24",
+            "janeiro de 2027": "2027-01-24", "fevereiro de 2027": "2027-02-24" };
+        await calendario.fill(datas[nome]);
     };
     await expect(calendario).toHaveAccessibleName("Selecionar competência: 2026-12");
     await expect(despesas).toHaveAttribute("aria-pressed", "true");
@@ -54,7 +54,7 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
         );
         await Promise.all(animacoes.map(a => a.finished));
     });
-    expect(await barra.locator("button").evaluateAll(botoes => {
+    expect(await barra.locator(":scope > .financeiro-consulta-calendario, :scope > button").evaluateAll(botoes => {
         const caixas = botoes.map(botao => botao.getBoundingClientRect());
         return caixas.length === 4 && caixas.every((caixa, i) =>
             caixa.height >= 44 && caixa.top === caixas[0].top &&
@@ -83,13 +83,15 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
 
     await escolherMes("novembro de 2026");
     await expect(saldo).toHaveText(/200,00/);
+    await calendario.fill("2026-11-03");
+    await expect(saldo).toHaveText(/200,00/);
     await escolherMes("janeiro de 2027");
     expect(await ids()).toEqual([]);
     await expect(ordem).toHaveText("Menor valor");
     await expect(receitas).toHaveAttribute("aria-pressed", "true");
     expect(await ler()).toEqual(dados.antes);
     await expect(painel.locator('.financeiro-grafico__coluna[aria-pressed="true"]')).toHaveAccessibleName(/^Jan.*2027/i);
-    for (const seletor of [calendario, ordem]) {
+    for (const seletor of [ordem]) {
         await seletor.click();
         await expect(dialogo).toBeVisible();
         await page.evaluate(() => CheckAndroidBack.voltar());
@@ -101,7 +103,7 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
     const [janeiro, fevereiro] = dados.serie;
     expect(await ids()).toEqual([janeiro.id]);
     const card = painel.locator('[data-record-id="' + janeiro.id + '"]');
-    await expect(card.locator(".check-record-parcela")).toHaveText("Parcela: 1 de 2");
+    await expect(card.locator(".check-record-parcela")).toHaveText("Parcelado: 1 de 2");
     await card.locator('[data-check-action="alternar-pagamento"]').click();
     await page.locator(".financeiro-pagamento-dialog").getByRole("button", { name: "Pagar", exact: true }).click();
     await expect(calendario).toHaveAccessibleName("Selecionar competência: 2027-01");

@@ -14380,6 +14380,7 @@ svg[aria-label="Sem horário"] {
   }
 
   .financeiro-consulta > button,
+  .financeiro-consulta > .financeiro-consulta-calendario,
   .financeiro-consulta-dialog button {
     min-height: 44px;
     padding: 4px 6px;
@@ -14391,9 +14392,24 @@ svg[aria-label="Sem horário"] {
   }
 
   .financeiro-consulta > .financeiro-consulta-calendario {
+    position: relative;
     display: grid;
     place-items: center;
     color: #41ed86;
+  }
+
+  .financeiro-consulta-data {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .financeiro-consulta-calendario:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 
   .financeiro-consulta > .financeiro-consulta-receita {
@@ -14462,5 +14478,194 @@ svg[aria-label="Sem horário"] {
   .financeiro-consulta-dialog [aria-pressed="true"] {
     border-color: #41ed86;
     color: #72ffc0;
+  }
+}
+
+/* CPD-08.6.2 — Cartões de despesa de Meus Planos. */
+@media (max-width: 652px) {
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] {
+    --despesa-acento: #ff6973;
+    border: 1px solid rgba(255, 105, 115, .35);
+    border-radius: 16px;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #260c12, #19070b 45%, #100407);
+    box-shadow: inset 0 1px 3px #ffb2bd16, inset 0 -1px 3px #5e192759, 0 4px 8px #0005;
+    min-width: 0;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-header h3 {
+    position: relative;
+    padding-left: 23px;
+    min-width: 0;
+    color: #edf5ef;
+    font: 700 20px/1.2 "Segoe UI", sans-serif;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-header h3::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+    background: var(--despesa-acento);
+    box-shadow: 0 0 6px #ff697359;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-state svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"]:not([data-estado="Paga"]) .check-record-state {
+    color: var(--despesa-acento);
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"][data-estado="Paga"] .check-record-state {
+    color: #65ef96;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border: 1px solid #81404e;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #41202a, #2d131c);
+    box-shadow: inset 0 1px 4px #ff697314;
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-meta > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-meta > * + * {
+    border-left: 1px solid #ff69734d;
+    padding-left: 8px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-meta svg {
+    flex: none;
+    color: var(--despesa-acento);
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] :is(.check-record-description, .check-receipt-link) {
+    color: #edf5ef;
+    overflow-wrap: anywhere;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-receipt-empty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline-start: 8px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #bd939d;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-receipt-empty svg {
+    flex: 0 0 14px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] > .check-receipt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: 8px;
+    min-height: 24px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #65ef96;
+    background: transparent;
+    border: 0;
+    text-decoration: none;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] > .check-receipt-link svg {
+    flex: 0 0 14px;
+    color: var(--despesa-acento);
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] > a.check-receipt-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-amount {
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    margin: 6px 0 0;
+    padding: 5px 12px;
+    border: 1px solid #a34c5a;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #51232e, #35151e);
+    box-shadow: inset 0 2px 6px #ff69731f;
+    color: var(--despesa-acento);
+    font: 700 26px/1.2 "Segoe UI", sans-serif;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 40px 40px;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, #a52d40 20%, #ff6973 50%, #a52d40 80%, transparent) 1;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"][data-estado="Paga"] .check-record-actions {
+    grid-template-columns: minmax(0, 1fr) 40px 40px;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-actions > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 5px 4px;
+    border: 1px solid #38794e;
+    border-top-color: #72ad85;
+    border-radius: 10px;
+    background: linear-gradient(#19482d, #0b2416);
+    box-shadow: inset 0 2px 6px #6cdd911f, 0 3px 7px #0005;
+    color: #edf5ef;
+    font: 600 11px/1.2 "Segoe UI", sans-serif;
+    white-space: normal;
+  }
+
+  .meus-planos-painel[data-painel="financeiro"] .check-financial-record[data-tipo="despesa"] .check-record-actions > [data-check-action="excluir"] {
+    border-color: #8c3945;
+    background: linear-gradient(#48202a, #240b12);
+    box-shadow: inset 0 2px 6px #ff6c841f, 0 3px 7px #0005;
+    color: var(--despesa-acento);
   }
 }

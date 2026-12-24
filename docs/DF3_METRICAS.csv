@@ -178,3 +178,12 @@ AUT-AND-01.5.35.18;10;56;;;;;;;;;;;;;;Divergencia visual confirmada - causa inde
 AUT-AND-01.5.35.30;12;57;;;;;;;;;;;;;;Artefato corrigido em CSS Mobile - nao homologado;capturas da .28 e inspecao local;Sem CHECK E2E ou build;4000;1500;0.38;;Estimativa textual aproximada a 4 caracteres por token - imagens nao quantificadas;;1;
 CPD-08.5.8;18;57;;31;60;;13;3;;;;;;;;Implementada - validacao e homologacao pendentes;inspecao local;GPT-6.2 SOL Medio solicitado - efetivo nao confirmado - base 07b35ae;11500;6500;0.57;;Estimativa textual aproximada a 4 caracteres por token;;;
 CPD-08.5.8.1;31;60;;33;60;;2;0;;;;;;;;Duas causas corrigidas - CHECK pendente;operador e inspecao local;573/578 anterior - sem testes;2400;1200;0.50;;Estimativa textual a cerca de 4 caracteres por token;;2;
+CPD-08.6.2;0;60;;;;;;;;;;;;;;Aparencia implementada - nao homologada;inspecao local;Base 71ab2ab - GPT-6.2 SOL Baixo solicitado e nao confirmado;7100;5600;0.79;;Estimativa textual a cerca de 4 caracteres por token;;;
+CPD-08.6.3;;;;;;;;;;;;;;;;Refinamento implementado - nao homologado;inspecao local;SOL Baixo solicitado - sem testes;4200;3000;0.71;;Estimativa textual a cerca de 4 caracteres por token;;;
+CPD-08.6.10;;;;;;;;;;;;;;;;Apresentacao localizada - nao homologada;inspecao local;;1800;1100;0.61;;Estimativa textual aproximada a 4 caracteres por token;;;
+CPD-08.6.14;16;62;;;;;;;;;;;;;;Reprovacao fisica tratada - homologacao pendente;operador e inspecao local;;3000;2100;0.70;;Estimativa textual aproximada a 4 caracteres por token;;1;
+CPD-08.6.17;;;;;;;;;;;;;;;;Rotulos ajustados - validacao nao autorizada;inspecao local;;1700;950;0.56;;Estimativa textual aproximada a 4 caracteres por token;;;
+CPD-08.6.18;;;;;;;;;;;;;;;;Download SAF implementado - nao homologado;falha fisica informada e inspecao local;Sem testes build ou instalacao;5900;4200;0.71;;Estimativa textual aproximada a 4 caracteres por token - logs separados;;;
+CPD-08.6.19;;;;;;;;;;;;;;;;Implementacao local nao homologada;inspecao estatica;Sem testes check build ou instalacao;;;;;;modelo effort contexto e volumes indisponiveis;;;
+CPD-08.6.21;;;;;;;;;;;;;;;;Diagnostico concluido com ressalvas;Appium W3C MediaStore e capturas;Sem alteracao de producao ou reexecucao de suites historicas;;;;;;DF3 e volumes indisponiveis;;;
+CPD-08.8.1;28;69;;30;69;;2;0;;;;;;;;Auditoria concluida;operador;DF3 observado em pontos percentuais; demais dados indisponiveis;;;;;;;;;

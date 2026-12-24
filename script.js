@@ -1842,14 +1842,16 @@ function limitarValor(valor, minimo, maximo) {
             ];
             var ordem = ordens[0];
             var tipo = "despesa";
-            var calendario = criarBotao("", "financeiro-consulta-calendario", function () {
-                var meses = criarMesSelect("", "Competência", "mes-completo-ano", null, manager.filter, manager.filter);
-                var itens = Array.from(meses.options, function (mes) {
-                    return { text: mes.title, value: mes.value };
-                });
-                abrir(calendario, "Selecionar competência", itens, manager.filter, manager.selecionarCompetenciaFinanceira);
-            });
+            var calendario = elemento("label", "financeiro-consulta-calendario");
             calendario.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg>';
+            var dataConsulta = document.createElement("input");
+            dataConsulta.type = "date";
+            dataConsulta.className = "financeiro-consulta-data";
+            dataConsulta.addEventListener("change", function () {
+                if (dataConsulta.value) manager.selecionarCompetenciaFinanceira(dataConsulta.value.slice(0, 7));
+                else dataConsulta.value = manager.filter + "-01";
+            });
+            calendario.appendChild(dataConsulta);
             var receitas = criarFiltro("Receitas", "receita");
             var despesas = criarFiltro("Despesas", "despesa");
             var ordenar = criarBotao(ordem.text, "financeiro-consulta-ordem", function () {
@@ -1859,7 +1861,6 @@ function limitarValor(valor, minimo, maximo) {
                     manager.render();
                 });
             });
-            calendario.setAttribute("aria-haspopup", "dialog");
             ordenar.setAttribute("aria-haspopup", "dialog");
 
             function criarFiltro(nome, valor) {
@@ -1870,7 +1871,8 @@ function limitarValor(valor, minimo, maximo) {
             }
 
             manager.filtrarConsultaMobile = function (registros) {
-                calendario.setAttribute("aria-label", "Selecionar competência: " + manager.filter);
+                dataConsulta.setAttribute("aria-label", "Selecionar competência: " + manager.filter);
+                dataConsulta.value = manager.filter + "-01";
                 receitas.setAttribute("aria-pressed", String(tipo === "receita"));
                 despesas.setAttribute("aria-pressed", String(tipo === "despesa"));
                 return registros.filter(function (registro) {

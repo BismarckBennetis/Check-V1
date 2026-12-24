@@ -406,7 +406,7 @@ test('CPD-08.5.3: serie mensal ordinal pagamento reversao e reload independentes
  const card=id=>painel.locator('[data-record-id="'+id+'"]');
  const indicadores=async esperado=>expect(await page.locator('#painel-financeiro .financeiro-campo-personalizado__value').evaluateAll(ns=>ns.map(n=>Number(n.textContent.replace(/[^0-9-]/g,''))))).toEqual(esperado);
  for(let i=0;i<3;i++){
-  await abrirCompetenciaAtualCpd0853(page,vencimentos[i]);await expect(card(serie[i].id).locator('.check-record-parcela')).toHaveText('Parcela: '+(i+1)+' de 3');
+  await abrirCompetenciaAtualCpd0853(page,vencimentos[i]);await expect(card(serie[i].id).locator('.check-record-parcela')).toHaveText('Parcelado: '+(i+1)+' de 3');
   await expect(painel.locator('.check-record')).toHaveCount(1);await indicadores([i === 0 ? 0 : -10000*i,10000,0,10000]);
   const antesDoPagamento=await page.evaluate(()=>CheckData.listar('financeiro'));
   await card(serie[i].id).locator('[data-check-action="alternar-pagamento"]').click();const popup=page.locator('.financeiro-pagamento-dialog');
@@ -429,7 +429,7 @@ test('CPD-08.5.3: serie mensal ordinal pagamento reversao e reload independentes
  await card(serie[2].id).locator('[data-check-action="editar"]').click();await form.locator('#financeiro-situacao-visual').selectOption('pendente');await form.getByRole('button',{name:'Salvar registro financeiro',exact:true}).click();
  await page.locator('.financeiro-pagamento-dialog').getByRole('button',{name:'Confirmar',exact:true}).click();await indicadores([-20000,10000,0,10000]);
  const depois=await page.evaluate(()=>CheckData.listar('financeiro'));expect(depois).toHaveLength(3);expect(depois.slice(0,2)).toEqual(antes.slice(0,2));expect(depois[2].pago).toBe(false);expect(depois[2].comprovante).toBeNull();expect(depois.map(r=>r.numeroParcela)).toEqual([1,2,3]);
- await abrirCompetenciaAtualCpd0853(page,vencimentos[1]);await expect(card(serie[1].id).locator('.check-record-parcela')).toHaveText('Parcela: 2 de 3');
+ await abrirCompetenciaAtualCpd0853(page,vencimentos[1]);await expect(card(serie[1].id).locator('.check-record-parcela')).toHaveText('Parcelado: 2 de 3');
  expect(await page.evaluate(()=>CheckData.listar('financeiro'))).toEqual(depois);await indicadores([-20000,10000,10000,0]);
 });
 

@@ -112,8 +112,8 @@ class PanelNode {
             this.textContent = '';
             return;
         }
-        assert.equal(this.tagName, 'BUTTON');
         const calendarioFinanceiro = this.classList.contains('financeiro-consulta-calendario');
+        assert.equal(this.tagName, calendarioFinanceiro ? 'LABEL' : 'BUTTON');
         assert.ok(calendarioFinanceiro || this.classList.contains('rotina-agenda-retorno'));
         const markup = calendarioFinanceiro
             ? value.match(/^<svg\s+([^>]+)>(<use href="#icone-calendario-confirmacao"\s*\/>)<\/svg>$/)

@@ -1663,3 +1663,123 @@ Marcar paga seguido de Pagar realiza pagamento direto. O aviso adicional de aus�
 Nenhuma alteração da regra de negócio foi necessária.
 ### Aceite técnico
 Homologação aprovada no escopo executado. CHECK 578/578 e E2E direcionado consolidado 70/70. A regressão integral permanece obrigatória antes do encerramento da CPD-08.
+
+## CPD-08.6.2 — Cartões de despesas Mobile
+
+Base feat/android-apk / 71ab2ab. A apresentação Mobile reutiliza os SVGs de edição, exclusão e comprovante e o símbolo de calendário existente. O valor usa o formatador BRL com centavos negativos apenas na exibição. O container, o título e a faixa informativa seguem as dimensões da receita; o valor mantém raio 12px e largura intrínseca limitada (sem a margem fixa da receita), para suportar valores extensos. Divisória e padding das ações seguem o alinhamento homologado, com colunas compactas e os estados calculados pelo renderer. Sem alterações de handlers, atributos de ação ou dados.
+
+Validação do operador (0/4 aprovados; 4 pendentes):
+- D01 — Meus Planos → Financeiro Mobile-360/390, com parcela pendente de título e valor extensos: abrir o painel e aguardar a rotação; verificar quatro ações na mesma linha, sinal único, estado vermelho, ordinal, descrição e ausência de corte.
+- D02 — Mesmo local, com despesa paga, prioritária e com comprovante: verificar três ações, estado verde, download e remoção do comprovante existentes, sem reversão direta. Alternar prioridade e conferir o ID da despesa.
+- D03 — Mesmo local, com despesa atrasada sem comprovante e uma receita: conferir o estado vermelho e alternar para Receitas; comparar o cartão de receita com a referência homologada, sem substituir snapshots.
+- D04 — Com duas despesas no painel: abrir pagamento, edição e confirmação de exclusão, cancelar e conferir que o registro e sua parcela irmã não mudaram. Back e persistência não tiveram mudanças nesta etapa.
+
+Comandos para o operador, em sequência:
+
+```powershell
+npm.cmd run check
+# Após aprovação do CHECK:
+$evidencia = Join-Path 'test-evidence' ('CPD-08.6.2-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $evidencia -ErrorAction Stop | Out-Null
+$env:PLAYWRIGHT_JSON_OUTPUT_FILE = Join-Path $evidencia 'resultado.json'
+try {
+    npx.cmd playwright test financeiro-cartoes.spec.cjs financeiro-integridade.spec.cjs --project=Mobile-360 --project=Mobile-390 --output "$evidencia/artefatos" --reporter=list,json
+} finally {
+    Remove-Item Env:PLAYWRIGHT_JSON_OUTPUT_FILE
+}
+```
+
+## CPD-08.6.3 — Identificação e situação visual da despesa
+
+Reutilizar a validação do ordinal e conservar o seletor check-record-parcela; alterar só a apresentação Mobile. Testes dos cartões, consulta e integridade foram adaptados. Antes de homologar, operador executa CHECK e os três specs em Mobile-360/390 em saída exclusiva, seguindo o roteiro da CPD-08.6.2 (incluir financeiro-consulta.spec.cjs). Confirmar superfícies, quebra da faixa e ícones após a animação, sem atualizar snapshots.
+
+## CPD-08.6.10 — Estado vazio do comprovante
+
+Manter o parágrafo existente, com ícone decorativo apenas nas despesas Mobile, sem contêiner ou lógica adicional. [Estado](CHECKPOINT.md#cpd-08610--sem-comprovante-em-despesas-mobile).
+
+## CPD-08.6.14 — Link único no cartão de despesa
+
+Reutilizar criarLinkComprovante, sem mudar validação, conteúdo ou nome de download. Remoção apenas por Editar no Mobile; manter os handlers compartilhados. [Estado](CHECKPOINT.md#cpd-08614--comprovante-no-cartão-de-despesa-mobile).
+
+## CPD-08.6.17 — Rótulo e download de despesas Mobile
+
+Mesmo rótulo visual de receita para arquivo válido, mantendo a identidade vermelha do ícone da despesa e o download direto já validado pelo renderer.
+
+
+## CPD-08.6.18 — Download nativo de comprovantes no Android
+
+O CheckData guarda o nome e o conteúdo base64 em data URL no localStorage. O renderer valida o formato e monta a âncora download; antes não havia destino ou gravador nativo para esses bytes na WebView. O toque no Android/Capacitor passa o mesmo conteúdo e MIME ao plugin local, que pede destino via ACTION_CREATE_DOCUMENT, grava os bytes sem recodificar e só confirma após fechamento do stream. Cancelamento não grava; falha é reportada, com tentativa de remover arquivo vazio/parcial. A limitação existente de 1 MB é reaplicada na fronteira nativa; legado acima do limite não é exportado pelo plugin. O provedor pode ajustar nomes repetidos, oferecer destinos distintos ou impedir a limpeza após falha. Documentos exportados para local compartilhado ficam acessíveis conforme o provedor; não são dados internos do aplicativo.
+
+Dois flavors mantêm sandboxes distintos; o plugin não lê a coleção da outra instalação, não obtém permissões de armazenamento amplas e não persiste acesso ao destino. Navegador continua com âncora nativa; arquivos incompatíveis continuam indisponíveis.
+
+### Comandos do operador, somente após autorização
+
+PowerShell na raiz, com JDK/SDK e ADB já configurados:
+
+```powershell
+npm.cmd run check
+if ($LASTEXITCODE -ne 0) { throw 'CHECK falhou' }
+npm.cmd run android:sync
+if ($LASTEXITCODE -ne 0) { throw 'Sync falhou' }
+Push-Location android
+try {
+    .\gradlew.bat :app:assembleHomologacaoDebug
+    if ($LASTEXITCODE -ne 0) { throw 'Build de homologação falhou' }
+} finally { Pop-Location }
+adb devices -l
+# Substituir pelo serial exibido do aparelho autorizado.
+$serialHomologacao = '<serial-do-aparelho>'
+$apkHomologacao = Resolve-Path 'android/app/build/outputs/apk/homologacao/debug/app-homologacao-debug.apk'
+adb -s $serialHomologacao install -r "$apkHomologacao"
+if ($LASTEXITCODE -ne 0) { throw 'Instalação de homologação falhou; não desinstalar' }
+adb -s $serialHomologacao shell pm path com.checking.app.test
+adb -s $serialHomologacao shell am start -n 'com.checking.app.test/com.checking.app.MainActivity'
+```
+
+### Homologação física — 0/5 aprovados, 5 pendentes
+
+| ID | Local e precondição | Ação | Resultado esperado | Estado/observação |
+|---|---|---|---|---|
+| DL01 | Check.ing Test → Meus Planos → Financeiro, receita e despesa paga com arquivos sintéticos conhecidos | Tocar cada link e salvar em pasta autorizada | Seletor do sistema; após salvar, confirmação; nome/extensão, formato e bytes iguais ao original. Conferir com Get-FileHash -Algorithm SHA256 nos dois arquivos copiados para o computador | Pendente; repetir PDF e imagem |
+| DL02 | Mesmo painel, arquivo disponível | Abrir seletor e pressionar Voltar; depois tentar novamente | Sem mensagem de sucesso ou arquivo criado no cancelamento; retorno ao cartão e nova tentativa funcional | Pendente; Back físico |
+| DL03 | Mesmo painel, cartões sem arquivo e, se houver fixture legada, formato incompatível | Inspecionar e tentar interagir | Sem link de exportação nem seletor; legado incompatível continua indisponível | Pendente; não introduzir dados inconsistentes reais |
+| DL04 | Seletor do sistema com provedor de teste que possa falhar na gravação | Confirmar destino indisponível durante a escrita | Erro, sem sucesso; saída parcial removida quando o provedor permitir. Sem provedor adequado, registrar Bloqueado | Pendente; não interromper armazenamento real |
+| DL05 | Check.ing Test e Check.ing pessoal com dados sintéticos distintos, e Web Mobile | Confirmar pacote de teste; voltar ao app pessoal e ao navegador | Sem mudança na coleção pessoal; navegador mantém download direto. Arquivo exportado ao armazenamento compartilhado não integra a coleção de nenhum flavor | Pendente; não instalar APK pessoal |
+
+## CPD-08.6.19 — MediaStore e separação funcional
+SAF e retorno de Activity removidos; Base64 não entra em Intent nem estado de Activity. O MediaStore seleciona nome disponível para duplicatas; publicação ocorre somente após fechamento do stream. Exclusão de entrada incompleta é tentada em falha, sujeita ao provedor. URI content com permissão temporária de leitura é usada na notificação. Android 24–28 não possui MediaStore.Downloads e retorna indisponibilidade, sem elevar minSdk ou pedir acesso amplo. Ao conceder POST_NOTIFICATIONS na primeira solicitação, a notificação daquele download não é retroativa. Pendente homologação física e adaptação dos testes que esperam download no cartão/SAF; sem testes ou build nesta etapa.
+
+## CPD-08.6.21 — encerramento diagnóstico
+Três toques isolados e três sequências rápidas não reproduziram duplicidade ou ausência de arquivo; seis saídas publicadas tiveram hash idêntico à origem. Confirmação individual em tempo real não foi observada em todas as tentativas; causas históricas permanecem indeterminadas. Abertura por notificação renderizou imagem e PDF em aplicativos externos. Sem alteração de produção ou repetição das suítes históricas; detalhes e limitações no checkpoint.
+
+## CPD-08.7.1 — auditoria e comandos preparados
+O proprietário homologou definitivamente CPD-08.6 e aceitou suas ressalvas, a limitação Android 7–9 e a identidade visual. Não reabrir ocorrências aceitas sem nova evidência. O encerramento de CPD-08.6 não fecha CPD-08: regressão acumulada Mobile integral continua pendente. CHECK 578/578, E2E direcionado 84/84, AND01 16/16, AND02 26/26, Back 8/8 e integridade 10/10 são resultados históricos informados, de execuções distintas; não se comprovou aqui a identidade exata da árvore de cada execução.
+
+Auditoria: alterações acumuladas em renderizadores e CSS Mobile, plugin nativo Android, registro na Activity, permissão de notificação e testes associados; dois arquivos novos ainda não rastreados. Sem novas dependências declaradas; minSdk 24 preservado. Riscos aceitos: Android 7–9 sem download nativo, primeira concessão sem notificação retroativa, falhas históricas não reproduzidas e confirmação individual não observada em todas as tentativas. Exclusão de registros incompletos depende do provedor. Evidências em test-evidence/ são ignoradas pelo Git e exigem backup separado; capturas visuais permanecem em Downloads. Não inferir que git diff inclui arquivos não rastreados. PROT-TEST-01: N1 para esta documentação; N3 para o acumulado, com CHECK e E2E Mobile integral antes do fechamento CPD-08, além de preservar resultados Android homologados.
+
+Comandos preparados para o operador, **não executados** nesta etapa; cada execução Playwright exige autorização posterior e diretório exclusivo:
+
+```powershell
+npm.cmd run check
+if ($LASTEXITCODE -ne 0) { throw 'CHECK falhou; não avançar para E2E.' }
+$evidenciaCPD0871 = Join-Path (Join-Path (Get-Location) 'test-evidence') ('cpd-08-7-1-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $evidenciaCPD0871 -ErrorAction Stop | Out-Null
+$env:PLAYWRIGHT_JSON_OUTPUT_NAME = Join-Path $evidenciaCPD0871 'report.json'
+try {
+    npx.cmd playwright test --project=Mobile-360 --project=Mobile-390 --project=WebKit-Mobile-360 --project=WebKit-Mobile-390 --project=Firefox-Narrow-360 --project=Firefox-Narrow-390 --output (Join-Path $evidenciaCPD0871 'artifacts') --reporter=list,json
+    if ($LASTEXITCODE -ne 0) { throw 'E2E apresentou falha; preservar relatório e artefatos.' }
+} finally { Remove-Item Env:PLAYWRIGHT_JSON_OUTPUT_NAME -ErrorAction SilentlyContinue }
+```
+
+Os seis projetos são os configurados em 360×800/390×844; WebKit e Firefox Narrow têm filtro de cenários na configuração, e Firefox declara isMobile=false apesar do viewport estreito. O comando respeita esses filtros existentes e não altera snapshots. Garantir navegador/dependências já disponíveis e porta 4173 livre; não instalar dependências nem alterar configuração sem autorização. Backup deve incluir test-evidence/ e capturas pertinentes em Downloads.
+
+## CPD-08.7.4.2 — seletor nativo de consulta financeira
+O campo Vencimento existente usa input type=date transparente sobre o controle visual. A consulta Mobile aplica o mesmo mecanismo e usa somente YYYY-MM do valor escolhido, mantendo a consulta mensal integral; cancelar não envia change. A seleção manual segue o handler existente, inclusive atualização do gráfico para a competência selecionada; a divergência de preservação da seleção histórica após virada automática não foi modificada nem decidida. O diálogo de ordenação permanece; não foram alterados o calendário global ou os formulários.
+
+Teste de consulta adaptado ao input e ao mês selecionado por dias distintos; a ação de Back do seletor nativo e cancelamento real não são comprovados por fill e requerem validação física Android. Sem testes ou snapshots executados nesta etapa. Antes de avançar, executar CHECK após autorização e, pelo operador, apenas os testes afetados em Mobile-360/Mobile-390, com saída e JSON exclusivos em test-evidence/. A falha de virada do gráfico deve ser tratada somente após decisão expressa do proprietário.
+
+## CPD-08.7.4.10 — homologação e encerramento da consulta mensal
+O proprietário informou homologação visual aprovada e resultados funcionais aprovados para o calendário nativo Mobile, seguindo Vencimento: qualquer dia consulta o mês inteiro, preservando filtros Receitas/Despesas e ordenações. CHECK 578/578, E2E direcionado 2/2, build e instalação Android aprovados e seis blocos funcionais 6/6; 15/12 e 28/12/2026 produziram quatro registros idênticos na mesma ordem. Filtros mutuamente exclusivos, quatro ordenações 4/4, cancelamento, Voltar nativo e reabertura aprovados; sessão Appium encerrada sem erros reportados. Nenhuma falha funcional comprovada nesta homologação. Aceite visual é do proprietário, sem inspeção independente de imagem pelo ChatGPT; filtros e ordenações foram validados por cliques programáticos no WebView. Resultados repetidos não são somados ao consolidado integral; oito reprovações da regressão E2E integral permanecem pendentes. Fila: B, C, D, A; Grupo B depende de nova autorização. DF3: última referência conhecida 21/67, não consumo atual presumido.
+
+## CPD-08.8.2 — aceite temporário para commit de proteção
+O proprietário aceitou temporariamente as oito falhas para consolidar o progresso em feat/android-apk e autorizou apenas preparar o commit. Permanecem abertas: B gráfico 2; C snapshots 3; D heap 1; A calendário flutuante 2, nessa ordem de retomada. O último consolidado integral informado é CHECK 578/578, E2E 602/610, total 1180/1188 (99,33%). PROT-TEST-01: risco acumulado N3 e dispensa excepcional de novo E2E para este commit de proteção mediante aceite expresso; a dispensa não se estende automaticamente a merge ou deploy. Não equivale a corrigir as falhas, homologar a regressão integral ou autorizar commit, merge, push ou deploy. Auditoria CPD-08.8.1: DF3 PRÉ 28/69, PÓS 30/69, +2/+0 pp conforme proprietário; CPD-08.8.2 PRÉ 30/69 e PÓS indisponível.

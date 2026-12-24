@@ -632,3 +632,42 @@ Validar CHECK, cenários Mobile e Back físico antes de avançar. [Protocolo de 
 ## CPD-08.5.8.1 — CHECK pendente
 
 Confirmar retorno a 578/578 antes de avançar. [Estado](CHECKPOINT.md#cpd-08581--compatibilidade-do-check).
+
+## CPD-08.6.2 — Validação pendente
+
+Confirmar aparência e ações dos cartões em Mobile-360/390 com evidências exclusivas. [Checklist](DECISOES_TECNICAS.md#cpd-0862--cartões-de-despesas-mobile).
+
+## CPD-08.6.3 — Homologação pendente
+
+Validar os rótulos, ícones, contraste visual e quebra da faixa em Mobile-360/390. Nenhum avanço para outra etapa.
+
+## CPD-08.6.10 — Validação visual pendente
+
+Conferir o estado vazio e a preservação dos comprovantes existentes em Mobile-360/390. [Estado](CHECKPOINT.md#cpd-08610--sem-comprovante-em-despesas-mobile).
+
+## CPD-08.6.14 — Validação pendente
+
+Operador valida link, foco, encaixe, download e Editar em Mobile-360/390 com evidência exclusiva. [Estado](CHECKPOINT.md#cpd-08614--comprovante-no-cartão-de-despesa-mobile).
+
+## CPD-08.6.17 — Aguardar autorização de validação
+
+Confirmar rótulos e download nos dois tamanhos Mobile; asserções anteriores podem refletir o contrato substituído.
+
+## CPD-08.6.18 — Aguardar validação física
+
+Após autorização, executar CHECK e validar o APK de homologação sem tocar no pacote pessoal. [Procedimento](DECISOES_TECNICAS.md#cpd-08618--download-nativo-de-comprovantes-no-android).
+
+## CPD-08.6.19 — continuação
+Implementação local não homologada. Validar Android 10+, bytes, nomes duplicados, falhas, notificações e abertura; Android 7–9 informa indisponibilidade. Adaptar testes de cartão e fluxo nativo somente quando autorizado. [Decisão](DECISOES_TECNICAS.md#cpd-08619--mediastore-e-separação-funcional).
+
+## CPD-08.6.21 — resultado
+Diagnóstico encerrado com ressalvas: ocorrências históricas não reproduzidas e causas indeterminadas; confirmação individual em tempo real não coberta em todas as tentativas. Ver [checkpoint](CHECKPOINT.md#cpd-08621--conclusão-com-ressalvas).
+
+## CPD-08.7.1 — retomada
+CPD-08.6 definitivamente homologada pelo proprietário, inclusive ressalvas, Android 7–9 e identidade visual. CPD-08 permanece aberta: CHECK e E2E Mobile acumulados dependem de autorização posterior; comandos e limites em [decisões](DECISOES_TECNICAS.md#cpd-0871--auditoria-e-comandos-preparados). Preservar evidências ignoradas pelo Git e capturas em Downloads.
+
+## CPD-08.7.4.2 — validação pendente
+Consulta financeira Mobile usa input date nativo e converte o dia em competência mensal; implementação local não homologada. Validar os dois viewports, cancelamento e Back nativos, consulta integral e filtros. A decisão sobre seleção histórica do gráfico na virada continua separada; não avançar grupos A/C/D. Ver [checkpoint](CHECKPOINT.md#cpd-08742--calendário-nativo-na-consulta-financeira).
+
+## CPD-08.7.4.10 — homologação concluída
+O proprietário informou a homologação funcional e visual aprovada do calendário mensal Mobile, com ressalvas de método registradas em [checkpoint](CHECKPOINT.md#cpd-087410--homologação-do-calendário-mensal-encerrada). Permanecem oito falhas da regressão integral; fila B gráfico, C snapshots, D heap, A calendário flutuante. Aguardar autorização antes do Grupo B.
