@@ -1367,3 +1367,66 @@ Homologação acumulada Android informada com 6/6 blocos aprovados. ADB autoriza
 Android consolidado 53/53, sem falhas, erros secundários, timeouts ou estados remotos desconhecidos. Consolidado original CHECK + E2E 1189/1192, ou 1190/1192 considerando o reteste de Compromisso. Agregado com Android 1243/1245, sem deduplicação entre plataformas. Os erros 07 e 08 mantêm encerramento funcional definitivo e seus resultados automatizados históricos inalterados.
 
 PROT-TEST-01 com impacto acumulado N3. CHECK completo, E2E completo Mobile e homologação Android executados. DF3 atual confirmado 11/75, sem atribuir a variação acumulada de 7/74 a 11/75 a uma única execução. CPD-09 tecnicamente preparada para encerramento, aguardando autorização de commit e push.
+
+
+## CPD-10.5.60-DOC-20261227 - Continuidade
+
+Registro consolidado desde 00h00:
+[historico, arquivos e evidencias](CPD-10.5.60-REGISTRO-20261227.md).
+
+CHECK 580/580 aprovado em 05.16.2.1.
+Homologacoes direcionadas anteriores preservadas.
+Proxima etapa: 05.16.3, E2E Financeiro Mobile, mediante autorizacao.
+
+
+## CPD-10.5.60-05.16.4 - Consolidacao da regressao financeira
+
+- Data: 27/12/2026.
+- Branch: exp/contraste-fundos.
+- CHECK anterior: 580/580.
+- E2E inicial: 116/130; 14 falhas.
+- Reteste funcional: 4/4.
+- Reteste visual intermediario: 7/10.
+- Reteste visual final: 3/3.
+- E2E acumulado: 130/130.
+- Consolidado CHECK e E2E Financeiro: 710/710.
+- Resultado acumulado, nao uma nova execucao integral.
+- Snapshots atualizados nesta regressao: 19.
+- Backups e evidencias anteriores preservados.
+- Producao preservada durante a recuperacao dos testes.
+- Tentativa 05.16.3.4 bloqueada antes da gravacao.
+- Tentativa 05.16.3.4.1: 16 snapshots atualizados.
+- Etapa 05.16.3.6: 3 snapshots atualizados.
+- Reteste final: zero falhas, skips ou instabilidades.
+- EXIT CODE: 0.
+- Evidencia final: test-evidence/CPD-10.5.60-05.16.3.6-20261227-022517.
+- Impacto isolado documental: N1.
+- Impacto acumulado: N3.
+- PROT-TEST-01: E2E geral Mobile necessario.
+- CHECK e homologacoes anteriores reaproveitados.
+- DF3 atual: nao informado.
+- Proxima etapa: 05.17 - regressao geral Mobile.
+- Commit, push, merge e deploy nao autorizados.
+
+
+## CPD-10.5.60-05.18.2 - Consolidacao pre-CPD
+
+- CHECK: 580/580.
+- E2E financeiro direcionado: 130/130.
+- E2E integral Mobile: 625/630 (99,21%).
+- Retestes: 3/3, sem falhas ou instabilidade.
+- E2E acumulado: 628/630 (99,68%).
+- Total acumulado: 1208/1210 (99,83%).
+- CAL-02.3: excecao definitiva previamente homologada.
+- Nenhuma regressao conhecida restante nos cenarios avaliados.
+- Rotina e Lembrete: altura adaptativa, piso de 725px.
+- Snapshot do menu Mobile-390 atualizado e aprovado.
+- Integridade SHA-256: quatro arquivos de producao preservados.
+- PROT-TEST-01: impacto acumulado alto; E2E integral realizado,
+  complementado por retestes direcionados.
+- DF3: limite de cinco horas atingido, conforme operador;
+  causa do consumo nao confirmada. Sem nova leitura semanal.
+- Evidencia integral: test-evidence/CPD-10.5.60-05.17.1-20261227-023307274.
+- Evidencia retestes: test-evidence/CPD-10.5.60-05.17.3-20261227-035814806.
+- Proxima etapa: auditoria final Git e autorizacao do CPD.
+- Sem commit, push, merge ou deploy.

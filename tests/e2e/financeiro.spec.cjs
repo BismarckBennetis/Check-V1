@@ -55,21 +55,27 @@ test('CPD-08.3: interface unica, consulta visual e retorno sem navegacao', async
     await expect(dialogo).toHaveAttribute('data-origem', 'inicio');
     expect(await page.evaluate(() => document.body.classList.contains('pagina-meus-planos-ativa'))).toBe(base.pagina);
     const seletor = dialogo.locator('select');
-    await expect(dialogo.locator('.comprovantes-tipos button')).toHaveText(['Todos','Receitas','Despesas','Guardar']);
-    const guardar = dialogo.locator('[data-guardar]');
-    await expect(guardar).toBeDisabled(); await expect(guardar.locator('svg')).toHaveCount(1);
+    await expect(dialogo.locator('.comprovantes-tipos button')).toHaveText(['Receitas','Despesas','Somente com comprovante']);
+    await expect(dialogo.locator('[data-guardar]')).toHaveCount(0);
     const botoes = await dialogo.locator('.comprovantes-tipos button').evaluateAll(ns => ns.map(n => {
         const r=n.getBoundingClientRect(), p=getComputedStyle(n,'::before');
-        return {x:r.x,right:r.right,w:r.width,h:r.height,raio:p.borderRadius,visual:parseFloat(p.height)};
+        return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height,raio:p.borderRadius,visual:parseFloat(p.height)};
     }));
-    expect(Math.max(...botoes.map(b=>b.w))-Math.min(...botoes.map(b=>b.w))).toBeLessThan(1);
-    botoes.forEach((b,i)=>{expect(b.h).toBeGreaterThanOrEqual(44);expect(b.visual).toBe(38);expect(b.raio).toBe('11px');if(i)expect(b.x-botoes[i-1].right).toBeGreaterThanOrEqual(7);});
+    expect(botoes).toHaveLength(3);
+    expect(Math.abs(botoes[0].w-botoes[1].w)).toBeLessThan(1);
+    botoes.forEach(b=>{
+        expect(b.w).toBeGreaterThan(0);
+        expect(b.h).toBeGreaterThanOrEqual(44);
+        expect(b.visual).toBe(38);
+        expect(b.raio).toBe('11px');
+    });
+    expect(botoes[1].x-botoes[0].right).toBeGreaterThanOrEqual(7);
+    expect(botoes[2].y).toBeGreaterThanOrEqual(Math.max(botoes[0].bottom,botoes[1].bottom));
     await expect(seletor).toHaveValue('recentes');
     expect(await seletor.locator('option').evaluateAll(ns => ns.map(n => [n.value,n.textContent]))).toEqual([
-        ['recentes','Mais recentes'], ['antigos','Mais antigos'], ['maior-valor','Maior valor'], ['menor-valor','Menor valor'], ['adicionados','Adicionados']
+        ['recentes','Mais recentes'], ['antigos','Mais antigos'], ['maior-valor','Maior valor'], ['menor-valor','Menor valor']
     ]);
-    const ids = await dialogo.locator('[data-record-id]').evaluateAll(ns => ns.map(n => n.dataset.recordId));
-    for (const valor of ['antigos','maior-valor','menor-valor','adicionados','recentes']) {
+    for (const valor of ['antigos','maior-valor','menor-valor','recentes']) {
         await dialogo.getByRole('combobox').click();
         await dialogo.getByRole('option', {name:await seletor.locator('option[value='+valor+']').textContent(),exact:true}).click();
         await expect(seletor).toHaveValue(valor);
@@ -87,19 +93,41 @@ test('CPD-08.3: interface unica, consulta visual e retorno sem navegacao', async
     await dialogo.evaluate(n=>n.dispatchEvent(new Event('cancel',{cancelable:true})));
     await expect(dialogo).toBeVisible(); await expect(combo).toHaveAttribute('aria-expanded','false');
     await combo.click(); await combo.press('Tab'); await expect(combo).toHaveAttribute('aria-expanded','false');
-    // O calendario continua nativo; homologacao manual no Android.
-    await page.evaluate(() => {
-        const input = document.querySelector('.comprovantes-dialog input');
-        input.showPicker = () => { window.calendarioCpd083 = true; };
-    });
-    await dialogo.getByRole('button', {name:'Selecionar data dos comprovantes',exact:true}).click();
-    expect(await page.evaluate(() => window.calendarioCpd083)).toBe(true);
-    await dialogo.locator('input').evaluate(input => {
-        input.value = '2026-12-19'; input.dispatchEvent(new Event('change', {bubbles:true}));
-    });
-    await expect(dialogo.locator('.comprovantes-data span')).toHaveText('Sáb, 19 de Dezembro - 2026');
-    for (const nome of ['Todos','Receitas','Despesas']) await dialogo.getByRole('button',{name:nome,exact:true}).click();
-    expect(await dialogo.locator('[data-record-id]').evaluateAll(ns => ns.map(n => n.dataset.recordId))).toEqual(ids);
+    const calendario=dialogo.locator('.comprovantes-data button');
+    const periodoInicial=await calendario.getAttribute('aria-label');
+    await calendario.click();
+    const periodo=page.locator('.extrato-periodo-dialog[open]');
+    await expect(periodo).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(periodo).toHaveCount(0);
+    await expect(calendario).toHaveAttribute('aria-label',periodoInicial);
+
+    await calendario.click();
+    await expect(periodo).toBeVisible();
+    const outroMes=periodo.locator('button[aria-pressed="false"]').first();
+    await expect(outroMes).toBeVisible();
+    await outroMes.click();
+    await expect(periodo).toHaveCount(0);
+    await expect(calendario).not.toHaveAttribute('aria-label',periodoInicial);
+
+    const receitas=dialogo.locator('[data-extrato-tipo="receita"]');
+    const despesas=dialogo.locator('[data-extrato-tipo="despesa"]');
+    const anexos=dialogo.locator('[data-extrato-anexos]');
+
+    await receitas.click();
+    await expect(receitas).toHaveAttribute('aria-pressed','true');
+    await expect(despesas).toHaveAttribute('aria-pressed','false');
+
+    await despesas.click();
+    await expect(despesas).toHaveAttribute('aria-pressed','true');
+    await expect(receitas).toHaveAttribute('aria-pressed','false');
+
+    await expect(anexos).toHaveAttribute('aria-pressed','false');
+    await anexos.click();
+    await expect(anexos).toHaveAttribute('aria-pressed','true');
+    await anexos.click();
+    await expect(anexos).toHaveAttribute('aria-pressed','false');
+
     expect(await page.evaluate(() => JSON.stringify(CheckData.listar('financeiro')))).toBe(base.dados);
     expect(await page.evaluate(() => CheckApp.modulos.financeiro.filter)).toBe(base.filtro);
     expect(await dialogo.evaluate(n => n.scrollWidth <= n.clientWidth)).toBe(true);
@@ -267,32 +295,50 @@ test("Financeiro: editar despesa", async ({ page }) => {
 
 /* TESTE 03 — PAGAMENTO E REABERTURA */
 
-test("Financeiro: marcar paga e reabrir", async ({ page }) => {
 
+test("Financeiro: marcar paga e preservar registro", async ({ page }) => {
     await cadastrarDespesa(page);
+
+    const antes = (await consultarRegistros(page))[0];
 
     await cartao(page).locator(
         '[data-check-action="alternar-pagamento"]'
     ).click();
-    await page.locator(".financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel").click();
 
-    expect(
-        (await consultarRegistros(page))[0].pago
-    ).toBe(true);
+    await page.locator(
+        ".financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel"
+    ).click();
 
-    await expect(
-        cartao(page).locator(".check-record-state")
-    ).toHaveText("Paga");
+    await expect(cartao(page)).toHaveCount(0);
 
-    await expect(cartao(page).locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
-    await cartao(page).locator('[data-check-action="editar"]').click();
-    await page.locator('#financeiro-situacao-visual').selectOption('pendente');
-    await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
+    const depois = await consultarRegistros(page);
 
-    expect(
-        (await consultarRegistros(page))[0].pago
-    ).toBe(false);
+    expect(depois).toHaveLength(1);
+    expect(depois[0]).toMatchObject({
+        ...antes,
+        atualizadoEm: expect.any(String),
+        pago: true,
+        dataPagamento: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/)
+    });
 
+
+    expect(Date.parse(depois[0].atualizadoEm))
+        .toBeGreaterThan(Date.parse(antes.atualizadoEm));
+
+    await page.reload();
+    await page.waitForFunction(() => window.CheckData && window.CheckApp);
+
+    expect(await consultarRegistros(page)).toEqual(depois);
+
+    await page.locator("#navegacao-global .botao-menu")
+        .filter({ hasText: "Financeiro" }).click();
+
+    await page.locator(".card-financeiro .botao-detalhes").click();
+
+    await expect(page.locator("#painel-financeiro")).toBeVisible();
+    await expect(cartao(page)).toHaveCount(0);
+
+    expect(await consultarRegistros(page)).toEqual(depois);
 });
 
 /* TESTE 04 — CANCELAMENTO */
@@ -427,7 +473,18 @@ test("Financeiro: limites visuais sem perda de dados", async ({ page }) => {
 
     await expect(page.locator(
         '.meus-planos-painel[data-painel="financeiro"] .check-financial-record'
-    )).toHaveCount(20);
+    )).toHaveCount(15);
+
+    const idsVisiveis = await page.locator(
+        '.meus-planos-painel[data-painel="financeiro"] .check-financial-record'
+    ).evaluateAll(ns => ns.map(n => n.dataset.recordId));
+
+    const registros = await consultarRegistros(page);
+
+    expect(new Set(idsVisiveis).size).toBe(15);
+    expect(idsVisiveis.slice().sort()).toEqual(
+        registros.filter(r => !r.pago).map(r => r.id).sort()
+    );
 
     /* INTEGRIDADE DO ARMAZENAMENTO */
 

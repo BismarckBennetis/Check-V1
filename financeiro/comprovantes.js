@@ -6,10 +6,10 @@
         dialogo = document.createElement("dialog");
         dialogo.className = "comprovantes-dialog";
         dialogo.setAttribute("aria-labelledby", "comprovantes-titulo");
-        dialogo.innerHTML = '<header><button type="button" data-voltar aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6L8 12L14 18"/></svg></button><h2 id="comprovantes-titulo">Comprovantes</h2><span data-documento></span></header>' +
-            '<div class="comprovantes-data"><button type="button" aria-label="Selecionar data dos comprovantes"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg></button><span></span><input type="date" aria-label="Data dos comprovantes" tabindex="-1"></div>' +
-            '<label class="comprovantes-ordem">Ordenar por <select aria-label="Ordenar comprovantes"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="maior-valor">Maior valor</option><option value="menor-valor">Menor valor</option><option value="adicionados">Adicionados</option></select></label>' +
-            '<div class="comprovantes-tipos"><button type="button">Todos</button><button type="button">Receitas</button><button type="button" class="comprovantes-despesas">Despesas</button><button type="button" data-guardar disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V3M7 8L12 3L17 8"/><path d="M4 13V21H20V13"/></svg><span>Guardar</span></button></div><div class="comprovantes-lista" role="list" aria-label="Documentos"></div><footer role="status"></footer>';
+        dialogo.innerHTML = '<header><button type="button" data-voltar aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 6L8 12L14 18"/></svg></button><h2 id="comprovantes-titulo">Extrato</h2><span data-documento></span></header>' +
+            '<div class="comprovantes-data"><button type="button" aria-label="Selecionar periodo do extrato" aria-haspopup="dialog"><svg viewBox="0 0 512 512" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg></button><span></span></div>' +
+            '<label class="comprovantes-ordem">Ordenar por <select aria-label="Ordenar extrato"><option value="recentes">Mais recentes</option><option value="antigos">Mais antigos</option><option value="maior-valor">Maior valor</option><option value="menor-valor">Menor valor</option></select></label>' +
+            '<div class="comprovantes-tipos"><button type="button" data-extrato-tipo="receita" aria-pressed="true">Receitas</button><button type="button" class="comprovantes-despesas" data-extrato-tipo="despesa" aria-pressed="false">Despesas</button><button type="button" data-extrato-anexos aria-pressed="false">Somente com comprovante</button></div><div class="comprovantes-lista" role="list" aria-label="Registros do extrato"></div><footer role="status"></footer>';
         var icone = document.querySelector('.card-financeiro .botao-comprovantes:not(.botao-extrato) > svg');
         if (icone) dialogo.querySelector('[data-documento]').appendChild(icone.cloneNode(true));
         document.body.appendChild(dialogo);
@@ -22,26 +22,17 @@
         });
         dialogo.addEventListener('close', function () {
             fecharSeletor(false);
-            manager.definirFiltroComprovantes(estado.filtroAnterior);
+
             estado.origem = null;
             if (acionador && acionador.isConnected) acionador.focus({ preventScroll: true });
         });
-        var data = dialogo.querySelector('input');
-        dialogo.querySelector('.comprovantes-data button').addEventListener('click', function () {
-            try {
-                if (data.showPicker) data.showPicker();
-                else { data.focus(); data.click(); }
-            } catch (erro) { data.focus(); data.click(); }
-        });
-        data.addEventListener('change', function () {
-            if (!data.value) return;
-            estado.dataSelecionada = data.value;
-            atualizarData();
-        });
+        instalarPeriodoExtrato();
+        instalarFiltrosExtrato();
         dialogo.querySelector('select').addEventListener('change', function (evento) {
             estado.ordenacao = evento.target.value;
+            renderizarExtrato();
         });
-        estado = { origem: null, dataSelecionada: app.dataISO(new Date()), ordenacao: 'recentes' };
+        estado = { origem: null, competencia: app.dataISO(new Date()).slice(0, 7), ordenacao: 'recentes', tipo: 'receita', somenteComprovantes: false };
     }
     function instalarOrdenacao() {
         var select = dialogo.querySelector('select');
@@ -132,41 +123,303 @@
         sincronizar();
         return fechar;
     }
+
+    function abrirPeriodoCompartilhado(dialogo, titulo, opcoes, selecionado, escolher, elemento, criarBotao, limpar) {
+
+                var ano = Number(selecionado.slice(0, 4));
+                var meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+                titulo.textContent = "Selecionar período";
+                opcoes.classList.add("financeiro-consulta-periodo");
+                function desenhar(foco) {
+                    limpar(opcoes);
+                    var navegacao = elemento("div", "financeiro-periodo-ano");
+                    var anterior = criarBotao("‹", "", function () { ano--; desenhar("anterior"); });
+                    var proximo = criarBotao("›", "", function () { ano++; desenhar("proximo"); });
+                    anterior.setAttribute("aria-label", "Ano anterior");
+                    proximo.setAttribute("aria-label", "Próximo ano");
+                    anterior.disabled = ano <= 1;
+                    proximo.disabled = ano >= 9999;
+                    var rotulo = elemento("strong", "", String(ano));
+                    rotulo.setAttribute("aria-live", "polite");
+                    navegacao.append(anterior, rotulo, proximo);
+                    opcoes.appendChild(navegacao);
+                    var grade = elemento("div", "financeiro-periodo-meses");
+                    var ativo;
+                    meses.forEach(function (nome, indice) {
+                        var valor = String(ano).padStart(4, "0") + "-" + String(indice + 1).padStart(2, "0");
+                        var botao = criarBotao(nome, "", function () {
+                            dialogo.close();
+                            escolher(valor);
+                        });
+                        botao.setAttribute("aria-pressed", String(valor === selecionado));
+                        if (valor === selecionado) ativo = botao;
+                        grade.appendChild(botao);
+                    });
+                    opcoes.appendChild(grade);
+                    if (foco === "anterior") (anterior.disabled ? proximo : anterior).focus();
+                    else if (foco === "proximo") (proximo.disabled ? anterior : proximo).focus();
+                    return ativo || grade.firstElementChild;
+                }
+                var focoInicial = desenhar();
+                dialogo.showModal();
+                focoInicial.focus();
+            }
+
     function atualizarData() {
-        // Data civil local: nunca passar YYYY-MM-DD ao construtor UTC.
-        var partes = estado.dataSelecionada.split('-').map(Number);
-        var data = new Date(partes[0], partes[1] - 1, partes[2], 12);
-        var dia = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][data.getDay()];
+        var partes = estado.competencia.split('-').map(Number);
+        var data = new Date(2000, partes[1] - 1, 1, 12);
         var mes = data.toLocaleDateString('pt-BR', { month: 'long' });
-        dialogo.querySelector('.comprovantes-data span').textContent = dia + ', ' + data.getDate() + ' de ' + mes[0].toUpperCase() + mes.slice(1) + ' - ' + data.getFullYear();
-        dialogo.querySelector('input').value = estado.dataSelecionada;
+        dialogo.querySelector('.comprovantes-data span').textContent =
+            mes[0].toUpperCase() + mes.slice(1) + ' - ' + partes[0];
+        dialogo.querySelector('.comprovantes-data button').setAttribute(
+            'aria-label', 'Selecionar periodo: ' + estado.competencia
+        );
     }
+
+    function instalarFiltrosExtrato() {
+        dialogo.querySelectorAll('[data-extrato-tipo]').forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                estado.tipo = botao.dataset.extratoTipo;
+                renderizarExtrato();
+            });
+        });
+
+        dialogo.querySelector('[data-extrato-anexos]').addEventListener('click', function () {
+            estado.somenteComprovantes = !estado.somenteComprovantes;
+            renderizarExtrato();
+        });
+    }
+
+    function sincronizarFiltrosExtrato() {
+        dialogo.querySelectorAll('[data-extrato-tipo]').forEach(function (botao) {
+            botao.setAttribute('aria-pressed',
+                String(botao.dataset.extratoTipo === estado.tipo));
+        });
+
+        dialogo.querySelector('[data-extrato-anexos]').setAttribute(
+            'aria-pressed', String(estado.somenteComprovantes)
+        );
+    }
+
+    function editarRegistroExtrato(id) {
+        if (!dialogo.open || !manager || manager.financeiroOperacao) return;
+
+        var registro = root.CheckData.listar('financeiro').find(function (item) {
+            return item.id === id;
+        });
+
+        if (!registro || (registro.tipo !== 'receita' && !registro.pago)) {
+            renderizarExtrato();
+            return;
+        }
+
+        var formulario = registro.tipo === 'receita'
+            ? manager.financeiroReceitaDialog
+            : manager.financeiroNovoDialog;
+
+        if (!formulario || formulario.open) return;
+
+        var paiOriginal = formulario.parentNode;
+        var proximoOriginal = formulario.nextSibling;
+        var transferido = !document.body.classList.contains(
+            'pagina-meus-planos-ativa'
+        ) && paiOriginal !== document.body;
+
+        function restaurarFormulario() {
+            if (!transferido || !paiOriginal) return;
+
+            paiOriginal.insertBefore(
+                formulario,
+                proximoOriginal &&
+                proximoOriginal.parentNode === paiOriginal
+                    ? proximoOriginal : null
+            );
+
+            transferido = false;
+        }
+
+        if (transferido) {
+            document.body.appendChild(formulario);
+        }
+
+        var lista = dialogo.querySelector('.comprovantes-lista');
+        var rolagem = lista.scrollTop;
+
+        try {
+            if (registro.tipo === 'receita') {
+                manager.openForm(registro);
+            } else {
+                manager.financeiroFormulario.editar(registro);
+            }
+        } catch (erro) {
+            restaurarFormulario();
+            throw erro;
+        }
+
+        if (!formulario.open) {
+            restaurarFormulario();
+            return;
+        }
+
+        formulario.addEventListener('close', function () {
+            restaurarFormulario();
+            if (!dialogo.open) return;
+
+            renderizarExtrato();
+            lista.scrollTop = rolagem;
+
+            var botoes = Array.from(lista.querySelectorAll('[data-extrato-editar]'));
+            var retorno = botoes.find(function (botao) {
+                return botao.dataset.extratoEditar === id;
+            });
+
+            if (!retorno) {
+                retorno = dialogo.querySelector('[data-extrato-tipo][aria-pressed="true"]');
+            }
+
+            if (retorno) retorno.focus({ preventScroll: true });
+        }, { once: true });
+    }
+
+    function renderizarExtrato() {
+        sincronizarFiltrosExtrato();
+            var lista = dialogo.querySelector('.comprovantes-lista');
+            lista.replaceChildren();
+            try {
+                // Reutiliza consulta mensal, elegibilidade e ordem ja existentes.
+                var registros = root.CheckData.listar('financeiro').filter(function (registro) {
+                    return registro.data.slice(0, 7) === estado.competencia &&
+                        registro.tipo === estado.tipo &&
+                        (!estado.somenteComprovantes || !!registro.comprovante) &&
+                        (registro.tipo === 'receita' ||
+                            (registro.tipo === 'despesa' && registro.pago === true));
+                });
+                registros.sort(function (a, b) {
+                    var resultado;
+                    switch (estado.ordenacao) {
+                        case 'antigos':
+                            resultado = a.data.localeCompare(b.data);
+                            break;
+                        case 'maior-valor':
+                            resultado = b.valorCentavos - a.valorCentavos;
+                            break;
+                        case 'menor-valor':
+                            resultado = a.valorCentavos - b.valorCentavos;
+                            break;
+                        default:
+                            resultado = b.data.localeCompare(a.data);
+                    }
+                    return resultado ||
+                        String(a.id).localeCompare(String(b.id));
+                });
+                registros.forEach(function (registro) {
+                    var cartao = root.CheckFinanceiroRenderizadores.criarLinhaComprovante(registro);
+                    var acoes = cartao.querySelector('.extrato-registro-acoes');
+                    if (!acoes) {
+                        acoes = document.createElement('div');
+                        acoes.className = 'extrato-registro-acoes';
+                        cartao.appendChild(acoes);
+                    }
+
+                    var editar = document.createElement('button');
+                    editar.type = 'button';
+                    editar.className = 'extrato-registro-editar';
+                    editar.dataset.extratoEditar = registro.id;
+                    editar.setAttribute('aria-label', 'Editar ' + registro.titulo);
+                    editar.title = 'Editar';
+                    editar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg>';
+
+                    editar.addEventListener('click', function () {
+                        editarRegistroExtrato(registro.id);
+                    });
+
+                    acoes.appendChild(editar);
+                    lista.appendChild(cartao);
+                });
+                if (!registros.length) lista.appendChild(root.CheckApp.elemento('p', '', 'Nenhum registro realizado neste mês.'));
+                dialogo.querySelector('footer').textContent = registros.length + ' registro(s)';
+            } catch (erro) {
+                lista.textContent = 'Não foi possível consultar os comprovantes.';
+                dialogo.querySelector('footer').textContent = 'Consulta indisponível';
+            }
+
+
+    }
+
+    function instalarPeriodoExtrato() {
+        var calendario = dialogo.querySelector('.comprovantes-data button');
+        var periodo = document.createElement('dialog');
+
+        periodo.className = 'financeiro-consulta-dialog extrato-periodo-dialog';
+        periodo.setAttribute('aria-label', 'Selecionar per\u00edodo');
+
+        function elemento(tag, classe, texto) {
+            var el = document.createElement(tag);
+            if (classe) el.className = classe;
+            if (texto !== undefined) el.textContent = texto;
+            return el;
+        }
+
+        function criarBotao(texto, classe, acao) {
+            var botao = elemento('button', classe, texto);
+            botao.type = 'button';
+            botao.addEventListener('click', acao);
+            return botao;
+        }
+
+        var titulo = elemento('h3', '', '');
+        var opcoes = elemento('div', 'financeiro-consulta-opcoes');
+
+        periodo.append(
+            titulo,
+            opcoes,
+            criarBotao('Cancelar', '', function () {
+                periodo.close();
+            })
+        );
+
+        document.body.appendChild(periodo);
+
+        periodo.addEventListener('close', function () {
+            if (dialogo.open && !periodo.open) {
+                calendario.focus({ preventScroll: true });
+            }
+        });
+
+        calendario.addEventListener('click', function () {
+            if (periodo.open) return;
+
+            abrirPeriodoCompartilhado(
+                periodo, titulo, opcoes, estado.competencia,
+                function (valor) {
+                    estado.competencia = valor;
+                    atualizarData();
+                    renderizarExtrato();
+                },
+                elemento, criarBotao,
+                function (el) { el.replaceChildren(); }
+            );
+        });
+
+        dialogo.addEventListener('close', function () {
+            if (periodo.open) periodo.close();
+        });
+    }
+
     root.CheckComprovantes = {
+        abrirPeriodo: abrirPeriodoCompartilhado,
         abrir: function (financeiro, origem) {
             if (!dialogo) criar();
             if (dialogo.open) return;
             manager = financeiro;
             acionador = document.activeElement;
             estado.origem = origem;
-            estado.filtroAnterior = manager.onlyReceipts;
+            estado.competencia = manager.filter;
+            estado.somenteComprovantes = false;
             dialogo.dataset.origem = origem;
             atualizarData();
-            var lista = dialogo.querySelector('.comprovantes-lista');
-            lista.replaceChildren();
-            try {
-                // Reutiliza consulta mensal, elegibilidade e ordem ja existentes.
-                var registros = manager.config.filterRecords(root.CheckData.listar('financeiro'), manager.filter, true);
-                registros.sort(manager.config.sort);
-                registros.forEach(function (registro) {
-                    lista.appendChild(root.CheckFinanceiroRenderizadores.criarLinhaComprovante(registro));
-                });
-                if (!registros.length) lista.appendChild(root.CheckApp.elemento('p', '', 'Nenhum comprovante salvo para este mês.'));
-                dialogo.querySelector('footer').textContent = registros.length + ' documento(s)';
-            } catch (erro) {
-                lista.textContent = 'Não foi possível consultar os comprovantes.';
-                dialogo.querySelector('footer').textContent = 'Consulta indisponível';
-            }
-            manager.definirFiltroComprovantes(true);
+            renderizarExtrato();
             dialogo.showModal();
         }
     };

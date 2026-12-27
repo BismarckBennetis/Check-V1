@@ -167,37 +167,48 @@ for (const tipo of ["despesa", "receita"]) {
             registro
         );
 
-        const indicador = cartao.locator(
-            "span.check-receipt-link"
-        );
+        if (tipo === "despesa") {
+            await expect(cartao).toHaveCount(0);
+        } else {
+            const indicador = cartao.locator(
+                "span.check-receipt-link"
+            );
 
-        await expect(indicador).toBeVisible();
-        await expect(indicador).toHaveCount(1);
-        await expect(indicador).toHaveText("1 COMPROVANTE");
-        await expect(indicador).not.toHaveAttribute("href", /.+/);
-        await expect(indicador).not.toHaveAttribute("download", /.+/);
-        await expect(cartao.locator("a.check-receipt-link")).toHaveCount(0);
-        await expect(cartao.locator('[data-check-action="remover-comprovante"]')).toHaveCount(0);
+            await expect(indicador).toBeVisible();
+            await expect(indicador).toHaveCount(1);
+            await expect(indicador).toHaveText("1 COMPROVANTE");
+            await expect(indicador).not.toHaveAttribute("href", /.+/);
+            await expect(indicador).not.toHaveAttribute("download", /.+/);
+            await expect(cartao.locator("a.check-receipt-link")).toHaveCount(0);
+            await expect(cartao.locator('[data-check-action="remover-comprovante"]')).toHaveCount(0);
 
-        expect(await indicador.evaluate(elemento => {
-            const caixa = elemento.getBoundingClientRect();
-            const cartao = elemento.closest(".check-financial-record").getBoundingClientRect();
-            return caixa.width > 0 && caixa.height > 0 &&
-                caixa.left >= cartao.left &&
-                caixa.right <= Math.min(cartao.right, innerWidth) &&
-                elemento.scrollWidth <= elemento.clientWidth + 1;
-        })).toBe(true);
+            expect(await indicador.evaluate(elemento => {
+                const caixa = elemento.getBoundingClientRect();
+                const cartao = elemento.closest(".check-financial-record").getBoundingClientRect();
+                return caixa.width > 0 && caixa.height > 0 &&
+                    caixa.left >= cartao.left &&
+                    caixa.right <= Math.min(cartao.right, innerWidth) &&
+                    elemento.scrollWidth <= elemento.clientWidth + 1;
+            })).toBe(true);
+        }
 
         await painel.locator(".check-module-receipts").click();
 
         const dialogo = page.locator(".comprovantes-dialog");
         await expect(dialogo).toBeVisible();
 
+        const categoriaExtrato = dialogo.locator(
+            '[data-extrato-tipo="' + tipo + '"]'
+        );
+
+        await categoriaExtrato.click();
+        await expect(categoriaExtrato).toHaveAttribute("aria-pressed", "true");
+
         const linha = dialogo.locator(
             `.comprovantes-registro[data-record-id="${registro.id}"]`
         );
 
-        const link = linha.locator("a.comprovantes-documento");
+        const link = linha.locator("a.extrato-registro-download");
 
         await expect(link).toBeVisible();
         await expect(link).toHaveCount(1);
@@ -258,6 +269,11 @@ for (const tipo of ["despesa", "receita"]) {
                 registro
             );
 
+            if (tipo === "despesa") {
+                await expect(cartao).toHaveCount(0);
+                continue;
+            }
+
             await expect(cartao).toBeVisible();
 
             const aviso = cartao.locator(
@@ -294,6 +310,12 @@ for (const tipo of ["despesa", "receita"]) {
         const dialogo = page.locator(".comprovantes-dialog");
         await expect(dialogo).toBeVisible();
 
+        const categoria = dialogo.locator(
+            '[data-extrato-tipo="' + tipo + '"]'
+        );
+        await categoria.click();
+        await expect(categoria).toHaveAttribute("aria-pressed", "true");
+
         for (const registro of registros) {
             const linha = dialogo.locator(
                 `.comprovantes-registro[data-record-id="${registro.id}"]`
@@ -306,7 +328,7 @@ for (const tipo of ["despesa", "receita"]) {
             ).toHaveAttribute("aria-disabled", "true");
 
             await expect(
-                linha.locator("a.comprovantes-documento")
+                linha.locator("a.extrato-registro-download")
             ).toHaveCount(0);
         }
 
@@ -327,6 +349,7 @@ for (const tipo of ["despesa", "receita"]) {
 /* PRESERVAR FUNCIONALIDADES DA INTERFACE */
 
 test("Comprovantes: editar e remover pela interface", async ({ page }) => {
+    // Despesas pagas nao integram a consulta de pendencias.
 
     const [registro] = await prepararRegistros(
         page,
@@ -337,15 +360,23 @@ test("Comprovantes: editar e remover pela interface", async ({ page }) => {
 
     const painel = await abrirFinanceiro(page);
 
-    const cartao = localizarCartao(
-        painel,
-        registro
+    await painel.locator(".check-module-receipts").click();
+
+    const dialogo = page.locator(".comprovantes-dialog");
+    await expect(dialogo).toBeVisible();
+
+    await dialogo.locator('[data-extrato-tipo="despesa"]').click();
+
+    const cartao = dialogo.locator(
+        '[data-record-id="' + registro.id + '"]'
     );
+
+    await expect(cartao).toBeVisible();
 
     /* EDITAR SEM PERDER O COMPROVANTE */
 
     await cartao.locator(
-        '[data-check-action="editar"]'
+        '[data-extrato-editar]'
     ).click();
 
     await page.locator(
@@ -380,7 +411,7 @@ test("Comprovantes: editar e remover pela interface", async ({ page }) => {
     /* CANCELAR REMOÇÃO */
 
     await expect(cartao.locator('[data-check-action="remover-comprovante"]')).toHaveCount(0);
-    const editar = cartao.locator('[data-check-action="editar"]');
+    const editar = cartao.locator('[data-extrato-editar]');
     const formulario = page.locator(".financeiro-novo-dialog");
     const remover = formulario.locator(".fin13-anexo-remover");
     await editar.click();
@@ -407,8 +438,11 @@ test("Comprovantes: editar e remover pela interface", async ({ page }) => {
     /* CONFIRMAR QUE O REGISTRO CONTINUA EXISTINDO */
 
     await expect(cartao).toBeVisible();
-    await expect(cartao.locator(".check-record-receipt-empty")).toHaveText("Sem Comprovante");
-    await expect(cartao.locator('.check-record-receipt-empty svg[aria-hidden="true"]')).toBeVisible();
+    await expect(cartao.locator(".extrato-registro-comprovante")).toHaveText("Sem Comprovante");
+    await expect(cartao.locator('.comprovantes-icone svg[aria-hidden="true"]')).toBeVisible();
+    await expect(cartao.locator('.comprovantes-sem-anexo')).toBeVisible();
+    await expect(cartao.locator('[data-extrato-editar]')).toBeVisible();
+    expect((await consultarRegistro()).pago).toBe(true);
     await expect(cartao.locator("a.check-receipt-link")).toHaveCount(0);
 
     await page.reload();
@@ -435,7 +469,7 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
     let filtro = painel.locator(".check-module-receipts");
     await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await filtro.click();
-    await expect(filtro).toHaveAttribute("aria-pressed", "true");
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await expect(painel.locator(".check-financial-record")).toHaveCount(0);
     const dialogo = page.locator('.comprovantes-dialog');
     await expect(dialogo).toBeVisible();
@@ -468,7 +502,7 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
             if (raiz.scrollWidth > raiz.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1) {
                 achados.push("Overflow horizontal");
             }
-            const itens = [...raiz.querySelectorAll(".check-receipt-link,.check-record-actions button,.check-record-state,.check-module-receipts")];
+            const itens = [...raiz.querySelectorAll(".check-receipt-link,.check-record-actions button,.check-record-state,.check-module-receipts,.extrato-registro-editar,[data-extrato-tipo],[data-extrato-anexos]")];
             const caixas = [];
             for (const item of itens) {
                 const r = item.getBoundingClientRect();
@@ -510,17 +544,42 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
     painel = await abrirFinanceiro(page);
     filtro = painel.locator(".check-module-receipts");
     await expect(painel.locator(".financeiro-consulta-despesa")).toHaveAttribute("aria-pressed", "true");
-    await expect(painel.locator(".check-financial-record")).toHaveCount(3);
-    await expect(painel.locator('.check-financial-record[data-tipo="despesa"]')).toHaveCount(3);
+    await expect(painel.locator(".check-financial-record")).toHaveCount(0);
+    await expect(painel.locator('.check-financial-record[data-tipo="despesa"]')).toHaveCount(0);
     await expect(painel.locator('.check-financial-record[data-tipo="receita"]')).toHaveCount(0);
     await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await capturar(painel, "filtro-desativado");
     await filtro.click();
-    await expect(filtro).toHaveAttribute("aria-pressed", "true");
+    await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await expect(dialogo).toBeVisible();
     await expect(dialogo).toHaveAttribute("data-origem", "meus-planos");
+    const despesas = dialogo.locator('[data-extrato-tipo="despesa"]');
+    const receitas = dialogo.locator('[data-extrato-tipo="receita"]');
+    const anexos = dialogo.locator('[data-extrato-anexos]');
+
+    await despesas.click();
+    await expect(despesas).toHaveAttribute("aria-pressed", "true");
+    await expect(receitas).toHaveAttribute("aria-pressed", "false");
+    await expect(anexos).toHaveAttribute("aria-pressed", "false");
+
     await expect(dialogo.locator(".comprovantes-registro")).toHaveCount(3);
-    await expect(dialogo.locator(`[data-record-id="${registros[2].id}"]`)).toHaveCount(0);
+
+    const semAnexo = dialogo.locator(
+        '[data-record-id="' + registros[2].id + '"]'
+    );
+
+    await expect(semAnexo).toBeVisible();
+    await expect(semAnexo.locator(".extrato-registro-comprovante")).toHaveText("Sem Comprovante");
+    await expect(semAnexo.locator("a.check-receipt-link")).toHaveCount(0);
+
+    await anexos.click();
+    await expect(anexos).toHaveAttribute("aria-pressed", "true");
+    await expect(dialogo.locator(".comprovantes-registro")).toHaveCount(2);
+    await expect(semAnexo).toHaveCount(0);
+
+    await anexos.click();
+    await expect(anexos).toHaveAttribute("aria-pressed", "false");
+    await expect(semAnexo).toBeVisible();
     await capturar(dialogo, "filtro-ativo");
 
     for (const [registro, estado] of [
@@ -528,6 +587,10 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
         [registros[1], "despesa-indisponivel"],
         [receita, "receita-disponivel"]
     ]) {
+        const categoria = registro.tipo === "receita" ? receitas : despesas;
+        await categoria.click();
+        await expect(categoria).toHaveAttribute("aria-pressed", "true");
+
         const cartao = dialogo.locator(`[data-record-id="${registro.id}"]`);
         if (estado.includes("indisponivel")) {
             await expect(cartao.locator("span.check-receipt-link")).toHaveAttribute("aria-disabled", "true");
@@ -542,8 +605,8 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
     await expect(dialogo).not.toBeVisible();
     await expect(filtro).toHaveAttribute("aria-pressed", "false");
     await expect(painel.locator(".financeiro-consulta-despesa")).toHaveAttribute("aria-pressed", "true");
-    await expect(painel.locator(".check-financial-record")).toHaveCount(3);
-    await expect(painel.locator('.check-financial-record[data-tipo="despesa"]')).toHaveCount(3);
+    await expect(painel.locator(".check-financial-record")).toHaveCount(0);
+    await expect(painel.locator('.check-financial-record[data-tipo="despesa"]')).toHaveCount(0);
     await expect(painel.locator('.check-financial-record[data-tipo="receita"]')).toHaveCount(0);
     expect(await page.evaluate(chave => localStorage.getItem(chave), CHAVE)).toBe(antes);
     console.log(JSON.stringify({ projeto: info.project.name, evidencias }));
@@ -551,4 +614,172 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
         body: JSON.stringify(evidencias, null, 2), contentType: "application/json"
     });
     expect.soft(evidencias.flatMap(item => item.problemas)).toEqual([]);
+});
+
+
+test("Comprovantes: download de despesa paga fora das pendencias", async ({ page }) => {
+    const [registro] = await prepararRegistros(
+        page, "despesa", [comprovanteValido], false
+    );
+
+    const antes = await page.evaluate(chave =>
+        localStorage.getItem(chave), CHAVE
+    );
+
+    const painel = await abrirFinanceiro(page);
+
+    await expect(localizarCartao(painel, registro)).toHaveCount(0);
+
+    await painel.locator(".check-module-receipts").click();
+
+    const dialogo = page.locator(".comprovantes-dialog");
+    await expect(dialogo).toBeVisible();
+
+        const categoriaExtrato = dialogo.locator(
+            '[data-extrato-tipo="' + "despesa" + '"]'
+        );
+
+        await categoriaExtrato.click();
+        await expect(categoriaExtrato).toHaveAttribute("aria-pressed", "true");
+
+    const linha = dialogo.locator(
+        '.comprovantes-registro[data-record-id="' + registro.id + '"]'
+    );
+
+    const link = linha.locator("a.extrato-registro-download");
+
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", comprovanteValido.dados);
+
+    const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        link.click()
+    ]);
+
+    expect(download.suggestedFilename()).toBe(comprovanteValido.nome);
+    expect(await download.failure()).toBeNull();
+
+    expect(await fs.readFile(await download.path()))
+        .toEqual(Buffer.from(PNG, "base64"));
+
+    await dialogo.locator("[data-voltar]").click();
+    await expect(dialogo).not.toBeVisible();
+
+    expect(await page.evaluate(chave =>
+        localStorage.getItem(chave), CHAVE
+    )).toBe(antes);
+});
+
+
+test("Extrato: acoes compactas e download independente", async ({ page }) => {
+    await page.goto("/");
+
+    await page.waitForFunction(() =>
+        window.CheckApp && window.CheckData
+    );
+
+
+
+    await page.evaluate((comprovanteValido) => {
+        const data = window.CheckClock.obterEstado().dataLocal;
+
+        for (const tipo of ["receita", "despesa"]) {
+            for (const anexo of [true, false]) {
+                window.CheckData.adicionar("financeiro", {
+                    titulo: "AUT-GEOMETRIA-" + tipo + "-" + anexo,
+                    descricao: "Registro sintetico",
+                    tipo,
+                    tipoLancamento: "avista",
+                    valorCentavos: 12550,
+                    data,
+                    pago: true,
+                    prioritaria: false,
+                    comprovante: anexo ? comprovanteValido : null
+                });
+            }
+        }
+    }, comprovanteValido);
+
+    await page.reload();
+
+    const registros = await page.evaluate(() => {
+
+        const mes = window.CheckClock.obterEstado().dataLocal.slice(0, 7);
+
+        return window.CheckData.listar("financeiro")
+            .filter(r => r.data.startsWith(mes));
+    });
+
+    expect(registros.filter(r =>
+        r.titulo.startsWith("AUT-GEOMETRIA-")
+    )).toHaveLength(4);
+
+    await page.locator('.botao-comprovantes:not(.botao-extrato)').click();
+
+    const dialogo = page.locator(".comprovantes-dialog");
+    await expect(dialogo).toBeVisible();
+
+    for (const tipo of ["receita", "despesa"]) {
+        await dialogo.locator('[data-extrato-tipo="' + tipo + '"]').click();
+
+        const cartoes = dialogo.locator(".comprovantes-registro")
+            .filter({ hasText: "AUT-GEOMETRIA-" });
+
+        await expect(cartoes).toHaveCount(2);
+        await expect(cartoes.locator("a.extrato-registro-download")).toHaveCount(1);
+
+        await expect(
+            cartoes.filter({ hasText: "AUT-GEOMETRIA-" + tipo + "-true" })
+                .locator("a.extrato-registro-download")
+        ).toHaveCount(1);
+
+        await expect(
+            cartoes.filter({ hasText: "AUT-GEOMETRIA-" + tipo + "-false" })
+                .locator("a.extrato-registro-download")
+        ).toHaveCount(0);
+
+
+        for (const cartao of await cartoes.all()) {
+            const editar = cartao.locator("[data-extrato-editar]");
+            const download = cartao.locator("a.extrato-registro-download");
+
+            await expect(editar).toBeVisible();
+
+            const areaEditar = await editar.boundingBox();
+
+            expect(areaEditar.width).toBeGreaterThanOrEqual(44);
+            expect(areaEditar.height).toBeGreaterThanOrEqual(44);
+
+            await expect(cartao.locator("a.comprovantes-documento")).toHaveCount(0);
+
+            if (await download.count()) {
+                await expect(download).toHaveCount(1);
+                await expect(download).toBeVisible();
+
+                const areaDownload = await download.boundingBox();
+
+                expect(areaDownload.width).toBeGreaterThanOrEqual(44);
+                expect(areaDownload.height).toBeGreaterThanOrEqual(44);
+                expect(areaDownload.x).toBeLessThan(areaEditar.x);
+                expect(areaDownload.x + areaDownload.width)
+                    .toBeLessThanOrEqual(areaEditar.x);
+            }
+
+            if (await cartao.locator(".comprovantes-sem-anexo").count()) {
+                await expect(download).toHaveCount(0);
+            }
+        }
+    }
+
+    const anexos = dialogo.locator("[data-extrato-anexos]");
+
+    await expect(anexos).toHaveAttribute("aria-pressed", "false");
+
+    await anexos.click();
+    await expect(anexos).toHaveAttribute("aria-pressed", "true");
+
+    await anexos.click();
+    await expect(anexos).toHaveAttribute("aria-pressed", "false");
+
+    console.log("Registros iniciais:", registros.length);
 });

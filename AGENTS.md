@@ -106,3 +106,22 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Manter PROT-MOBILE-01 e PROT-PROMPT-01.
 - Codex deve priorizar implementação. Execução de testes somente quando autorizada.
 - Commit local não equivale a homologação, push, merge ou deploy.
+
+
+## PROT-PRE-01 - Consulta previa obrigatoria
+
+Aprovado pelo proprietario em 27/12/2026.
+
+- Consultar efetivamente o ultimo checkpoint e os protocolos vigentes
+  aplicaveis antes de iniciar qualquer tarefa.
+- Identificar etapa aberta, autorizacoes, restricoes, pendencias,
+  evidencias anteriores, impacto e necessidade de testes.
+- Preservar fila unica e evitar repeticoes desnecessarias.
+- Havendo documento obrigatorio indisponivel, conflito de versao
+  ou autorizacao ausente, bloquear a tarefa sem improvisar.
+- Registrar a consulta de forma objetiva.
+- Entregar scripts completos para copiar e colar; arquivo baixavel
+  somente quando solicitado. Nao fechar o terminal.
+- Atualizar incrementalmente os documentos locais.
+- Checkpoints da Biblioteca sao complementares.
+- Uma tarefa iniciada sem consulta obrigatoria e operacionalmente irregular.

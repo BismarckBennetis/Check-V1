@@ -725,3 +725,29 @@ Consolidação Mobile registrada. CPD-09 permanece aberta exclusivamente para ho
 
 ## CPD-09.16.1 — preparada para encerramento
 Homologação acumulada Android concluída, com 6/6 blocos e 53/53 etapas. CPD-09 tecnicamente preparada para encerramento, aguardando autorização de commit e push. Ver [checkpoint](CHECKPOINT.md#cpd-09161--consolidação-final-da-homologação-android).
+
+
+## CPD-10.5.60-DOC-20261227 - Continuidade operacional
+
+Consultar o checkpoint e os protocolos antes de qualquer tarefa.
+Preservar fila unica, evidencias, historico e documentacao local.
+Consumo DF3 e demais metricas quantitativas nao confirmadas ficam
+indisponiveis, sem estimativas inventadas.
+[Registro consolidado](CPD-10.5.60-REGISTRO-20261227.md).
+
+
+## CPD-10.5.60-05.16.4
+
+Reutilizar homologacoes anteriores quando tecnicamente aplicavel.
+Distinguir resultados acumulados de novas execucoes integrais.
+Preservar evidencias bloqueadas e reprovadas.
+Proxima tarefa exclusiva: regressao geral Mobile.
+
+
+## CPD-10.5.60-05.18.2 - Aprendizado operacional
+
+Consultar contratos CSS e cabecalhos CSV reais.
+Nunca presumir nomes de colunas.
+Preservar historico e reutilizar evidencias validas.
+Distinguir regressao integral de resultado acumulado.
+Nao atribuir consumo de IA sem evidencia.

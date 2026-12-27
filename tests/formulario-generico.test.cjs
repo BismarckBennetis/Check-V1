@@ -6,6 +6,11 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
 const vm = require('node:vm');
+const janelaComprovantesReal = {};
+vm.runInNewContext(
+    fs.readFileSync(path.join(ROOT, 'financeiro/comprovantes.js'), 'utf8'),
+    { window: janelaComprovantesReal }
+);
 const { createCheckDataEnvironment } = require('./support/check-data-environment.cjs');
 
 function matchingBrace(source, openingIndex) {
@@ -103,6 +108,23 @@ class PanelNode {
         child.parentElement = null;
         return child;
     }
+    get childNodes() {
+        const elemento = this;
+        const nos = this.children.slice();
+
+        if (this.textContent) {
+            nos.push({
+                nodeType: 3,
+                get textContent() { return elemento.textContent; },
+                set textContent(valor) {
+                    elemento.textContent = String(valor);
+                }
+            });
+        }
+
+        return nos;
+    }
+
     get firstChild() { return this.children[0] || null; }
     get options() { return this.tagName === 'SELECT' ? this.children : undefined; }
     set innerHTML(value) {
@@ -113,7 +135,7 @@ class PanelNode {
             return;
         }
         const calendarioFinanceiro = this.classList.contains('financeiro-consulta-calendario');
-        assert.equal(this.tagName, calendarioFinanceiro ? 'LABEL' : 'BUTTON');
+        assert.equal(this.tagName, 'BUTTON');
         assert.ok(calendarioFinanceiro || this.classList.contains('rotina-agenda-retorno'));
         const markup = calendarioFinanceiro
             ? value.match(/^<svg\s+([^>]+)>(<use href="#icone-calendario-confirmacao"\s*\/>)<\/svg>$/)
@@ -267,11 +289,27 @@ function createRealPanel(config, checkData, options = {}) {
     };
     const aberturasComprovantes = [];
     const escopo = {
-        CheckComprovantes: { abrir(manager, origem) { aberturasComprovantes.push({manager, origem}); } },
+        CheckComprovantes: {
+            abrir(manager, origem) {
+                aberturasComprovantes.push({manager, origem});
+            },
+            abrirPeriodo: janelaComprovantesReal.CheckComprovantes.abrirPeriodo
+        },
     getComputedStyle: el => ({ visibility: el.style.visibility || 'visible' }),
-    ...(options.mobile ? {
-        matchMedia: () => ({ matches: true })
-    } : {}),
+    matchMedia: consulta => {
+        const listeners = new Set();
+
+        return {
+            media: consulta,
+            matches: Boolean(options.mobile),
+            addEventListener(tipo, listener) {
+                if (tipo === 'change') listeners.add(listener);
+            },
+            removeEventListener(tipo, listener) {
+                if (tipo === 'change') listeners.delete(listener);
+            }
+        };
+    },
     CheckClock: {
         obterEstado: () => ({
             dataLocal: '2026-12-06'
@@ -1794,6 +1832,10 @@ test('CPD-07.2: filtro Comprovantes centralizado mantem estado e ARIA', () => {
      { name: 'data', label: 'Data', type: 'date' }
  ], { tipo: 'despesa', data: '2026-12-06' }, () => {});
  const {manager,aberturasComprovantes}=createRealPanel(config,undefined,{mobile:true});
+
+ assert.equal(manager.receiptsButton.textContent, 'Extrato');
+ assert.equal(manager.statementButton.hidden, true);
+ assert.equal(manager.statementButton.style.display, 'none');
  manager.definirFiltroComprovantes(true);
  assert.equal(manager.onlyReceipts,true); assert.equal(manager.receiptsButton.getAttribute('aria-pressed'),'true');
  manager.definirFiltroComprovantes(false);

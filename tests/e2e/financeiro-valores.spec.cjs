@@ -150,9 +150,11 @@ for (const [sinal, receita] of [["positivo", 185432156], ["negativo", 38543210]]
                 await expect(indicadores.locator(seletor)).toHaveCSS("font-size", fontesOriginais[i] + "px");
             }
 
+            await expect(indicadores.locator(".financeiro-acoes .botao-extrato")).toBeHidden();
             const acoes = await indicadores.locator(".financeiro-acoes").evaluate(barra => {
                 const painel = barra.closest(".financeiro-indicadores").getBoundingClientRect();
-                const controles = [...barra.querySelectorAll("button")];
+                const controles = [...barra.querySelectorAll("button")]
+                    .filter(botao => !botao.matches(".botao-extrato"));
                 return {
                     excesso: barra.scrollWidth - barra.clientWidth,
                     pagina: document.documentElement.scrollWidth - innerWidth,
@@ -164,7 +166,7 @@ for (const [sinal, receita] of [["positivo", 185432156], ["negativo", 38543210]]
                     })
                 };
             });
-            expect(acoes).toEqual({ excesso: 4, pagina: 0, controles: [true, true, true] });
+            expect(acoes).toEqual({ excesso: 4, pagina: 0, controles: [true, true] });
             await atualizarValores(page, valores);
         }
 

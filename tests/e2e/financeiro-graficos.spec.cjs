@@ -155,7 +155,7 @@ test("Grafico mobile: intencao manual, virada automatica e consulta mensal", asy
         return item.left >= area.left - 1 && item.right <= area.right + 1;
     })).toBe(true);
 
-    await barra.locator('input[type="date"]').fill("2027-01-24");
+    await selecionarPeriodo(page, barra, 2027, 1);
     await expect(selecionado).toHaveAccessibleName(/^Jan de 2027:/);
     await expect(barra.getByRole("button", { name: "Receitas" })).toHaveAttribute("aria-pressed", "true");
     await expect(barra.locator(".financeiro-consulta-ordem")).toHaveText("Menor valor");
@@ -168,3 +168,36 @@ test("Grafico mobile: intencao manual, virada automatica e consulta mensal", asy
     await expect(selecionado).toHaveAccessibleName(/^Nov de 2026:/);
     await expect(grafico.locator(".financeiro-grafico__valor")).toHaveText("R$ 1.200,00");
 });
+
+
+async function selecionarPeriodo(page, barra, ano, mes) {
+    const calendario = barra.locator(".financeiro-consulta-calendario");
+    const dialogo = page.locator(".financeiro-consulta-dialog");
+
+    const atual = await page.evaluate(
+        () => CheckApp.modulos.financeiro.filter
+    );
+
+    await calendario.click();
+    await expect(dialogo).toBeVisible();
+
+    const diferenca = ano - Number(atual.slice(0, 4));
+
+    for (let i = 0; i < Math.abs(diferenca); i++) {
+        await dialogo.locator(".financeiro-periodo-ano button")
+            .nth(diferenca > 0 ? 1 : 0).click();
+    }
+
+    await expect(
+        dialogo.locator(".financeiro-periodo-meses button")
+    ).toHaveCount(12);
+
+    await dialogo.locator(".financeiro-periodo-meses button")
+        .nth(mes - 1).click();
+
+    await expect(dialogo).not.toBeVisible();
+
+    expect(await page.evaluate(
+        () => CheckApp.modulos.financeiro.filter
+    )).toBe(ano + "-" + String(mes).padStart(2, "0"));
+}

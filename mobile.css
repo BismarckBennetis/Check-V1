@@ -14475,6 +14475,25 @@ svg[aria-label="Sem horário"] {
     margin-bottom: 8px;
   }
 
+  .financeiro-consulta-periodo .financeiro-periodo-ano {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .financeiro-consulta-periodo .financeiro-periodo-meses {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .financeiro-consulta-periodo button[aria-pressed="true"] {
+    background: #205c38;
+    box-shadow: inset 0 0 0 1px #41ed86;
+  }
+
   .financeiro-consulta-dialog [aria-pressed="true"] {
     border-color: #41ed86;
     color: #72ffc0;
@@ -14668,4 +14687,249 @@ svg[aria-label="Sem horário"] {
     box-shadow: inset 0 2px 6px #ff6c841f, 0 3px 7px #0005;
     color: var(--despesa-acento);
   }
+}
+
+/* Experimento reversível de contraste dos fundos mobile. */
+@media (max-width: 652px) {
+  body {
+    background-image: none;
+    background-color: #182620;
+  }
+
+  .conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro {
+    background-image: linear-gradient(#000000, #000000),
+      linear-gradient(120deg, rgba(27, 99, 55, .8), rgba(39, 186, 99, .65), rgba(25, 75, 44, .8));
+  }
+
+  .card-financeiro > #container-agenda-financeiro-hoje {
+    background-image: linear-gradient(145deg, rgba(75, 180, 110, .08), rgba(75, 180, 110, .04));
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(103, 158, 119, .35),
+      inset 2px 2px 5px rgba(130, 180, 142, .08),
+      inset -3px -3px 7px rgba(0, 0, 0, .28),
+      3px 4px 9px rgba(0, 0, 0, .35);
+  }
+
+  .card-financeiro > .financeiro-vencidas {
+    background-image: linear-gradient(145deg, rgba(180, 35, 45, .08), rgba(140, 25, 35, .04));
+  }
+
+  .card-financeiro > #container-agenda-financeiro-hoje > #agenda-financeiro-hoje > .compromisso-agenda-cabecalho {
+    translate: 0 5px;
+  }
+
+  .card-financeiro > #container-agenda-financeiro-hoje > #agenda-financeiro-hoje > .compromisso-agenda-cabecalho::before {
+    top: calc(10% - 2.4px);
+    bottom: calc(10% - 2.4px);
+  }
+
+  .conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro :is(.financeiro-renda, .financeiro-indicador-prioritaria, .financeiro-indicador-pago) {
+    background-image: linear-gradient(rgba(75, 180, 110, .06), rgba(75, 180, 110, .06));
+  }
+
+  .conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro :is(.financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado) {
+    background-image: linear-gradient(rgba(190, 75, 85, .06), rgba(190, 75, 85, .06));
+  }
+
+  .conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro > .financeiro-agenda-hoje-wrap #lista-financeiro-hoje > :is(.financeiro-despesa-vazia, .financeiro-despesa-preenchida) > .compromisso-evento-dados > .compromisso-evento-dado {
+    background-image: linear-gradient(rgba(75, 180, 110, .08), rgba(75, 180, 110, .08)),
+      linear-gradient(145deg, #102319, #09140e);
+  }
+}
+
+
+/* CPD-10.5.60 - Extrato Mobile */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-tipos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+
+  .comprovantes-dialog [data-extrato-anexos] {
+    grid-column: 1 / -1;
+  }
+
+  .comprovantes-dialog .comprovantes-tipos button[aria-pressed="false"] {
+    opacity: .72;
+  }
+
+  .comprovantes-dialog .comprovantes-tipos button[aria-pressed="true"] {
+    color: #72ffc0;
+    font-weight: 700;
+  }
+
+  .comprovantes-dialog .comprovantes-tipos button[aria-pressed="true"]::before {
+    border-color: #41ed86;
+  }
+
+  .comprovantes-dialog .comprovantes-despesas[aria-pressed="true"] {
+    color: #ff8991;
+  }
+
+  .comprovantes-dialog .comprovantes-despesas[aria-pressed="true"]::before {
+    border-color: #ff6973;
+  }
+
+  .comprovantes-dialog .comprovantes-registro {
+    padding: 8px;
+    margin-bottom: 8px;
+    border: 1px solid #294437;
+    border-radius: 12px;
+    background: #14231b;
+  }
+
+  .comprovantes-dialog .comprovantes-dia {
+    margin: 0 0 4px;
+  }
+
+  .comprovantes-dialog .extrato-registro-estado {
+    color: #65ef96;
+  }
+
+  .comprovantes-dialog .extrato-registro-parcela {
+    color: #edf5ef;
+  }
+
+  .comprovantes-dialog .extrato-registro-comprovante {
+    color: #edf5ef;
+    font-size: 11px;
+  }
+
+  .comprovantes-dialog .comprovantes-sem-anexo,
+  .comprovantes-dialog .comprovantes-documento[aria-disabled="true"] {
+    cursor: default;
+  }
+
+  .comprovantes-dialog a.comprovantes-documento:focus-visible {
+    outline: 2px solid #41ed86;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+
+/* CPD-10.5.60 - Acoes do Extrato */
+@media (max-width: 652px) {
+  .comprovantes-dialog .extrato-registro-acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #294437;
+  }
+
+  .comprovantes-dialog .extrato-registro-editar {
+    min-height: 36px;
+    min-width: 84px;
+    padding: 6px 14px;
+    border: 1px solid #416451;
+    border-radius: 8px;
+    background: #1c3025;
+    color: #edf5ef;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .comprovantes-dialog .extrato-registro-editar:focus-visible {
+    outline: 2px solid #41ed86;
+    outline-offset: 2px;
+  }
+}
+
+
+/* CPD-10.5.60 - Extrato acoes compactas */
+@media (max-width: 652px) {
+    .comprovantes-dialog .extrato-registro-cabecalho {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        margin: 0 0 4px;
+    }
+
+    .comprovantes-dialog .extrato-registro-cabecalho .comprovantes-dia {
+        margin: 0;
+        flex: 1;
+    }
+
+    .comprovantes-dialog .extrato-registro-acoes {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .comprovantes-dialog .extrato-registro-editar,
+    .comprovantes-dialog .extrato-registro-download {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px;
+        border: 1px solid #42634e;
+        border-radius: 9px;
+        background: linear-gradient(145deg, #263d2e, #192b21);
+        color: #c5d9cc;
+        text-decoration: none;
+        box-shadow: inset 0 1px 0 #ffffff0a;
+    }
+
+    .comprovantes-dialog .extrato-registro-download {
+        color: #a5dfba;
+    }
+
+    .comprovantes-dialog .extrato-registro-acoes svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    .comprovantes-dialog .extrato-registro-acoes :focus-visible {
+        outline: 2px solid #79c99a;
+        outline-offset: 2px;
+    }
+
+    .comprovantes-dialog .comprovantes-registro {
+        padding: 6px 8px;
+        gap: 0;
+    }
+
+    .comprovantes-dialog .comprovantes-documento {
+        margin-top: 0;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        border-top: 0;
+        cursor: default;
+    }
+
+    .comprovantes-dialog [data-extrato-anexos][aria-pressed="false"] {
+        background: #17241c;
+        border-color: #34473b;
+        color: #aebbb2;
+        box-shadow: none;
+        text-shadow: none;
+        filter: none;
+    }
+
+    .comprovantes-dialog [data-extrato-anexos][aria-pressed="false"]::before,
+    .comprovantes-dialog [data-extrato-anexos][aria-pressed="false"]::after {
+        box-shadow: none;
+        background: none;
+    }
+
+    .comprovantes-dialog [data-extrato-anexos][aria-pressed="true"] {
+        border-color: #57996d;
+        color: #b9ebca;
+        background: #203b2a;
+        box-shadow: 0 0 8px #58bd7933;
+    }
 }

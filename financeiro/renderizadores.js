@@ -591,7 +591,9 @@
         linha.dataset.recordId = registro.id;
         linha.setAttribute('role', 'listitem');
         linha.appendChild(dependencias.elemento('h3', 'comprovantes-dia', dependencias.formatarData(registro.data)));
-        var link = criarLinkComprovante(registro.comprovante);
+        var link = registro.comprovante
+            ? criarLinkComprovante(registro.comprovante)
+            : dependencias.elemento('div', 'comprovantes-sem-anexo');
         link.classList.add('comprovantes-documento');
         link.textContent = '';
         var icone = dependencias.elemento('span', 'comprovantes-icone');
@@ -599,16 +601,61 @@
         icone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM15 2v5h4M8 11h8M8 15h8"/></svg>';
         var detalhes = dependencias.elemento('span', 'comprovantes-detalhes');
         detalhes.appendChild(dependencias.elemento('strong', '', registro.titulo));
-        var tipo = (registro.comprovante.tipo || '').split('/')[1] || 'Documento';
-        detalhes.appendChild(dependencias.elemento('small', '', tipo.toUpperCase()));
+        var valido = !!(registro.comprovante && link.href);
+        var tipo = valido ? '1 COMPROVANTE' :
+            registro.comprovante ? 'Comprovante indispon\u00edvel' : 'Sem Comprovante';
+
+        var estado = registro.tipo === 'receita' ? 'Recebida' : 'Paga';
+        linha.dataset.estado = estado;
+
+        detalhes.appendChild(dependencias.elemento(
+            'small', 'extrato-registro-estado', estado
+        ));
+
+        var parcela = descreverParcela(registro);
+
+        if (parcela) {
+            detalhes.appendChild(dependencias.elemento(
+                'small', 'extrato-registro-parcela', parcela
+            ));
+        }
+
+        detalhes.appendChild(dependencias.elemento(
+            'small', 'extrato-registro-comprovante', tipo
+        ));
         link.appendChild(icone);
         link.appendChild(detalhes);
         link.appendChild(dependencias.elemento('strong', 'comprovantes-valor',
             (registro.tipo === 'receita' ? '+ ' : '− ') + dependencias.formatarMoeda(registro.valorCentavos)));
         var chevron = dependencias.elemento('span', '', '›');
         chevron.setAttribute('aria-hidden', 'true');
-        link.appendChild(chevron);
-        linha.appendChild(link);
+        if (valido) link.appendChild(chevron);
+        if (window.matchMedia('(max-width: 652px)').matches) {
+            var cabecalho = dependencias.elemento('div', 'extrato-registro-cabecalho');
+            var acoes = dependencias.elemento('div', 'extrato-registro-acoes');
+            cabecalho.appendChild(linha.querySelector('.comprovantes-dia'));
+            cabecalho.appendChild(acoes);
+            linha.appendChild(cabecalho);
+
+            if (valido) {
+                var corpo = dependencias.elemento('div', 'comprovantes-documento');
+                while (link.firstChild) {
+                    corpo.appendChild(link.firstChild);
+                }
+                chevron.remove();
+                link.classList.remove('comprovantes-documento');
+                link.classList.add('extrato-registro-download');
+                link.setAttribute('aria-label', 'Baixar comprovante de ' + registro.titulo);
+                link.title = 'Baixar comprovante';
+                link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>';
+                acoes.appendChild(link);
+                linha.appendChild(corpo);
+            } else {
+                linha.appendChild(link);
+            }
+        } else {
+            linha.appendChild(link);
+        }
         return linha;
     }
 

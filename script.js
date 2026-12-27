@@ -1819,6 +1819,7 @@ function limitarValor(valor, minimo, maximo) {
             function abrir(botao, nome, itens, selecionado, escolher) {
                 acionador = botao;
                 titulo.textContent = nome;
+                opcoes.classList.remove("financeiro-consulta-periodo");
                 limpar(opcoes);
                 var ativo;
                 itens.forEach(function (item) {
@@ -1842,16 +1843,19 @@ function limitarValor(valor, minimo, maximo) {
             ];
             var ordem = ordens[0];
             var tipo = "despesa";
-            var calendario = elemento("label", "financeiro-consulta-calendario");
+            var calendario = criarBotao("", "financeiro-consulta-calendario", abrirPeriodo);
             calendario.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#icone-calendario-confirmacao"/></svg>';
-            var dataConsulta = document.createElement("input");
-            dataConsulta.type = "date";
-            dataConsulta.className = "financeiro-consulta-data";
-            dataConsulta.addEventListener("change", function () {
-                if (dataConsulta.value) manager.selecionarCompetenciaFinanceira(dataConsulta.value.slice(0, 7));
-                else dataConsulta.value = manager.filter + "-01";
-            });
-            calendario.appendChild(dataConsulta);
+            calendario.setAttribute("aria-haspopup", "dialog");
+            function abrirPeriodo() {
+                acionador = calendario;
+                escopo.CheckComprovantes.abrirPeriodo(
+                    dialogo, titulo, opcoes, manager.filter,
+                    function (valor) {
+                        manager.selecionarCompetenciaFinanceira(valor);
+                    },
+                    elemento, criarBotao, limpar
+                );
+            }
             var receitas = criarFiltro("Receitas", "receita");
             var despesas = criarFiltro("Despesas", "despesa");
             var ordenar = criarBotao(ordem.text, "financeiro-consulta-ordem", function () {
@@ -1871,12 +1875,11 @@ function limitarValor(valor, minimo, maximo) {
             }
 
             manager.filtrarConsultaMobile = function (registros) {
-                dataConsulta.setAttribute("aria-label", "Selecionar competência: " + manager.filter);
-                dataConsulta.value = manager.filter + "-01";
+                calendario.setAttribute("aria-label", "Selecionar competência: " + manager.filter);
                 receitas.setAttribute("aria-pressed", String(tipo === "receita"));
                 despesas.setAttribute("aria-pressed", String(tipo === "despesa"));
                 return registros.filter(function (registro) {
-                    return registro.tipo === tipo;
+                    return registro.tipo === tipo && (tipo !== "despesa" || !registro.pago);
                 }).sort(function (a, b) {
                     return ordem.comparar(a, b) || String(a.id).localeCompare(String(b.id));
                 });
@@ -2247,6 +2250,26 @@ function limitarValor(valor, minimo, maximo) {
 
             manager.statementButton.disabled = true;
             barra.appendChild(manager.statementButton);
+
+            var consultaMobile = escopo.matchMedia("(max-width: 652px)");
+
+            function sincronizarAcoesFinanceiras() {
+                var mobile = consultaMobile.matches;
+                var rotulo = Array.from(manager.receiptsButton.childNodes)
+                    .find(function (no) {
+                        return no.nodeType === 3 && no.textContent.trim();
+                    });
+
+                if (rotulo) {
+                    rotulo.textContent = mobile ? "Extrato" : "Comprovantes";
+                }
+
+                manager.statementButton.hidden = mobile;
+                manager.statementButton.style.display = mobile ? "none" : "";
+            }
+
+            consultaMobile.addEventListener("change", sincronizarAcoesFinanceiras);
+            sincronizarAcoesFinanceiras();
 
             // FIN-05 — ÍCONES DAS AÇÕES FINANCEIRAS
 
@@ -4196,6 +4219,23 @@ function renderizarListaDiaFinanceiro() {
         }
         var botaoComprovantes = dashboardFinanceiro.querySelector(".botao-comprovantes");
         if (botaoComprovantes) {
+            var extratoOriginal = dashboardFinanceiro.querySelector(".botao-extrato");
+            var consultaAcoesMobile = escopo.matchMedia("(max-width: 652px)");
+
+            function sincronizarAcoesInicio() {
+                var mobile = consultaAcoesMobile.matches;
+                var rotulo = botaoComprovantes.querySelector("span:not(.comprovantes-reflexo)");
+
+                if (rotulo) rotulo.textContent = mobile ? "Extrato" : "Comprovantes";
+
+                if (extratoOriginal) {
+                    extratoOriginal.hidden = mobile;
+                    extratoOriginal.style.display = mobile ? "none" : "";
+                }
+            }
+
+            consultaAcoesMobile.addEventListener("change", sincronizarAcoesInicio);
+            sincronizarAcoesInicio();
             botaoComprovantes.addEventListener("click", function () {
                 app.abrirComprovantes();
             });

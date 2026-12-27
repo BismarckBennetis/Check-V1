@@ -1840,3 +1840,31 @@ A divergência visual de Compromisso Mobile-360 foi encerrada por não reproduç
 
 ## CPD-09.16.1 — preparação técnica para encerramento
 Homologação acumulada Android 6/6 blocos e 53/53 etapas. A avaliação acumulada N3 inclui CHECK, E2E Mobile e homologação Android. CPD-09 está tecnicamente preparada para encerramento e aguarda autorização de commit e push. Evidências e ressalvas no [checkpoint](CHECKPOINT.md#cpd-09161--consolidação-final-da-homologação-android).
+
+
+## CPD-10.5.60-DOC-20261227 - Decisoes e resultados
+
+Consolidacao das homologacoes do Extrato, download independente,
+reversao, retorno nativo e correcao exclusiva dos mocks de testes.
+Consultar [registro consolidado](CPD-10.5.60-REGISTRO-20261227.md).
+
+CHECK 580/580; producao preservada.
+PROT-PRE-01 aprovado; consulta previa obrigatoria registrada em AGENTS.md.
+Sem autorizacao para publicacao.
+
+
+## CPD-10.5.60-05.16.4
+
+Recuperacao dos 14 cenarios financeiros inicialmente reprovados.
+Contratos de testes adaptados e 19 snapshots conferidos atualizados.
+CHECK 580/580; E2E Financeiro acumulado 130/130.
+Nenhuma nova alteracao de producao nesta recuperacao.
+Regressao geral Mobile permanece obrigatoria pelo impacto acumulado.
+
+
+## CPD-10.5.60-05.18.2 - Referencias de regressao
+
+Preservar altura adaptativa da Rotina e do Lembrete.
+725px e altura minima, nao fixa.
+Snapshot do menu Mobile-390 atualizado.
+Retestes 3/3. Producao preservada.

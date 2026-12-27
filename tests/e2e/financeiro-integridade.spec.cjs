@@ -79,8 +79,16 @@ test('CPD-07.1.1: X temporario, cancelar preserva e salvar remove comprovante', 
 test('CPD-07.2: filtro sincronizado e indicadores recuperam apos falha de leitura', async ({page}) => {
  await page.evaluate(()=>CheckApp.abrirComprovantes());
  const botao=page.locator('#painel-financeiro .check-module-receipts');
- await expect(botao).toHaveAttribute('aria-pressed','true');
- await page.locator('.comprovantes-dialog [data-voltar]').click();
+ const extrato=page.locator('.comprovantes-dialog');
+ await expect(extrato).toBeVisible();
+ await expect(botao).toHaveAttribute('aria-pressed','false');
+ const filtro=extrato.locator('[data-extrato-anexos]');
+ await expect(filtro).toHaveAttribute('aria-pressed','false');
+ await filtro.click();
+ await expect(filtro).toHaveAttribute('aria-pressed','true');
+ await expect(botao).toHaveAttribute('aria-pressed','false');
+ await extrato.locator('[data-voltar]').click();
+ await expect(extrato).not.toBeVisible();
  await page.getByRole('button',{name:'Adicionar nova despesa financeira',exact:true}).click();
  await page.keyboard.press('Escape'); await expect(botao).toHaveAttribute('aria-pressed','false');
  await page.evaluate(()=>{window.baseCpd072=localStorage.getItem('check:dados:financeiro');localStorage.setItem('check:dados:financeiro','invalido');CheckApp.modulos.financeiro.render();});
@@ -171,11 +179,20 @@ test('CPD-07.3: matriz de indicadores, receita legada, comprovante e largura mob
  await expect(page.locator('.comprovantes-dialog [data-record-id="'+ids.r+'"] a.check-receipt-link')).toBeVisible();
  await page.locator('.comprovantes-dialog [data-voltar]').click();
  await consulta.getByRole('button',{name:'Despesas',exact:true}).click();
- const despesa=page.locator('[data-record-id="'+ids.d[0]+'"]');
+ const escopo=page.locator('.meus-planos-painel[data-painel="financeiro"]');
+ const despesa=escopo.locator('[data-record-id="'+ids.d[0]+'"]');
  await despesa.locator('[data-check-action="alternar-pagamento"]').click(); await page.locator('.financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel').click(); await conferir([180000,50000,20000,30000]);
  await expect(despesa.locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
- await despesa.locator('[data-check-action="editar"]').click();await page.locator('#financeiro-situacao-visual').selectOption('pendente');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();await conferir([200000,50000,0,50000]);
- await despesa.locator('[data-check-action="excluir"]').click(); await conferir([200000,30000,0,30000]);
+
+ await expect(despesa).toHaveCount(0);
+ const registroPago=await page.evaluate(id=>CheckData.listar('financeiro').find(r=>r.id===id),ids.d[0]);
+ expect(registroPago.pago).toBe(true);
+ expect(registroPago.valorCentavos).toBe(20000);
+ expect(registroPago.comprovante).toBeNull();
+ const pendente=escopo.locator('[data-record-id="'+ids.d[2]+'"]');
+ await expect(pendente).toBeVisible();
+ await pendente.locator('[data-check-action="excluir"]').click();
+ await conferir([180000,30000,20000,10000]);
  await page.evaluate(id=>CheckData.atualizar('financeiro',id,{valorCentavos:123456789}),ids.r);
  expect(await valores.evaluateAll(ns=>ns.every(n=>n.scrollWidth<=n.clientWidth+1))).toBe(true);
 });
@@ -256,16 +273,47 @@ for(const arquivo of [arquivoCpd084('invalido.txt','text/plain'),arquivoCpd084('
  });
 }
 
+
+async function abrirEdicaoExtratoCpd085(page,id) {
+ const painel=page.locator('.meus-planos-painel[data-painel="financeiro"]');
+ await expect(painel).toBeVisible();
+ await expect(painel.locator('[data-record-id="'+id+'"]')).toHaveCount(0);
+ await painel.locator('.check-module-receipts').click();
+ const extrato=page.locator('.comprovantes-dialog[open]');
+ await expect(extrato).toBeVisible();
+ await extrato.locator('[data-extrato-tipo="despesa"]').click();
+ const filtro=extrato.locator('[data-extrato-anexos]');
+ if(await filtro.getAttribute('aria-pressed')==='true') await filtro.click();
+ const card=extrato.locator('.comprovantes-registro[data-record-id="'+id+'"]');
+ await expect(card).toHaveCount(1);
+ await expect(card).toBeVisible();
+ await expect(card.locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
+ await card.locator('[data-extrato-editar]').click();
+ await expect(page.locator('.financeiro-novo-dialog[open]')).toBeVisible();
+ return extrato;
+}
+
+async function conferirReversaoExtratoCpd085(page,extrato,id) {
+ await expect(page.locator('.financeiro-novo-dialog[open]')).toHaveCount(0);
+ await expect(extrato.locator('.comprovantes-registro[data-record-id="'+id+'"]')).toHaveCount(0);
+ await extrato.locator('[data-voltar]').click();
+ await expect(extrato).not.toBeVisible();
+ const painel=page.locator('.meus-planos-painel[data-painel="financeiro"]');
+ await expect(painel.locator('[data-record-id="'+id+'"]')).toHaveCount(1);
+ await expect(painel.locator('[data-record-id="'+id+'"]')).toBeVisible();
+}
+
 test('CPD-08.5: reversao com comprovante confirma exclusao e grava os dois estados',async({page})=>{
  const id=await page.evaluate(()=>CheckData.adicionar('financeiro',{tipo:'despesa',titulo:'Reversao CPD085',valorCentavos:1999,data:CheckApp.modulos.financeiro.filter+'-01',pago:true,prioritaria:false,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}).id);
- const acao=page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+id+'"] [data-check-action="editar"]');
- await acao.click();await page.locator('#financeiro-situacao-visual').selectOption('pendente');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
+ const extrato=await abrirEdicaoExtratoCpd085(page,id);
+ await page.locator('#financeiro-situacao-visual').selectOption('pendente');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
  await expect(page.locator('.financeiro-pagamento-dialog')).toContainText('H\u00e1 comprovante, deseja excluir?');
  await page.locator('.financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel').click();
  expect(await page.evaluate(id=>CheckData.listar('financeiro').find(r=>r.id===id).pago,id)).toBe(true);
  await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();await page.locator('.financeiro-pagamento-dialog .financeiro-parcelas-dialog__confirm').click();
  const r=await page.evaluate(id=>CheckData.listar('financeiro').find(r=>r.id===id),id);
  expect(r.pago).toBe(false);expect(r.comprovante).toBeNull();
+ await conferirReversaoExtratoCpd085(page,extrato,id);
 });
 
 async function parcelasCpd0851(page) {
@@ -335,7 +383,7 @@ for(const modo of ['Escape','cancel']) {
  test('CPD-08.5.1: reversao '+modo+' preserva comprovante',async({page})=>{
   const [conta]=await parcelasCpd0851(page);await page.evaluate(id=>CheckData.atualizar('financeiro',id,{pago:true,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}),conta.id);
   const antes=await page.evaluate(()=>JSON.stringify(CheckData.listar('financeiro')));
-  await page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+conta.id+'"] [data-check-action="editar"]').click();
+   await abrirEdicaoExtratoCpd085(page,conta.id);
   await page.locator('#financeiro-situacao-visual').selectOption('pendente');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
   if(modo==='Escape')await page.keyboard.press('Escape');else await page.locator('.financeiro-pagamento-dialog').evaluate(el=>el.dispatchEvent(new Event('cancel',{cancelable:true})));
   expect(await page.evaluate(()=>JSON.stringify(CheckData.listar('financeiro')))).toBe(antes);
@@ -364,15 +412,15 @@ for(const modo of ['Confirmar','Cancelar','Escape','cancel']) {
  test('CPD-08.5.2: reversao pela edicao com X '+modo,async({page})=>{
   const contas=await parcelasCpd0851(page);const id=contas[0].id;
   await page.evaluate(id=>CheckData.atualizar('financeiro',id,{pago:true,comprovante:{nome:'a.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}}),id);
-  const card=page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+id+'"]');await expect(card.locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
-  const antes=await page.evaluate(()=>JSON.stringify(CheckData.listar('financeiro')));await card.locator('[data-check-action="editar"]').click();
+   const antes=await page.evaluate(()=>JSON.stringify(CheckData.listar('financeiro')));
+   const extrato=await abrirEdicaoExtratoCpd085(page,id);
   const form=page.locator('.financeiro-novo-dialog');await expect(form.getByRole('button',{name:'Salvar registro financeiro'})).toBeVisible();
   await form.locator('.fin13-anexo-remover').click();await form.locator('#financeiro-situacao-visual').selectOption('pendente');
   await expect(form.locator('input[type=file]')).toBeDisabled();await form.locator('#financeiro-descricao-visual').fill('Edicao conjunta CPD0852');
   await form.getByRole('button',{name:'Salvar registro financeiro'}).click();const aviso=page.locator('.financeiro-pagamento-dialog');await expect(aviso).toContainText('H\u00e1 comprovante, deseja excluir?');
   if(modo==='Escape')await page.keyboard.press('Escape');else if(modo==='cancel')await aviso.evaluate(el=>el.dispatchEvent(new Event('cancel',{cancelable:true})));else await aviso.getByRole('button',{name:modo,exact:true}).click();
   const depois=await page.evaluate(()=>CheckData.listar('financeiro'));
-  if(modo==='Confirmar'){const r=depois.find(r=>r.id===id);expect(r.pago).toBe(false);expect(r.comprovante).toBeNull();expect(r.descricao).toBe('Edicao conjunta CPD0852');expect(depois.find(r=>r.id===contas[1].id)).toEqual(contas[1]);}
+  if(modo==='Confirmar'){const r=depois.find(r=>r.id===id);expect(r.pago).toBe(false);expect(r.comprovante).toBeNull();expect(r.descricao).toBe('Edicao conjunta CPD0852');expect(depois.find(r=>r.id===contas[1].id)).toEqual(contas[1]);await conferirReversaoExtratoCpd085(page,extrato,id);}
   else {await expect(form).toBeVisible();expect(JSON.stringify(depois)).toBe(antes);await expect(form.locator('#financeiro-situacao-visual')).toHaveValue('pendente');}
  });
 }
@@ -392,7 +440,142 @@ async function abrirCompetenciaAtualCpd0853(page,dataCivil) {
  await page.locator('.card-financeiro .botao-detalhes').click();
  await expect(page.locator('.meus-planos-painel[data-painel="financeiro"]')).toBeVisible();
 }
-test('CPD-08.5.3: serie mensal ordinal pagamento reversao e reload independentes',async({page})=>{
+test('CPD-08.5.3: serie mensal ordinal pagamento e reload independentes',async({page})=>{
+ await abrirCompetenciaAtualCpd0853(page,'2026-12-05');
+ const vencimentos=['2026-12-31','2027-01-31','2027-02-28'];
+ const form=await novaDespesaCpd084(page,'Serie CPD0853');await form.locator('#financeiro-valor-visual').fill('100,00');
+ await form.locator('#financeiro-tipo-lancamento-visual').selectOption('parcelado');await page.locator('#financeiro-quantidade-parcelas').fill('3');
+ await page.locator('.financeiro-parcelas-dialog .financeiro-parcelas-dialog__confirm').click();await form.locator('#financeiro-vencimento-visual').fill('2026-12-31');
+ await form.getByRole('button',{name:'Salvar registro financeiro',exact:true}).click();await expect(form).not.toBeVisible();
+ const serie=await page.evaluate(()=>CheckData.listar('financeiro'));expect(serie).toHaveLength(3);expect(serie.map(r=>r.data)).toEqual(vencimentos);
+ expect(serie.map(r=>r.diaVencimentoOriginal)).toEqual([31,31,31]);
+ expect(new Set(serie.map(r=>r.id)).size).toBe(3);expect(new Set(serie.map(r=>r.grupoParcelamentoId)).size).toBe(1);
+ const painel=page.locator('.meus-planos-painel[data-painel="financeiro"]');
+ const card=id=>painel.locator('[data-record-id="'+id+'"]');
+ const indicadores=async esperado=>expect(await page.locator('#painel-financeiro .financeiro-campo-personalizado__value').evaluateAll(ns=>ns.map(n=>Number(n.textContent.replace(/[^0-9-]/g,''))))).toEqual(esperado);
+ for(let i=0;i<3;i++){
+  await abrirCompetenciaAtualCpd0853(page,vencimentos[i]);await expect(card(serie[i].id).locator('.check-record-parcela')).toHaveText('Parcelado: '+(i+1)+' de 3');
+  await expect(painel.locator('.check-record')).toHaveCount(1);await indicadores([i === 0 ? 0 : -10000*i,10000,0,10000]);
+  const antesDoPagamento=await page.evaluate(()=>CheckData.listar('financeiro'));
+  await card(serie[i].id).locator('[data-check-action="alternar-pagamento"]').click();const popup=page.locator('.financeiro-pagamento-dialog');
+  if(i===1){
+   await popup.getByRole('button',{name:'Anexar',exact:true}).click();await expect(form.locator('#financeiro-parcela-identificacao')).toBeVisible(); await expect(form.locator('#financeiro-parcela-identificacao')).toHaveText('Parcela: 2 de 3');
+   await form.locator('input[type=file]').setInputFiles(arquivoCpd084());await form.getByRole('button',{name:'Pagar registro financeiro',exact:true}).click();
+  }else await popup.getByRole('button',{name:'Pagar',exact:true}).click();
+  await indicadores([-10000*(i+1),10000,10000,0]);
+  const depoisDoPagamento=await page.evaluate(()=>CheckData.listar('financeiro'));
+  expect(depoisDoPagamento.filter(r=>r.id!==serie[i].id))
+   .toEqual(antesDoPagamento.filter(r=>r.id!==serie[i].id));
+  expect(depoisDoPagamento.find(r=>r.id===serie[i].id)).toMatchObject({
+   pago:true,dataPagamento:vencimentos[i],
+   comprovante:i===1?expect.objectContaining({nome:'nota.pdf'}):null
+  });
+ }
+
+ const final=await page.evaluate(()=>CheckData.listar('financeiro'));
+ expect(final).toHaveLength(3);
+ expect(final.map(r=>r.numeroParcela)).toEqual([1,2,3]);
+ expect(final.every(r=>r.pago===true)).toBe(true);
+ expect(final.map(r=>r.data)).toEqual(vencimentos);
+
+ for(let i=0;i<3;i++){
+  await abrirCompetenciaAtualCpd0853(page,vencimentos[i]);
+  await expect(card(serie[i].id)).toHaveCount(0);
+  await expect(painel.locator('.check-record')).toHaveCount(0);
+  expect(await page.evaluate(()=>CheckData.listar('financeiro'))).toEqual(final);
+  await indicadores([-10000*(i+1),10000,10000,0]);
+ }
+
+});
+
+test('CPD-08.5.5: edicao pendente atualiza grafico e Inicio imediatamente sem reload',async({page})=>{
+ const r=await page.evaluate(()=>CheckData.adicionar('financeiro',{tipo:'despesa',titulo:'Reativo CPD0855',valorCentavos:10000,data:CheckClock.obterEstado().dataLocal,pago:false,prioritaria:false}));
+ const card=page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+r.id+'"]');
+ const grafico=page.locator('#painel-financeiro .financeiro-grafico__coluna');
+ await card.locator('[data-check-action="editar"]').click();await page.locator('#financeiro-valor-visual').fill('200,00');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
+
+ expect(await grafico.evaluateAll(ns=>ns.some(n=>n.getAttribute('aria-label').includes('200,00')))).toBe(true);
+ await page.locator('#navegacao-global .botao-menu').filter({hasText:'Financeiro'}).click();await expect(page.locator('.card-financeiro [data-record-id="'+r.id+'"]').first()).toContainText('200,00');
+});
+
+
+// CPD-10.5.59: restaurar cobertura integral quando o Extrato estiver disponivel.
+test('EXTRATO RECUPERADO - CPD-07.3: matriz de indicadores, receita legada, comprovante e largura mobile', async ({page}) => {
+ page.on('dialog',d=>d.accept());
+ const ids=await page.evaluate(()=>{
+  const data=CheckApp.modulos.financeiro.filter+'-01';
+  const r=CheckData.adicionar('financeiro',{tipo:'receita',titulo:'Legada CPD073',data,valorCentavos:200000,pago:false,prioritaria:false,comprovante:{nome:'legado.pdf',tipo:'application/pdf',dados:'data:application/pdf;base64,QUJD'}});
+  const despesas=[20000,10000,20000].map((valorCentavos,i)=>CheckData.adicionar('financeiro',{tipo:'despesa',titulo:'Despesa CPD073 '+i,data,valorCentavos,pago:false,prioritaria:false}));
+  return {r:r.id,d:despesas.map(r=>r.id)};
+ });
+ const valores=page.locator('#painel-financeiro .financeiro-campo-personalizado__value');
+ const conferir=async esperado=>expect(await valores.evaluateAll(ns=>ns.map(n=>Number(n.textContent.replace(/[^0-9-]/g,''))))).toEqual(esperado);
+ await conferir([200000,50000,0,50000]);
+ const consulta=page.getByRole('group',{name:'Consulta financeira'});
+ await consulta.getByRole('button',{name:'Receitas',exact:true}).click();
+ const receita=page.locator('[data-record-id="'+ids.r+'"]');
+ await expect(receita.locator('.check-record-state,[data-check-action="alternar-pagamento"]')).toHaveCount(0);
+ // CPD-07.5: completar a cobertura estrutural sem novo cenario ou snapshot.
+ const pago=page.locator('#painel-financeiro .financeiro-campo-personalizado--3');
+ await expect(pago.locator('.financeiro-campo-personalizado__label')).toHaveCSS('color','rgb(65, 237, 134)');
+ await expect(pago.locator('.financeiro-campo-personalizado__value')).toHaveCSS('color','rgb(65, 237, 134)');
+ const acoes=receita.locator('.check-record-actions');
+ await expect(acoes.locator('button')).toHaveCount(2);
+ await expect(acoes.locator('[data-check-action="editar"]')).toBeVisible();
+ await expect(acoes.locator('[data-check-action="excluir"]')).toBeVisible();
+ const visual=await acoes.evaluate(el=>{
+  const area=el.getBoundingClientRect(),botoes=[...el.querySelectorAll('button')];
+  const caixas=botoes.map(b=>b.getBoundingClientRect());
+  const estilo=getComputedStyle(el);
+  return {
+   quantidade:caixas.length,
+   diferencaLargura:Math.abs(caixas[0].width-caixas[1].width),
+   diferencaAltura:Math.abs(caixas[0].height-caixas[1].height),
+   diferencaMargens:Math.abs((caixas[0].left-area.left)-(area.right-caixas[1].right)),
+   alturas:caixas.map(c=>c.height),
+   vao:caixas[1].left-caixas[0].right,
+   contidos:caixas.every(c=>c.left>=area.left-1&&c.right<=area.right+1),
+   iconesCentrais:botoes.every((b,i)=>{
+    const svg=b.querySelector('svg');if(!svg)return false;
+    const r=svg.getBoundingClientRect(),c=caixas[i];
+    return Math.abs((r.left+r.width/2)-(c.left+c.width/2))<=1&&Math.abs((r.top+r.height/2)-(c.top+c.height/2))<=1;
+   }),
+   overflow:el.scrollWidth>el.clientWidth+1,
+   linha:estilo.borderImageSource,espessura:estilo.borderTopWidth
+  };
+ });
+ expect(visual.quantidade).toBe(2);
+ expect(visual.diferencaLargura).toBeLessThanOrEqual(1);
+ expect(visual.diferencaAltura).toBeLessThanOrEqual(1);
+ expect(visual.diferencaMargens).toBeLessThanOrEqual(1);
+ expect(visual.alturas.every(h=>h>=36)).toBe(true);
+ expect(visual.vao).toBeCloseTo(8,0);
+ expect(visual.contidos).toBe(true);expect(visual.iconesCentrais).toBe(true);expect(visual.overflow).toBe(false);
+ const linhaHomologada=await page.locator('#painel-financeiro .financeiro-grafico__separador').evaluate(el=>getComputedStyle(el).backgroundImage);
+ expect(visual.linha).toBe(linhaHomologada);
+ expect(visual.linha).toContain('linear-gradient(90deg');
+ expect(visual.linha).toContain('rgb(114, 255, 192) 50%');
+ expect(visual.espessura).toBe('1px');
+ await page.locator('#painel-financeiro .check-module-receipts').click();
+ await expect(page.locator('.comprovantes-dialog [data-record-id="'+ids.r+'"] a.check-receipt-link')).toBeVisible();
+ await page.locator('.comprovantes-dialog [data-voltar]').click();
+ await consulta.getByRole('button',{name:'Despesas',exact:true}).click();
+ const despesa=page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+ids.d[0]+'"]');
+ await despesa.locator('[data-check-action="alternar-pagamento"]').click(); await page.locator('.financeiro-pagamento-dialog .financeiro-parcelas-dialog__cancel').click(); await conferir([180000,50000,20000,30000]);
+ await expect(despesa.locator('[data-check-action="alternar-pagamento"]')).toHaveCount(0);
+ await expect(despesa).toHaveCount(0);
+ const extrato=await abrirEdicaoExtratoCpd085(page,ids.d[0]);await page.locator('#financeiro-situacao-visual').selectOption('pendente');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();await conferir([200000,50000,0,50000]);
+ await conferirReversaoExtratoCpd085(page,extrato,ids.d[0]);
+ const revertida=await page.evaluate(id=>CheckData.listar('financeiro').find(r=>r.id===id),ids.d[0]);
+ expect(revertida.pago).toBe(false);
+ expect(revertida.dataPagamento).toBeNull();
+ expect(revertida.comprovante).toBeNull();
+ await despesa.locator('[data-check-action="excluir"]').click(); await conferir([200000,30000,0,30000]);
+ await page.evaluate(id=>CheckData.atualizar('financeiro',id,{valorCentavos:123456789}),ids.r);
+ expect(await valores.evaluateAll(ns=>ns.every(n=>n.scrollWidth<=n.clientWidth+1))).toBe(true);
+});
+
+test('EXTRATO RECUPERADO - CPD-08.5.3: serie mensal ordinal pagamento reversao e reload independentes',async({page})=>{
  await abrirCompetenciaAtualCpd0853(page,'2026-12-05');
  const vencimentos=['2026-12-31','2027-01-31','2027-02-28'];
  const form=await novaDespesaCpd084(page,'Serie CPD0853');await form.locator('#financeiro-valor-visual').fill('100,00');
@@ -424,21 +607,33 @@ test('CPD-08.5.3: serie mensal ordinal pagamento reversao e reload independentes
   });
  }
  const antes=await page.evaluate(()=>CheckData.listar('financeiro'));
- await card(serie[2].id).locator('[data-check-action="editar"]').click();await expect(form.locator('#financeiro-parcela-identificacao')).toBeVisible(); await expect(form.locator('#financeiro-parcela-identificacao')).toHaveText('Parcela: 3 de 3');
+ const extrato=await abrirEdicaoExtratoCpd085(page,serie[2].id);
+ await expect(form.locator('#financeiro-parcela-identificacao')).toBeVisible(); await expect(form.locator('#financeiro-parcela-identificacao')).toHaveText('Parcela: 3 de 3');
  await form.locator('input[type=file]').setInputFiles(arquivoCpd084('terceira.pdf'));await form.getByRole('button',{name:'Salvar registro financeiro',exact:true}).click();
- await card(serie[2].id).locator('[data-check-action="editar"]').click();await form.locator('#financeiro-situacao-visual').selectOption('pendente');await form.getByRole('button',{name:'Salvar registro financeiro',exact:true}).click();
+ await expect(form).not.toBeVisible();
+ const terceira=await page.evaluate(id=>CheckData.listar('financeiro').find(r=>r.id===id),serie[2].id);
+ expect(terceira.pago).toBe(true);
+ expect(terceira.comprovante.nome).toBe('terceira.pdf');
+ const registro=extrato.locator('.comprovantes-registro[data-record-id="'+serie[2].id+'"]');
+ await expect(registro).toHaveCount(1);
+ await expect(registro.locator('a.extrato-registro-download')).toBeVisible();
+ await registro.locator('[data-extrato-editar]').click();
+ await form.locator('#financeiro-situacao-visual').selectOption('pendente');await form.getByRole('button',{name:'Salvar registro financeiro',exact:true}).click();
  await page.locator('.financeiro-pagamento-dialog').getByRole('button',{name:'Confirmar',exact:true}).click();await indicadores([-20000,10000,0,10000]);
+ await conferirReversaoExtratoCpd085(page,extrato,serie[2].id);
  const depois=await page.evaluate(()=>CheckData.listar('financeiro'));expect(depois).toHaveLength(3);expect(depois.slice(0,2)).toEqual(antes.slice(0,2));expect(depois[2].pago).toBe(false);expect(depois[2].comprovante).toBeNull();expect(depois.map(r=>r.numeroParcela)).toEqual([1,2,3]);
- await abrirCompetenciaAtualCpd0853(page,vencimentos[1]);await expect(card(serie[1].id).locator('.check-record-parcela')).toHaveText('Parcelado: 2 de 3');
+ expect(depois.map(r=>r.data)).toEqual(vencimentos);
+ expect(depois.map(r=>r.diaVencimentoOriginal)).toEqual([31,31,31]);
+ expect(depois.map(r=>r.id)).toEqual(serie.map(r=>r.id));
+ expect(depois.map(r=>r.grupoParcelamentoId)).toEqual(serie.map(r=>r.grupoParcelamentoId));
+ expect(depois.map(r=>r.valorCentavos)).toEqual([10000,10000,10000]);
+ await abrirCompetenciaAtualCpd0853(page,vencimentos[1]);
+ await expect(card(serie[1].id)).toHaveCount(0);
+ const extratoJaneiro=await abrirEdicaoExtratoCpd085(page,serie[1].id);
+ await expect(form.locator('#financeiro-parcela-identificacao')).toHaveText('Parcela: 2 de 3');
+ await expect(form.locator('.fin13-anexo-nome')).toHaveText('nota.pdf');
+ await form.locator('.financeiro-layout-novo__cancel').click();
+ await expect(form).not.toBeVisible();
+ await extratoJaneiro.locator('[data-voltar]').click();
  expect(await page.evaluate(()=>CheckData.listar('financeiro'))).toEqual(depois);await indicadores([-20000,10000,10000,0]);
-});
-
-test('CPD-08.5.5: edicao pendente atualiza grafico e Inicio imediatamente sem reload',async({page})=>{
- const r=await page.evaluate(()=>CheckData.adicionar('financeiro',{tipo:'despesa',titulo:'Reativo CPD0855',valorCentavos:10000,data:CheckClock.obterEstado().dataLocal,pago:false,prioritaria:false}));
- const card=page.locator('.meus-planos-painel[data-painel="financeiro"] [data-record-id="'+r.id+'"]');
- const grafico=page.locator('#painel-financeiro .financeiro-grafico__coluna');
- await card.locator('[data-check-action="editar"]').click();await page.locator('#financeiro-valor-visual').fill('200,00');await page.locator('.financeiro-novo-dialog .financeiro-layout-novo__save').click();
-
- expect(await grafico.evaluateAll(ns=>ns.some(n=>n.getAttribute('aria-label').includes('200,00')))).toBe(true);
- await page.locator('#navegacao-global .botao-menu').filter({hasText:'Financeiro'}).click();await expect(page.locator('.card-financeiro [data-record-id="'+r.id+'"]').first()).toContainText('200,00');
 });

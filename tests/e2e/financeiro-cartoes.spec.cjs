@@ -38,12 +38,24 @@ test("CPD-08.6.2: cartões Mobile de despesa pendente e paga", async ({ page }) 
     const pendente = cartao(ids.pendente);
     const paga = cartao(ids.paga);
     await expect(pendente.locator(".check-record-state")).toHaveText("Pendente");
-    await expect(paga.locator(".check-record-state")).toHaveText("Paga");
+    await expect(paga).toHaveCount(0);
+    const pagaPersistida = await page.evaluate(
+        id => CheckData.listar("financeiro").find(r => r.id === id),
+        ids.paga
+    );
+    expect(pagaPersistida).toMatchObject({
+        pago: true,
+        prioritaria: true,
+        comprovante: {
+            nome: "nota.pdf",
+            tipo: "application/pdf",
+            dados: "data:application/pdf;base64,QUJD"
+        }
+    });
     await expect(pendente.locator(".check-record-parcela")).toHaveText("Parcelado: 1 de 2");
     await expect(pendente.locator(".check-record-parcela")).toHaveCount(1);
     for (const [id, tipo, data, estado, cor, trajetoria] of [
         [ids.pendente, "Parcelado: 1 de 2", "12/12/2026", "Pendente", "rgb(255, 105, 115)", "m9 9 6 6M15 9l-6 6"],
-        [ids.paga, "Único", "12/12/2026", "Paga", "rgb(101, 239, 150)", "m8 12 2.5 2.5 5.5-5.5"],
         [ids.atrasada, "Fixo", "10/12/2026", "Atrasada", "rgb(255, 105, 115)", "m9 9 6 6M15 9l-6 6"]
     ]) {
         const item = cartao(id);
@@ -64,10 +76,8 @@ test("CPD-08.6.2: cartões Mobile de despesa pendente e paga", async ({ page }) 
     await expect(cartao(ids.legada).locator(".check-record-parcela")).toHaveText("Parcelado");
     await expect(pendente.locator(".check-record-description")).toHaveText("Descrição preservada");
     await expect(pendente.locator(".check-record-receipt-empty")).toHaveText("Sem Comprovante");
-    await expect(paga.locator(".check-receipt-link")).toBeVisible();
     for (const [item, nomes] of [
-        [pendente, ["Marcar paga", "Marcar prioritária", "Editar", "Excluir"]],
-        [paga, ["Remover prioridade", "Editar", "Excluir"]]
+        [pendente, ["Marcar paga", "Marcar prioritária", "Editar", "Excluir"]]
     ]) {
         const botoes = item.locator(".check-record-actions > button");
         await expect(botoes).toHaveCount(nomes.length);
