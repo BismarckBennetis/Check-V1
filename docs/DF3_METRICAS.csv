@@ -232,3 +232,5 @@ CPD-10.5.60-05.16.3.4.1;;;;;;;;;;;;;;;;Reteste 7/10;;;;;;;;;;
 CPD-10.5.60-05.16.3.6;;;;;;;;;;;;;;;;Reteste 3/3;;;;;;;;;;
 CPD-10.5.60-05.16.4;;;;;;;;;;;;;;;;E2E acumulado 130/130;;;;;;;;;;
 CPD-10.5.60-05.18.2;;;;;;;;;;;;;;;;CHECK 580/580 | E2E acumulado 628/630;;;;;;;;;;
+CPD-11.2.1;;;;;;;;;;;;;;;;Implementacao preparada; testes nao executados; DF3 e modelo indisponiveis;;;;;;;;;;
+CPD-11.4.1;;;;;;;;;;;;;;;;Dois fluxos E2E ajustados; quatro retestes pendentes;;;;;;;;;;

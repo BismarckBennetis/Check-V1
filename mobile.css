@@ -14357,6 +14357,8 @@ svg[aria-label="Sem horário"] {
     box-shadow: var(--ci-identidade-vermelha-sombra, inset 0 2px 7px #ff6b6b40);
   }
   .financeiro-pagamento-dialog button[hidden] { display: none; }
+  .financeiro-exclusao-dialog .financeiro-parcelas-dialog__actions { flex-direction: column; }
+  .financeiro-exclusao-dialog .financeiro-parcelas-dialog__actions button { flex: none; width: 100%; }
   .check-record-parcela { display: block; font-size: inherit; overflow-wrap: anywhere; }
 }
 

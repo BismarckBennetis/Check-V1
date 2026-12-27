@@ -113,6 +113,15 @@ test('parcelas cancelam pelo handler existente sem fechar a despesa inferior', (
     assert.deepEqual(h.acoes, ['restaurar-tipo']); assert.equal(despesa.open, true);
 });
 
+test('CPD-11.2: Voltar cancela diálogo de exclusão sem confirmar', () => {
+    const h = ambiente(); const estado = instalar(h.root);
+    const dialogo = h.abrir('financeiro-pagamento-dialog financeiro-exclusao-dialog');
+    let cancelamentos = 0;
+    dialogo.addEventListener('cancel', e => { e.preventDefault(); cancelamentos++; dialogo.close(); });
+    estado.voltar();
+    assert.equal(cancelamentos, 1); assert.equal(dialogo.open, false); assert.deepEqual(h.acoes, []);
+});
+
 test('despesa e receita reutilizam cancelamento e closeForm, sem persistir', () => {
     const h = ambiente(); const estado = instalar(h.root);
     const despesa = h.abrir('financeiro-novo-dialog');

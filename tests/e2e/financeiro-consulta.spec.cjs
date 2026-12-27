@@ -145,8 +145,9 @@ test("CPD-08.5.8: consulta mensal, filtros, ordenação e pagamento Mobile", asy
     await expect(pendente.locator(".check-record-parcela"))
         .toHaveText("Parcelado: 2 de 2");
 
-    page.once("dialog", confirmacao => confirmacao.accept());
     await pendente.locator('[data-check-action="excluir"]').click();
+    await page.getByRole("dialog", { name: "Excluir parcela" })
+        .getByRole("button", { name: "Somente esta parcela", exact: true }).click();
 
     await expect(pendente).toHaveCount(0);
     expect(await ids()).toEqual([]);
@@ -337,8 +338,9 @@ test("EXTRATO RECUPERADO - CPD-08.5.8: consulta mensal, filtros, ordenação e p
     expect((await ler()).find(r => r.id === janeiro.id)).toEqual(expect.objectContaining({
         pago: false, dataPagamento: null, grupoParcelamentoId: janeiro.grupoParcelamentoId
     }));
-    page.once("dialog", confirmacao => confirmacao.accept());
     await card.locator('[data-check-action="excluir"]').click();
+    await page.getByRole("dialog", { name: "Excluir parcela" })
+        .getByRole("button", { name: "Somente esta parcela", exact: true }).click();
     await expect(calendario).toHaveAccessibleName("Selecionar competência: 2027-01");
     expect(await ids()).toEqual([]);
     const esperadoFinal = dados.antes.filter(r => r.id !== janeiro.id);

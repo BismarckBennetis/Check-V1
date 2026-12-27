@@ -1430,3 +1430,264 @@ Proxima etapa: 05.16.3, E2E Financeiro Mobile, mediante autorizacao.
 - Evidencia retestes: test-evidence/CPD-10.5.60-05.17.3-20261227-035814806.
 - Proxima etapa: auditoria final Git e autorizacao do CPD.
 - Sem commit, push, merge ou deploy.
+=== CPD-10 - ENCERRAMENTO DEFINITIVO ===
+Data: 2026-12-27 06:13:29
+Status: ENCERRADA
+Commit oficial: 5b80e5a6795b29fe2f9adaea4bb7d434369c8cba
+Commit: concluido.
+Push: concluido.
+Merge: concluido.
+Deploy Web: concluido.
+Build Android: concluido.
+Assinatura: validada.
+Atualizacao APK pessoal: concluida.
+Homologacao final: 6/6 blocos aceitos.
+CHECK: 580/580.
+E2E consolidado: 628/630.
+CAL-02.3: excecoes definitivamente homologadas.
+Bloco 05: 29/29.
+Bloco 06: 9/10, aceite expresso do proprietario.
+Registros financeiros: 88/88.
+Estabilidade atual: 3/3.
+Divergencia historica: dispensada pelo proprietario.
+Motivo: dados ficticios e descartaveis.
+Integridade historica integral: nao comprovada.
+Nenhuma investigacao adicional autorizada.
+Nenhuma pendencia impeditiva.
+Nenhuma alteracao adicional de producao.
+DF3: indisponivel.
+PROT-TEST-01:
+Impacto deste encerramento documental: baixo.
+E2E adicional: dispensado.
+Nenhuma alteracao funcional desde a validacao.
+CPD-11: proxima tarefa, ainda nao iniciada.
+Escopo: exclusao seletiva de parcelas pendentes.
+Evidencias: test-evidence/CPD-10.5.60-05.25.10-06.9-20261227-060815251
+=== FIM CPD-10 ===
+
+## CPD-11.2.1 — Implementação preparada, validação pendente
+
+- Consulta prévia: AGENTS.md e encerramento CPD-10; HEAD 5b80e5a6795b29fe2f9adaea4bb7d434369c8cba. Alterações prévias do checkpoint e resíduos Gradle preservados.
+- Escopo autorizado: exclusão seletiva de parcelas pendentes em Android e Web Mobile; Desktop e dados pessoais preservados.
+- Diálogo compartilhado para Início e Meus Planos; confirmação coletiva informa quantidade. IDs confirmados são revalidados em leitura síncrona antes de uma única gravação; divergência cancela e exige nova confirmação. Sem garantia de compare-and-swap entre contextos independentes.
+- Preparados testes unitários, E2E Mobile-360/390 e checklist físico em CPD-11.2.1-HOMOLOGACAO.md. Nenhum teste ou check executado; npm.cmd run check obrigatório pelo operador antes de avançar.
+- PROT-TEST-01: alto impacto; regressão E2E integral Mobile necessária antes do CPD. Nenhuma homologação declarada. Evidências anteriores preservadas; novos diretórios exclusivos somente na execução pelo operador.
+- DF3 pré/pós, capacidade e consumo indisponíveis; modelo e effort efetivamente confirmados indisponíveis. Estimativas de volume não mensuradas. Sem commit, push, merge ou deploy.
+## CPD-11.3.4 - PROT-CKP-01
+Data: 2026-12-27 06:33:42
+CHECK: 587/587.
+E2E anterior: 10/12.
+Causa: clique redundante apos reload em Meus Planos.
+Correcao exclusiva no teste.
+DF3: 5/16.
+Impacto acumulado: alto.
+Evidencias: test-evidence/CPD-11.3.4-20261227-063342287
+Sem commit, push ou deploy.
+## CPD-11.3.6 - PROT-CKP-01
+Data: 2026-12-27 06:38:06
+Escopo aprovado pelo proprietario: somente Meus Planos.
+Inicio preservado sem novas acoes.
+Integracao adicional do dialogo no Inicio removida.
+Cenario E2E substituido por verificacao de preservacao.
+DF3: 5/16.
+Impacto acumulado: alto.
+Evidencias: test-evidence/CPD-11.3.6-20261227-063806229
+Validacao pendente. Sem commit, push ou deploy.
+## CPD-11.4 - PROT-CKP-01
+Data: 2026-12-27 06:41:22
+CPD-11.3.6: APROVADA.
+CHECK: 587/587.
+E2E direcionado: 12/12.
+Consolidado: 599/599.
+Escopo: exclusivamente Meus Planos.
+Inicio preservado.
+DF3: 5/16.
+PROT-TEST-01: impacto alto, E2E completo obrigatorio.
+Evidencias anteriores: test-evidence/CPD-11.3.6-20261227-063806229
+Proximo passo: regressao integral Mobile.
+Sem commit, push ou deploy.
+{
+    "Etapa":  "CPD-11.4",
+    "CHECK":  "587/587",
+    "E2EExit":  1,
+    "ProducaoPreservada":  true,
+    "DuracaoMinutos":  57.44,
+    "DF3":  "5/16",
+    "Evidencias":  "test-evidence/CPD-11.4-20261227-064122349",
+    "E2EAprovados":  580,
+    "E2EFalhas":  6,
+    "E2EInstaveis":  0,
+    "E2EIgnorados":  0
+}
+
+## CPD-11.4.1 — Adequação de dois fluxos E2E
+
+- Consulta prévia: AGENTS.md, checkpoint CPD-11.4 e evidências locais; CHECK 587/587, E2E integral 580/586 e seletivo 12/12 conforme registros do operador.
+- Quatro artefatos dos dois cenários, em Mobile-360 e Mobile-390, mostram o diálogo Excluir parcela aberto na falha. Os testes aguardavam confirmação nativa e não selecionavam Somente esta parcela.
+- Ajustados somente os dois fluxos de financeiro-consulta.spec.cjs; asserções de integridade, persistência, competência e isolamento preservadas. Produção, snapshots e calendário não alterados nesta etapa.
+- Sem testes executados; quatro retestes direcionados pendentes de execução pelo operador. As demais duas falhas da regressão não foram investigadas nesta etapa. Resultado anterior 580/586 permanece histórico; não declarar homologação.
+- Evidências anteriores: test-evidence/CPD-11.4-20261227-064122349. Impacto acumulado alto; PROT-TEST-01 e decisão de regressão permanecem aplicáveis. Sem commit, push ou deploy.
+- DF3 observado anterior 5/16 informado; pré/pós desta intervenção, capacidade, modelo/effort e estimativas de volume indisponíveis.
+
+## CPD-11.4.2 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.4.2",
+    "CHECK":  "587/587",
+    "E2EExit":  1,
+    "ProducaoPreservada":  true,
+    "Evidencias":  "test-evidence/CPD-11.4.2-20261227-075336495",
+    "RetestesAprovados":  3,
+    "RetestesFalhos":  1,
+    "RetestesInstaveis":  0,
+    "RetestesIgnorados":  0
+}
+
+## CPD-11.4.3 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.4.3",
+    "CHECK":  "587/587",
+    "E2EExit":  0,
+    "ProducaoPreservada":  true,
+    "DF3":  "7/17",
+    "Evidencias":  "test-evidence/CPD-11.4.3-20261227-075915889",
+    "Status":  "APROVADO",
+    "Aprovados":  1,
+    "Falhas":  0,
+    "E2EAcumulado":  "584/586",
+    "Consolidado":  "1171/1173"
+}
+
+## CPD-11.5.1 - PROT-CKP-01
+CHECK: 587/587.
+E2E acumulado: 584/586.
+Consolidado: 1171/1173.
+DF3: 7/17.
+Impacto acumulado: alto.
+Escopo: Meus Planos, Mobile Android.
+Build e instalacao exclusivamente do APK de teste.
+Aplicativo pessoal preservado.
+Evidencias: test-evidence/CPD-11.5.1-20261227-080133891
+
+CPD-11.5.1.1: Build bloqueado. Exit 1. Evidencias: test-evidence/CPD-11.5.1.1-20261227-080311534
+
+## CPD-11.5.1.2 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.5.1.2",
+    "TarefaGradle":  "assembleHomologacaoDebug",
+    "Build":  "APROVADO",
+    "Instalacao":  "APROVADA",
+    "Pacote":  "com.checking.app.test",
+    "SHA256":  "F0D960B149C2533AEDA425FE18F2DE1ED45015DEFAEA37BC7291814840ADB51E",
+    "ProducaoMonitoradaPreservada":  true,
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "DF3":  "7/17",
+    "Evidencias":  "test-evidence/CPD-11.5.1.2-20261227-080406193",
+    "Status":  "APROVADO"
+}
+
+## CPD-11.5.2 - PROT-CKP-01
+{
+  "Etapa": "CPD-11.5.2",
+  "Pacote": "com.checking.app.test",
+  "Aprovados": 2,
+  "Reprovados": 6,
+  "Bloqueados": 0,
+  "RegistrosOriginaisPreservados": false,
+  "CHECK": "587/587",
+  "E2E": "584/586",
+  "DF3": "7/17",
+  "ErroGeral": null,
+  "Status": "PENDENTE"
+}
+
+## CPD-11.5.2.1 - PROT-CKP-01
+{
+  "Etapa": "CPD-11.5.2.1",
+  "Pacote": "com.checking.app.test",
+  "Aprovados": 7,
+  "Reprovados": 1,
+  "Bloqueados": 0,
+  "RegistrosOriginaisPreservados": true,
+  "CHECK": "587/587",
+  "E2E": "584/586",
+  "DF3": "7/17",
+  "ErroGeral": null,
+  "Status": "PENDENTE"
+}
+
+## CPD-11.5.2.2 - PROT-CKP-01
+{
+  "Etapa": "CPD-11.5.2.2",
+  "Pacote": "com.checking.app.test",
+  "Aprovados": 8,
+  "Reprovados": 0,
+  "Bloqueados": 0,
+  "RegistrosOriginaisPreservados": true,
+  "CHECK": "587/587",
+  "E2E": "584/586",
+  "DF3": "7/17",
+  "ErroGeral": null,
+  "Status": "APROVADO"
+}
+
+## CPD-11.6.1 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.1",
+    "Branch":  "main",
+    "HEAD":  "5b80e5a6795b29fe2f9adaea4bb7d434369c8cba",
+    "BaseConfirmada":  true,
+    "DiffCheck":  "APROVADO",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Impacto":  "ALTO",
+    "E2ECompletoAnterior":  "EXECUTADO",
+    "IntegridadePosValidacao":  "AGUARDANDO CONFERENCIA",
+    "Commit":  "NAO EXECUTADO",
+    "Push":  "NAO EXECUTADO",
+    "Deploy":  "NAO EXECUTADO",
+    "Evidencias":  "test-evidence/CPD-11.6.1-20261227-081447155",
+    "Status":  "AUDITORIA COLETADA"
+}
+
+## CPD-11.6.2 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.2",
+    "APKHomologadoConfirmado":  true,
+    "ProducaoIdenticaAoAPK":  true,
+    "Arquivos":  [
+                     {
+                         "Arquivo":  "script.js",
+                         "IdenticoAoAPK":  true
+                     },
+                     {
+                         "Arquivo":  "mobile.css",
+                         "IdenticoAoAPK":  true
+                     }
+                 ],
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Impacto":  "ALTO",
+    "Status":  "APROVADO",
+    "Evidencias":  "test-evidence/CPD-11.6.2-20261227-081541656"
+}
+
+## CPD-11.6.3 - PROT-CKP-01
+Commit local autorizado pelo proprietario.
+CHECK: 587/587.
+E2E: 584/586.
+Android: 8/8.
+Consolidado: 1179/1181.
+CAL-02.3: excecoes definitivamente homologadas.
+Integridade dos arquivos de producao confirmada.
+PROT-TEST-01: impacto alto; regressao completa reaproveitada.
+DF3: 7/17.
+Escopo: 11 arquivos; residuos Gradle excluidos.
+Push e deploy nao autorizados nesta etapa.
+Evidencias: test-evidence/CPD-11.6.3-20261227-081754123

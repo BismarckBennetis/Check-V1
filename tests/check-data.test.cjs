@@ -450,6 +450,41 @@ test('CPD-08.5.1: legado intocado nao bloqueia outro registro ou metadados',()=>
 
 // CPD-08.5.3: API real e armazenamento simulado, sem execucao de browser.
 const dadosSerieCpd0853={...exemplos.financeiro,tipoLancamento:'parcelado',quantidadeParcelas:3,data:'2026-01-31',valorCentavos:10000};
+test('CPD-11.2: exclusao coletiva grava uma vez e preserva pagos, recibo, outros grupos e metadados',()=>{
+ const h=createCheckDataEnvironment();h.CheckData.definirMetadado('financeiro','cpd11',{ok:true});
+ const serie=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');
+ const outro=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');
+ h.CheckData.atualizar('financeiro',serie[1].id,{pago:true,comprovante:reciboCpd085});
+ const antes=h.CheckData.listar('financeiro'), operacoes=h.operations.length, eventos=h.events.length;
+ h.CheckData.removerParcelasPendentes(serie[0].id,serie[0].grupoParcelamentoId,[serie[0].id,serie[2].id],true);
+ const restante=h.CheckData.listar('financeiro');
+ assert.equal(JSON.stringify(restante),JSON.stringify(antes.filter(r=>r.id!==serie[0].id&&r.id!==serie[2].id)));
+ assert.equal(restante.find(r=>r.id===serie[1].id).numeroParcela,2);
+ assert.equal(restante.find(r=>r.id===serie[1].id).comprovante.dados,reciboCpd085.dados);
+ assert.ok(outro.every(r=>restante.some(x=>x.id===r.id)));
+ assert.equal(h.CheckData.obterMetadado('financeiro','cpd11').ok,true);
+ assert.equal(h.operations.length-operacoes,1);assert.equal(h.events.length-eventos,1);
+});
+test('CPD-11.2: exclusao individual preserva numeracao original',()=>{
+ const h=createCheckDataEnvironment(), serie=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');
+ h.CheckData.removerParcelasPendentes(serie[1].id,serie[1].grupoParcelamentoId,[serie[1].id],false);
+ assert.equal(h.CheckData.listar('financeiro').map(r=>r.numeroParcela).join(','),'1,3');
+});
+for(const mudanca of ['pagamento','remocao','inclusao','grupo']) test('CPD-11.2: concorrencia '+mudanca+' cancela sem gravar',()=>{
+ const h=createCheckDataEnvironment(), serie=h.CheckData.adicionarParcelamento(dadosSerieCpd0853,'2026-01-05');
+ const ids=serie.map(r=>r.id), grupo=serie[0].grupoParcelamentoId;
+ if(mudanca==='pagamento') h.CheckData.atualizar('financeiro',serie[1].id,{pago:true});
+ if(mudanca==='remocao') h.CheckData.remover('financeiro',serie[1].id);
+ if(mudanca==='inclusao'||mudanca==='grupo') {
+  const chave=Array.from(h.store.keys()).find(k=>k.endsWith('financeiro')), envelope=JSON.parse(h.store.get(chave));
+  if(mudanca==='inclusao') envelope.registros.push({...envelope.registros[1],id:'concorrente'});
+  else envelope.registros[1].grupoParcelamentoId='outro';
+  h.store.set(chave,JSON.stringify(envelope));
+ }
+ const antes=h.snapshotStorage(), operacoes=h.operations.length;
+ assert.throws(()=>h.CheckData.removerParcelasPendentes(serie[0].id,grupo,ids,true),/confirm/i);
+ assert.deepEqual(h.snapshotStorage(),antes);assert.equal(h.operations.length,operacoes);
+});
 for(const [nome,cadastro,dia,esperadas] of [
  ['antes','2026-08-05','2026-08-10',['2026-08-10','2026-09-10','2026-10-10']],
  ['no dia','2026-08-10','2026-08-10',['2026-08-10','2026-09-10','2026-10-10']],

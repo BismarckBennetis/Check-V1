@@ -1868,3 +1868,11 @@ Preservar altura adaptativa da Rotina e do Lembrete.
 725px e altura minima, nao fixa.
 Snapshot do menu Mobile-390 atualizado.
 Retestes 3/3. Producao preservada.
+
+## CPD-11.2.1 — Exclusão seletiva pendente
+
+Diálogo mobile compartilhado por Início e Meus Planos; seleção coletiva captura IDs e exige confirmação com quantidade. API relê grupo e situação, recusa conjuntos diferentes e chama salvarColecao uma vez, sem await. Parcelas pagas e dados fora da seleção são mantidos. Não há compare-and-swap entre contextos independentes. Testes preparados e não executados; CHECK, E2E e homologação física pendentes conforme [checklist](CPD-11.2.1-HOMOLOGACAO.md).
+
+## CPD-11.4.1 — Adequação dos testes de consulta
+
+Os quatro contextos de falha das duas resoluções mostram o diálogo de exclusão individual ainda aberto; os testes anteriores somente registravam handler de confirmação nativa. Ambos passam a selecionar explicitamente Somente esta parcela. Asserções existentes preservadas; retestes pendentes. O contrato posterior CPD-11.3.6 limita o novo fluxo a Meus Planos e prevalece sobre a descrição histórica CPD-11.2.1 acima.

@@ -1130,6 +1130,29 @@ function limitarValor(valor, minimo, maximo) {
         salvarColecao(modulo, restantes);
     }
 
+    function removerParcelasPendentes(id, grupo, idsConfirmados, coletivo) {
+        if (typeof grupo !== "string" || !grupo.trim() || !Array.isArray(idsConfirmados) ||
+            !idsConfirmados.length || new Set(idsConfirmados).size !== idsConfirmados.length ||
+            idsConfirmados.indexOf(id) === -1) {
+            erroDeValidacao("Seleção de parcelas inválida; nenhum dado foi alterado.");
+        }
+        var registros = lerColecao("financeiro");
+        var elegiveis = registros.filter(function (item) {
+            return item.tipo !== "receita" && item.tipoLancamento === "parcelado" &&
+                item.grupoParcelamentoId === grupo && item.pago === false;
+        });
+        var alvo = elegiveis.some(function (item) { return item.id === id; });
+        var idsAtuais = elegiveis.map(function (item) { return item.id; });
+        if (!alvo || (coletivo && (idsAtuais.length !== idsConfirmados.length ||
+            idsAtuais.some(function (atual) { return idsConfirmados.indexOf(atual) === -1; }))) ||
+            (!coletivo && (idsConfirmados.length !== 1 || idsConfirmados[0] !== id))) {
+            erroDeValidacao("As parcelas foram alteradas. Solicite a exclusão e confirme novamente.");
+        }
+        salvarColecao("financeiro", registros.filter(function (item) {
+            return idsConfirmados.indexOf(item.id) === -1;
+        }));
+    }
+
     function obterMetadado(modulo, chave) {
         if (MODULOS.indexOf(modulo) === -1) {
             erroDeValidacao("O módulo solicitado não é reconhecido.");
@@ -1218,6 +1241,7 @@ function limitarValor(valor, minimo, maximo) {
         adicionarParcelamento: adicionarParcelamento,
         atualizar: atualizar,
         remover: remover,
+        removerParcelasPendentes: removerParcelasPendentes,
         obterMetadado: obterMetadado,
         definirMetadado: definirMetadado
     });
@@ -1798,6 +1822,75 @@ function limitarValor(valor, minimo, maximo) {
         limpar: limpar,
         obterCheckData: function () { return escopo.CheckData; }
     });
+    function solicitarExclusaoParcela(registro, acionador, informar) {
+        if (!escopo.matchMedia || !escopo.matchMedia("(max-width: 652px)").matches ||
+            registro.tipo === "receita" || registro.tipoLancamento !== "parcelado" ||
+            registro.pago !== false || typeof registro.grupoParcelamentoId !== "string" ||
+            !registro.grupoParcelamentoId.trim()) return false;
+
+        var dialogo = elemento("dialog", "financeiro-pagamento-dialog financeiro-exclusao-dialog");
+        var titulo = elemento("h3", "financeiro-parcelas-dialog__title", "Excluir parcela");
+        titulo.id = "financeiro-exclusao-titulo";
+        dialogo.setAttribute("aria-labelledby", titulo.id);
+        var mensagem = elemento("p", "", "O que deseja excluir?");
+        mensagem.id = "financeiro-exclusao-mensagem";
+        dialogo.setAttribute("aria-describedby", mensagem.id);
+        var origem = acionador.closest('.meus-planos-painel, .card-financeiro');
+        var erro = elemento("p", "financeiro-parcelas-dialog__error");
+        erro.setAttribute("role", "alert");
+        erro.hidden = true;
+        var acoes = elemento("div", "financeiro-parcelas-dialog__actions");
+        var ids = null;
+        var somente = criarBotao("Somente esta parcela", "financeiro-parcelas-dialog__confirm", function () {
+            executar([registro.id], false);
+        });
+        var todas = criarBotao("Todas as parcelas pendentes", "financeiro-parcelas-dialog__confirm", function () {
+            try {
+                ids = escopo.CheckData.listar("financeiro").filter(function (item) {
+                    return item.tipo !== "receita" && item.tipoLancamento === "parcelado" &&
+                        item.grupoParcelamentoId === registro.grupoParcelamentoId && item.pago === false;
+                }).map(function (item) { return item.id; });
+                if (ids.indexOf(registro.id) === -1) throw new Error("A parcela foi alterada. Solicite a exclusão novamente.");
+                mensagem.textContent = "Excluir " + ids.length + (ids.length === 1 ? " parcela pendente?" : " parcelas pendentes?");
+                somente.hidden = true;
+                todas.hidden = true;
+                confirmar.hidden = false;
+                confirmar.focus();
+            } catch (falha) { erro.textContent = falha.message; erro.hidden = false; }
+        });
+        var confirmar = criarBotao("Confirmar exclusão", "financeiro-parcelas-dialog__confirm", function () {
+            executar(ids, true);
+        });
+        confirmar.hidden = true;
+        var cancelar = criarBotao("Cancelar", "financeiro-parcelas-dialog__cancel", function () { dialogo.close(); });
+        function executar(selecao, coletivo) {
+            try {
+                escopo.CheckData.removerParcelasPendentes(registro.id, registro.grupoParcelamentoId, selecao, coletivo);
+                dialogo.close();
+                informar("Registro excluído.", "sucesso");
+            } catch (falha) {
+                dialogo.close();
+                informar(falha.message, "erro");
+            }
+        }
+        [somente, todas, confirmar, cancelar].forEach(function (botao) { acoes.appendChild(botao); });
+        [titulo, mensagem, erro, acoes].forEach(function (item) { dialogo.appendChild(item); });
+        dialogo.addEventListener("cancel", function (evento) { evento.preventDefault(); dialogo.close(); });
+        dialogo.addEventListener("close", function () {
+            dialogo.remove();
+            if (acionador.isConnected) acionador.focus({ preventScroll: true });
+            else {
+                var destino = origem && Array.from(origem.querySelectorAll("button"))
+                    .find(function (botao) { return !botao.disabled && botao.getClientRects().length; });
+                if (destino) destino.focus({ preventScroll: true });
+            }
+        });
+        document.body.appendChild(dialogo);
+        dialogo.showModal();
+        somente.focus();
+        return true;
+    }
+
     function criarPainel(configuracao) {
         function criarConsultaFinanceiraMobile(manager, raiz) {
             var barra = elemento("div", "financeiro-consulta");
@@ -3219,6 +3312,9 @@ manager.formDialog.showModal();
                         manager.openForm(registro, { acionador: botao });
                     }
                 } else if (acao === "excluir") {
+                    if (configuracao.id === "financeiro" && solicitarExclusaoParcela(registro, botao, function (texto, tipo) {
+                        atribuirStatus(manager, texto, tipo);
+                    })) return;
                     if (!escopo.confirm("Deseja excluir este registro?")) return;
                     escopo.CheckData.remover(configuracao.id, id);
                     atribuirStatus(manager, "Registro excluído.", "sucesso");

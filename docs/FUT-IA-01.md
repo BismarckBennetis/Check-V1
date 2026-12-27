@@ -751,3 +751,11 @@ Nunca presumir nomes de colunas.
 Preservar historico e reutilizar evidencias validas.
 Distinguir regressao integral de resultado acumulado.
 Nao atribuir consumo de IA sem evidencia.
+
+## CPD-11.2.1 — Concorrência e confirmação
+
+Capturar IDs confirmados, reler e comparar conjunto elegível imediatamente antes de uma gravação síncrona; alteração exige nova confirmação. Isso não implementa compare-and-swap entre contextos independentes. Validação pelo operador pendente.
+
+## CPD-11.4.1 — Testes de exclusão
+
+Após introdução de diálogo HTML de escolha, testes anteriores de exclusão de parcela precisam selecionar explicitamente a opção pretendida; handler de confirmação nativa não interage com esse diálogo. Retestes pendentes.
