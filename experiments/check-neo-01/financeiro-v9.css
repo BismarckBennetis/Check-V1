@@ -1,0 +1,248 @@
+@media (max-width: 652px) {
+  body[data-check-neo-exterior="financeiro"] {
+    background: #234b3b;
+  }
+  .conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro[data-check-neo="financeiro"] {
+    --neo-bg: #234b3b;
+    --neo-mint: #c9dfd5;
+    --neo-light: #e0eee7;
+    --neo-ink: #092c20;
+    --neo-green: #075a39;
+    --neo-danger: #86162e;
+    --neo-raised: inset 1px 2px 4px #ffffffcf, inset -2px -3px 6px #517c653c, 3px 6px 12px #103d3240;
+    --neo-inset: inset 2px 3px 5px #11412e65, inset -2px -2px 4px #ffffffa8;
+    --neo-mint-fill: linear-gradient(145deg, #e7f3ed, #c9dfd5 56%, #a9cbbb);
+    --neo-emerald-fill: linear-gradient(180deg, #297b53, #126344 33%, #075038 70%, #083b2a);
+    --neo-rose-fill: linear-gradient(145deg, #fae7e9, #efc8cd 61%, #e5aeb8);
+    color: var(--neo-ink);
+    background: linear-gradient(145deg, #e6f1eb, #c4dcd0 62%, #a4c5b5);
+    border-color: transparent;
+    border-radius: 24px;
+    box-shadow: inset 2px 3px 4px #ffffffdb, inset -2px -4px 6px #315b4870, 2px 4px 5px #102e233f;
+
+    & :is(#titulo-financeiro-original, .financeiro-progresso-percentual, .financeiro-renda-texto, .financeiro-indicador-valor, .financeiro-indicador-valor strong, .compromisso-evento-dado strong, .compromisso-agenda-cabecalho h3, .check-finance-day-label) {
+      color: var(--neo-ink);
+      text-shadow: none;
+    }
+
+    & :is(#titulo-financeiro-original, .financeiro-renda-texto, .financeiro-indicador-valor strong, #lista-financeiro-hoje .compromisso-evento-dado > strong, #agenda-financeiro-hoje .compromisso-agenda-cabecalho h3) {
+      -webkit-text-stroke-width: .38px;
+      -webkit-text-stroke-color: currentColor;
+    }
+
+    & :is(.financeiro-identificacao > .financeiro-icone, .financeiro-cabecalho > .botao-detalhes, .financeiro-acoes > .botao-comprovantes, .financeiro-acoes > .botao-extrato, .financeiro-acoes > .botao-nova-despesa) {
+      background: var(--neo-emerald-fill);
+      border-color: #69b293;
+      box-shadow: inset 0 2px 4px #b5ecd085, inset 0 -2px 5px #05241d9c, 2px 4px 8px #103d3259;
+      color: #fff;
+      text-shadow: none;
+    }
+
+    & :is(.financeiro-acoes > .botao-comprovantes, .financeiro-acoes > .botao-extrato, .financeiro-acoes > .botao-nova-despesa):active {
+      box-shadow: inset 2px 3px 5px #05241d, inset -1px -1px 2px #80c8a4;
+    }
+
+    & .financeiro-progresso-trilho {
+      background: #9ebcb0;
+      box-shadow: var(--neo-inset);
+    }
+
+    & .financeiro-progresso-preenchimento {
+      background: linear-gradient(90deg, #075a39, #147f53);
+      box-shadow: inset 0 1px 2px #b2e5be;
+    }
+
+    & :is(.financeiro-renda, .financeiro-indicador-prioritaria, .financeiro-indicador-pago) {
+      background: var(--neo-mint-fill);
+      border-color: #bed9cc;
+      box-shadow: var(--neo-raised);
+    }
+
+    & #container-agenda-financeiro-hoje {
+      background: var(--neo-mint-fill);
+      border-color: #bed9cc;
+      box-shadow: var(--neo-raised);
+    }
+
+    & #agenda-financeiro-hoje > .compromisso-agenda-cabecalho {
+      background: none;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    & #container-agenda-financeiro-hoje #lista-financeiro-hoje > :is(.financeiro-despesa-vazia, .financeiro-despesa-preenchida) {
+      background: var(--neo-mint-fill);
+      border-color: #d7eae0;
+      box-shadow: var(--neo-raised);
+    }
+
+    & #container-agenda-financeiro-hoje #lista-financeiro-hoje > :is(.financeiro-despesa-vazia, .financeiro-despesa-preenchida) > .compromisso-evento-dados > .compromisso-evento-dado {
+      background: linear-gradient(180deg, #edf7f1, #dcebe3 80%, #d5e7dc);
+      border-color: #d3e7db66;
+      box-shadow: inset 0 1px 2px #ffffff55;
+    }
+
+    & #agenda-financeiro-hoje > .compromisso-agenda-cabecalho::before {
+      inset-inline: 11%;
+      width: auto;
+      transform: none;
+      box-sizing: border-box;
+      border-radius: 10px;
+      background: linear-gradient(152deg, #e9f4ee, #c9dfd5 62%, #b5d1c1);
+      box-shadow: var(--neo-raised);
+      border-color: transparent;
+    }
+
+    & .financeiro-cabecalho > .botao-detalhes {
+      border-radius: 999px;
+    }
+
+    & .financeiro-vencidas {
+      background: linear-gradient(153deg, #f8e4e7, #efc7ce 61%, #dda5b0);
+      border-radius: 16px;
+    }
+
+    & #barra-horizontal-financeiro-vencidas {
+      background: none;
+      box-shadow: none;
+    }
+
+    & #barra-horizontal-financeiro-vencidas :is(.rotina-barra-trilho, .rotina-barra-cursor) {
+      border-radius: 999px;
+    }
+
+    & #barra-horizontal-financeiro-vencidas .rotina-barra-trilho {
+      background: linear-gradient(90deg, #ffafbf, #ef2548 54%, #b80d31);
+      box-shadow: inset 0 1px 3px #87334558;
+    }
+
+    & #barra-horizontal-financeiro-vencidas .rotina-barra-cursor {
+      background: linear-gradient(90deg, #ffafbf, #ef2548 54%, #b80d31);
+    }
+
+    & #barra-vertical-financeiro-hoje {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    & #barra-vertical-financeiro-hoje .ci-scrollbar-trilho {
+      width: 3px;
+      left: -6px;
+      border-width: 0;
+      background: linear-gradient(90deg, #a7cdbc, #d4e8dc);
+      border-radius: 999px;
+      border-color: #9fbfb0;
+      box-shadow: var(--neo-inset);
+    }
+
+    & #barra-vertical-financeiro-hoje .ci-scrollbar-cursor {
+      width: 100%;
+      left: 0;
+      border-width: 0;
+      background: linear-gradient(165deg, #287d57, #075038);
+      border-radius: 999px;
+      box-shadow: inset 1px 1px 2px #9ed0b67d, 1px 2px 3px #143b3255;
+    }
+
+    & .financeiro-acoes > .botao-extrato {
+      flex-grow: 0;
+      flex-shrink: 0;
+      flex-basis: calc(var(--neo-extrato-v8-width) * .7);
+      margin-inline: calc(var(--neo-extrato-v8-width) * .15);
+      min-width: 0;
+    }
+
+    & #agenda-financeiro-hoje > .compromisso-agenda-cabecalho :is(h3, .check-finance-day-controls, .check-finance-day-arrow, .check-finance-day-label, .check-finance-day-calendar) {
+      background: none;
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    & :is(.financeiro-renda-rotulo, .financeiro-indicador-rotulo) {
+      background: var(--neo-emerald-fill);
+      border-color: #6bb098;
+      border-radius: 999px;
+      box-shadow: inset 1px 1px 2px #b5ecd0ac, 2px 3px 4px #14372d59;
+      color: #fff;
+      text-shadow: none;
+    }
+
+    & #lista-financeiro-hoje .compromisso-evento-dado > span:first-child {
+      background: var(--neo-emerald-fill);
+      border-color: #6bb098;
+      border-radius: 999px;
+      box-shadow: inset 1px 1px 2px #b5ecd0ac, 2px 3px 4px #14372d59;
+      color: #fff;
+      text-shadow: none;
+    }
+
+    & :is(.financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado, .financeiro-vencidas) {
+      background: var(--neo-rose-fill);
+      border-color: #eab9c1;
+      box-shadow: inset 1px 2px 3px #fff5f5e8, inset -2px -3px 5px #9a394c43, 3px 5px 8px #6e2b4051;
+    }
+
+    & :is(.financeiro-indicador-atrasadas .financeiro-indicador-rotulo, .financeiro-indicador-valor-atrasado .financeiro-indicador-rotulo, .financeiro-vencidas-titulo) {
+      background: linear-gradient(155deg, #a92942, #89162f 65%, #6a1226);
+      color: #fff;
+      border-color: #ec8996;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px #ffd6d5a8, 1px 2px 5px #6b243b60;
+      text-shadow: none;
+    }
+
+    & :is(.financeiro-atrasadas-numero, .financeiro-valor-atrasado-icone, .financeiro-alerta-icone, #lista-financeiro-vencidas .check-mobile-empty-state--warning) {
+      color: var(--neo-danger);
+      text-shadow: none;
+    }
+
+    & :is(.financeiro-alerta-icone svg, .financeiro-valor-atrasado-icone svg, .pago-mes-icone svg) {
+      color: var(--neo-danger);
+    }
+
+    & :is(.financeiro-renda-icone svg, .financeiro-alfinete-icone svg) {
+      color: #06472e;
+    }
+
+    & #lista-financeiro-vencidas > .check-mobile-empty-state--warning .check-mobile-empty-icon {
+      color: #9c1933;
+    }
+
+    & #lista-financeiro-hoje .compromisso-evento-cabecalho > svg {
+      color: #06472e;
+    }
+
+    & :is(#agenda-financeiro-hoje .compromisso-agenda-seta, #agenda-financeiro-hoje .compromisso-agenda-seta svg, #agenda-financeiro-hoje .check-finance-day-calendar svg, #lista-financeiro-hoje .compromisso-fixar, #lista-financeiro-hoje .compromisso-evento-icone, #lista-financeiro-hoje .compromisso-evento-dado > strong) {
+      color: var(--neo-ink);
+      text-shadow: none;
+    }
+
+    & :is(.financeiro-renda, .financeiro-indicador-prioritaria, .financeiro-indicador-pago)::after {
+      background: linear-gradient(145deg, #77bb98, #196747);
+    }
+
+    & #lista-financeiro-hoje .compromisso-evento-dado::after {
+      background: linear-gradient(145deg, #a2cdb5, #5c9d7b);
+    }
+
+    & :is(.financeiro-indicador-atrasadas, .financeiro-indicador-valor-atrasado)::after {
+      background: linear-gradient(145deg, #ee8e9f, #cc435f 72%, #b22d4b);
+    }
+
+    & [data-scroll-for="lista-financeiro-hoje"] {
+      background-color: #a0bcaf;
+      box-shadow: var(--neo-inset);
+      accent-color: var(--neo-green);
+    }
+
+    & [data-scroll-for="lista-financeiro-vencidas"] {
+      background-color: #da8d9d;
+      box-shadow: var(--neo-inset);
+      accent-color: var(--neo-danger);
+    }
+
+    & :is(button, a, [role="scrollbar"], [tabindex]):focus-visible {
+      outline-color: #12462f;
+    }
+  }
+}
