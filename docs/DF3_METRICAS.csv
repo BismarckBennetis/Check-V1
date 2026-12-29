@@ -78,8 +78,8 @@ MOB-04.7.2-D;;;;;;;;;;;;;;;;Duvidas mobile removidas - sem execucao;docs/DECISOE
 MOB-04.6-T;;;;;;;;;;;;;;;;Referencia window substituida por escopo - sem execucao;docs/DECISOES_TECNICAS.md;CKP-369 - nova linha de base - check operador pendente;1200;1000;0.83;;Aproximacao manual textual - logs separados;;0 homologados;Dependencia direta de window em criarPainel
 MOB-04-E2E-T;;;;;;;;;;;;;;;;Dois pontos E2E adaptados - sem execucao;docs/DECISOES_TECNICAS.md;CKP-369 - nova linha de base - validacao operador pendente;2400;1600;0.67;;Aproximacao manual textual - logs separados;;0 homologados;Acionador e virada temporal E2E
 MOB-04.9.1/04.9.2;;;;;;;;;;;;;;;;Cadastro direto e retorno carrossel implementados - sem execucao;docs/DECISOES_TECNICAS.md;CKP-369 - nova linha de base conjunta autorizada - check operador pendente;13000;8000;0.62;;Aproximacao manual textual - logs separados;;0 homologados;Pendencias funcionais CPD-05
-CAL-01.1;;;;;;;;;;;;;;;;Botao calendario visual implementado - testes nao executados;docs/DECISOES_TECNICAS.md;Nova linha de base - operador informou GPT-6.1 Baixo; efetivo indisponivel - base bde24c7;6000;4000;0.67;;Aproximacao manual textual - logs separados;;0 homologados;
-CAL-01.2;;;;;;;;;;;;;;;;Flutuante refinado e condicionado a dados - sem execucao;docs/DECISOES_TECNICAS.md;Nova linha de base - operador GPT-6.1 Baixo; efetivo indisponivel;3500;2500;0.71;;Aproximacao manual textual - logs separados;;0 homologados;Refinamento CAL-01.1
+CAL-01.1;;;;;;;;;;;;;;;;Botao calendario visual implementado - testes nao executados;docs/DECISOES_TECNICAS.md;"Nova linha de base - operador informou GPT-6.1 Baixo; efetivo indisponivel - base bde24c7";6000;4000;0.67;;Aproximacao manual textual - logs separados;;0 homologados;
+CAL-01.2;;;;;;;;;;;;;;;;Flutuante refinado e condicionado a dados - sem execucao;docs/DECISOES_TECNICAS.md;"Nova linha de base - operador GPT-6.1 Baixo; efetivo indisponivel";3500;2500;0.71;;Aproximacao manual textual - logs separados;;0 homologados;Refinamento CAL-01.1
 CAL-01.3;;;;;;;;;;;;;;;;Indicadores independentes implementados - sem execucao;docs/DECISOES_TECNICAS.md;Nova linha de base - check406/406 anterior informado - efetivo modelo indisponivel;4500;3300;0.73;;Aproximacao manual textual - logs separados;;0 homologados;
 CAL-01.4;;;;;;;;;;;;;;;;Acao circular integrada ao painel - sem execucao;docs/DECISOES_TECNICAS.md;Nova linha de base - check408/408 anterior informado - modelo efetivo indisponivel;6000;4200;0.70;;Aproximacao manual textual - logs separados;;0 homologados;Reposicionamento e integracao com fluxo existente
 CAL-01.5;;;;;;;;;;;;;;;;Exibicao universal autorizada - sem execucao;docs/DECISOES_TECNICAS.md;Nova linha de base - restricao CAL-01.2 substituida pelo proprietario;1800;1400;0.78;;Aproximacao manual textual - logs separados;;0 homologados;Mudanca intencional de requisito
@@ -184,8 +184,8 @@ CPD-08.6.10;;;;;;;;;;;;;;;;Apresentacao localizada - nao homologada;inspecao loc
 CPD-08.6.14;16;62;;;;;;;;;;;;;;Reprovacao fisica tratada - homologacao pendente;operador e inspecao local;;3000;2100;0.70;;Estimativa textual aproximada a 4 caracteres por token;;1;
 CPD-08.6.17;;;;;;;;;;;;;;;;Rotulos ajustados - validacao nao autorizada;inspecao local;;1700;950;0.56;;Estimativa textual aproximada a 4 caracteres por token;;;
 CPD-08.6.18;;;;;;;;;;;;;;;;Download SAF implementado - nao homologado;falha fisica informada e inspecao local;Sem testes build ou instalacao;5900;4200;0.71;;Estimativa textual aproximada a 4 caracteres por token - logs separados;;;
-CPD-08.6.19;;;;;;;;;;;;;;;;Implementacao local nao homologada;inspecao estatica;Sem testes check build ou instalacao;;;;;;modelo effort contexto e volumes indisponiveis;;;
-CPD-08.6.21;;;;;;;;;;;;;;;;Diagnostico concluido com ressalvas;Appium W3C MediaStore e capturas;Sem alteracao de producao ou reexecucao de suites historicas;;;;;;DF3 e volumes indisponiveis;;;
+CPD-08.6.19;;;;;;;;;;;;;;;;Implementacao local nao homologada;inspecao estatica;Sem testes check build ou instalacao;;;;;;modelo effort contexto e volumes indisponiveis;;
+CPD-08.6.21;;;;;;;;;;;;;;;;Diagnostico concluido com ressalvas;Appium W3C MediaStore e capturas;Sem alteracao de producao ou reexecucao de suites historicas;;;;;;DF3 e volumes indisponiveis;;
 CPD-08.8.1;28;69;;30;69;;2;0;;;;;;;;Auditoria concluida;operador;DF3 observado em pontos percentuais - demais dados indisponiveis;;;;;;;;
 CPD-08.8.2;30;69;;31;69;;1;0;;;;;;;;Valores confirmados;operador;Pontos percentuais - dados nao informados permanecem vazios;;;;;;;;
 CPD-08.8.3;31;69;;33;69;;2;0;;;;;;;;Valores confirmados;operador;Pontos percentuais - dados nao informados permanecem vazios;;;;;;;;
@@ -212,7 +212,7 @@ CPD-09.10.6;;;;;;;;;;;;;;gpt-6.1-terra;;Contrato unitário ajustado - validaçã
 CPD-09.10.12;;;;;;;;;;;;;;gpt-6.1-terra;;Erro 10 encerrado - homologação funcional 5/5 - DF3 não informado;proprietário e resultados informados;CHECK 578/578 - E2E 2/2 - Android programático 36/36 - homologação física 5/5;;;;;;;;
 CPD-09.14.3;;;;;;;;;;;;;;gpt-6.1-terra;;Regressão Mobile consolidada - homologação Android acumulada pendente;resultados informados pelo proprietário;CHECK 578/578 - E2E 611/614 - Compromisso não reproduzido em 6 retestes - DF3 não informado;;;;;;;;
 CPD-09.16.1;;;;;;;;;;;;;;gpt-6.1-terra;;Preparada tecnicamente para encerramento - autorização de commit e push pendente;proprietário e relatórios Android;DF3 atual confirmado 11/75 - variação 7/74 a 11/75 acumulada sem atribuição a uma única execução;;;;;;;;
-CPD-10.5.60-05.12.12;;;;;;;;;;;;;;;;REV12 preparacao 10/10; reinicializacao confirmada;;;;;;;;;;
+CPD-10.5.60-05.12.12;;;;;;;;;;;;;;;;"REV12 preparacao 10/10; reinicializacao confirmada";;;;;;;;;;
 CPD-10.5.60-05.13.3;;;;;;;;;;;;;;;;E2E 14/14;;;;;;;;;;
 CPD-10.5.60-05.13.5;;;;;;;;;;;;;;;;E2E 2/2;;;;;;;;;;
 CPD-10.5.60-05.13.6;;;;;;;;;;;;;;;;E2E 2/2;;;;;;;;;;
@@ -232,5 +232,12 @@ CPD-10.5.60-05.16.3.4.1;;;;;;;;;;;;;;;;Reteste 7/10;;;;;;;;;;
 CPD-10.5.60-05.16.3.6;;;;;;;;;;;;;;;;Reteste 3/3;;;;;;;;;;
 CPD-10.5.60-05.16.4;;;;;;;;;;;;;;;;E2E acumulado 130/130;;;;;;;;;;
 CPD-10.5.60-05.18.2;;;;;;;;;;;;;;;;CHECK 580/580 | E2E acumulado 628/630;;;;;;;;;;
-CPD-11.2.1;;;;;;;;;;;;;;;;Implementacao preparada; testes nao executados; DF3 e modelo indisponiveis;;;;;;;;;;
-CPD-11.4.1;;;;;;;;;;;;;;;;Dois fluxos E2E ajustados; quatro retestes pendentes;;;;;;;;;;
+CPD-11.2.1;;;;;;;;;;;;;;;;"Implementacao preparada; testes nao executados; DF3 e modelo indisponiveis";;;;;;;;;;
+CPD-11.4.1;;;;;;;;;;;;;;;;"Dois fluxos E2E ajustados; quatro retestes pendentes";;;;;;;;;;
+AUD-01.4.7;17;20;;29;22;;12;2;;;;;;gpt-6.2-sol;;Implementação concluída — validação do operador pendente;Operador (DF3) e configuração da sessão (modelo);Effort, capacidade e volume indisponíveis. Nenhum teste executado nesta etapa.;;;;;;;;
+AUD-01.4.10;29;22;;33;23;;4;1;;;;;;;;Fixture compatibilizado — CHECK 587/587 informado na AUD-01.4.11;Operador (DF3) e evidência AUD-01.4.11 (CHECK);Effort, capacidade e volume não informados.;;;;;;;;
+AUD-01.4.13;33;23;;38;23;;5;0;;;;;;;;Asserção geométrica atualizada — reteste Mobile pendente;Operador (DF3) e revisão estática;Effort indisponível.;;;;;;;;
+AUD-01.4.17;38;23;;;;;;;;;;;;gpt-6.2-sol;;Coleta corrigida — reteste pendente;Operador (DF3) e configuração da sessão (modelo);PÓS e effort indisponíveis.;;;;;;;;
+PROT-GUARD-01;;;;;;;;;;;;;;;;16 testes do verificador aprovados;test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a;"DF3 indisponivel; homologacao pendente";;;;;;;;
+PROT-GUARD-02.1;;;;;;;;;;;;;;;;24/24 isolados;test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03;DF3 indisponivel, aceite pendente;;;;;;;;
+AUD-01.4.27;9;15;;;;;;;;;;;;;;Correcao local, sintaxe aprovada, homologacao pendente;Operador (DF3 PRE), GUARD 23, revisao estatica;POS, contexto e modelo/effort nao confirmados;~150;~1200;~8;;Estimativa grosseira chars/4: mensagem de autorizacao e entrega+comandos visiveis da retomada, nao inclui contexto injetado ou logs;;1 causa tratada, homologacao pendente;
