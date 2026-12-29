@@ -3186,3 +3186,25 @@ Encerrar requer revisao, prazo, hashes e liberacao Homologar. Proxima acao: conf
 - Não encontrados segredos nos padrões pesquisados. IPs/caminhos do checkpoint são preexistentes no HEAD; PNG contém referência demonstrativa e C2PA. Evidências locais ignoradas não são links públicos; não incluí-las no staging.
 - Relatório detalhado, inventário/hash e verificações em [FILA-COMMIT-01](../test-evidence/FILA-COMMIT-01-b28ac842bb2f48d49294ed4e481b5306/RELATORIO.md). Código funcional publicado, histórico, evidências e arquivos experimentais preservados.
 - Continuidade: operador pode executar somente os três lotes aptos, sem push. Commit04/05 aguardam correção dirigida; aud-vis02 também permanece fora. Publicação automática por futuro push na main exige autorização própria. Nenhum commit, push ou deploy realizado.
+
+## FILA-COMMIT-02 - consolidacao final
+
+- Commits anteriores: 6789109, 21260ab e 134ecdb.
+- Gradle: dois arquivos regularizados sem alterar conteudo.
+- AUD-VIS02: diretorios exclusivos por teste.
+- Preservacao de evidencias validada isoladamente.
+- RFP: uso opcional, GUARD descontinuado.
+- Alerta STAGING-AMPLO separado de RFP-006.
+- Sintaxe JavaScript: 3/3.
+- Sintaxe PowerShell: zero erros AST.
+- RFP Node: 6/6 aprovados.
+- SelfTest PowerShell RFP: EXIT 1.
+- DF3: 235 registros com 27 campos.
+- Nenhum registro historico excluido.
+- Validacao estrutural CSV nao equivale a auditoria semantica.
+- DF3 permanece descontinuado.
+- NEO V8 e codigo funcional preservados.
+- Evidencia: test-evidence/FILA-COMMIT-02-VALIDACAO-20261228-233709320.
+- Evidencia: test-evidence/FILA-COMMIT-02-DF3-20261228-233749754.
+- Evidencia final: test-evidence/FILA-COMMIT-02-FINAL-20261228-233827760.
+- Continuidade: commits seletivos e posterior push autorizado.
