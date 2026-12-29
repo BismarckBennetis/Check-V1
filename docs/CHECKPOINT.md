@@ -3159,3 +3159,30 @@ Encerrar requer revisao, prazo, hashes e liberacao Homologar. Proxima acao: conf
 - Proximo passo: commit e push seletivos,
   mediante autorizacao do proprietario.
 - Deploy nao autorizado.
+
+## NEO-V8-PUBLICACAO-DEFINITIVA-20261228
+
+- Commit KISS: d5a7881.
+- Commit NEO V8: 6703bad.
+- Push main confirmado.
+- GitHub Pages: workflow 120 concluido com sucesso.
+- CHECK: 593/593.
+- E2E: 20/20.
+- Homologacao Android: 7/7.
+- NEO V8 definitivamente publicada.
+- GUARD e DF3 descontinuados.
+- Proxima etapa: organizar fila de commits pendentes.
+- Evidencia: test-evidence/NEO-V8-push-20261228-231958839.
+- Deploy: https://github.com/BismarckBennetis/Check-V1/actions/runs/52439935868
+
+## FILA-COMMIT-01 — revisão e consolidação seletiva
+
+- Consulta: AGENTS vigente, checkpoint, decisões técnicas, relatório FILA-COMMIT-20261228-232245567 e arquivos pertinentes. main/HEAD 6703bad2b445a0f204e1c86c86b1a73b505aec70; staging vazio.
+- Revisados 32 pendentes, incluindo os 26 não versionados. Leitura dos CSS por base integral e deltas sucessivos, scripts/documentos novos completos e PNG visual/estrutural; rastreados por alterações completas e Gradle por bytes.
+- Aptos: 23 arquivos. Commit01 checkpoint; Commit02 AUT-AND e vis02-cdp; Commit03 nove MDs NEO, duas referências, oito CSS históricos e neo-financeiro (realocado por depender dos experimentos). V9 e menções GUARD são exclusivamente históricos; não reabrem a V8 ou exigem liberações.
+- Adiados: aud-vis02 (saídas podem sobrescrever evidências); lote RFP de cinco arquivos (GUARD pendente, obrigatoriedade antiga e classificação RFP-006 indevida); DF3 (linha nova PROT-GUARD-01 com 28 campos, cabeçalho 27). Nenhum desses problemas foi corrigido ou homologado nesta análise.
+- Gradle: ambos idênticos ao HEAD byte a byte, LF, sem diferenças atuais de EOL; index conserva stat de tamanhos anteriores. Excluir de todos os commits; não restaurados nem adicionados.
+- Estática: cinco CJS com sintaxe aprovada; PowerShell AST sem erros e sem execução; imports resolvidos, destinos locais dos links existentes, JSON válido/13 IDs, PNG CRC íntegro. CHECK/E2E/build/dispositivo não executados.
+- Não encontrados segredos nos padrões pesquisados. IPs/caminhos do checkpoint são preexistentes no HEAD; PNG contém referência demonstrativa e C2PA. Evidências locais ignoradas não são links públicos; não incluí-las no staging.
+- Relatório detalhado, inventário/hash e verificações em [FILA-COMMIT-01](../test-evidence/FILA-COMMIT-01-b28ac842bb2f48d49294ed4e481b5306/RELATORIO.md). Código funcional publicado, histórico, evidências e arquivos experimentais preservados.
+- Continuidade: operador pode executar somente os três lotes aptos, sem push. Commit04/05 aguardam correção dirigida; aud-vis02 também permanece fora. Publicação automática por futuro push na main exige autorização própria. Nenhum commit, push ou deploy realizado.
