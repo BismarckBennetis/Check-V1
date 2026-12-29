@@ -2015,3 +2015,220 @@ Contrato V9 restrito por versao, seletor e fator; cobrir serializacao CSSOM e ma
 - Proximo passo: commit e push seletivos,
   mediante autorizacao do proprietario.
 - Deploy nao autorizado.
+
+## NEO-AJUSTE-04 — estados do menu radial Mobile
+
+- Reutilizadas, sem modificacao, as regras de calendario/painel.js: dataDoRegistro, buscarRegistrosDaData, registroPendente e classificarEstadosRadiais. Financeiro considera despesa nao paga e data anterior; receitas/pagos nao vencem. Estudo considera atividade nao concluida e prazo anterior; cursos usam a associacao existente por prazo/inicio. Rotina usa concluida; Compromisso/Lembrete usam concluido, data e horario civis existentes. Nao criada expansao de recorrencia nem escrita em dados.
+- A leitura e os eventos check:dados-alterados/check:tempo-alterado continuam atualizando os cinco botoes e seus aria-labels. Ausente=branco; normal=menta/esmeralda; atrasado=rosa/vinho; misto=menta/rosa 50/50. Falhas de leitura mantem a recuperacao existente, sem converter falha em ausencia de registros.
+- CSS Mobile acrescentado ao final, preservando NEO-AJUSTE-02/03, geometria e navegacao. Gradiente misto local 0deg, com dois stops em 50%, compensa os +45deg do losango; sem faixa escura intermediaria. Tinta unica escura nos icones preserva contraste nos dois lados e os caminhos originais; contraste visual efetivo ainda sujeito ao operador.
+- Testes deterministas preparados: quatro estados por modulo (20) e virada civil/navegacao por modulo (5), com alteracao de registros e mudanca de dia. Fixtures existentes, regressao de pagamento/conclusao e fechamento externo preservados. E2E anteriores atualizados somente nas expectativas de pintura substituidas por este requisito, mantendo geometria, hit-test, SVGs e navegacao.
+- Sintaxe Node e git diff --check aprovados. CHECK, unitarios e E2E nao executados nesta etapa. Evidencia: test-evidence/NEO-AJUSTE-04-19fff7ae6e4c499da51312188e9b9237/estatica.json. Homologacao Mobile 360x800/390x844 pendente do operador.
+
+## NEO-AJUSTE-04.1 — correcao cromatica radial
+
+- Tinta unica #303b36, preservada do estado branco anterior, para os cinco modulos e quatro estados, inclusive selecao/toque. Removidas as sobrescritas por estado; SVGs e logica nao alterados.
+- Menta intensificado: #b9e2c9 / #80cba4 / #55ad7c. Misto utiliza a mesma base verde #80cba4 e a base vermelha individual #efc8cd, mantendo dois stops em 50% e 0deg local/45deg na tela. Gradiente vermelho aprovado e branco perolado inalterados.
+- Nenhuma alteracao nas sombras, relevo, geometria, animacoes, classificacao, dados, aria-labels ou navegacao. Somente expectativas cromaticas E2E ajustadas; criterios funcionais e testes unitarios anteriores preservados. Execucao das suites exclusivamente pelo operador.
+
+## NEO-AJUSTE-04.2 — extrator de medidas CAL-04.3
+
+- Evidencia do operador NEO-AJUSTE-04.1-OPERADOR-20261229-004831838: CHECK 618/618 em 10429,6457 ms; E2E 28/32 em 256886,999 ms. EXIT 0/1, respectivamente, informados pelo operador. Dois erros CAL-04.3 repetem NaN adicional nas duas sombras inset, nos projetos Mobile-360 e Mobile-390.
+- Causa: o extrator removia a cor, mas entregava o qualificador inset a parseFloat junto aos quatro comprimentos; parseFloat('inset') produz NaN. Corrigida somente a interpretacao: inset e reconhecido como qualificador separado; exige exatamente quatro tokens em px, convertidos por Number. Tokens inesperados causam erro explicito. Nenhum filtro de NaN, tolerancia ou alteracao nos valores esperados.
+- Duas falhas historicas CAL-02.3 de backdrop, linha 570, permanecem sem investigacao ou alteracao conforme aceite fisico do proprietario. Nao declarar E2E integral aprovado. Pintura, CSS, dados e funcionalidades inalterados; coleta e demais assercoes preservadas. Reteste CAL-04.3 nas duas resolucoes reservado ao operador.
+
+## NEO-AJUSTE-04.2 - Reteste aprovado
+- Registro: 2026-12-29 00:59:42.
+- CHECK anterior: 618/618, EXIT 0.
+- CAL-04.3: 2/2, Mobile-360 e Mobile-390.
+- Falhas, ignorados e instaveis: zero.
+- Duracao: 15,48 segundos. EXIT 0.
+- Extrator de sombras corrigido e validado.
+- CAL-02.3: aceite historico preservado.
+- Evidencia: test-evidence/NEO-AJUSTE-04.2-OPERADOR-20261229-005851676.
+- Pendente: homologacao visual e regressao integral.
+- Sem commit, push ou deploy.
+
+## NEO-AJUSTE-04 - Homologacao visual definitiva
+- Data: 2026-12-29 01:02:33.
+- Homologacao visual pelo proprietario: 7/7.
+- Quatro estados radiais aprovados.
+- Cor fixa dos icones aprovada.
+- Sombras, relevo e geometria aprovados.
+- Alteracao adicional das sombras externas descartada.
+- CHECK anterior: 618/618.
+- Reteste CAL-04.3: 2/2, EXIT 0.
+- CAL-02.3: aceite historico preservado.
+- Evidencia: test-evidence/NEO-AJUSTE-04.2-OPERADOR-20261229-005851676.
+- Regressao integral pendente.
+- Sem commit, push ou deploy.
+
+## NEO-AJUSTE-02 - Reconfirmacao visual definitiva
+- Data: 2026-12-29 01:03:44.
+- Reconfirmacao visual pelo proprietario: 5/5.
+- Seletor de mes permanece oculto sem !important.
+- Layout, rolagem e funcionalidades preservados.
+- CHECK anterior: 618/618, EXIT 0.
+- Ajuste homologado.
+
+## NEO-AJUSTE-03 - Reconfirmacao visual definitiva
+- Data: 2026-12-29 01:06:22.
+- Seletor CSS duplicado corrigido.
+- Reconfirmacao visual pelo proprietario: 6/6.
+- Contraste, icone, titulo e descricao aprovados.
+- Dimensoes e posicionamento preservados.
+- Evidencia: test-evidence/NEO-AJUSTE-03-CORRECAO-20261229-010528075.
+- Ajustes NEO-01 a NEO-04 visualmente homologados.
+- Regressao consolidada pendente de resultado.
+
+## NEO-AJUSTE-03.1 - Acessibilidade aprovada
+- Data: 2026-12-29 02:33:19.
+- Regressao integral anterior: CHECK EXIT 0.
+- E2E: 584/602, 18 falhas, 57,82 minutos.
+- Duas falhas de acessibilidade corrigidas.
+- Reteste 200%: 2/2, EXIT 0, 37,40 segundos.
+- Zero falhas, ignorados ou instaveis no reteste.
+- Evidencia: test-evidence/NEO-AJUSTE-03.1-20261229-022910316.
+- CAL-02.3: duas divergencias historicas aceitas.
+- Quatorze testes de snapshots pendentes de revisao.
+- Homologacao Android remota autorizada.
+- ADB conectado; APK anterior desatualizado.
+- Appium indisponivel na consulta inicial.
+- Proximo passo: atualizar exclusivamente o APK de testes.
+- Sem commit, push ou deploy.
+## HOM-NEO-03.1 - Bloco 02 aprovado
+- Data: 2026-12-29 02:43:55.
+- Android real: com.checking.app.test.
+- Appium e WebView operacionais.
+- APK instalado verificado por SHA256.
+- Cenario preenchido: 9/9 criterios aprovados.
+- Duracao: 3104 ms. EXIT 0.
+- Viewport: 100px. Cartoes: minimo 460px.
+- Rolagem horizontal e vertical via DOM aprovada.
+- Oito registros sinteticos criados e removidos.
+- Registros financeiros originais preservados.
+- Zero residuos e falhas nos criterios.
+- Evidencia: test-evidence/HOM-NEO-03.1-BLOCO02-20261229-024242489.
+- PSReadLine apresentou falhas de renderizacao.
+- Gestos fisicos de rolagem ainda nao aferidos.
+- Sem commit, push ou deploy.
+## HOM-NEO-03.1 - Bloco 03 aprovado
+- Data: 2026-12-29 02:50:41.
+- Appium Android: quatro gestos nativos aprovados.
+- Resultado: 4/4. Duracao: 19317 ms. EXIT 0.
+- Oito registros sinteticos removidos.
+- Originais preservados. Zero residuos.
+- Evidencia: test-evidence/HOM-NEO-03.1-BLOCO03-20261229-024451340.
+- Homologacao funcional aprovada.
+- Homologacao visual permanece pendente.
+- NEO-AJUSTE-03.2 autorizado pelo proprietario.
+- Corrigir contraste entre trilho e cursor.
+- Corrigir recorte do titulo das pendencias.
+- Centralizar icone, titulo e descricao no container inteiro.
+- Preservar acessibilidade, dimensoes e rolagem aprovadas.
+- Sem commit, push ou deploy.
+## NEO-AJUSTE-03.3 - Encaixe do painel Financeiro
+- Data: 2026-12-29 03:04:23.
+- NEO-AJUSTE-03.2: acessibilidade 200% aprovada 2/2.
+- APK 03.2 instalado e SHA256 verificado.
+- Excesso inferior identificado: 10.04445px.
+- Previa Android via Appium aprovada 4/4.
+- Espacamento anterior: 16px. Novo: 7px.
+- Altura do painel preservada: 725px.
+- Altura do container preservada: 157.04445px.
+- Margem inferior recuperada: 16.95555px.
+- Transbordamento eliminado na previa: 0px.
+- Previa autorizada pelo proprietario.
+- Evidencia: test-evidence/NEO-AJUSTE-03.3-PREVIA-20261229-030146664.
+- Ajuste incorporado ao mobile.css.
+- Backup: C:\Users\DELL\Documents\Check-V1\test-evidence\NEO-AJUSTE-03.3-20261229-030423373.
+- Retestes e atualizacao do APK pendentes.
+- Sem commit, push ou deploy.
+## NEO-AJUSTE-03.3 - Homologacao tecnica definitiva
+- Data: 2026-12-29 03:12:16.
+- Status: DEFINITIVAMENTE HOMOLOGADA NO ESCOPO DO AJUSTE.
+- Escopo: encaixe do container Contas Vencidas no Financeiro Mobile.
+- Solucao: row-gap de 7px, anteriormente 16px.
+- Altura estrutural preservada: 725px.
+- Altura do container: 157.04445px.
+- Margem inferior: 16.95555px.
+- Transbordamento: 0px.
+- Previa visual autorizada pelo proprietario.
+- Acessibilidade 200%: 2/2, Mobile-360 e Mobile-390.
+- Estado vazio Android: 13/13, 8.17746s, EXIT 0.
+- Estado preenchido Android: 15/15, 0.62494s, EXIT 0.
+- Total Android: 28/28 criterios aprovados.
+- Rolagem horizontal programatica: 166.75555px.
+- Rolagem vertical programatica: 150.04445px.
+- Gestos nativos anteriormente homologados no Bloco 03.
+- Oito registros sinteticos criados e removidos.
+- Zero residuos. Registros originais preservados durante o teste.
+- APK compilado, instalado e validado por SHA256.
+- Instalacao sem limpeza de dados.
+- Preservacao retroativa dos dados durante instalacao nao aferida.
+- Duracao da atualizacao APK: 25.099505s.
+- Evidencias:
+  - test-evidence/NEO-AJUSTE-03.3-20261229-030423373
+  - test-evidence/NEO-AJUSTE-03.3-ACESSIBILIDADE-20261229-030616155
+  - test-evidence/NEO-AJUSTE-03.3-APK-20261229-030736196
+  - test-evidence/HOM-NEO-03.3-20261229-031018517
+  - test-evidence/HOM-NEO-03.3-PREENCHIDO-20261229-031116860
+- NEO-AJUSTE-03 encerrada no escopo funcional e geometrico.
+- Preservar homologacoes anteriores NEO-AJUSTE-01, 02 e 04.
+- Proxima etapa: revisao das divergencias de snapshots da regressao final.
+- Regressao integral ainda nao aprovada.
+- Sem commit, push ou deploy.
+## NEO-SNAPSHOTS - Homologacao definitiva
+- Data: 2026-12-29 03:30:18
+- Escopo: Mobile-360 e Mobile-390.
+- Revisao visual: 20 referencias aprovadas.
+- Atualizacao seletiva: 20/20.
+- Backup integral validado por SHA256.
+- Reteste independente: 14/14 (100%).
+- Falhas, ignorados e instaveis: 0.
+- Referencias extras alteradas: 0.
+- Duracao Playwright: 38,3 segundos.
+- Duracao total: 47.7924158 segundos.
+- Integridade Git preservada; EXIT 0.
+- V1: 20 referencias regeneradas; escopo inicial de 16
+  excedido; restauracao executada.
+- V2: 16 referencias atualizadas; 10/14 testes aprovados;
+  quatro comparacoes adicionais identificadas; restauracao
+  validada por SHA256.
+- V3: quatro referencias adicionais revisadas e aprovadas;
+  atualizacao definitiva das 20 referencias autorizadas.
+- Tolerancias originais preservadas.
+- Homologacoes NEO-AJUSTE-01/02/03/04 preservadas.
+- Evidencias: test-evidence/NEO-SNAPSHOTS-FINAL-20261229-032837539
+- Status: NEO-SNAPSHOTS definitivamente encerrado.
+- Proximo passo: CHECK e regressao integral Mobile.
+- CAL-02.3: preservar homologacao fisica anterior.
+- Sem commit, push ou deploy.
+## NEO - Regressao integral definitiva
+- Data: 2026-12-29 04:53:04
+- Escopo: Mobile-360 e Mobile-390.
+- CHECK: aprovado; EXIT 0.
+- CHECK duracao: 22.814142 segundos.
+- E2E: 600/602 aprovados (99,67%).
+- Regressao anterior: 584/602.
+- Ocorrencias superadas: 16.
+- Novas falhas identificadas: 0.
+- Falhas historicas: 2.
+- Ignorados: 0.
+- Instaveis: 0.
+- E2E duracao: 3493.8093979 segundos.
+- Duracao total: 3518.6653346 segundos.
+- E2E EXIT real: 1.
+- Git diff --check: EXIT 0.
+- Ressalva: CAL-02.3, linha 570, fechamento por
+  toque externo, Mobile-360 e Mobile-390.
+- Homologacao fisica anterior aceita e preservada.
+- Nao reabrir CAL-02.3 por esta ocorrencia historica.
+- NEO-AJUSTE-01/02/03/04 homologados.
+- NEO-SNAPSHOTS: 20 referencias atualizadas.
+- Tolerancias originais preservadas.
+- Evidencias: test-evidence/NEO-REGRESSAO-DEFINITIVA-20261229-033122509
+- Status: ciclo tecnico NEO encerrado com ressalva
+  automatizada historica previamente aceita.
+- Proximo passo: revisao final do diff e preparacao
+  da publicacao mediante autorizacao.
+- Sem commit, push ou deploy nesta etapa.
