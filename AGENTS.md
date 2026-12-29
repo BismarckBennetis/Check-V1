@@ -1,3 +1,16 @@
+## DIRETRIZ VIGENTE - TESTES VIA SHELL
+
+- Todos os testes devem ser executados pelo operador via Shell/PowerShell.
+- Codex deve implementar, revisar e preparar testes e comandos.
+- Codex NAO deve executar CHECK, E2E, Playwright, Appium ou suites de testes.
+- Verificacoes estaticas de sintaxe e integridade do diff sao permitidas.
+- ChatGPT deve fornecer os comandos completos para execucao pelo operador.
+- Resultados devem ser registrados somente apos execucao comprovada.
+- Esta diretriz prevalece sobre referencias anteriores conflitantes.
+- Manter KISS, sem criar novos protocolos.
+
+---
+
 # DIRETRIZ VIGENTE - KISS
 
 PROT-GUARD-01 e seus mecanismos derivados estao
