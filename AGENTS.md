@@ -8,7 +8,7 @@
 - Gerar capturas somente quando necessárias; salvar exportações na pasta Downloads.
 - Limitar relatórios a 10 linhas, salvo problemas relevantes.
 - Preservar segurança, arquitetura, persistência, funcionalidades e alterações anteriores.
-- Não avançar etapas sem autorização.
+- Não ampliar o escopo sem autorização; avançar autonomamente nas etapas técnicas autorizadas.
 - Não fazer commit ou push sem autorização.
 
 ## Otimização rigorosa de consumo
@@ -37,7 +37,7 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Não considerar uma correção homologada enquanto houver regressões nos testes anteriormente aprovados.
 - Comunicar imediatamente qualquer perda de evidências ou regressão identificada.
 
-## DF3 v2.6 — continuidade incremental
+## DF3 v2.6 — histórico (obrigações DF3 descontinuadas)
 
 - SOL 6.1 Baixo é o padrão operacional definido pelo operador; Médio somente por exceção sinalizada no início do prompt. Registrar a configuração efetivamente confirmada, sem presumir troca automática de modelo.
 - Integrar diagnóstico existente, implementação localizada, revisão estática e relatório por objetivo técnico; não agrupar módulos independentes sem autorização.
@@ -47,7 +47,7 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Preservar todas as evidências anteriores em diretórios exclusivos; não sobrescrever relatórios, capturas, traces ou resultados inconclusivos.
 - Recuperar um painel por vez, preservando AT-01 e o Modelo Híbrido Adaptativo; não avançar sem validação e autorização do operador.
 
-## DF3 v2.7 — estimativas de volume
+## DF3 v2.7 — histórico (descontinuado)
 
 - Complementar DF3 v2.6 com INPUT estimado, OUTPUT visível estimado (incluindo comandos), proporção OUTPUT/INPUT e método de estimativa; não tratar estimativas do operador como contagem do tokenizer ou faturamento.
 - Registrar logs separadamente em bytes quando mensuráveis; não converter bytes em tokens sem método declarado nem somar logs automaticamente ao OUTPUT visível.
@@ -66,7 +66,7 @@ Contexto informado pelo usuário: plano ChatGPT Plus; consumo semanal de 17% e s
 - Delimitar alteracoes autorizadas e componentes que devem ser preservados.
 - Evitar diagnosticos amplos e leituras redundantes.
 - Definir criterios de aprovacao e testes proporcionais ao impacto.
-- Prever o consumo DF3 e recalibrar com os resultados reais.
+- Aplicar economia de recursos sem exigir métricas DF3.
 - Manter SOL 1 Baixo como padrao.
 - Distinguir codigo publicado de alteracoes locais nao verificadas.
 - Preservar o protocolo de execucao de testes pelo operador.
@@ -125,3 +125,10 @@ Aprovado pelo proprietario em 27/12/2026.
 - Atualizar incrementalmente os documentos locais.
 - Checkpoints da Biblioteca sao complementares.
 - Uma tarefa iniciada sem consulta obrigatoria e operacionalmente irregular.
+
+## PROT-MASTER-01 / PROT-GUARD-01
+Consulta efetiva por ciclo operacional e quando houver mudancas relevantes nos padroes; nao regressao, esquecimento ou salto de revisao. Aplicar docs/PROT-GUARD-01.md e scripts/prot-guard.ps1. Checkpoint a cada cinco minutos ativos; registrar violacoes e bloquear pre-condicoes nao satisfeitas. Todos os padroes anteriores permanecem vigentes.
+
+
+## GOV-01.6 — Fluxo por escopo autorizado
+A consulta efetiva ocorre no inicio do ciclo e quando fontes, versoes, escopo ou riscos mudarem. Reutilizar revisao vigente e hashes intactos; renovar a revisao quando exigida pelo GUARD. Fila unica significa uma tarefa, nao uma microetapa. A autorizacao do escopo abrange decisoes tecnicas ordinarias e testes proporcionais, respeitando permissoes e CHECK/E2E pelo operador. Liberacoes tecnicas podem ser realizadas pelo responsavel tecnico sem nova aprovacao humana quando ja abrangidas pelo escopo. Checkpoint a cada cinco minutos ativos e marcos, sem interromper a producao desnecessariamente. Consultar, implementar, testar, corrigir e entregar na mesma interacao quando possivel. Nao encerrar apenas com promessa ou planejamento se houver meios de executar. Bloquear somente a operacao afetada por fonte indispensavel ausente, conflito relevante, permissao ausente ou risco; nao contornar GUARD. Acoes criticas, ampliacao de escopo, commit, push, deploy e alteracao normativa continuam exigindo autorizacao aplicavel. DF3 descontinuado; registros historicos preservados, sem novas metricas obrigatorias.

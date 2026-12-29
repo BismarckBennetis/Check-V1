@@ -1,2 +1,11 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GOV-01: GUARD byte integrity
+/AGENTS.md -text
+/docs/PROT-GUARD-01.md -text
+/docs/PROT-GUARD-01-PROJETO.md -text
+/docs/PROT-GUARD-01.lock.json -text
+/scripts/prot-guard.cjs -text
+/scripts/prot-guard.ps1 -text
+/tests/prot-guard.test.cjs -text
