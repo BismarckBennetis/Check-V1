@@ -254,6 +254,7 @@
 ========================================================== */
 
 var CHAVE_PAGINA_ATIVA = "check-pagina-ativa";
+var telaMeusPlanosMobile = window.matchMedia("(max-width: 652px)");
 
 var botaoMeusPlanos = document.querySelector(
     "[data-abrir-meus-planos]"
@@ -305,7 +306,7 @@ if (paginaMeusPlanos) {
 function retornarPaginaInicial(destinoDireto) {
 
     document.body.classList.remove(
-        "pagina-meus-planos-ativa"
+        "pagina-meus-planos-ativa", "meus-planos-prontos"
     );
 
     document.documentElement.classList.remove(
@@ -488,11 +489,12 @@ if (logoInicio) {
     );
 
     var barraAtalhos = document.querySelector(".meus-planos-atalhos");
-
-    if (!svg || !linha || !preenchimento  || !barraAtalhos || botoes.length !== 5) {
+    var elementosDisponiveis = svg && linha && preenchimento && barraAtalhos && botoes.length === 5;
+    if (!elementosDisponiveis) {
         console.warn("JAM-008: elementos não encontrados.");
-        return;
     }
+
+    if (telaMeusPlanosMobile.matches && linha) linha.setAttribute("d", "");
 
     var botaoSelecionado = botoes.find(function (b) {
         return b.getAttribute("aria-pressed") === "true";
@@ -508,6 +510,12 @@ if (logoInicio) {
 
 var quadroAnimacaoCurva = null;
 var DURACAO_CURVA = 250;
+
+function cancelarAnimacaoCurva() {
+    if (quadroAnimacaoCurva === null) return;
+    window.cancelAnimationFrame(quadroAnimacaoCurva);
+    quadroAnimacaoCurva = null;
+}
 
 /* APLICAR O CONTORNO E O PREENCHIMENTO. */
 
@@ -593,10 +601,7 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
     var caminhoAtual = linha.getAttribute("d");
     var areaAtual = preenchimento.getAttribute("d");
 
-    if (quadroAnimacaoCurva !== null) {
-        window.cancelAnimationFrame(quadroAnimacaoCurva);
-        quadroAnimacaoCurva = null;
-    }
+    cancelarAnimacaoCurva();
 
     var movimentoReduzido = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -629,8 +634,16 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
     }
 
     var tempoInicial = null;
+    var quadro;
+
+    function agendarQuadroAnimacao() {
+        quadro = window.requestAnimationFrame(executarAnimacao);
+        quadroAnimacaoCurva = quadro;
+    }
 
     function executarAnimacao(agora) {
+
+        if (quadroAnimacaoCurva !== quadro || (telaMeusPlanosMobile.matches && !paginaAtiva())) return;
 
         if (tempoInicial === null) {
             tempoInicial = agora;
@@ -663,29 +676,32 @@ function animarCaminho(caminhoDestino, areaOuInicio, fim, altura) {
         );
 
         if (progresso < 1) {
-            quadroAnimacaoCurva =
-                window.requestAnimationFrame(executarAnimacao);
+            agendarQuadroAnimacao();
         } else {
             quadroAnimacaoCurva = null;
         }
     }
 
-    quadroAnimacaoCurva =
-        window.requestAnimationFrame(executarAnimacao);
+    agendarQuadroAnimacao();
 }
 
     /* ======================================================
        CALCULAR O POSICIONAMENTO DA CURVA
     ====================================================== */
 
-    function atualizarCurva(botao) {
+    function atualizarCurva(botao, aplicarDireto) {
 
+        if (!elementosDisponiveis) return;
         var retSVG = svg.getBoundingClientRect();
         var retMoldura = moldura.getBoundingClientRect();
 
         if (!retSVG.width || !retSVG.height) return;
 
         var viewBox = svg.viewBox.baseVal;
+        if (aplicarDireto && (
+            !retMoldura.width || !retMoldura.height ||
+            !viewBox.width || !viewBox.height || !botao.getBoundingClientRect().width
+        )) return;
 
         var escalaX = viewBox.width / retSVG.width;
         var escalaY = viewBox.height / retSVG.height;
@@ -1020,25 +1036,95 @@ var caminhoPreenchimento = [
 
 
 /* ANIMAR O CONTORNO E O PREENCHIMENTO. */
-animarCaminho(
-    caminho,
-    caminhoPreenchimento
-);
+if (aplicarDireto) {
+    cancelarAnimacaoCurva();
+    aplicarCaminho(caminho, caminhoPreenchimento);
+} else {
+    animarCaminho(caminho, caminhoPreenchimento);
+}
 
         botaoSelecionado = botao;
+        return true;
     }
 
     /* ======================================================
        ATUALIZAR POSIÇÃO APÓS O CLIQUE
     ====================================================== */
 
-    function agendarAtualizacao(botao) {
+    var quadroAtualizacao = null;
 
-        window.requestAnimationFrame(function () {
-            atualizarCurva(botao);
-        });
-
+    function paginaAtiva() {
+        return document.body.classList.contains("pagina-meus-planos-ativa");
     }
+
+    function cancelarAtualizacao() {
+        if (quadroAtualizacao === null) return;
+        window.cancelAnimationFrame(quadroAtualizacao);
+        quadroAtualizacao = null;
+    }
+
+    function prepararMeusPlanos() {
+        if (!paginaAtiva()) return false;
+        if (document.body.classList.contains("meus-planos-prontos")) return true;
+
+        var painel = moldura.querySelector(".meus-planos-painel:not([hidden])");
+        var selecionado = obterAtalhoSelecionado();
+        var modulos = window.CheckApp && window.CheckApp.modulos;
+        try {
+            if (interno && painel && modulos && modulos[painel.dataset.painel] &&
+                painel.querySelector(":scope > .check-module-panel") && selecionado &&
+                atualizarCurva(selecionado, true)) {
+                document.body.classList.add("meus-planos-prontos");
+                return true;
+            }
+            console.warn("JAM-008: painel ou geometria de Meus Planos indisponível.");
+        } catch (erro) {
+            console.warn("JAM-008: falha ao preparar Meus Planos.", erro);
+        }
+        retornarPaginaInicial();
+        return false;
+    }
+
+    function obterAtalhoSelecionado() {
+        return barraAtalhos && barraAtalhos.querySelector('.meus-planos-atalho[aria-pressed="true"]');
+    }
+
+    function agendarAtualizacao(botao) {
+        if (!telaMeusPlanosMobile.matches) {
+            window.requestAnimationFrame(function () {
+                if (!telaMeusPlanosMobile.matches) atualizarCurva(botao);
+            });
+            return;
+        }
+        if (!paginaAtiva()) return;
+
+        cancelarAtualizacao();
+        cancelarAnimacaoCurva();
+        var quadro = window.requestAnimationFrame(function executarAtualizacaoMeusPlanos() {
+            if (quadroAtualizacao !== quadro) return;
+            quadroAtualizacao = null;
+            if (!paginaAtiva()) return;
+            if (!telaMeusPlanosMobile.matches || document.body.classList.contains("meus-planos-prontos")) {
+                atualizarCurva(obterAtalhoSelecionado() || botao);
+            } else {
+                prepararMeusPlanos();
+            }
+        });
+        quadroAtualizacao = quadro;
+    }
+
+    // Abertura programática: renderização e geometria precedem o foco do formulário.
+    window.addEventListener("check:preparar-meus-planos", function (evento) {
+        if (!telaMeusPlanosMobile.matches || document.body.classList.contains("meus-planos-prontos")) return;
+        cancelarAtualizacao();
+        if (!prepararMeusPlanos()) evento.preventDefault();
+    });
+
+    window.addEventListener("check:inicio-retornado", function () {
+        if (!telaMeusPlanosMobile.matches) return;
+        cancelarAtualizacao();
+        cancelarAnimacaoCurva();
+    });
 
     /* CONECTAR OS CINCO BOTÕES */
     botoes.forEach(function (botao) {
@@ -1574,6 +1660,41 @@ if (window.CheckApp) {
             evento.stopImmediatePropagation();
         }, true);
     });
+
+    // NEO V8: mantém o fundo restrito ao Financeiro visível e mede o Extrato sem compressão.
+    const painelNeo = document.querySelector(".conteudo-principal > .area-conteudo > .grade-cards > .card-financeiro");
+    const acoesNeo = painelNeo?.querySelector(".financeiro-acoes");
+    const extratoNeo = acoesNeo?.querySelector(":scope > .botao-comprovantes:not(.botao-extrato)");
+    if (extratoNeo) {
+        const mobileNeo = matchMedia("(max-width: 652px)");
+        function sincronizarFundoNeo() {
+            const caixa = painelNeo.getBoundingClientRect();
+            const visivel = mobileNeo.matches && Math.abs((caixa.left + caixa.right - innerWidth) / 2) <= 12 &&
+                caixa.height > 0 && caixa.bottom > 0 && caixa.top < innerHeight &&
+                !document.body.matches(".pagina-meus-planos-ativa,.menu-lateral-aberto") &&
+                !document.querySelector("dialog[open]");
+            if (visivel) document.body.setAttribute("data-check-neo-exterior", "financeiro");
+            else document.body.removeAttribute("data-check-neo-exterior");
+        }
+        function medirExtratoNeo() {
+            acoesNeo.removeAttribute("data-neo-extrato");
+            if (!mobileNeo.matches) return;
+            const largura = extratoNeo.getBoundingClientRect().width;
+            if (largura > 0) {
+                acoesNeo.style.setProperty("--neo-extrato-original", largura + "px");
+                acoesNeo.setAttribute("data-neo-extrato", "");
+            }
+        }
+        new ResizeObserver(medirExtratoNeo).observe(acoesNeo);
+        new MutationObserver(sincronizarFundoNeo).observe(document.body, {
+            attributes: true, subtree: true, attributeFilter: ["class", "open"]
+        });
+        addEventListener("scroll", sincronizarFundoNeo, { capture: true, passive: true });
+        addEventListener("resize", sincronizarFundoNeo);
+        mobileNeo.addEventListener("change", medirExtratoNeo);
+        medirExtratoNeo();
+        sincronizarFundoNeo();
+    }
 
     // AND-01.2: compartilha os handlers, sem simular cliques ou Escape globais.
     window.CheckApp = window.CheckApp || {};

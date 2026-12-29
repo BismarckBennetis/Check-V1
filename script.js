@@ -1261,6 +1261,15 @@ function limitarValor(valor, minimo, maximo) {
         lembrete: "Lembrete"
     };
     var modulos = Object.create(null);
+    if (document.documentElement.classList.contains("check-restaurar-meus-planos")) {
+        document.addEventListener("DOMContentLoaded", function () {
+            // Sem confirmação da navegação, não deixar o Início suprimido.
+            if (escopo.matchMedia("(max-width: 652px)").matches &&
+                !document.body.classList.contains("pagina-meus-planos-ativa")) {
+                document.documentElement.classList.remove("check-restaurar-meus-planos");
+            }
+        }, { once: true });
+    }
     var dataCivilInicialFinanceiro = obterDataCivilFinanceiro();
     var competenciaInicialPaineis = dataCivilInicialFinanceiro.slice(0, 7);
     var competenciaOpcoesFinanceiro = competenciaInicialPaineis;
@@ -4218,27 +4227,62 @@ function renderizarListaDiaFinanceiro() {
         atualizarTempoFinanceiro();
     }
 
+    var aberturaMeusPlanosPendente;
     function abrirPaginaMeusPlanos(modulo, opcoes) {
+        if (aberturaMeusPlanosPendente) {
+            aberturaMeusPlanosPendente.abort();
+            aberturaMeusPlanosPendente = null;
+        }
+        var mobile = typeof escopo.matchMedia === "function" &&
+            escopo.matchMedia("(max-width: 652px)").matches;
+        if (mobile && !escopo.CheckApp.retornoInterface) {
+            if (document.readyState !== "loading") {
+                throw new Error("Meus Planos: navegação mobile indisponível.");
+            }
+            // Os atalhos e o cálculo do contorno são instalados por mobile.js.
+            var espera = new escopo.AbortController();
+            aberturaMeusPlanosPendente = espera;
+            escopo.addEventListener("check:inicio-retornado", function () { espera.abort(); },
+                { once: true, signal: espera.signal });
+            document.addEventListener("DOMContentLoaded", function () {
+                if (escopo.CheckApp.retornoInterface) abrirPaginaMeusPlanos(modulo, opcoes);
+                else {
+                    espera.abort();
+                    console.warn("Meus Planos: navegação mobile indisponível.");
+                }
+            }, { once: true, signal: espera.signal });
+            return;
+        }
         opcoes = opcoes || {};
         var manager = modulos[modulo];
         if (!manager) {
             throw new Error("O módulo " + (nomes[modulo] || modulo) +
                 " ainda não foi inicializado.");
         }
+        var atalho = document.querySelector(
+            '.meus-planos-atalho[aria-label="' + nomes[modulo] + '"]'
+        );
+        if (!atalho) throw new Error("Atalho do painel " + nomes[modulo] + " não encontrado.");
         document.body.classList.add("pagina-meus-planos-ativa");
         try {
             escopo.localStorage.setItem("check-pagina-ativa", "meus-planos");
         } catch (erro) {
             atribuirStatus(manager, "Não foi possível guardar a página ativa.", "erro");
         }
-        var atalho = document.querySelector(
-            '.meus-planos-atalho[aria-label="' + nomes[modulo] + '"]'
-        );
-        if (!atalho) throw new Error("Atalho do painel " + nomes[modulo] + " não encontrado.");
         atalho.click();
-        if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(opcoes.comprovantes);
-        else manager.onlyReceipts = Boolean(opcoes.comprovantes);
-        manager.render();
+        try {
+            if (manager.definirFiltroComprovantes) manager.definirFiltroComprovantes(opcoes.comprovantes);
+            else manager.onlyReceipts = Boolean(opcoes.comprovantes);
+            manager.render();
+        } catch (erro) {
+            if (mobile && !document.body.classList.contains("meus-planos-prontos") &&
+                escopo.CheckApp.retornoInterface) escopo.CheckApp.retornoInterface.retornarInicio();
+            throw erro;
+        }
+        if (mobile &&
+            !escopo.dispatchEvent(new escopo.CustomEvent("check:preparar-meus-planos", {
+                cancelable: true
+            }))) return;
         if (opcoes.abrirFormulario) {
             var opcoesFormulario = {};
             if (opcoes.data || (modulo !== "compromisso" && modulo !== "lembrete" && modulo !== "rotina")) {

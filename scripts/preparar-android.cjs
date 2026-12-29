@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, '..');
 const destino = path.join(root, 'www');
 const recursos = [
     'index.html', 'style.css', 'tema-dark.css', 'mobile.css', 'script.js', 'mobile.js',
-    'android-back.js', 'android-back.css', 'financeiro-agenda.js',
+    'mobile-prontidao.js', 'android-back.js', 'android-back.css', 'financeiro-agenda.js',
     'calendario', 'compartilhado', 'compromisso', 'estudo', 'financeiro',
     'imagens', 'lembrete', 'rotina'
 ];

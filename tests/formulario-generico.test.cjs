@@ -642,12 +642,30 @@ function setupStudyCalendar(initialDate = '2026-12-06') {
     const study=load('estudo/painel.js');
     study.configurarDependencias({app,CheckData:data,document:{querySelector:()=>home},eventTarget:events});
     const manager=study.inicializar();
-    const navigationDocument={body:new PanelNode('body'),querySelector:()=>new PanelNode('button')};
+    const navigationDocument=Object.assign(new EventTarget(),{
+        body:new PanelNode('body'),querySelector:()=>new PanelNode('button'),readyState:'complete'
+    });
+    const navigationWindow=Object.assign(new EventTarget(),{
+        localStorage:{setItem(){}},
+        matchMedia:query=>({matches:query==='(max-width: 652px)'}),
+        AbortController,
+        CustomEvent,
+        CheckApp:{retornoInterface:{retornarInicio(){
+            navigationDocument.body.classList.remove('pagina-meus-planos-ativa','meus-planos-prontos');
+            navigationWindow.dispatchEvent(new Event('check:inicio-retornado'));
+        }}}
+    });
+    // A geometria pertence ao mobile.js; este fixture representa sua navegação já instalada.
+    navigationWindow.addEventListener('check:preparar-meus-planos',()=>{
+        navigationDocument.body.classList.add('meus-planos-prontos');
+    });
     const start=script.indexOf('function abrirPaginaMeusPlanos(');
-    const navigationSource=script.slice(start,matchingBrace(script,script.indexOf('{',start))+1);
+    const scopeStart=script.lastIndexOf('var aberturaMeusPlanosPendente;',start);
+    assert.ok(start>=0 && scopeStart>=0,'A função depende do estado de abertura do seu escopo');
+    const navigationSource=script.slice(scopeStart,matchingBrace(script,script.indexOf('{',start))+1);
     const modulos={estudo:manager};
-    app.abrirModulo=new Function('modulos','document','escopo','nomes','atribuirStatus','referenciaNavegacaoFinanceiro',`return (${navigationSource});`)(
-        modulos,navigationDocument,{localStorage:{setItem(){}}},{estudo:'Estudo'},()=>{},'2026-12-06');
+    app.abrirModulo=new Function('modulos','document','escopo','nomes','atribuirStatus','referenciaNavegacaoFinanceiro',`${navigationSource}\nreturn abrirPaginaMeusPlanos;`)(
+        modulos,navigationDocument,navigationWindow,{estudo:'Estudo'},()=>{},'2026-12-06');
     const calendarPanel=new PanelNode('section');
     for(const cls of ['calendario-titulo','calendario-ano','calendario-dias-semana','calendario-dias','seta-anterior','seta-proxima'])calendarPanel.appendChild(new PanelNode('span',cls));
     const calendar=load('calendario/painel.js');
