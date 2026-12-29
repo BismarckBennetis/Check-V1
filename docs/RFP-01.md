@@ -2,7 +2,19 @@
 
 Aprovado pelo proprietario em 28/12/2026.
 
-## Regras permanentes
+## Diretriz vigente - uso opcional
+
+RFP e um registro historico e uma ferramenta preventiva opcional.
+Nao constitui requisito de liberacao, bloqueio ou encerramento.
+GUARD e sua integracao obrigatoria foram descontinuados.
+As regras e estados anteriores possuem valor historico.
+A consulta e os validadores podem ser utilizados quando pertinentes.
+Nenhuma falha do validador implica bloqueio automatico do projeto.
+
+O identificador STAGING-AMPLO representa um alerta preventivo
+sobre staging indiscriminado, distinto da falha historica RFP-006.
+
+## Regras historicas
 
 - Registrar todos os erros confirmados do assistente.
 - Registrar inclusive erros corrigidos imediatamente.
@@ -98,3 +110,51 @@ Recuperacao: index original restaurado.
 Correcao: argumento composto entre aspas.
 Prevencao: validar argumentos de executaveis nativos.
 Estado: REV08 aguardando validacao.
+
+
+## RFP-010 - Politica de execucao PowerShell
+
+Tarefa: RFP-PRE-01.2.
+Responsabilidade: assistente.
+Causa: uso de -File sem verificar politica vigente.
+Impacto: testes AST nao executados; UnauthorizedAccess.
+Recuperacao: candidato preservado nas evidencias.
+Prevencao: verificar compatibilidade de execucao.
+Restricao: nao modificar politica de seguranca.
+Estado: REV02 aguardando validacao.
+
+
+## RFP-011
+
+Recuperacao nao idempotente.
+Falha: bloquear arquivo existente sem comparar conteudo.
+Prevencao: comparar SHA256 e reutilizar arquivo identico.
+Validacao: REV03, hashes identicos.
+
+
+## RFP-012
+
+Divergencia na transferencia de scripts.
+Falha observada: linhas ausentes no texto recebido pelo terminal.
+Causa: nao comprovada.
+Prevencao: validar integridade e sintaxe do codigo recebido.
+Estado: acompanhamento.
+
+
+## RFP-013
+
+Parametro incorreto na revisao GUARD.
+Responsabilidade: assistente.
+Falha: enviar adicionais em vez de documentos.
+Causa: confundir propriedade interna com parametro publico.
+Impacto: caminhos complementares nao incluidos na revisao.
+Prevencao: consultar contrato real antes de gerar chamadas.
+Estado: correcao aplicada nesta etapa.
+
+## RFP-001 - Reincidencia na RFP-PRE-01.4
+
+Falha confirmada: encerramentos anteriores ocorreram apesar de atividades independentes autorizadas e disponiveis.
+Impacto: integracao interrompida e novas solicitacoes do proprietario.
+Causa: interrupcao operacional prematura; causa interna especifica nao determinada.
+Prevencao: continuar atividades independentes e distinguir bloqueio parcial de integral.
+Estado: acompanhamento; correcao definitiva ainda nao comprovada.

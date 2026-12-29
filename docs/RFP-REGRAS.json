@@ -1,0 +1,64 @@
+{
+    "protocolo":  "RFP-PRE-01",
+    "versao":  "0.2.1",
+    "regras":  [
+                   {
+                       "id":  "RFP-001",
+                       "controle":  "revisao humana"
+                   },
+                   {
+                       "id":  "RFP-002",
+                       "controle":  "revisao humana"
+                   },
+                   {
+                       "id":  "RFP-003",
+                       "controle":  "consulta efetiva"
+                   },
+                   {
+                       "id":  "RFP-004",
+                       "controle":  "checkpoint integrado"
+                   },
+                   {
+                       "id":  "RFP-005",
+                       "controle":  "estatico parcial"
+                   },
+                   {
+                       "id":  "RFP-006",
+                       "controle":  "estatico parcial e teste Git"
+                   },
+                   {
+                       "id":  "RFP-007",
+                       "controle":  "teste de diagnosticos"
+                   },
+                   {
+                       "id":  "RFP-008",
+                       "controle":  "regressao opcional quando pertinente"
+                   },
+                   {
+                       "id":  "RFP-009",
+                       "controle":  "estatico parcial"
+                   },
+                   {
+                       "id":  "RFP-010",
+                       "controle":  "Politica de execucao PowerShell.\nFalha: uso de -File sem verificar politica vigente.\nImpacto: UnauthorizedAccess.\nPrevencao: verificar compatibilidade sem alterar politica.\nValidacao: REV03, AST 12/12."
+                   },
+                   {
+                       "id":  "RFP-011",
+                       "controle":  "Recuperacao nao idempotente.\nFalha: bloquear arquivo existente sem comparar conteudo.\nPrevencao: comparar SHA256 e reutilizar arquivo identico.\nValidacao: REV03, hashes identicos."
+                   },
+                   {
+                       "id":  "RFP-012",
+                       "controle":  "Divergencia na transferencia de scripts.\nFalha observada: linhas ausentes no texto recebido pelo terminal.\nCausa: nao comprovada.\nPrevencao: validar integridade e sintaxe do codigo recebido.\nEstado: acompanhamento."
+                   },
+                   {
+                       "id":  "RFP-013",
+                       "controle":  "Parametro incorreto na revisao GUARD.\nResponsabilidade: assistente.\nFalha: enviar adicionais em vez de documentos.\nCausa: confundir propriedade interna com parametro publico.\nImpacto: caminhos complementares nao incluidos na revisao.\nPrevencao: consultar contrato real antes de gerar chamadas.\nEstado: correcao aplicada nesta etapa."
+                   }
+               ],
+    "integracaoGuard":  "descontinuada",
+    "liberacaoAutomatica":  false,
+    "uso":  "opcional",
+    "alertasOpcionais":  [
+                             "STAGING-AMPLO"
+                         ]
+}
