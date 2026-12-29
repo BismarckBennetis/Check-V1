@@ -1876,3 +1876,142 @@ Diálogo mobile compartilhado por Início e Meus Planos; seleção coletiva capt
 ## CPD-11.4.1 — Adequação dos testes de consulta
 
 Os quatro contextos de falha das duas resoluções mostram o diálogo de exclusão individual ainda aberto; os testes anteriores somente registravam handler de confirmação nativa. Ambos passam a selecionar explicitamente Somente esta parcela. Asserções existentes preservadas; retestes pendentes. O contrato posterior CPD-11.3.6 limita o novo fluxo a Meus Planos e prevalece sobre a descrição histórica CPD-11.2.1 acima.
+
+## AUD-01.4.7 — Prontidão de Meus Planos
+No Mobile, classe lógica permite medição sem expor conteúdo. Publicação após manager montado e aplicação síncrona do trio SVG; interpolação somente entre estados válidos. Falha retorna por JAM-006; cada atualização pendente é substituível e o retorno invalida a pendência. Desktop fora da barreira; CSP, arte SVG e contratos de dados intactos. Nível moderado; homologação pelo operador, sem inferir pintura a partir da defasagem. [Registro](CHECKPOINT.md#aud-0147--encerramento).
+
+## AUD-01.4.10 — Escopo lexical no fixture de formulários
+O CHECK anterior registrou 35 falhas idênticas: recorte isolado sem aberturaMeusPlanosPendente. O fixture usa a declaração real e injeta as interfaces Mobile necessárias; nenhuma alteração de produção ou de asserção anterior. Mantido impacto moderado da validação acumulada. [Checkpoint](CHECKPOINT.md#aud-01410--encerramento).
+
+## AUD-01.4.13 — Contrato da borda SVG
+A seleção e a medição do atalho não exigem mudança do caminho de borda reta para caixas iguais. O teste de prontidão distingue leitura do último atalho de atualização geométrica, com deslocamento temporário e projeção independente das coordenadas. Produção e snapshots preservados. [Checkpoint](CHECKPOINT.md#aud-01413--encerramento).
+
+## AUD-01.4.17 — Medição do SVG publicado
+Medir em sonda inédita os três caminhos publicados sincronamente; não reutilizar caixas anteriores do SVG vivo como oráculo de publicação. Sem alteração de produção.
+
+## PROT-GUARD-01
+Governanca autorizada: registro versionado, hashes, bloqueios, verificacao de escopo, autorizacao e checkpoints. AUD-01.4.26 suspensa sem alteracao de resultados. Sem mudanca funcional.
+
+
+## PROT-GUARD-02 v1.1 | 2026-12-28T05:23:01.296Z | 24/24 isolados | test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03 | DF3 indisponivel | aceite pendente | AUD-01.4.26 suspensa | sem CPD
+Encerrar requer revisao, prazo, hashes e liberacao Homologar. Proxima acao: conferir migracao e obter aceite.
+
+## AUD-01.4.27 - VIS-02
+Sob CPU 4x, quadros 2-4 da primeira prancha Mobile-390 registram HTML de exemplo com calendario vazio, chegada do simbolo e, depois, grade e dados iniciais. A barreira Mobile aguarda DOMContentLoaded e decodificacao das camadas do logo; pausa apenas a animacao ainda oculta. Erro de camada ou limite de 8 s libera com variante estatica; o limite e contingencia, nao atraso normal. CSP intacta; Desktop fora do gate. CHECK e 10 casos de inicializacao (5 por viewport) reservados ao operador; CAL-02.3 nao reaberto.
+
+## AUD-01.4.28 - VIS-02
+CHECK 611/611; E2E 10/10; zero falhas, evidencias AUD-01.4.27-34b54b1d-9f6e-4691-8914-7292b9f2b0d8, GUARD 27/28. Comparacao visual controlada no mesmo codigo com e sem barreira de prontidao em Mobile-360/390 normal e CPU 4x. Reutiliza config Mobile e screencast CDP + RAF da rodada .19/.20. Tempo RAF e primeiro PNG temporalmente posterior sao medidas distintas. Aceite pendente.
+
+## AUD-01.4.28 e .29 - VIS-02
+Web: CHECK 611/611, E2E 10/10, coleta visual 8/8, 41 para zero amostras parciais e animacao 4/4 conferidos. ZIP com 37 PNGs; CRC e quatro sequencias aprovados pelo operador. Evento GUARD 35 de coleta, 36 de registro de aceite tecnico/visual. Android .29 preparado para verificar APK test instalado, capturar video nativo e sondar WebView exclusiva via PID/CDP; sem repetir web, instalar ou publicar. Aceite fisico pendente.
+
+## AUD-01.4.29 - Continuidade Android via ADB Wi-Fi
+O operador informou bloqueio de conexao e resolucao por novo pareamento Wi-Fi: Samsung SM-M556B, estado device e com.checking.app.test instalado. Endereco e porta sao dinamicos; confirmar serial, modelo, estado e pacote em cada sessao. Sem teste fisico nesta regularizacao.
+Determinacao do proprietario: documentar integralmente todas as etapas (decisoes, bloqueios e resolucoes, resultados/evidencias e proxima acao) e confirmar a gravacao local por releitura antes de avancar. Aplicar os protocolos vigentes, sem alterar seus arquivos protegidos.
+
+## AUD-01.4.30 - Atualizacao do APK test
+APK extraido na .29: mobile-prontidao.js ausente; index.html interno sem referencia VIS-02. Empacotamento anterior sem o conjunto atual de assets, nao falha da WebView. Sync local inicialmente bloqueado por uv_os_get_passwd/ENOMEM da CLI Capacitor; repeticao autorizada fora do sandbox concluiu. Build offline :app:assembleHomologacaoDebug concluiu; nenhum flavor pessoal compilado. APKs antigo/novo: com.checking.app.test, versionCode 1, minSdk 24, targetSdk 36, mesmo certificado SHA-256. Oito assets coincidem por SHA-256 e HTML referencia o JS. Relatorio: test-evidence/AUD-01.4.30-e863dac3a6d74926ab14f4234c169b83/validacao.json. Antes de instalar, revalidar no aparelho o APK base exato e o SHA-256 novo; somente adb install -r, sem downgrade, desinstalacao ou limpeza.
+
+## AUD-01.4.30 - Instalacao confirmada
+APK test atualizado por adb install -r, SHA-256 confirmado, GUARD 58. Sem desinstalacao ou limpeza. Evidencia: test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120. Retomada da AUD-01.4.29 pelo Shell; aceite fisico pendente.
+
+## VIS-02 - Encerramento definitivo
+VIS-02 aprovada e encerrada pelo proprietario: GUARD .29 evento 72, .30 evento 76. CHECK 611/611, E2E 10/10, coleta web 8/8; amostras parciais 41 para zero. APK test atualizado; SHA-256 confirmado no instalado e na coleta fisica. Android abertura fria ADB TotalTime 922 ms; CDP aprovado, calendario completo, dados inicializados, logo visivel e animacao preservada. GUARD 66 registrou CDP aprovado antes da recuperacao do MP4. Operador inspecionou 40 imagens dos primeiros 4 s, sem fragmentacao ou tela branca na amostra. Irregularidade temporal do video sem impedir a inspecao; nao extrapolar entre quadros. Fila livre; nenhum teste repetido nem publicacao.
+
+## NEO-01.1 - Preparacao do Financeiro Mobile
+VIS-02 encerrada (GUARD 72/76). Especificacao e mapa: [NEO-01.1](./NEO-01.1.md). Reutilizar ADB/CDP no pacote test com forward local dinamico; nenhuma modificacao no APK. Futuro CSS transitório limitado ao cartao Financeiro Mobile; sem alterar body, VIS-02, dados, controles ou outros paineis.
+
+## NEO-01.2 - Financeiro V1 experimental
+CSS e executor fora da producao. Validados sintaxe Node e 17 regras CSSOM isoladas no CDP fisico do pacote test, viewport natural 384x776, experimento inativo. Primeiro acesso local ADB bloqueado pelo sandbox; leitura autorizada confirmou aparelho e, apos abertura exclusiva do test, CDP. Validador ajustado para longhands normalizados pelo navegador. Evidencia: test-evidence/NEO-01.2-inspecao-69facc8dc5084d71a36bc7c840a010d9. Comparacao visual e aceite ficam com o operador; sem tocar em VIS-02.
+
+## NEO-01.3 - Financeiro V2 experimental
+V1 5,5/10 e reprovada esteticamente pelo proprietario; folha e evidencias preservadas. [Diagnostico e V2](./NEO-01.3.md). CDP confirmou correcoes de cascata, 16 verificacoes computadas, geometria preservada e retorno a V1. Aceite estetico pendente; sem alteracao em producao ou VIS-02.
+
+## NEO-01.4 - Financeiro V3 experimental
+[Diagnostico, V3 e validacao](./NEO-01.4.md): separar indicadores rosa da regra com IDs da agenda; acabamento em camada unica no cabecalho e relevo direcional na moldura. Peso por traco sem alterar metricas. CDP: 27 regras, 23 checagens computadas e 12 pares de contraste; geometria, texto e rolagem preservados. V2 restaurada; aceite estetico pendente.
+
+## NEO-01.5 - Financeiro V4 experimental
+[Diagnostico e validacao](./NEO-01.5.md). Traço tipografico sem mudar metricas, DESPESAS com uma unica camada de pintura, SVGs de calendario e moeda refinados via currentColor. CDP confirmou geometria, texto e rolagem; 15 pares de contraste amostrados; V3 restaurada. Aceite estetico pendente.
+
+## NEO-01.6 - Financeiro V5 experimental
+[Acabamento e validacao](./NEO-01.6.md). Largura apenas da pintura do pseudoelemento; areas de toque intactas. Trilho e cursor existentes retocados sem alterar rolagem. V1 a V4 preservadas; V4 restaurada apos CDP.
+
+## NEO-01.7 - Financeiro V6 experimental
+[Divergencia V5 e medicao V6](./NEO-01.7.md). Validar pixels apos neutralizar transformacao herdada; preservar controle externo da barra e alterar internamente so a pintura. V5 restaurada no aparelho.
+
+## NEO-01.8 - Financeiro V7
+[Diagnostico e resultado](./NEO-01.8.md): corrigir recorte da pintura do cursor sem mover controle; uniformizar campos por gradiente vertical e validar por pixels. V1-V6 preservadas.
+
+## Regularizacao GUARD v1.1 e V8
+Proprietario autorizou aceite GUARD v1.1; registro formal documental, sem modificar lock ou arquivos protegidos. V8: [evidencias recuperadas](./NEO-01.9.md); sem inferir aceite estetico.
+
+## NEO-01.10 - Complementacao V9
+[Preparacao e limites](./NEO-01.10.md). Sem scaleX no Extrato; trilho/cursor e validação de pixels aguardam operador. Nenhuma alteração em produção.
+
+## NEO-01.10 REV03
+Contrato V9 restrito por versao, seletor e fator; cobrir serializacao CSSOM e margens logicas. Reversao V8 nao comprovada na falha anterior. Testes CSSOM preparados; tentativa de conexao expirou.
+
+## GOV-01 - Consolidacao de governanca e produtividade
+- Autonomia tecnica dentro do escopo autorizado, sem aprovacoes humanas redundantes.
+- Preservar fila unica, seguranca, revisoes, testes e autorizacoes criticas.
+- Checkpoint como continuidade, nao como interrupcao obrigatoria.
+- DF3 descontinuado; preservar integralmente seu historico.
+- GOV-01.6: candidato e instalado aprovados em 25/25 testes cada.
+- Migracao 236; checkpoint 237.
+- Evidencias: test-evidence/GOV-01.6-20261228-200742761.
+- Commit, push e deploy nao realizados nesta etapa.
+
+## Descontinuacao definitiva PROT-GUARD-01 - 20261228-224649597
+
+- Decisao expressa do proprietario.
+- GUARD operacional descontinuado.
+- GOV-01 encerrada por descontinuacao do mecanismo.
+- Candidatos experimentais arquivados, sem homologacao.
+- Checkpoint anterior: 313.
+- Evidencias historicas preservadas.
+- RFP mantido como registro preventivo.
+- KISS restabelecido.
+- NEO V8 preservada.
+- Proxima etapa: retomar NEO V8.
+- Nenhum commit, push ou deploy nesta operacao.
+- Backup: C:\Users\DELL\Documents\CHECK-GUARD-ARQUIVO-20261228-224649597
+
+
+## NEO-V8-HOMOLOGACAO-DEFINITIVA-20261228
+
+- Status: DEFINITIVAMENTE HOMOLOGADA.
+- Data da homologacao: 28/12/2026.
+- Aprovacao expressa pelo proprietario.
+- Referencia visual oficial Mobile: NEO V8.
+- Implementacao permanente no codigo oficial.
+- CHECK: 593/593 aprovados.
+- E2E Mobile: 20/20 aprovados.
+- Build Android: aprovado.
+- Instalacao no Check.ing Test: aprovada.
+- Homologacao fisica: 7/7 criterios aprovados.
+- Persistencia apos reinicio: aprovada.
+- Evidencia: test-evidence/NEO-V8-instalacao-20261228-230828051.
+
+### Criterios homologados
+
+1. Cores, gradientes e contrastes.
+2. Sombras e efeitos neumorficos.
+3. Trilho e cursor.
+4. Dimensionamento do Extrato.
+5. Altura, fonte e icone do Extrato.
+6. Rolagem e funcionalidades.
+7. Persistencia visual apos reinicio.
+
+### Continuidade
+
+- NEO V8 encerrada no escopo tecnico e visual.
+- Preservar o design como referencia oficial.
+- Preservar arquivos experimentais e evidencias.
+- Nao reabrir sem necessidade identificada.
+- KISS permanece vigente.
+- PROT-GUARD-01 permanece descontinuado.
+- DF3 permanece descontinuado.
+- Nenhuma V9 autorizada nesta etapa.
+- Proximo passo: commit e push seletivos,
+  mediante autorizacao do proprietario.
+- Deploy nao autorizado.

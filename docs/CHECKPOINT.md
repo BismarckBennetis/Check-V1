@@ -1691,3 +1691,1471 @@ DF3: 7/17.
 Escopo: 11 arquivos; residuos Gradle excluidos.
 Push e deploy nao autorizados nesta etapa.
 Evidencias: test-evidence/CPD-11.6.3-20261227-081754123
+
+## CPD-11.6.3 - RESULTADO
+{
+    "Etapa":  "CPD-11.6.3",
+    "Branch":  "main",
+    "Base":  "5b80e5a6795b29fe2f9adaea4bb7d434369c8cba",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Arquivos":  11,
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Push":  "NAO EXECUTADO",
+    "Deploy":  "NAO EXECUTADO",
+    "Status":  "APROVADO",
+    "Evidencias":  "test-evidence/CPD-11.6.3-20261227-081754123"
+}
+
+## CPD-11.6.4 - PROT-TEST-01 PRE-PUSH
+{
+    "Operacao":  "PUSH",
+    "ImpactoAcumulado":  "ALTO",
+    "IntegridadePosCommit":  "APROVADA",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "E2ECompletoAnterior":  "EXECUTADO",
+    "E2EAdicional":  "DISPENSADO",
+    "Justificativa":  "Producao homologada preservada e escopo do commit confirmado.",
+    "Status":  "APROVADO"
+}
+
+## CPD-11.6.4 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.4",
+    "Branch":  "main",
+    "HEADLocal":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "HEADRemoto":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "LocalRemotoIdenticos":  true,
+    "IntegridadePosCommit":  "APROVADA",
+    "PROT_TEST_01":  "APROVADO",
+    "Arquivos":  11,
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Push":  "APROVADO",
+    "Deploy":  "NAO VERIFICADO",
+    "Status":  "APROVADO",
+    "Evidencias":  "test-evidence/CPD-11.6.4-20261227-082046441"
+}
+
+## CPD-11.6.5 - PROT-TEST-01
+{
+    "Operacao":  "VALIDACAO DEPLOY WEB",
+    "ImpactoAcumulado":  "ALTO",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "E2EAdicional":  "DISPENSADO",
+    "Justificativa":  "Mesmo commit homologado e publicado, condicionado a conferencia Web.",
+    "Status":  "APROVADO"
+}
+
+## CPD-11.6.5.1 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.5.1",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "URL":  "https://bismarckbennetis.github.io/Check-V1",
+    "HTTPHome":  200,
+    "GitHubActions":  "completed/success",
+    "IntegridadeWeb":  "2/2",
+    "PROT_TEST_01":  "APROVADO",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "EvidenciaAnterior":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\CPD-11.6.5-20261227-082254839",
+    "Evidencias":  "test-evidence/CPD-11.6.5.1-20261227-082354741",
+    "Status":  "APROVADO"
+}
+
+## CPD-11.6.6 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.6",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Variante":  "pessoal/debug",
+    "Capacitor":  "APROVADO",
+    "Gradle":  "APROVADO",
+    "APK":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\CPD-11.6.6-20261227-082548375\\app-pessoal-debug.apk",
+    "SHA256":  "EA5CD5D2B3AD36F34D8A98ADFF81E99877EA1BF19B2947783712140E62DC9311",
+    "Bytes":  5020175,
+    "ProducaoPreservada":  true,
+    "AlteracoesInesperadas":  0,
+    "ImpactoAdicional":  "BAIXO",
+    "E2EAdicional":  "DISPENSADO",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "DuracaoSegundos":  18.62,
+    "Instalacao":  "NAO EXECUTADA",
+    "Status":  "APROVADO",
+    "Evidencias":  "test-evidence/CPD-11.6.6-20261227-082548375"
+}
+
+## CPD-11.6.7 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.7",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Pacote":  "com.checking.app",
+    "Dispositivo":  "192.168.1.18:41269",
+    "APKAnterior":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\CPD-11.6.7-20261227-082723573\\app-pessoal-anterior.apk",
+    "SHA256Anterior":  "0F93DA8D7AA1E8F7B8C97E81D2557929CA8892CEC71D966543C20560D07BC82D",
+    "APKNovo":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\CPD-11.6.6-20261227-082548375\\app-pessoal-debug.apk",
+    "SHA256Novo":  "EA5CD5D2B3AD36F34D8A98ADFF81E99877EA1BF19B2947783712140E62DC9311",
+    "AssinaturasIdenticas":  true,
+    "CertificadoSHA256":  "d92f547e470974b692ce3877e4cb492527c46bc24169b3a860aaf7b6ba572891",
+    "VersaoAnterior":  1,
+    "VersaoNova":  1,
+    "ConteudoInterno":  "2/2",
+    "BackupAPKAnterior":  "APROVADO",
+    "BackupDadosPessoais":  "NAO EXECUTADO",
+    "Instalacao":  "NAO EXECUTADA",
+    "ImpactoAdicional":  "BAIXO",
+    "E2EAdicional":  "DISPENSADO",
+    "DF3":  "7/17",
+    "Status":  "APROVADO TECNICAMENTE",
+    "Evidencias":  "test-evidence/CPD-11.6.7-20261227-082723573"
+}
+
+## CPD-11.6.8 - PRE-INSTALACAO
+{
+    "Etapa":  "CPD-11.6.8",
+    "ImpactoAcumulado":  "ALTO",
+    "E2EAdicional":  "DISPENSADO",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Dados":  "FICTICIOS E DESCARTAVEIS",
+    "BackupDados":  "DISPENSADO PELO PROPRIETARIO",
+    "BackupAPK":  "CONFIRMADO",
+    "Metodo":  "adb install -r",
+    "Status":  "APROVADO"
+}
+
+## CPD-11.6.8 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.8",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Pacote":  "com.checking.app",
+    "Dispositivo":  "192.168.1.18:41269",
+    "Instalacao":  "APROVADA",
+    "SHA256Instalado":  "EA5CD5D2B3AD36F34D8A98ADFF81E99877EA1BF19B2947783712140E62DC9311",
+    "APKIdenticoAoBuild":  true,
+    "PrimeiraInstalacaoPreservada":  true,
+    "DesinstalacaoExecutada":  false,
+    "LimpezaDadosExecutada":  false,
+    "BackupAPKAnterior":  "PRESERVADO",
+    "BackupDados":  "DISPENSADO PELO PROPRIETARIO",
+    "IntegridadeDados":  "NAO COMPARADA",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Status":  "APROVADO",
+    "Evidencias":  "test-evidence/CPD-11.6.8-20261227-082926932"
+}
+
+## CPD-11.6.9 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.9",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Pacote":  "com.checking.app",
+    "HomologacaoFinal":  "2/6",
+    "Criterios":  [
+                      {
+                          "id":  "HOM-F01",
+                          "status":  "APROVADO",
+                          "detail":  "Aplicativo inicializado"
+                      },
+                      {
+                          "id":  "HOM-F02",
+                          "status":  "APROVADO",
+                          "detail":  "Check.ing"
+                      }
+                  ],
+    "Erro":  "TypeError: CheckApp.abrirPaginaMeusPlanos is not a function\n    at \u003canonymous\u003e:1:10",
+    "ExclusaoIntencional":  "NAO EXECUTADA",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Status":  "PENDENTE",
+    "Evidencias":  "test-evidence/CPD-11.6.9-20261227-083100072"
+}
+
+## CPD-11.6.9.1 - PROT-CKP-01
+{
+    "Etapa":  "CPD-11.6.9.1",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Pacote":  "com.checking.app",
+    "HomologacaoFinal":  "3/6",
+    "Criterios":  [
+                      {
+                          "id":  "HOM-F01",
+                          "status":  "APROVADO",
+                          "detail":  "Aplicativo inicializado"
+                      },
+                      {
+                          "id":  "HOM-F02",
+                          "status":  "APROVADO",
+                          "detail":  "Check.ing"
+                      },
+                      {
+                          "id":  "HOM-F03",
+                          "status":  "APROVADO",
+                          "detail":  "Painel financeiro acessivel"
+                      },
+                      {
+                          "id":  "HOM-F04",
+                          "status":  "INCONCLUSIVO",
+                          "detail":  "Sem parcela visivel elegivel"
+                      },
+                      {
+                          "id":  "HOM-F05",
+                          "status":  "NAO EXECUTADO",
+                          "detail":  "Depende de HOM-F04"
+                      },
+                      {
+                          "id":  "HOM-F06",
+                          "status":  "NAO EXECUTADO",
+                          "detail":  "Depende de HOM-F04"
+                      }
+                  ],
+    "Erro":  null,
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "DF3":  "7/17",
+    "Status":  "PENDENTE",
+    "EvidenciaAnterior":  "test-evidence/CPD-11.6.9-20261227-083100072",
+    "Evidencias":  "test-evidence/CPD-11.6.9.1-20261227-083237144"
+}
+
+=== CPD-11 - ENCERRAMENTO DEFINITIVO ===
+PROT-CKP-01
+{
+    "Etapa":  "CPD-11.7",
+    "Status":  "ENCERRADA DEFINITIVAMENTE",
+    "Escopo":  "Mobile - Exclusao individual e coletiva de parcelas pendentes",
+    "Branch":  "main",
+    "Commit":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "HEADLocal":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "HEADRemoto":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Implementacao":  "APROVADA",
+    "CHECK":  "587/587",
+    "E2E":  "584/586",
+    "Android":  "8/8",
+    "Consolidado":  "1179/1181",
+    "AprovacaoAutomatizada":  "99,83%",
+    "AceiteTestes":  "100%",
+    "CAL_02_3":  "EXCECOES DEFINITIVAMENTE HOMOLOGADAS",
+    "CommitLocal":  "APROVADO",
+    "Push":  "APROVADO",
+    "DeployWeb":  "APROVADO",
+    "BuildAndroid":  "APROVADO",
+    "AssinaturaAPK":  "APROVADA",
+    "AtualizacaoPessoal":  "APROVADA",
+    "HomologacaoPessoalExecutada":  "3/6",
+    "HomologacaoCriteriosAplicaveis":  "3/3",
+    "CriteriosDispensados":  [
+                                 "HOM-F04",
+                                 "HOM-F05",
+                                 "HOM-F06"
+                             ],
+    "MotivoDispensa":  "Ausencia de parcelas elegiveis e aceite do proprietario",
+    "BackupDados":  "DISPENSADO - DADOS FICTICIOS",
+    "IntegridadeHistoricaDados":  "NAO COMPARADA",
+    "PendenciasImpeditivasConhecidas":  0,
+    "PROT_TEST_01":  "APROVADO",
+    "ImpactoEncerramento":  "BAIXO - DOCUMENTAL",
+    "E2EAdicional":  "DISPENSADO",
+    "DF3":  "7/17",
+    "NovaTarefa":  "NAO INICIADA",
+    "Data":  "2026-12-27 08:37:25",
+    "Evidencias":  "test-evidence/CPD-11.7-FECHAMENTO-20261227-083724300"
+}
+=== FIM CPD-11 ===
+
+
+## AUD-01.1-V2 - PROT-CKP-01
+{
+    "Etapa":  "AUD-01.1-V2",
+    "Data":  "2026-12-27 08:47:11",
+    "Base":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Motivo":  "Inicio da auditoria",
+    "Blocos":  [
+
+               ],
+    "Escopo":  "Mobile - auditoria sem alteracao de producao",
+    "Testes":  "NAO EXECUTADOS",
+    "DF3":  "NAO INFORMADO NESTA ETAPA",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.1-V2-20261227-084708116"
+}
+
+## AUD-01.1-V2 - CONSOLIDADO
+{
+    "Etapa":  "AUD-01.1-V2",
+    "Base":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "PowerShell":  "5.1.19041.3803",
+    "Escopo":  "Mobile - auditoria estatica integral",
+    "ArquivosVersionados":  312,
+    "FontesAnalisadas":  145,
+    "CSS":  4,
+    "HTML":  1,
+    "JavaScript":  110,
+    "Android":  26,
+    "ArquivosTeste":  84,
+    "BlocosConcluidos":  "15/15",
+    "BlocosComFalha":  0,
+    "DetalhesFalhas":  [
+
+                       ],
+    "ArquivosAlterados":  0,
+    "InventarioAlterado":  0,
+    "IntegridadePreservada":  true,
+    "CheckpointLocalAtualizado":  true,
+    "ResiduosConfirmados":  "AGUARDANDO ANALISE SEMANTICA",
+    "ExclusoesExecutadas":  0,
+    "TestesExecutados":  0,
+    "Impacto":  "BAIXO - INVESTIGATIVO",
+    "E2EAdicional":  "DISPENSADO",
+    "DF3":  "NAO INFORMADO",
+    "DuracaoSegundos":  11.46,
+    "Status":  "VARREDURA CONCLUIDA",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.1-V2-20261227-084708116"
+}
+
+## AUD-01.1-V2 - PROT-CKP-01
+{
+    "Etapa":  "AUD-01.1-V2",
+    "Data":  "2026-12-27 08:47:19",
+    "Base":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Motivo":  "VARREDURA CONCLUIDA",
+    "Blocos":  [
+                   {
+                       "ID":  "01",
+                       "Nome":  "Inventario de fontes",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.18
+                   },
+                   {
+                       "ID":  "02",
+                       "Nome":  "Cabecalhos e decoracoes residuais",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.24
+                   },
+                   {
+                       "ID":  "03",
+                       "Nome":  "CSS visual e sobreposicoes",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.27
+                   },
+                   {
+                       "ID":  "04",
+                       "Nome":  "Seletores CSS repetidos",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  1.91
+                   },
+                   {
+                       "ID":  "05",
+                       "Nome":  "Responsividade e transicoes",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.28
+                   },
+                   {
+                       "ID":  "06",
+                       "Nome":  "IDs HTML potencialmente duplicados",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.33
+                   },
+                   {
+                       "ID":  "07",
+                       "Nome":  "Funcoes potencialmente abandonadas",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.54
+                   },
+                   {
+                       "ID":  "08",
+                       "Nome":  "Listeners e temporizadores",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.16
+                   },
+                   {
+                       "ID":  "09",
+                       "Nome":  "Navegacao e camadas residuais",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.28
+                   },
+                   {
+                       "ID":  "10",
+                       "Nome":  "Marcadores de legado e codigo temporario",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.43
+                   },
+                   {
+                       "ID":  "11",
+                       "Nome":  "Persistencia e compatibilidade",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.18
+                   },
+                   {
+                       "ID":  "12",
+                       "Nome":  "Imagens fontes e recursos sem referencia literal",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.42
+                   },
+                   {
+                       "ID":  "13",
+                       "Nome":  "Integracao Android e Capacitor",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.07
+                   },
+                   {
+                       "ID":  "14",
+                       "Nome":  "Testes e dependencias",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.25
+                   },
+                   {
+                       "ID":  "15",
+                       "Nome":  "Historico das alteracoes",
+                       "Status":  "CONCLUIDO",
+                       "Erro":  null,
+                       "Segundos":  0.76
+                   }
+               ],
+    "Escopo":  "Mobile - auditoria sem alteracao de producao",
+    "Testes":  "NAO EXECUTADOS",
+    "DF3":  "NAO INFORMADO NESTA ETAPA",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.1-V2-20261227-084708116"
+}
+
+## AUD-01.2 — Auditoria semântica mobile parcial
+
+- Consulta prévia: AGENTS.md, checkpoint e coleta AUD-01.1-V2; HEAD e2a92606b55aeb557f07bd8b70e12657007ad82d. CPD-11 encerrada. Coleta 15/15 reutilizada, sem repetição.
+- Prioridade visual: SVG possui caminho inicial com curva superior e atualização agendada ao abrir Meus Planos; possível relação com a sobreposição ainda não comprovada dinamicamente. Nenhuma causa definitiva declarada.
+- Relatório e inventário parciais em test-evidence/AUD-01.2-20261227-084908229/RELATORIO.md. Análise integral por módulo e categoria ainda pendente; não converter coleta 15/15 em conclusão semântica integral. Sem correções.
+- SHA-256 antes/depois: 311 arquivos versionados/não ignorados, excluído checkpoint e evidências, zero alterações e zero mudanças de inventário; 24 arquivos da coleta anterior comparados, zero diferenças. Arquivos ignorados fora da coleta anterior não cobertos.
+- Sem testes, build, instalação, commit, push ou deploy. CAL-02.3 preservada. Próxima etapa depende de autorização; retomar lacunas do relatório e validação dinâmica pelo operador.
+- DF3, capacidade, modelo/effort e estimativas de volume desta etapa indisponíveis; não inferir consumo. Impacto documental/investigativo, sem alteração funcional.
+
+## AUD-01.2.3 - 2026-12-27 18:41:52
+{
+    "Etapa":  "COLETA CONCLUIDA",
+    "Data":  "2026-12-27T18:41:52",
+    "HEAD":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "Blocos":  10,
+    "Candidatos":  668,
+    "Producao":  "SEM ALTERACAO INTENCIONAL",
+    "Testes":  "NAO EXECUTADOS",
+    "DF3AnteriorPre":  "0/18",
+    "DF3AnteriorPos":  "1/18",
+    "Evidencias":  "test-evidence\\AUD-01.2.3-20261227-184104463"
+}
+
+## AUD-01.2.4 - Regularizacao documental
+
+Triagem preliminar: 427/427 processados.
+R4: 416. R5 preliminar: 11.
+R1/R2/R3 comprovados: zero.
+276 grupos CSS.
+DF3 referencia anterior 1/18; POS 17/20.
+Modelo reportado Astra; effort nao confirmado.
+Integridade reportada: zero diferencas.
+Sem autorizacao de limpeza.
+Evidencia: test-evidence/AUD-01.2.4-20261227-184550493
+
+## AUD-01.3 - Inicio
+
+Data: 2026-12-27T18:51:03
+HEAD: e2a92606b55aeb557f07bd8b70e12657007ad82d
+Escopo: cobertura dinamica Mobile 360x800 e 390x844.
+Impacto baixo; sem alteracao de producao.
+Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.3-20261227-185101148
+
+
+## AUD-01.3 - Resultado
+{
+    "Etapa":  "AUD-01.3",
+    "Status":  "PARCIAL OU INCONCLUSIVO",
+    "HEAD":  "e2a92606b55aeb557f07bd8b70e12657007ad82d",
+    "ArquivosVerificados":  311,
+    "DiferencasIntegridade":  0,
+    "MudancasInventario":  0,
+    "Integridade":  true,
+    "ExitNode":  null,
+    "Resultado":  {
+                      "Sessoes":  10,
+                      "InteracoesExecutadas":  10,
+                      "Parciais":  0,
+                      "Falhas":  0,
+                      "ArquivosCobertos":  20,
+                      "Candidatos":  427,
+                      "ComIntersecao":  298,
+                      "SemIntersecao":  129,
+                      "SemCorrelacao":  0,
+                      "ErrosRegistrados":  0,
+                      "ResiduosComprovados":  0
+                  },
+    "DF3Ultimo":  "17/20",
+    "E2ERegressao":  "NAO EXECUTADO",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.3-20261227-185101148",
+    "Segundos":  56.21
+}
+
+## AUD-01.3.1 - Recuperacao da cobertura
+
+Data: 2026-12-27T18:53:31
+Origem: test-evidence/AUD-01.3-20261227-185101148
+Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.3.1-20261227-185327230
+DF3 ultimo: 17/20.
+Sem novas sessoes ou alteracoes de producao.
+Cobertura por intervalo nao comprova residuo.
+{
+  "Etapa": "AUD-01.3.1",
+  "Autoteste": "APROVADO",
+  "ArquivosBrutosReutilizados": 20,
+  "SessoesAnteriores": 10,
+  "InteracoesAnteriores": 10,
+  "ArquivosCorrelacionados": 18,
+  "EntradasDescartadas": 30,
+  "Candidatos": 427,
+  "ComIntersecao": 292,
+  "SemIntersecao": 135,
+  "SemCorrelacao": 0,
+  "ResiduosComprovados": 0,
+  "NovasSessoes": 0
+}
+
+## AUD-01.4.2 - Inicio
+Data: 2026-12-27T18:56:47
+Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.2-20261227-185644126
+Investigacao SVG, Mobile 360/390.
+Sem alteracao de producao.
+DF3 ultimo: 17/20.
+
+
+## AUD-01.4.2 - Resultado
+{
+    "Etapa":  "AUD-01.4.2",
+    "Status":  "PARCIAL",
+    "SessoesConcluidas":  1,
+    "SessoesEsperadas":  2,
+    "Resultado":  [
+                      {
+                          "value":  [
+                                        {
+                                            "resolucao":  {
+                                                              "width":  360,
+                                                              "height":  800
+                                                          },
+                                            "status":  "COLETA EXECUTADA",
+                                            "frames":  24,
+                                            "mutacoes":  4,
+                                            "caminhosDistintos":  2,
+                                            "framesComGeometriaZerada":  1,
+                                            "framesComSobreposicaoGeometrica":  0,
+                                            "sobreposicaoEstabilizada":  0,
+                                            "paginaRestaurada":  true,
+                                            "isolamentos":  4,
+                                            "erros":  [
+
+                                                      ]
+                                        },
+                                        {
+                                            "resolucao":  {
+                                                              "width":  390,
+                                                              "height":  844
+                                                          },
+                                            "status":  "COLETA EXECUTADA",
+                                            "frames":  24,
+                                            "mutacoes":  4,
+                                            "caminhosDistintos":  2,
+                                            "framesComGeometriaZerada":  1,
+                                            "framesComSobreposicaoGeometrica":  0,
+                                            "sobreposicaoEstabilizada":  0,
+                                            "paginaRestaurada":  true,
+                                            "isolamentos":  4,
+                                            "erros":  [
+
+                                                      ]
+                                        }
+                                    ],
+                          "Count":  2
+                      }
+                  ],
+    "ArquivosVerificados":  311,
+    "Diferencas":  0,
+    "MudancasInventario":  0,
+    "Integridade":  true,
+    "ExitNode":  0,
+    "Erro":  null,
+    "Capturas":  16,
+    "CausaVisual":  "PENDENTE DE COMPARACAO",
+    "DF3":  "17/20",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.2-20261227-185644126",
+    "Segundos":  22.36
+}
+
+## AUD-01.4.3 - Comparacao visual
+AUD-01.4.2: duas sessoes executadas, ExitNode 0.
+Contagem anterior incorreta por encapsulamento JSON.
+SVG possui funcao visual e deve ser preservado.
+Proprietario confirma defeito transitorio em Web,
+APK pessoal e APK de homologacao.
+Hipotese: exposicao prematura do HTML inicial.
+
+## AUD-01.4.4 - Inicio
+Data: 2026-12-27T19:04:30
+Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.4-20261227-190426912
+DF3 ultimo: 17/20.
+Investigacao sem alteracao de producao.
+
+
+## AUD-01.4.4 - Resultado
+{
+    "Etapa":  "AUD-01.4.4",
+    "Status":  "PARCIAL",
+    "Resultado":  {
+                      "Cenarios":  12,
+                      "Concluidos":  3,
+                      "Aberturas":  6,
+                      "AberturasAtivadas":  3,
+                      "EstadosProvisoriosAtivos":  0,
+                      "FramesProvisorios":  0,
+                      "EstadosProvisoriosComCurvaInicial":  0,
+                      "Capturas":  175,
+                      "Resultados":  [
+                                         {
+                                             "id":  "360-cpu1-primeira",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  1,
+                                             "modo":  "primeira",
+                                             "status":  "PARCIAL",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  0,
+                                             "eventos":  3,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  20,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "360-cpu1-repetida",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  1,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         },
+                                         {
+                                             "id":  "360-cpu4-primeira",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  4,
+                                             "modo":  "primeira",
+                                             "status":  "COLETA EXECUTADA",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  1,
+                                             "eventos":  5,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  39,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "360-cpu4-repetida",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  4,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         },
+                                         {
+                                             "id":  "360-cpu6-primeira",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  6,
+                                             "modo":  "primeira",
+                                             "status":  "PARCIAL",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  0,
+                                             "eventos":  3,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  19,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "360-cpu6-repetida",
+                                             "width":  360,
+                                             "height":  800,
+                                             "cpu":  6,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         },
+                                         {
+                                             "id":  "390-cpu1-primeira",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  1,
+                                             "modo":  "primeira",
+                                             "status":  "PARCIAL",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  0,
+                                             "eventos":  3,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  19,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "390-cpu1-repetida",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  1,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         },
+                                         {
+                                             "id":  "390-cpu4-primeira",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  4,
+                                             "modo":  "primeira",
+                                             "status":  "COLETA EXECUTADA",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  1,
+                                             "eventos":  5,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  40,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "390-cpu4-repetida",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  4,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         },
+                                         {
+                                             "id":  "390-cpu6-primeira",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  6,
+                                             "modo":  "primeira",
+                                             "status":  "COLETA EXECUTADA",
+                                             "aberturas":  1,
+                                             "aberturasAtivadas":  1,
+                                             "eventos":  5,
+                                             "estadosProvisoriosAtivos":  0,
+                                             "framesProvisorios":  0,
+                                             "estadosProvisoriosComCurvaInicial":  0,
+                                             "capturas":  38,
+                                             "erros":  [
+
+                                                       ]
+                                         },
+                                         {
+                                             "id":  "390-cpu6-repetida",
+                                             "width":  390,
+                                             "height":  844,
+                                             "cpu":  6,
+                                             "modo":  "repetida",
+                                             "status":  "PARCIAL",
+                                             "erro":  "locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator(\u0027.card-financeiro .botao-detalhes\u0027).visible().first() to be visible\u001b[22m\n"
+                                         }
+                                     ]
+                  },
+    "ArquivosVerificados":  311,
+    "Diferencas":  0,
+    "MudancasInventario":  0,
+    "Integridade":  true,
+    "ExitNode":  2,
+    "Erro":  null,
+    "DF3":  "17/20",
+    "Evidencias":  "C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.4-20261227-190426912",
+    "Segundos":  140
+}
+
+## AUD-01.4.7 — início (2026-12-27T19:19:15.7153654-04:00)
+PROT-PRE-01 concluído; base main e2a92606b55aeb557f07bd8b70e12657007ad82d. Evidência: test-evidence/AUD-01.4.7-20261227-191915261. Defasagem demonstrada, pintura exata não reproduzida. Implementação Mobile localizada autorizada; execuções pelo operador.
+
+## AUD-01.4.7 — progresso (2026-12-27T19:24:53.7075771-04:00)
+Barreira Mobile e cancelamento implementados; testes direcionados preparados. Validações sintáticas localizadas passaram; pacote CHECK/E2E não executado. Fechamento documental e comparação de integridade em andamento. Evidência: test-evidence/AUD-01.4.7-20261227-191915261.
+
+## AUD-01.4.7 — encerramento
+2026-12-27T19:27:21.7669808-04:00 — IMPLEMENTAÇÃO CONCLUÍDA — AGUARDANDO VALIDAÇÃO DO OPERADOR. Base main e2a92606b55aeb557f07bd8b70e12657007ad82d. Barreira de prontidão, primeira geometria válida e cancelamento de frames; cinco módulos e fluxos preservados por revisão estática. Impacto moderado; CHECK, E2E 360/390 e HOM pendentes. Sem nova execução, publicação ou avanço. Configuração: gpt-6.2-sol, effort e DF3 não informados. Evidências: test-evidence/AUD-01.4.7-20261227-191915261.
+
+[AUD-01.4.9 | 2026-12-27T19:31:31.4099902-04:00] Iniciando 01-CHECK. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.9-20261227-193129024
+
+[AUD-01.4.9 | 2026-12-27T19:31:47.6493342-04:00] 01-CHECK encerrado. ExitCode=1.
+
+[AUD-01.4.9 | 2026-12-27T19:31:50.1015330-04:00] Validacao automatizada encerrada. Aprovado=False; Integridade=True; Blocos=1/3. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.9-20261227-193129024. Homologacao visual e Android pendentes.
+
+## AUD-01.4.10 — início
+2026-12-27T19:34:32.9219866-04:00 — PROT-PRE-01: AGENTS, checkpoint, decisões e evidências 01.4.7/01.4.9 consultados; main e2a92606b55aeb557f07bd8b70e12657007ad82d. CHECK anterior: 552/587, 35 falhas com um ReferenceError no fixture isolado. Escopo: fixture, registros e validação estática; nenhum CHECK/E2E pelo agente. Evidências: test-evidence/AUD-01.4.10-20261227-193431519.
+
+## AUD-01.4.10 — encerramento
+2026-12-27T19:36:14.4770616-04:00 — CORREÇÃO IMPLEMENTADA — AGUARDANDO CHECK DO OPERADOR. CHECK anterior: 552/587 aprovados; 35 ReferenceErrors do mesmo fixture (ExitCode 1). Recorte com escopo lexical e dependências Mobile corrigidos exclusivamente no fixture; sintaxe e diff verificados. DF3 AUD-01.4.7 regularizado: 17/20 → 29/22, +12/+2 pp. Sem CHECK, E2E, build ou publicação. Próxima ação do operador: CHECK, E2E dirigido e regressão visual. Evidências: test-evidence/AUD-01.4.10-20261227-193431519.
+
+[AUD-01.4.11 | 2026-12-27T19:39:15.7066329-04:00] Iniciando 01-CHECK. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-193914600
+
+[AUD-01.4.11 | 2026-12-27T19:39:27.8962739-04:00] 01-CHECK encerrado. ExitCode=0.
+
+[AUD-01.4.11 | 2026-12-27T19:39:27.9182783-04:00] Iniciando 02-E2E-DIRECIONADO. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-193914600
+
+[AUD-01.4.11 | 2026-12-27T19:44:28.1797115-04:00] 02-E2E-DIRECIONADO em execucao. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-193914600\02-E2E-DIRECIONADO.log
+
+[AUD-01.4.11 | 2026-12-27T19:44:51.4406552-04:00] 02-E2E-DIRECIONADO encerrado. ExitCode=1.
+
+[AUD-01.4.11 | 2026-12-27T19:44:54.5502262-04:00] Validacao automatizada encerrada. Aprovado=False; Integridade=True; Blocos=2/3. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-193914600. Homologacao visual e Android pendentes.
+
+[AUD-01.4.11 | 2026-12-27T19:45:06.8846885-04:00] Iniciando 01-CHECK. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-194505274
+
+[AUD-01.4.11 | 2026-12-27T19:45:23.2146392-04:00] 01-CHECK encerrado. ExitCode=0.
+
+[AUD-01.4.11 | 2026-12-27T19:45:23.2386387-04:00] Iniciando 02-E2E-DIRECIONADO. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-194505274
+
+[AUD-01.4.11 | 2026-12-27T19:50:25.0695490-04:00] 02-E2E-DIRECIONADO em execucao. Evidencia: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-194505274\02-E2E-DIRECIONADO.log
+
+[AUD-01.4.11 | 2026-12-27T19:50:45.2436278-04:00] 02-E2E-DIRECIONADO encerrado. ExitCode=1.
+
+[AUD-01.4.11 | 2026-12-27T19:50:46.5886276-04:00] Validacao automatizada encerrada. Aprovado=False; Integridade=True; Blocos=2/3. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.11-20261227-194505274. Homologacao visual e Android pendentes.
+
+## AUD-01.4.13 — início
+2026-12-27T19:55:30.0127297-04:00 — PROT-PRE-01: AGENTS, checkpoint, AUD-01.4.7/10/11 e artefatos de prontidão 360/390 consultados; main e HEAD esperados confirmados. Hipótese independente de produção: SVG final usa borda reta, portanto não precisa mudar com o atalho. Escopo: correção do teste e evidências; CAL-02.3 excluída. Evidência: test-evidence/AUD-01.4.13-20261227-195527155.
+
+## AUD-01.4.13 — encerramento
+2026-12-27T19:57:27.1087662-04:00 — Premissa de desigualdade substituída por contrato geométrico mensurável apenas no teste. Borda reta independe da posição do atalho nas dimensões observadas. Produção, snapshots e CAL-02.3 intactos. Sintaxe e inspeção estática concluídas; reteste Mobile-360/390 reservado ao operador. DF3 AUD-01.4.10: 29/22 → 33/23 (+4/+1 pp). Evidências: test-evidence/AUD-01.4.13-20261227-195527155. Aguardando validação do operador.
+
+[AUD-01.4.14 | 2026-12-27T20:11:00.5990768-04:00] Iniciando 01-PRONTIDAO. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.14-20261227-201056494
+
+[AUD-01.4.14 | 2026-12-27T20:11:41.5356612-04:00] 01-PRONTIDAO encerrado. Aprovado=False.
+
+[AUD-01.4.14 | 2026-12-27T20:11:45.1926151-04:00] Validacao encerrada. Aprovado=False; Integridade=True. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.14-20261227-201056494. Homologacao fisica ainda pendente.
+
+[AUD-01.4.15 | 2026-12-27T20:13:08.6366186-04:00] Diagnostico matematico coletado. AUD-01.4.14: 8/10; integridade 312/312. DF3 AUD-01.4.13: 33/23 -> 38/23 (+5/0 pp). Nenhuma correcao aplicada. Evidencias: test-evidence/AUD-01.4.15-20261227-201304661.
+
+[AUD-01.4.16 | 2026-12-27T20:21:04.2659834-04:00] Diagnostico dinamico localizado iniciado. DF3 vigente 38/23. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.16-20261227-202104106.
+
+[AUD-01.4.16 | 2026-12-27T20:21:18.9972242-04:00] Diagnostico encerrado. Cenarios=2; ExitPlaywright=1; Integridade=True. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.16-20261227-202104106.
+
+## AUD-01.4.17 — encerramento
+2026-12-27T20:25:06.5494623-04:00 — PROT-PRE-01 concluído. Sonda geométrica somente no teste; tolerância e oráculo preservados. DF3 01.4.13 33/23 → 38/23 (+5/0 pp); pré atual 38/23, pós pendente. Sintaxe/diff verificados; reteste reservado ao operador. Evidências: test-evidence/AUD-01.4.17-20261227-202415023.
+
+[PAUSA | 2026-12-27T20:28:30.4952842-04:00] AUD-01.4.17 concluida estaticamente. AUD-01.4.18 aguardando execucao do operador. CHECK 587/587; prontidao anterior 8/10. DF3 2/0; reset presumido. Fila unica preservada. CPD nao autorizado. Retomar pelo executor AUD-01.4.18.
+
+[AUD-01.4.18.2 | 2026-12-27T23:07:21.3623726-04:00] Retomada autorizada. DF3 vigente 2/0. AUD-01.4.17 PRE 38/23 POS 2/0; reset presumido; consumo indeterminado. CSV pendente de regularizacao. E2E direcionado. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.18.2-20261227-230719329.
+
+[AUD-01.4.18.2 | 2026-12-27T23:07:21.4313645-04:00] Iniciando 01-PRONTIDAO. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.18.2-20261227-230719329\01-PRONTIDAO.
+
+[AUD-01.4.18.2 | 2026-12-27T23:07:53.9942996-04:00] 01-PRONTIDAO encerrado. Aprovado=True; Total=10.
+
+[AUD-01.4.18.2 | 2026-12-27T23:07:54.0243089-04:00] Iniciando 02-VISUAL. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.18.2-20261227-230719329\02-VISUAL.
+
+[AUD-01.4.18.2 | 2026-12-27T23:08:20.3745906-04:00] 02-VISUAL encerrado. Aprovado=True; Total=10.
+
+[AUD-01.4.18.2 | 2026-12-27T23:08:22.9326287-04:00] Revalidacao encerrada. Aprovado=True; Integridade=True; Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.18.2-20261227-230719329. Homologacao fisica pendente. CPD nao autorizado.
+
+[AUD-01.4.19 | 2026-12-27T23:11:28.7376115-04:00] Homologacao temporal iniciada. DF3 PRE 11/2. Anterior 2/0; variacao acumulada +9/+2 pp. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.19-20261227-231127498.
+
+[AUD-01.4.19 | 2026-12-27T23:12:27.5977414-04:00] Captura encerrada. AprovadoDOM=True; Integridade=True; Quadros=565. Revisao visual dos quadros pendente. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.19-20261227-231127498.
+
+[AUD-01.4.20 | 2026-12-27T23:14:10.0825926-04:00] Inspecao visual iniciada. DF3 11/2. 565 quadros existentes. Sem novos testes. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.20-20261227-231406738.
+
+[AUD-01.4.20 | 2026-12-27T23:14:38.0523594-04:00] Pranchas geradas=True; Total=89; Integridade=True. Inspecao visual pendente. Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\AUD-01.4.20-20261227-231406738.
+
+## AUD-01.4.26 — Suspensao formal autorizada
+Proprietario: Bismarck. Suspensa para PROT-GUARD-01, sem retomada automatica. Checkpoint anterior termina em AUD-01.4.20; resultados posteriores na conversa ainda nao reconciliados integralmente. AUD-01.4.24: 10/10; AUD-01.4.25: 20/20; AUD-01.4.26: relato de 28 aprovados, 2 falhas CAL-02.3, 6 nao executados, exit 1. Preservar aceite anterior CAL-02.3 e evidencias originais.
+## PROT-GUARD-01 — Inicio
+2026-12-28T04:54:55.205Z | Base e2a92606b55aeb557f07bd8b70e12657007ad82d | Governanca sem producao | DF3 indisponivel | test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a | Homologacao pendente.
+
+
+## PROT-CKP-01 PROT-GUARD-01 — 2026-12-28T04:54:58.310Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca operacional sem producao","autorizacao":"Implantacao PROT-GUARD-01 autorizada pelo proprietario","progresso":"Instalacao e testes locais concluidos","decisoes":"Preservar todos os padroes","alteracoes":"Documentacao e verificador","testes":"16/16","df3":"Indisponivel","bloqueios":"Homologacao pendente; CPD nao autorizado","evidencias":"test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a","proxima":"Conferir resultado e instrucoes do Projeto ChatGPT"}
+
+## PROT-CKP-01 PROT-GUARD-01 — 2026-12-28T05:00:13.093Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca operacional sem producao","autorizacao":"Implantacao PROT-GUARD-01 autorizada pelo proprietario","progresso":"Instalacao concluida. Interface PowerShell aprovada.","decisoes":"Preservar todos os padroes e politicas de seguranca.","alteracoes":"Documentacao e verificador operacional.","testes":"16/16 aprovados. Status PowerShell EXIT 0.","df3":"Indisponivel","bloqueios":"Homologacao final pendente. CPD nao autorizado.","evidencias":"test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a","proxima":"Aplicar instrucoes do Projeto ChatGPT e homologar."}
+
+## PROT-CKP-01 PROT-GUARD-01 — 2026-12-28T05:05:13.457Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca operacional sem producao","autorizacao":"Implantacao PROT-GUARD-01 autorizada pelo proprietario","progresso":"Implementacao e validacao concluidas.","decisoes":"Aprovado pelo proprietario Bismarck. Encerramento formal autorizado, sem commit, push, merge ou deploy.","alteracoes":"Documentos e verificador operacional.","testes":"16/16 aprovados. Interface PowerShell EXIT 0.","df3":"Indisponivel","bloqueios":"CPD nao autorizado. AUD-01.4.26 suspensa.","evidencias":"test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a","proxima":"Registrar encerramento formal."}
+
+## PROT-CKP-01 PROT-GUARD-01 — 2026-12-28T05:05:14.045Z
+{"tipo":"Encerrar","status":"Encerrada","escopo":"Governanca operacional sem producao","autorizacao":"Aprovado pelo proprietario Bismarck. Encerramento formal autorizado, sem commit, push, merge ou deploy.","progresso":"PROT-GUARD-01 definitivamente homologado pelo proprietario.","decisoes":"PROT-MASTER-01 e PROT-GUARD-01 vigentes. Instrucoes do Projeto ChatGPT salvas conforme confirmacao do proprietario.","alteracoes":"Encerramento formal exclusivamente documental e operacional.","testes":"16/16 aprovados; integridade preservada; PowerShell verificado.","df3":"Indisponivel","bloqueios":"Sem commit, push, merge ou deploy. AUD-01.4.26 permanece suspensa.","evidencias":"test-evidence/PROT-GUARD-01-6d79f7fc-893d-44fd-82dc-bd230e258c1a","proxima":"Aguardar autorizacao para retomar AUD-01.4.26."}
+
+## PROT-GUARD-02 v1.1 | 2026-12-28T05:23:01.296Z | 24/24 isolados | test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03 | DF3 indisponivel | aceite pendente | AUD-01.4.26 suspensa | sem CPD
+Encerrar requer revisao, prazo, hashes e liberacao Homologar. Proxima acao: conferir migracao e obter aceite.
+
+## PROT-CKP-01 PROT-GUARD-02.1 — 2026-12-28T05:24:18.721Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca operacional sem producao","autorizacao":"Correcao de encerramento solicitada pelo proprietario, sem CPD","progresso":"Implantacao v1.1 concluida e aprovada pelo proprietario.","decisoes":"Homologacao definitiva autorizada pelo proprietario Bismarck. Sem commit, push, merge ou deploy.","alteracoes":"Verificador, testes e documentos de governanca.","testes":"24/24 aprovados. Zero falhas.","df3":"Indisponivel","bloqueios":"CPD nao autorizado. AUD-01.4.26 suspensa.","evidencias":"test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03","proxima":"Registrar homologacao definitiva."}
+
+## PROT-CKP-01 PROT-GUARD-02.1 — 2026-12-28T05:24:19.052Z
+{"tipo":"Encerrar","status":"Encerrada","escopo":"Governanca operacional sem producao","autorizacao":"Homologacao definitiva autorizada pelo proprietario Bismarck. Sem commit, push, merge ou deploy.","progresso":"PROT-GUARD-02.1 v1.1 definitivamente homologado e encerrado.","decisoes":"Exigir revisao vigente, prazo valido, integridade documental e liberacao Homologar para encerramento.","alteracoes":"Sete cenarios de encerramento indevido corrigidos. Regras anteriores preservadas.","testes":"24/24 aprovados. Zero falhas, cancelamentos ou ignorados.","df3":"Indisponivel","bloqueios":"Sem CPD. AUD-01.4.26 permanece suspensa.","evidencias":"test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03","proxima":"Aguardar autorizacao para a proxima etapa."}
+
+## PROT-CKP-01 AUD-01.4.26 — 2026-12-28T05:58:40.715Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Retomada autorizada pelo proprietario","progresso":"28 aprovados, 2 falhas conhecidas, 6 pendentes","decisoes":"Preservar homologacao fisica CAL-02.3","alteracoes":"Nenhuma alteracao de codigo","testes":"Selecao dos 6 pendentes confirmada, EXIT 0","df3":"Ultimo informado: 7% / 15%","bloqueios":"Revisao e liberacao obrigatorias","evidencias":"test-evidence/AUD-01.4.26-20261227-235911728","proxima":"Revisar e liberar os 6 testes Mobile-390"}
+
+## PROT-CKP-01 AUD-01.4.26 — 2026-12-28T06:01:11.251Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Retomada autorizada pelo proprietario","progresso":"36/36 executados: 34 aprovados, 2 falhas conhecidas","decisoes":"Preservar aceite fisico CAL-02.3","alteracoes":"Nenhuma alteracao de codigo nesta retomada","testes":"Complementacao 6/6, 25.8s, EXIT 0","df3":"Anterior 7/15; atual indisponivel","bloqueios":"Homologacao visual pendente; CPD nao autorizado","evidencias":"test-evidence/AUD-01.4.26-20261227-235911728; test-evidence/AUD-01.4.26.2-20261228-015940488","proxima":"Inspecionar evidencias visuais existentes da VIS-02"}
+
+## PROT-CKP-01 AUD-01.4.26 — 2026-12-28T06:01:30.573Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Retomada autorizada pelo proprietario","progresso":"36/36 executados: 34 aprovados, 2 falhas conhecidas","decisoes":"Preservar aceite fisico CAL-02.3","alteracoes":"Nenhuma alteracao de codigo nesta retomada","testes":"Complementacao 6/6, 25.8s, EXIT 0","df3":"Anterior 7/15; atual indisponivel","bloqueios":"Homologacao visual pendente; CPD nao autorizado","evidencias":"test-evidence/AUD-01.4.26-20261227-235911728; test-evidence/AUD-01.4.26.2-20261228-015940488","proxima":"Inspecionar evidencias visuais existentes da VIS-02"}
+
+## PROT-CKP-01 AUD-01.4.26 — 2026-12-28T06:06:14.030Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Retomada autorizada pelo proprietario","progresso":"AUD-01.4.27 VIS-02: diagnostico estatico e prancha Mobile-390 CPU 4x conferidos","decisoes":"Quadros 2-4 mostram shell e valores de exemplo, logo em seguida, depois grade e dados. HTML sem barreira comum; logo depende de WebPs CSS e grade de script.js. Preservar CAL-02.3 e animacoes.","alteracoes":"Nenhum codigo ou teste alterado pelo agente","testes":"Consolidado anterior 34/36; nenhum CHECK/E2E executado","df3":"Anterior informado 7/15; nova linha de base e modelo/effort efetivo indisponiveis","bloqueios":"Evento 17 restringe a Testar; Implementar requer autorizacao e transicao de fila","evidencias":"test-evidence/AUD-01.4.20-20261227-231406738/Mobile-390/cpu-4x/prancha-001.png; resultados AUD-01.4.26 e AUD-01.4.26.2","proxima":"Aguardar autorizacao para registrar pausa da .26 e retomada da VIS-02 como .27 com Implementar, mantendo Testar"}
+
+## PROT-CKP-01 AUD-01.4.26 — 2026-12-28T06:07:20.785Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - VIS-02","autorizacao":"Proprietario autorizou pausa da .26 e continuidade na .27 com Implementar; Testar exclusivo do operador","progresso":"Diagnostico VIS-02 confirmado","decisoes":"Preservar animacoes, Desktop e aceite CAL-02.3","alteracoes":"Nenhuma nesta transicao","testes":"Historico 34/36 preservado","df3":"PRE 9/15 informado pelo operador; PÓS e modelo/effort indisponiveis","bloqueios":"Sem CHECK/E2E pelo agente ou publicacao","evidencias":"AUD-01.4.20; AUD-01.4.26; AUD-01.4.26.2; GUARD 18 e 19","proxima":"Implementacao Mobile localizada"}
+
+## PROT-CKP-01 AUD-01.4.27 — 2026-12-28T06:07:21.018Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Proprietario autorizou pausa da .26 e continuidade na .27 com Implementar; Testar exclusivo do operador","progresso":"Diagnostico VIS-02 confirmado","decisoes":"Preservar animacoes, Desktop e aceite CAL-02.3","alteracoes":"Nenhuma nesta transicao","testes":"Historico 34/36 preservado","df3":"PRE 9/15 informado pelo operador; PÓS e modelo/effort indisponiveis","bloqueios":"Sem CHECK/E2E pelo agente ou publicacao","evidencias":"AUD-01.4.20; AUD-01.4.26; AUD-01.4.26.2; GUARD 18 e 19","proxima":"Implementacao Mobile localizada"}
+
+## PROT-CKP-01 AUD-01.4.27 — 2026-12-28T06:10:24.249Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Proprietario autorizou pausa da .26 e continuidade na .27 com Implementar; Testar exclusivo do operador","progresso":"Implementacao localizada e validacao estatica concluidas","decisoes":"Gate Mobile por DOM e assets; watchdog 8 s apenas contingencia; CAL-02.3 preservado","alteracoes":"index.html, mobile.css, mobile-prontidao.js, package.json, scripts/preparar-android.cjs, tests/e2e/inicializacao.spec.cjs e registros DF3","testes":"check:syntax, node --check e diff --check aprovados; CHECK e 10 casos Playwright pendentes, exclusivos do operador","df3":"PRE 9/15 informado; POS, contexto e modelo/effort indisponiveis","bloqueios":"Homologacao pendente. Sem commit/push/merge/deploy","evidencias":"GUARD 20-23; prancha AUD-01.4.20 Mobile-390 cpu-4x; historico 34/36","proxima":"Operador executa CHECK e testes de inicializacao Mobile-360/390 em diretorio exclusivo"}
+
+## PROT-CKP-01 AUD-01.4.27 — 2026-12-28T06:18:34.275Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Proprietario autorizou pausa da .26 e continuidade na .27 com Implementar; Testar exclusivo do operador","progresso":"Retomada pelo operador para CHECK e E2E","decisoes":"Somente inicializacao Mobile-360/390; CAL-02.3 preservado","alteracoes":"Nenhuma nesta execucao","testes":"A iniciar","df3":"Descontinuado por determinacao do proprietario","bloqueios":"Homologacao pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.27-34b54b1d-9f6e-4691-8914-7292b9f2b0d8","proxima":"Liberar Testar e executar CHECK/E2E"}
+
+## PROT-CKP-01 AUD-01.4.27 — 2026-12-28T06:22:58.930Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Proprietario autorizou pausa da .26 e continuidade na .27 com Implementar; Testar exclusivo do operador","progresso":"CHECK 611/611; E2E 10/10; zero falhas; conferidos CHECK.txt e playwright.json","decisoes":"Preservar CAL-02.3 e nao repetir CHECK/E2E","alteracoes":"Nenhuma de producao nesta etapa","testes":"Execucao do operador, GUARD evento 27","df3":"Descontinuado por determinacao do proprietario, conforme checkpoint do operador","bloqueios":"Aceite visual pendente","evidencias":"test-evidence/AUD-01.4.27-34b54b1d-9f6e-4691-8914-7292b9f2b0d8","proxima":"Preparar auditoria visual AUD-01.4.28"}
+
+## PROT-CKP-01 AUD-01.4.27 — 2026-12-28T06:22:59.475Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"CHECK 611/611; E2E 10/10; zero falhas; conferidos CHECK.txt e playwright.json","decisoes":"Preservar CAL-02.3 e nao repetir CHECK/E2E","alteracoes":"Nenhuma de producao nesta etapa","testes":"Execucao do operador, GUARD evento 27","df3":"Descontinuado por determinacao do proprietario, conforme checkpoint do operador","bloqueios":"Aceite visual pendente","evidencias":"test-evidence/AUD-01.4.27-34b54b1d-9f6e-4691-8914-7292b9f2b0d8","proxima":"Preparar auditoria visual AUD-01.4.28"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:23:00.210Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"Preparacao da homologacao visual; fontes locais e instrumentacao temporal consultadas","decisoes":"Preservar CAL-02.3 e nao repetir CHECK/E2E","alteracoes":"Nenhuma de producao nesta etapa","testes":"Somente coleta visual nova pelo operador; CHECK e suite anterior nao serao repetidos","df3":"Descontinuado por determinacao do proprietario, conforme checkpoint do operador","bloqueios":"Aceite visual pendente","evidencias":"test-evidence/AUD-01.4.27-34b54b1d-9f6e-4691-8914-7292b9f2b0d8; AUD-01.4.19 instrumentacao e quadros; AUD-01.4.20 pranchas","proxima":"Preparar auditoria visual AUD-01.4.28"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:25:03.322Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"Sonda direcionada preparada; sintaxe e diff no escopo verificados","decisoes":"Comparar com e sem barreira sob mesmos viewports e CPU; telemetria nao equivale a identidade pixel a pixel","alteracoes":"Somente sonda, decisao e checkpoints","testes":"Nenhum executado pelo agente; CHECK 611/611 e E2E 10/10 da .27 reaproveitados","df3":"Descontinuado conforme determinacao registrada pelo operador","bloqueios":"Homologacao visual pendente; Testar exclusivo do operador","evidencias":"GUARD 27-30; AUD-01.4.19, AUD-01.4.20 e pasta da .27","proxima":"Operador executa coleta visual com GUARD Testar em diretorio exclusivo"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:27:04.412Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"Inicio da coleta visual pelo operador","decisoes":"Mobile-360/390 normal e CPU 4x; controle sem barreira, sem alterar producao","alteracoes":"Nenhuma de producao","testes":"CHECK/E2E da .27 reaproveitados; coleta visual a iniciar","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Aceite visual pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.28-5bf3ebd6-bf5f-4180-91d1-105e1dccab7b","proxima":"Revisar e liberar Testar"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:27:30.336Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"Coleta e criterios automatizados concluidos; aceite formal pendente","decisoes":"Mobile-360/390 normal e CPU 4x; controle sem barreira, sem alterar producao","alteracoes":"Nenhuma de producao","testes":"Coleta visual: exit 0; 8/8 resumos; 4/4 pares","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Aceite visual pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.28-5bf3ebd6-bf5f-4180-91d1-105e1dccab7b","proxima":"Interpretar comparacao, PNGs e criterios esteticos antes do aceite"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:34:00.802Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - VIS-02","autorizacao":"Solicitacao do proprietario de registrar resultados da .27 e preparar a etapa visual .28; sem aceite ou publicacao","progresso":"Aprovacao tecnica automatizada e visual registrada","decisoes":"Fragmentacao 41 para 0; animacao 4/4. ZIP com 37 PNGs conferidos; CRC e quatro sequencias aprovados pelo operador","alteracoes":"Nenhuma de producao","testes":"CHECK 611/611; E2E 10/10; coleta visual 8/8; GUARD evento 35","df3":"Descontinuado pelo proprietario","bloqueios":"Aceite Android pendente; sem operacao Homologar para encerramento formal da .28","evidencias":"test-evidence/AUD-01.4.28-5bf3ebd6-bf5f-4180-91d1-105e1dccab7b","proxima":"Preparar coleta fisica Android sem instalar nem publicar"}
+
+## PROT-CKP-01 AUD-01.4.28 — 2026-12-28T06:34:01.029Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - VIS-02","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Aprovacao tecnica automatizada e visual registrada","decisoes":"Fragmentacao 41 para 0; animacao 4/4. ZIP com 37 PNGs conferidos; CRC e quatro sequencias aprovados pelo operador","alteracoes":"Nenhuma de producao","testes":"CHECK 611/611; E2E 10/10; coleta visual 8/8; GUARD evento 35","df3":"Descontinuado pelo proprietario","bloqueios":"Aceite Android pendente; sem operacao Homologar para encerramento formal da .28","evidencias":"test-evidence/AUD-01.4.28-5bf3ebd6-bf5f-4180-91d1-105e1dccab7b","proxima":"Preparar coleta fisica Android sem instalar nem publicar"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:34:01.263Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Preparacao de ADB/CDP e APK instalado exclusivamente test; sintaxe da sonda validada","decisoes":"Fragmentacao 41 para 0; animacao 4/4. ZIP com 37 PNGs conferidos; CRC e quatro sequencias aprovados pelo operador","alteracoes":"Sonda CDP isolada; nenhum codigo de producao","testes":"Nao executados pelo agente; historico web preservado","df3":"Descontinuado pelo proprietario","bloqueios":"Execucao e aceite fisicos pendentes; nenhum build, instalacao ou publicacao autorizado nesta coleta","evidencias":"test-evidence/AUD-01.4.28-5bf3ebd6-bf5f-4180-91d1-105e1dccab7b","proxima":"Operador confirma UDID, valida APK instalado e coleta video nativo/CDP"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:46:54.893Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Bloqueio de conexao resolvido pelo operador por novo pareamento ADB Wi-Fi; checkpoint regularizado","decisoes":"SM-M556B, device, pacote com.checking.app.test instalado conforme operador. Serial dinamico confirmado na sessao. Proprietario exige documentacao completa e releitura local em todas as etapas","alteracoes":"Somente CHECKPOINT, DECISOES_TECNICAS e AUT-AND-01-EXECUTOR","testes":"Nenhuma nova execucao; historico web preservado","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Checkpoint vencido e revisao nula encontrados antes da regularizacao; aceite fisico pendente","evidencias":"Relato do operador desta retomada e GUARD 38; preservar evidencias anteriores","proxima":"Operador revalida ADB Wi-Fi e libera Testar antes de coletar APK/video/CDP"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:51:05.569Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Operador inicia verificacao do ambiente Android","decisoes":"Somente pacote test; sem instalacao, limpeza, testes web ou publicacao","alteracoes":"Nenhuma de producao","testes":"Verificar conexao, APK, video nativo e CDP","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Aceite fisico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-b00c65851cad4ea18fdfff2af2103e6a","proxima":"Revalidar conexao e liberar Testar"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:51:17.366Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Coleta bloqueada ou parcial; evidencias preservadas","decisoes":"Somente pacote test; sem instalacao, limpeza, testes web ou publicacao","alteracoes":"Nenhuma de producao","testes":"Consultar etapas.txt, asset.json, abertura-adb.txt, cdp.json e MP4 quando presentes","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Coleta cancelada antes de abrir o aplicativo.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-b00c65851cad4ea18fdfff2af2103e6a","proxima":"Inspecionar MP4: primeiro quadro, fragmentacao e eventual branco; registrar aceite separado"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:52:03.311Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Operador inicia verificacao do ambiente Android","decisoes":"Somente pacote test; sem instalacao, limpeza, testes web ou publicacao","alteracoes":"Nenhuma de producao","testes":"Verificar conexao, APK, video nativo e CDP","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Aceite fisico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-4d78d42d3ac8437d9922fb01dca5e71e","proxima":"Revalidar conexao e liberar Testar"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:52:09.141Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Conexao ADB Wi-Fi, modelo e pacote confirmados","decisoes":"Somente pacote test; sem instalacao, limpeza, testes web ou publicacao","alteracoes":"Nenhuma de producao","testes":"Verificar conexao, APK, video nativo e CDP","df3":"Descontinuado conforme registro do proprietario","bloqueios":"Aceite fisico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-4d78d42d3ac8437d9922fb01dca5e71e","proxima":"Liberar Testar e coletar somente o pacote test"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:52:10.503Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario aprovou a inspecao visual .28 e solicitou preparar .29; sem publicacao","progresso":"Coleta bloqueada ou parcial; evidencias preservadas","decisoes":"Somente pacote test; sem instalacao, limpeza, testes web ou publicacao","alteracoes":"Nenhuma de producao","testes":"Consultar etapas.txt, asset.json, abertura-adb.txt, cdp.json e MP4 quando presentes","df3":"Descontinuado conforme registro do proprietario","bloqueios":"APK instalado sem os arquivos esperados da correcao.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-4d78d42d3ac8437d9922fb01dca5e71e","proxima":"Inspecionar MP4: primeiro quadro, fragmentacao e eventual branco; registrar aceite separado"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T06:54:46.837Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"APK instalado analisado: index.html sem referencia VIS-02 e JS ausente","decisoes":"Preservar pacote pessoal, dados, historico 611/611, 10/10 e 8/8","alteracoes":"Nenhuma de producao","testes":"Sem reexecucao web","df3":"Descontinuado","bloqueios":"Atualizacao somente com assinatura e versao compativeis","evidencias":"test-evidence/AUD-01.4.29-4d78d42d3ac8437d9922fb01dca5e71e; evento 48","proxima":"Sincronizar assets e compilar exclusivamente HomologacaoDebug"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T06:54:47.024Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"APK instalado analisado: index.html sem referencia VIS-02 e JS ausente","decisoes":"Preservar pacote pessoal, dados, historico 611/611, 10/10 e 8/8","alteracoes":"Nenhuma de producao","testes":"Sem reexecucao web","df3":"Descontinuado","bloqueios":"Atualizacao somente com assinatura e versao compativeis","evidencias":"test-evidence/AUD-01.4.29-4d78d42d3ac8437d9922fb01dca5e71e; evento 48","proxima":"Sincronizar assets e compilar exclusivamente HomologacaoDebug"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T06:59:08.885Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"APK HomologacaoDebug gerado e validado localmente; instalacao pendente","decisoes":"APK antigo sem JS e referencia HTML. Sync recuperado por aprovacao fora do sandbox; build offline bem sucedido. Mesmo ID, certificado, versionCode 1 e SDK; oito assets e HTML conferidos","alteracoes":"Sync de assets derivados, build test, evidencias e MDs; sem mudanca de fonte de producao","testes":"Validacao estatica dos APKs; historico web 611/611, 10/10 e 8/8 preservado","df3":"Descontinuado","bloqueios":"Nao instalar se APK vivo divergir, ou se exigir downgrade, desinstalacao ou limpeza","evidencias":"test-evidence/AUD-01.4.30-e863dac3a6d74926ab14f4234c169b83","proxima":"Operador libera Instalar, compara APK atual, executa adb install -r e verifica APK resultante; aceite fisico separado"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:01:20.733Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"Operador inicia verificacao para atualizacao do APK test","decisoes":"Somente adb install -r; sem downgrade, desinstalacao ou limpeza","alteracoes":"Nenhuma de producao","testes":"Conferir aparelho Wi-Fi, APK instalado e SHA-256 antes e depois","df3":"Descontinuado","bloqueios":"Homologacao fisica pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120","proxima":"Revisar e liberar Instalar"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:01:33.370Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"Atualizacao confirmada pelo SHA-256; homologacao fisica pendente","decisoes":"Somente adb install -r; sem downgrade, desinstalacao ou limpeza","alteracoes":"Nenhuma de producao","testes":"Consultar instalacao.txt, instalacao.json e APKs coletados, quando presentes","df3":"Descontinuado","bloqueios":"Homologacao fisica pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120","proxima":"Retomar homologacao fisica VIS-02 em etapa separada"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:04:27.517Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou AUD-01.4.30: gerar APK test e entregar atualizacao ao operador, sem desinstalar ou publicar","progresso":"APK atualizado e SHA-256 confirmado","decisoes":"Preservar dados e testes anteriores","alteracoes":"APK test atualizado; nenhuma mudanca de fonte","testes":"Instalacao aprovada; CHECK 611/611; E2E 10/10; visual web 8/8","df3":"Descontinuado","bloqueios":"Homologacao fisica pendente","evidencias":"test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120","proxima":"Retomar AUD-01.4.29"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:04:27.675Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou instalacao e retomada da homologacao pelo Shell","progresso":"APK atualizado e SHA-256 confirmado","decisoes":"Preservar dados e testes anteriores","alteracoes":"APK test atualizado; nenhuma mudanca de fonte","testes":"Instalacao aprovada; CHECK 611/611; E2E 10/10; visual web 8/8","df3":"Descontinuado","bloqueios":"Homologacao fisica pendente","evidencias":"test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120","proxima":"Retomar AUD-01.4.29"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:04:27.824Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou instalacao e retomada da homologacao pelo Shell","progresso":"Retomada da homologacao fisica com APK atualizado","decisoes":"Preservar dados e testes anteriores","alteracoes":"APK test atualizado; nenhuma mudanca de fonte","testes":"Instalacao aprovada; CHECK 611/611; E2E 10/10; visual web 8/8","df3":"Descontinuado","bloqueios":"Homologacao fisica pendente","evidencias":"test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120","proxima":"Coletar abertura fria, video e CDP via ADB Wi-Fi"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:05:12.970Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou instalacao e retomada da homologacao pelo Shell","progresso":"Inicio da homologacao fisica VIS-02","decisoes":"Somente APK test atualizado; sem repetir web","alteracoes":"Nenhuma de producao","testes":"Abertura fria, video nativo e CDP","df3":"Descontinuado","bloqueios":"Aceite fisico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0","proxima":"Coletar evidencias Android"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:05:36.514Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou instalacao e retomada da homologacao pelo Shell","progresso":"Coleta parcial ou bloqueada; evidencias preservadas","decisoes":"Somente APK test atualizado; sem repetir web","alteracoes":"Nenhuma de producao","testes":"CDP=True; Video=False","df3":"Descontinuado","bloqueios":"Gravacao nao concluida.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0","proxima":"Analisar bloqueio da coleta"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:12:59.853Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou encerramento definitivo VIS-02 e regularizacao Homologar das tarefas .29 e .30; sem publicar","progresso":"Android fisico aprovado; abertura fria ADB TotalTime 922 ms; CDP aprovado; video recuperado","decisoes":"Amostra do operador: 40 imagens dos primeiros 4 s, sem fragmentacao ou tela branca. Irregularidade temporal do MP4 nao impediu a inspecao; nao extrapolar entre amostras","alteracoes":"Somente documentacao e GUARD","testes":"CHECK 611/611, E2E 10/10, web 8/8, parciais web 41 para 0; CDP calendario completo, dados inicializados, logo visivel e animacao preservada","df3":"Descontinuado","bloqueios":"Nenhum operacional; ressalva temporal registrada","evidencias":"test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0; test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120; GUARD 66","proxima":"Encerrar .29; depois encerrar .30 na mesma fila"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:13:00.394Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou encerramento definitivo VIS-02 e regularizacao Homologar das tarefas .29 e .30; sem publicar","progresso":"Android fisico aprovado; abertura fria ADB TotalTime 922 ms; CDP aprovado; video recuperado","decisoes":"Amostra do operador: 40 imagens dos primeiros 4 s, sem fragmentacao ou tela branca. Irregularidade temporal do MP4 nao impediu a inspecao; nao extrapolar entre amostras","alteracoes":"Somente documentacao e GUARD","testes":"CHECK 611/611, E2E 10/10, web 8/8, parciais web 41 para 0; CDP calendario completo, dados inicializados, logo visivel e animacao preservada","df3":"Descontinuado","bloqueios":"Nenhum operacional; ressalva temporal registrada","evidencias":"test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0; test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120; GUARD 66","proxima":"Encerrar .29; depois encerrar .30 na mesma fila"}
+
+## PROT-CKP-01 AUD-01.4.29 — 2026-12-28T07:13:01.480Z
+{"tipo":"Encerrar","status":"Encerrada","escopo":"Android fisico - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou encerramento definitivo VIS-02 e regularizacao Homologar das tarefas .29 e .30; sem publicar","progresso":"Android fisico aprovado; abertura fria ADB TotalTime 922 ms; CDP aprovado; video recuperado","decisoes":"Amostra do operador: 40 imagens dos primeiros 4 s, sem fragmentacao ou tela branca. Irregularidade temporal do MP4 nao impediu a inspecao; nao extrapolar entre amostras","alteracoes":"Somente documentacao e GUARD","testes":"CHECK 611/611, E2E 10/10, web 8/8, parciais web 41 para 0; CDP calendario completo, dados inicializados, logo visivel e animacao preservada","df3":"Descontinuado","bloqueios":"Nenhum operacional; ressalva temporal registrada","evidencias":"test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0; test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120; GUARD 66","proxima":"Encerrar .29; depois encerrar .30 na mesma fila"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:13:01.949Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou encerramento definitivo VIS-02 e regularizacao Homologar das tarefas .29 e .30; sem publicar","progresso":"Atualizacao APK test aprovada; SHA-256 instalado confirmado e mesmo artefato homologado fisicamente na .29","decisoes":"Atualizacao por adb install -r; sem desinstalacao ou limpeza. Aceite Android e ressalva temporal registrados na .29","alteracoes":"Somente documentacao e GUARD","testes":"CHECK 611/611, E2E 10/10, web 8/8, parciais web 41 para 0; CDP calendario completo, dados inicializados, logo visivel e animacao preservada","df3":"Descontinuado","bloqueios":"Nenhum operacional; ressalva temporal registrada","evidencias":"test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0; test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120; GUARD 66","proxima":"Fila livre; aguardar autorizacao para o proximo teste visual"}
+
+## PROT-CKP-01 AUD-01.4.30 — 2026-12-28T07:13:02.774Z
+{"tipo":"Encerrar","status":"Encerrada","escopo":"Android APK - VIS-02 - com.checking.app.test","autorizacao":"Proprietario autorizou encerramento definitivo VIS-02 e regularizacao Homologar das tarefas .29 e .30; sem publicar","progresso":"Atualizacao APK test aprovada; SHA-256 instalado confirmado e mesmo artefato homologado fisicamente na .29","decisoes":"Atualizacao por adb install -r; sem desinstalacao ou limpeza. Aceite Android e ressalva temporal registrados na .29","alteracoes":"Somente documentacao e GUARD","testes":"CHECK 611/611, E2E 10/10, web 8/8, parciais web 41 para 0; CDP calendario completo, dados inicializados, logo visivel e animacao preservada","df3":"Descontinuado","bloqueios":"Nenhum operacional; ressalva temporal registrada","evidencias":"test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0; test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120; GUARD 66","proxima":"Fila livre; aguardar autorizacao para o proximo teste visual"}
+
+## PROT-CKP-01 NEO-01.1 — 2026-12-28T07:25:01.875Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou somente preparacao, documentacao e procedimento de inspecao remota do app test; sem redesign","progresso":"VIS-02 encerrada nos eventos 72 e 76; fila disponivel; fontes obrigatorias e anexos efetivos consultados","decisoes":"Somente Financeiro Mobile; preservar VIS-02, estrutura e outros paineis","alteracoes":"Preparacao documental, sem CSS ou codigo de app","testes":"Nenhum","df3":"Descontinuado conforme ultimo checkpoint","bloqueios":"Implementacao e experimentacao CSS ainda nao autorizadas","evidencias":"GUARD 72/76; especificacao v1.0 e referencia visual em Downloads","proxima":"Registrar mapa visual e preparar acesso ADB/CDP restrito"}
+
+## PROT-CKP-01 NEO-01.1 — 2026-12-28T07:26:10.475Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou somente preparacao, documentacao e procedimento de inspecao remota do app test; sem redesign","progresso":"Preparacao documental concluida: originais copiados e hashes conferidos; mapa, isolamento, riscos e procedimento remoto definidos","decisoes":"Anexos efetivos MD v1.0 e PNG; ADB/CDP via PID do pacote test, sem live reload externo. Somente inspecao nesta etapa","alteracoes":"docs/NEO-01.1.md, referencias, DECISOES_TECNICAS e FUT-IA-01; nenhum CSS ou codigo de producao","testes":"Nenhum; aceite VIS-02 preservado","df3":"Descontinuado conforme registros anteriores","bloqueios":"Sem autorizacao de redesign; inspecao fisica opcional pelo operador","evidencias":"GUARD 72/76 e 77-79; docs/referencias/check-neo-01 com SHA-256 identico aos originais","proxima":"Operador pode inspecionar o app test; aguardar autorizacao para a proxima etapa"}
+
+## PROT-CKP-01 NEO-01.1 — 2026-12-28T07:30:50.529Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Levantamento e referencias consultados e preservados","decisoes":"Sem promover CSS a producao","alteracoes":"Nenhuma nesta transicao","testes":"Sem repetir; conexao e analise local apenas","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"docs/NEO-01.1.md; GUARD 80","proxima":"Implementar CSS e executor isolados"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:30:50.888Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Levantamento e referencias consultados e preservados","decisoes":"Sem promover CSS a producao","alteracoes":"Nenhuma nesta transicao","testes":"Sem repetir; conexao e analise local apenas","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"docs/NEO-01.1.md; GUARD 80","proxima":"Implementar CSS e executor isolados"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:37:05.087Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"V1 e executor preparados; CDP test confirmado e 17 regras CSSOM validadas com folha inativa","decisoes":"Folha transitoria somente no cartao Financeiro. Comparar captura antes/depois e reverter se mudar geometria ou conteudo","alteracoes":"CSS experimental, executor Android dedicado e MDs; sem fonte de producao","testes":"node --check; inspecao CDP fisica 384x776, sem aplicar nem capturar; nao repetir web","df3":"Descontinuado","bloqueios":"Aceite estetico e comparacao aplicada pendentes do operador","evidencias":"test-evidence/NEO-01.2-inspecao-69facc8dc5084d71a36bc7c840a010d9","proxima":"Operador libera Experimentar, captura comparativo em Downloads e refina no mesmo APK"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:39:24.564Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Operador inicia sessao experimental Financeiro V1","decisoes":"Apenas cartao Financeiro inicial no app test; nenhuma alteracao persistente","alteracoes":"Nenhuma de producao","testes":"Comparacao ou ajuste visual temporario, sem repetir suite web","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-4baf47b1-8a77-49ca-a75e-bf56a3c725cc","proxima":"Liberar operacao autorizada e conectar ao aparelho test"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:39:25.153Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Bloqueado: Executor falhou com exit 1. Consulte execucao.txt.","decisoes":"Apenas cartao Financeiro inicial no app test; nenhuma alteracao persistente","alteracoes":"Nenhuma de producao","testes":"Comparacao ou ajuste visual temporario, sem repetir suite web","df3":"Descontinuado","bloqueios":"Bloqueado: Executor falhou com exit 1. Consulte execucao.txt.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-4baf47b1-8a77-49ca-a75e-bf56a3c725cc","proxima":"Revisar o comparativo ou ajustar a folha local sem recompilar"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:39:51.788Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Operador inicia sessao experimental Financeiro V1","decisoes":"Apenas cartao Financeiro inicial no app test; nenhuma alteracao persistente","alteracoes":"Nenhuma de producao","testes":"Comparacao ou ajuste visual temporario, sem repetir suite web","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-b9849efb-feb7-4ad8-b246-056900d74862","proxima":"Liberar operacao autorizada e conectar ao aparelho test"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:39:52.357Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Bloqueado: Executor falhou com exit 1. Consulte execucao.txt.","decisoes":"Apenas cartao Financeiro inicial no app test; nenhuma alteracao persistente","alteracoes":"Nenhuma de producao","testes":"Comparacao ou ajuste visual temporario, sem repetir suite web","df3":"Descontinuado","bloqueios":"Bloqueado: Executor falhou com exit 1. Consulte execucao.txt.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-b9849efb-feb7-4ad8-b246-056900d74862","proxima":"Revisar o comparativo ou ajustar a folha local sem recompilar"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:41:26.922Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Operador inicia comparacao Financeiro V1","decisoes":"Selecao automatica de ADB Wi-Fi unico; preservar escopo experimental","alteracoes":"Correcao do bloco operacional; nenhuma fonte de producao","testes":"Comparacao visual temporaria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-7942b2e2-4651-478e-ab07-f223aebbebc6","proxima":"Aplicar V1 e capturar comparativo"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:41:30.954Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou iniciar NEO-01.2 apos o preparo .1","progresso":"Comparativo gravado e verificado; V1 ativa; aceite estetico pendente","decisoes":"Selecao automatica de ADB Wi-Fi unico; preservar escopo experimental","alteracoes":"Correcao do bloco operacional; nenhuma fonte de producao","testes":"Comparacao visual temporaria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.2-7942b2e2-4651-478e-ab07-f223aebbebc6; C:\\Users\\DELL\\Downloads\\NEO-01.2-Financeiro-V1-b3fbda5c-85ff-451e-8909-3f765b54b4ef.zip","proxima":"Revisar comparativo ou corrigir bloqueio registrado"}
+
+## PROT-CKP-01 NEO-01.2 — 2026-12-28T07:44:32.467Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V2 experimental com preservacao da V1","progresso":"V1 aplicada fisicamente; reprovada esteticamente 5,5/10 pelo proprietario","decisoes":"Preservar folha V1 e todas as evidencias","alteracoes":"Nenhuma nesta transicao","testes":"Diagnostico computado direcionado via CDP","df3":"Descontinuado","bloqueios":"Aceite V2 pendente","evidencias":"test-evidence/NEO-01.2-7942b2e2-4651-478e-ab07-f223aebbebc6","proxima":"Mapear cascata efetiva e refinar V2"}
+
+## PROT-CKP-01 NEO-01.3 — 2026-12-28T07:44:32.737Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V2 experimental com preservacao da V1","progresso":"V1 aplicada fisicamente; reprovada esteticamente 5,5/10 pelo proprietario","decisoes":"Preservar folha V1 e todas as evidencias","alteracoes":"Nenhuma nesta transicao","testes":"Diagnostico computado direcionado via CDP","df3":"Descontinuado","bloqueios":"Aceite V2 pendente","evidencias":"test-evidence/NEO-01.2-7942b2e2-4651-478e-ab07-f223aebbebc6","proxima":"Mapear cascata efetiva e refinar V2"}
+
+## PROT-CKP-01 NEO-01.3 — 2026-12-28T07:49:10.373Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V2 experimental com preservacao da V1","progresso":"V2 e executor preparados; CDP validado no telefone e V1 restaurada","decisoes":"V1 5,5/10 reprovada; preservar folha e evidencias. Corrigir pintura localizada e validar 16 propriedades computadas","alteracoes":"Somente financeiro-v2.css, executor experimental e MDs","testes":"Sintaxe Node; 22 regras CSSOM; 16 checagens computadas; geometria preservada; V1 restaurada","df3":"Descontinuado","bloqueios":"Aceite estetico e exportacao comparativa pelo operador pendentes","evidencias":"test-evidence/NEO-01.3-cdp-e6391835054e4e59b047085dde11aa09","proxima":"Operador aplica V2 e exporta V1/V2 em Downloads para aceite"}
+
+## PROT-CKP-01 NEO-01.3 — 2026-12-28T07:50:19.242Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V2 experimental com preservacao da V1","progresso":"Operador inicia comparacao V1/V2","decisoes":"Somente Financeiro Mobile do pacote test; V1 e evidencias preservadas","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport e verificacao de CSS computado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.3-82e68af508164862b7e530c62ece4475","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.3 — 2026-12-28T07:50:25.249Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V2 experimental com preservacao da V1","progresso":"Comparativo V1/V2 gravado e verificado; V2 ativa; aceite estetico pendente","decisoes":"Somente Financeiro Mobile do pacote test; V1 e evidencias preservadas","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport e verificacao de CSS computado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.3-82e68af508164862b7e530c62ece4475; C:\\Users\\DELL\\Downloads\\NEO-01.3-Financeiro-V1-V2-82e68af508164862b7e530c62ece4475.zip","proxima":"Revisar evidencias e decidir aceite estetico"}
+
+## PROT-CKP-01 NEO-01.3 — 2026-12-28T07:54:19.863Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento V3 experimental, preservando V2","progresso":"Comparacao V1/V2 preservada e hash V2 conferido","decisoes":"Somente pintura do Financeiro inicial Mobile; preservar VIS-02 e Comprovantes","alteracoes":"Nenhuma nesta transicao","testes":"Investigacao direcionada e contraste CDP previstos","df3":"Descontinuado","bloqueios":"Aceite estetico V3 pendente","evidencias":"test-evidence/NEO-01.3-82e68af508164862b7e530c62ece4475","proxima":"Refinar V3 isolada e verificar CDP"}
+
+## PROT-CKP-01 NEO-01.4 — 2026-12-28T07:54:20.353Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento V3 experimental, preservando V2","progresso":"Comparacao V1/V2 preservada e hash V2 conferido","decisoes":"Somente pintura do Financeiro inicial Mobile; preservar VIS-02 e Comprovantes","alteracoes":"Nenhuma nesta transicao","testes":"Investigacao direcionada e contraste CDP previstos","df3":"Descontinuado","bloqueios":"Aceite estetico V3 pendente","evidencias":"test-evidence/NEO-01.3-82e68af508164862b7e530c62ece4475","proxima":"Refinar V3 isolada e verificar CDP"}
+
+## PROT-CKP-01 NEO-01.4 — 2026-12-28T07:57:26.979Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento V3 experimental, preservando V2","progresso":"V3 experimental validada em CDP; V2 restaurada","decisoes":"Separar cascata rosa/menta e retirar segunda moldura. V1/V2 com hashes preservados; somente pintura Financeiro Mobile","alteracoes":"Folha V3, executor experimental e MDs","testes":"Sintaxe; 27 regras CSSOM, 23 checagens computadas, 12 pares de contraste; geometria, texto e rolagem preservados","df3":"Descontinuado","bloqueios":"Aceite estetico e exportacao comparativa pendentes do operador","evidencias":"test-evidence/NEO-01.4-cdp-d974969f15064adc8e804bac659f8545","proxima":"Operador aplica V3 e exporta V2/V3 em Downloads para avaliacao"}
+
+## PROT-CKP-01 NEO-01.4 — 2026-12-28T07:59:01.471Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento V3 experimental, preservando V2","progresso":"Operador inicia comparacao V2/V3","decisoes":"Somente Financeiro inicial do pacote test; preservar V1, V2 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; verificacao CDP de estilo, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.4-6b35a5521ba34b89bf74fa87c4260c8b","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.4 — 2026-12-28T07:59:06.956Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento V3 experimental, preservando V2","progresso":"Comparativo V2/V3 gravado e verificado; V3 ativa; aceite estetico pendente","decisoes":"Somente Financeiro inicial do pacote test; preservar V1, V2 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; verificacao CDP de estilo, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.4-6b35a5521ba34b89bf74fa87c4260c8b; C:\\Users\\DELL\\Downloads\\NEO-01.4-Financeiro-V2-V3-6b35a5521ba34b89bf74fa87c4260c8b.zip","proxima":"Revisar comparativo ou diagnosticar bloqueio; nao promover para producao"}
+
+## PROT-CKP-01 NEO-01.4 — 2026-12-28T08:06:50.057Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento experimental V4 sem promover a producao","progresso":"V3 aplicada; checkpoint 120 e comparativo V2/V3 preservados","decisoes":"Preservar V1/V2/V3, rosa de atraso, geometria, VIS-02 e Comprovantes","alteracoes":"Nenhuma nesta transicao","testes":"Somente CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"test-evidence/NEO-01.4-6b35a5521ba34b89bf74fa87c4260c8b","proxima":"Investigar e validar V4 experimental"}
+
+## PROT-CKP-01 NEO-01.5 — 2026-12-28T08:06:50.210Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento experimental V4 sem promover a producao","progresso":"V3 aplicada; checkpoint 120 e comparativo V2/V3 preservados","decisoes":"Preservar V1/V2/V3, rosa de atraso, geometria, VIS-02 e Comprovantes","alteracoes":"Nenhuma nesta transicao","testes":"Somente CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"test-evidence/NEO-01.4-6b35a5521ba34b89bf74fa87c4260c8b","proxima":"Investigar e validar V4 experimental"}
+
+## PROT-CKP-01 NEO-01.5 — 2026-12-28T08:11:15.188Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento experimental V4 sem promover a producao","progresso":"V4 experimental implementada e validada no CDP; V3 restaurada","decisoes":"Preservar cores principais, rosa, geometria, dados, Comprovantes e VIS-02. V1/V2/V3 confirmadas por SHA-256","alteracoes":"Folha V4, executor experimental e MDs","testes":"Sintaxe; 30 regras CSSOM, contrato computado e 15 pares de contraste, geometria e rolagem preservadas","df3":"Descontinuado","bloqueios":"Comparativo e aceite estetico do operador pendentes","evidencias":"test-evidence/NEO-01.5-cdp-f7559b73fa4f4c3f8660f1e71959616d","proxima":"Operador libera Experimentar e exporta V3/V4 em Downloads"}
+
+## PROT-CKP-01 NEO-01.5 — 2026-12-28T08:12:43.154Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento experimental V4 sem promover a producao","progresso":"Operador inicia comparacao V3/V4","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1, V2, V3 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; verificacao CDP de pintura, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.5-571602fc9bf04875b461a4eb3492cbc3","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.5 — 2026-12-28T08:12:49.723Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou refinamento experimental V4 sem promover a producao","progresso":"Comparativo V3/V4 gravado e verificado; V4 ativa; aceite estetico pendente","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1, V2, V3 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; verificacao CDP de pintura, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.5-571602fc9bf04875b461a4eb3492cbc3; C:\\Users\\DELL\\Downloads\\NEO-01.5-Financeiro-V3-V4-571602fc9bf04875b461a4eb3492cbc3.zip","proxima":"Revisar comparativo, sem promover para producao"}
+
+## PROT-CKP-01 NEO-01.5 — 2026-12-28T08:27:05.798Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou refinamento experimental V5","progresso":"Comparativo V4 preservado","decisoes":"Somente pintura do Financeiro; largura visual do cabecalho autorizada","alteracoes":"Nenhuma nesta transicao","testes":"Apenas CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"test-evidence/NEO-01.5-571602fc9bf04875b461a4eb3492cbc3","proxima":"Implementar V5 isolada"}
+
+## PROT-CKP-01 NEO-01.6 — 2026-12-28T08:27:06.083Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou refinamento experimental V5","progresso":"Comparativo V4 preservado","decisoes":"Somente pintura do Financeiro; largura visual do cabecalho autorizada","alteracoes":"Nenhuma nesta transicao","testes":"Apenas CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"test-evidence/NEO-01.5-571602fc9bf04875b461a4eb3492cbc3","proxima":"Implementar V5 isolada"}
+
+## PROT-CKP-01 NEO-01.6 — 2026-12-28T08:31:10.611Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou refinamento experimental V5","progresso":"V5 validada via CDP; V4 restaurada","decisoes":"78% de pintura centralizada; sem mudar areas de toque; V1-V4 com hashes preservados","alteracoes":"Folha V5, executor experimental e MDs","testes":"39 regras, 15 pares de contraste, geometria e rolagem preservadas, titulos e reticencias conferidos","df3":"Descontinuado","bloqueios":"Comparativo do operador e aceite estetico pendentes","evidencias":"test-evidence/NEO-01.6-cdp-4c0199ba86f6420f87bdf7cab14332c4","proxima":"Operador exporta V4/V5 em Downloads"}
+
+## PROT-CKP-01 NEO-01.6 — 2026-12-28T08:32:27.333Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou refinamento experimental V5","progresso":"Operador inicia comparacao V4/V5","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V4 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; estilo, contraste, geometria e titulos","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.6-a304a5dec465459d9e7e2b8eb37a24c2","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.6 — 2026-12-28T08:32:33.455Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou refinamento experimental V5","progresso":"Comparativo V4/V5 gravado e verificado; V5 ativa; aceite estetico pendente","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V4 e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; estilo, contraste, geometria e titulos","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.6-a304a5dec465459d9e7e2b8eb37a24c2; C:\\Users\\DELL\\Downloads\\NEO-01.6-Financeiro-V4-V5-a304a5dec465459d9e7e2b8eb37a24c2.zip","proxima":"Revisar comparativo, sem promover para producao"}
+
+## PROT-CKP-01 NEO-01.6 — 2026-12-28T08:37:41.358Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V6","progresso":"V5 diverge na captura apesar do calculo de centralizacao","decisoes":"Preservar V1-V5; medir pintura real","alteracoes":"Nenhuma","testes":"CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.6-a304a5dec465459d9e7e2b8eb37a24c2","proxima":"Corrigir faixa e barras"}
+
+## PROT-CKP-01 NEO-01.7 — 2026-12-28T08:37:41.691Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V6","progresso":"V5 diverge na captura apesar do calculo de centralizacao","decisoes":"Preservar V1-V5; medir pintura real","alteracoes":"Nenhuma","testes":"CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.6-a304a5dec465459d9e7e2b8eb37a24c2","proxima":"Corrigir faixa e barras"}
+
+## PROT-CKP-01 NEO-01.7 — 2026-12-28T08:42:42.224Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V6","progresso":"V6 validada por CDP e pixels; V5 restaurada","decisoes":"V5 50,39% e -80px; V6 77,73% e +0,36px sem corte lateral medido. Trilho 10px e controle externo preservados","alteracoes":"CSS V6 e executor experimental, sem producao","testes":"CSSOM, geometria, rolagem e 15 pares de contraste","df3":"Descontinuado","bloqueios":"Aceite e exportacao pelo operador pendentes","evidencias":"test-evidence/NEO-01.7-cdp-fdfd13d52b904378b43906f528b7945d","proxima":"Comparar V5/V6 no aparelho de testes e exportar ZIP"}
+
+## PROT-CKP-01 NEO-01.7 — 2026-12-28T08:44:12.958Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V6","progresso":"Operador inicia comparacao V5/V6","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V5, Comprovantes e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport, pintura por diferenca de pixels e contraste CDP","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.7-f7f27e44ead44c7da085e561d4de4ba1","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.7 — 2026-12-28T08:44:26.414Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V6","progresso":"Comparativo V5/V6 gravado e verificado; V6 ativa; aceite estetico pendente","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V5, Comprovantes e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport, pintura por diferenca de pixels e contraste CDP","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.7-f7f27e44ead44c7da085e561d4de4ba1; C:\\Users\\DELL\\Downloads\\NEO-01.7-Financeiro-V5-V6-f7f27e44ead44c7da085e561d4de4ba1.zip","proxima":"Revisar comparativo, sem promover para producao"}
+
+## PROT-CKP-01 NEO-01.7 — 2026-12-28T08:51:37.768Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V7","progresso":"Comparativo V6 preservado","decisoes":"Preservar V1-V6 e cabecalho","alteracoes":"Nenhuma nesta transicao","testes":"Somente verificacao CDP direcionada","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.7-f7f27e44ead44c7da085e561d4de4ba1","proxima":"Refinar pintura V7"}
+
+## PROT-CKP-01 NEO-01.8 — 2026-12-28T08:51:37.959Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V7","progresso":"Comparativo V6 preservado","decisoes":"Preservar V1-V6 e cabecalho","alteracoes":"Nenhuma nesta transicao","testes":"Somente verificacao CDP direcionada","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.7-f7f27e44ead44c7da085e561d4de4ba1","proxima":"Refinar pintura V7"}
+
+## PROT-CKP-01 NEO-01.8 — 2026-12-28T08:59:59.903Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V7","progresso":"V7 validada por CDP e pixels; V6 restaurada","decisoes":"Cursor 1,07 para 6,76px pintados; delta RGB 3 para zero no recorte; V1-V6 preservadas","alteracoes":"CSS V7, executor experimental e MDs","testes":"CSSOM, contraste, geometria e captura direcionada","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"test-evidence/NEO-01.8-cdp-8b5685b24d214200a14b2b8199f6d8ba","proxima":"Operador exporta V6/V7 em Downloads"}
+
+## PROT-CKP-01 NEO-01.8 — 2026-12-28T09:02:55.854Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V7","progresso":"Operador inicia comparacao V6/V7","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V6, Comprovantes e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; medicao por pixels, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.8-bee5d37bce0845ceb68967c52900a6e5","proxima":"Liberar Experimentar e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.8 — 2026-12-28T09:03:06.184Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario solicitou V7","progresso":"Comparativo V6/V7 gravado e verificado; V7 ativa; aceite estetico pendente","decisoes":"Somente Financeiro inicial Mobile do app test; preservar V1-V6, Comprovantes e VIS-02","alteracoes":"Nenhuma de producao","testes":"Capturas no mesmo viewport; medicao por pixels, contraste e geometria","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.8-bee5d37bce0845ceb68967c52900a6e5; C:\\Users\\DELL\\Downloads\\NEO-01.8-Financeiro-V6-V7-bee5d37bce0845ceb68967c52900a6e5.zip","proxima":"Revisar comparativo, sem promover para producao"}
+
+## PROT-CKP-01 NEO-01.8 — 2026-12-28T09:28:31.614Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Comparativo V7 preservado","decisoes":"Preservar V1-V7 e demais componentes","alteracoes":"Nenhuma nesta transicao","testes":"CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.8-bee5d37bce0845ceb68967c52900a6e5","proxima":"Implementar V8 isolada"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T09:28:32.064Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Comparativo V7 preservado","decisoes":"Preservar V1-V7 e demais componentes","alteracoes":"Nenhuma nesta transicao","testes":"CDP direcionado","df3":"Descontinuado","bloqueios":"Aceite pendente","evidencias":"test-evidence/NEO-01.8-bee5d37bce0845ceb68967c52900a6e5","proxima":"Implementar V8 isolada"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T09:34:56.623Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Validacao V8 recuperada; inicio do comparativo","decisoes":"Preservar V1-V7; indicador alvo 4px; somente Financeiro Mobile test","alteracoes":"CSS e executor experimentais existentes","testes":"CDP direcionado e captura comparativa","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a","proxima":"Aplicar V8 e exportar comparativo"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T09:35:09.433Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Comparativo V7/V8 exportado; V8 ativa","decisoes":"Preservar V1-V7; indicador alvo 4px; somente Financeiro Mobile test","alteracoes":"CSS e executor experimentais existentes","testes":"CDP direcionado e captura comparativa","df3":"Descontinuado","bloqueios":"Aceite estetico pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a; C:\\Users\\DELL\\Downloads\\NEO-01.9-Financeiro-V7-V8-b4a7e0d631df499cbef2c3270f9d2e9a.zip","proxima":"Avaliar capturas e documentar resultado"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T09:47:18.636Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"V8 experimental avaliada","decisoes":"Proprietario autorizou refinamento V9","alteracoes":"Nenhuma nova alteracao","testes":"Evidencias V8 preservadas","df3":"Descontinuado","bloqueios":"Documentacao V8 pendente","evidencias":"Comparativo V7-V8 existente","proxima":"Documentar V8 e preparar V9"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T09:57:44.697Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"V8 experimental preservada. V9 autorizada e ainda nao implementada.","decisoes":"NEO-01.10 V9: indicador vertical visivel de 3px, preservar area de interacao de 10px, reduzir largura do Extrato em 10%, manter altura e suavizar relevo dos quatro campos internos. Preservar demais componentes.","alteracoes":"Nenhuma alteracao adicional no codigo.","testes":"Comparativo V7/V8 preservado. V9 sem testes.","df3":"Descontinuado","bloqueios":"Falha operacional do ChatGPT na leitura do ZIP e preparacao do script. Documentacao V8 pendente.","evidencias":"ZIP NEO-01.10-PREPARACAO-20261228-054339.zip em Downloads. Integridade 11/11. Eventos GUARD 180 e 181 preservados.","proxima":"Retomar em nova conversa. Ler integralmente documentos e executor do ZIP. Regularizar GUARD. Documentar V8. Implementar e validar V9 exclusivamente via PowerShell, ADB Wi-Fi e CDP. Sem Codex, build, reinstalacao, commit, push ou publicacao. Nao repetir coleta."}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T10:36:11.378Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Retomada documental da V8 para V9","decisoes":"Indicador visivel 3px; area interativa 10px; Extrato 10% mais estreito; altura preservada. Somente dois ajustes autorizados.","alteracoes":"Nenhuma","testes":"Evidencias anteriores preservadas","df3":"Descontinuado","bloqueios":"Revisao GUARD pendente; documentacao V8 pendente; aceite v1.1 a confirmar","evidencias":"test-evidence/NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a","proxima":"Regularizar revisao e implementar V9 experimental isolada"}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T10:40:31.732Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou V8, tres correcoes localizadas","progresso":"Preparacao V9. Executor e CSS V8 recuperados. Integridade GUARD 6/6.","decisoes":"V9 autorizada: trilho e cursor visiveis de 3px; area interativa de 10px; Extrato com 70% da largura V8 e altura preservada. Proprietario autorizou homologacao GUARD v1.1.","alteracoes":"Nenhuma alteracao visual realizada.","testes":"Validacao V8 recuperada. Integridade GUARD 6/6. REV03 aprovada.","df3":"Descontinuado","bloqueios":"Registro formal GUARD v1.1, revisao operacional e documentacao V8 pendentes. REV01 falhou por politica PowerShell. REV02 falhou por transmissao JSON.","evidencias":"Evento GUARD 183 e evidencias NEO-01.9 preservados.","proxima":"Regularizar GUARD e implementar V9 experimental isolada, preservando V1-V8."}
+
+## PROT-CKP-01 NEO-01.9 — 2026-12-28T10:40:58.967Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Transicao para V9 autorizada pelo proprietario.","progresso":"V8 preservada. Checkpoint 184 confirmado.","decisoes":"Preservar V8 e evidencias anteriores.","alteracoes":"Nenhuma alteracao visual.","testes":"Validacao V8 recuperada.","df3":"Descontinuado","bloqueios":"Documentacao V8 pendente.","evidencias":"Eventos 183 e 184.","proxima":"Retomar como NEO-01.10."}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:40:59.077Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Preparacao experimental concluida.","decisoes":"Trilho e cursor 3px; interacao 10px; Extrato 70% da largura V8; altura preservada.","alteracoes":"Nenhuma alteracao visual.","testes":"Evidencias anteriores preservadas.","df3":"Descontinuado","bloqueios":"Revisao operacional e documentacao V8 pendentes.","evidencias":"Checkpoint 184 e validacao V8.","proxima":"Revisar fontes e implementar V9 isolada."}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:43:18.951Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Documentacao V8 e aceite autorizado GUARD v1.1 registrados","decisoes":"V9: cursor/trilho 3px, area 10px, Extrato 70%","alteracoes":"Documentacao nao protegida","testes":"Hash V8 e evidencia anterior conferidos","df3":"Descontinuado","bloqueios":"Validacao fisica pelo operador","evidencias":"test-evidence/NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a","proxima":"Revisar e liberar Implementar"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:44:45.462Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"V9 preparada para verificacao do operador; validacao fisica ainda nao realizada","decisoes":"V8 recuperada; aceite GUARD v1.1 registrado; largura Extrato visual por transform e trilho 3px exigem medicao","alteracoes":"CSS V9 e executor experimental; sem producao","testes":"node --check; CHECK/E2E nao executados","df3":"Descontinuado","bloqueios":"Medicao visual e funcional da V9 ainda nao comprovadas; possivel recorte da barra","evidencias":"test-evidence/NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a","proxima":"Operador validar CDP; bloquear aceite se qualquer criterio falhar"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:49:01.663Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Complementacao V9 preparada; validacao CDP reservada ao operador","decisoes":"Extrato por flex-basis 70% e reserva simetrica; trilho e cursor 3px","alteracoes":"CSS V9, executor experimental e MDs nao protegidos","testes":"node --check e SHA-256 V8 conferidos; sem CHECK/E2E","df3":"Descontinuado","bloqueios":"Pintura, reversao e geometria fisicas pendentes; aceite estetico nao declarado","evidencias":"test-evidence/NEO-01.9-b4a7e0d631df499cbef2c3270f9d2e9a","proxima":"Operador executa validar-v9 e interpreta evidencias"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:50:12.158Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Operador inicia validacao CDP V9","decisoes":"Somente Financeiro Mobile do pacote test; restaurar V8 ao terminar","alteracoes":"Nenhuma de producao","testes":"CSSOM, pixels, geometria, contraste, conteudo e reversao","df3":"Descontinuado","bloqueios":"Homologacao visual pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.10-7b03d395-aa9a-48da-8bd3-0f683b8cf3e8","proxima":"Liberar Experimentar e validar V9"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:50:18.278Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Bloqueado: Validacao falhou (exit 1); consulte validacao.txt.","decisoes":"Somente Financeiro Mobile do pacote test; restaurar V8 ao terminar","alteracoes":"Nenhuma de producao","testes":"CSSOM, pixels, geometria, contraste, conteudo e reversao","df3":"Descontinuado","bloqueios":"Bloqueado: Validacao falhou (exit 1); consulte validacao.txt.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.10-7b03d395-aa9a-48da-8bd3-0f683b8cf3e8","proxima":"Interpretar evidencias antes de qualquer aceite"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:55:52.619Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"REV03 implementada estaticamente; testes CSSOM preparados","decisoes":"Somente V9 no seletor Extrato; fatores .7 e .15 restritos; reversao anterior nao comprovada","alteracoes":"Executor experimental e MDs","testes":"node --check aprovado; tentativa CDP expirou; casos positivos e negativos pendentes operador","df3":"Descontinuado","bloqueios":"Conexao CDP indisponivel na tentativa; V9 nao homologada","evidencias":"test-evidence/NEO-01.10-7b03d395-aa9a-48da-8bd3-0f683b8cf3e8; test-evidence/NEO-01.10-REV03-441affc41cb54c5594bb8779bfa585e1","proxima":"Operador executa contrato-v9 e validar-v9, preservando resultados"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:57:01.724Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Operador inicia reteste REV03","decisoes":"Contrato CSS primeiro; somente app test; preservar V1-V8","alteracoes":"Nenhuma de producao","testes":"Casos CSSOM positivos e negativos; depois V9 direcionada","df3":"Descontinuado","bloqueios":"Aceite visual pendente","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.10-REV03-7a827f3a-86c9-4969-8728-036375faa107","proxima":"Liberar Experimentar e validar contrato"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T10:57:04.407Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario autorizou implementar V9.","progresso":"Bloqueado: contrato-v9 falhou (exit 1); consulte contrato.json.","decisoes":"Contrato CSS primeiro; somente app test; preservar V1-V8","alteracoes":"Nenhuma de producao","testes":"Casos CSSOM positivos e negativos; depois V9 direcionada","df3":"Descontinuado","bloqueios":"Bloqueado: contrato-v9 falhou (exit 1); consulte contrato.json.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\NEO-01.10-REV03-7a827f3a-86c9-4969-8728-036375faa107","proxima":"Interpretar evidencias antes de qualquer aceite"}
+
+## PROT-CKP-01 NEO-01.10 — 2026-12-28T11:58:29.154Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Mobile - Financeiro - CHECK-NEO-01","autorizacao":"Proprietario determinou priorizar a regularizacao dos padroes e registros.","progresso":"Experimento V9 interrompido. V8 escolhida pelo proprietario.","decisoes":"Preservar V8, trilho e cursor de 10px e ajuste visual do Extrato para 70%.","alteracoes":"Nenhuma alteracao adicional no aplicativo nesta etapa.","testes":"Aceite visual informado pelo proprietario; consolidacao persistente e verificacoes pendentes.","df3":"Descontinuado por determinacao do proprietario.","bloqueios":"Regularizacao normativa prioritaria. NEO-01.10 pausada sem encerramento.","evidencias":"Preservar evidencias existentes e coleta CHECK-GOV-20261228-075527396.zip.","proxima":"GOV-01: regularizar governanca, GUARD, checkpoint, Git e GitHub."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T11:59:58.459Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.1 concluida. NEO-01.10 pausada.","decisoes":"Evolucao incremental do GUARD, governanca tecnica, checkpoint integrado e descontinuacao do DF3.","alteracoes":"Nenhuma alteracao no aplicativo.","testes":"Pausa anterior e persistencia confirmadas.","df3":"Descontinuado. Historico preservado.","bloqueios":"Migracao normativa controlada pendente.","evidencias":"Evento 000000205.json e coleta CHECK-GOV-20261228-075527396.zip.","proxima":"Implementar e validar atualizacao normativa controlada."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:03:47.368Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.2 aprovada. Restricao lockHash confirmada nas linhas 24-27.","decisoes":"Preservar seguranca, autonomia tecnica, checkpoint integrado e descontinuacao DF3. Incorporar calibracao continua contra bloqueios indevidos, sem regressao.","alteracoes":"Nenhuma alteracao no aplicativo ou manifesto nesta etapa.","testes":"Abertura GOV-01 e consulta da restricao lockHash confirmadas.","df3":"Descontinuado; historico preservado.","bloqueios":"Transicao normativa controlada pendente.","evidencias":"Eventos 000000205.json e 000000206.json; consulta das linhas 24-27.","proxima":"Implementar e validar atualizacao normativa e calibracao continua."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:26:13.051Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.1: candidato preparado e testes originais aprovados.","decisoes":"Migrar somente o mecanismo do GUARD e seu manifesto.","alteracoes":"Backup e candidato isolado preparados.","testes":"Suite original e suite do candidato executadas sem falhas.","df3":"Descontinuado; historico preservado.","bloqueios":"Atualizacao documental posterior pendente.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\GOV-01.4.1-20261228-082605536","proxima":"Executar migracao normativa autorizada."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:26:17.968Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.1: mecanismo de migracao instalado e verificado.","decisoes":"Preservar historico, protecoes e autorizacoes.","alteracoes":"scripts/prot-guard.cjs e manifesto de integridade.","testes":"Suites original, candidata e pos-migracao sem falhas.","df3":"Descontinuado; historico preservado.","bloqueios":"Formalizacao normativa e sincronizacao Git pendentes.","evidencias":"C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\GOV-01.4.1-20261228-082605536; C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\PROT-GUARD-01-controle\\000000213.json","proxima":"GOV-01.4.2: calibracao continua."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:28:38.781Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.2: diretriz GUARD-CAL-01 registrada.","decisoes":"GUARD-CAL-01: calibracao continua. Identificar a causa exata de cada bloqueio inesperado. Distinguir bloqueio legitimo, falso positivo e limitacao estrutural. Preservar bloqueios legitimos. Corrigir definitivamente bloqueios indevidos. Testar casos permitidos e proibidos. Preservar testes e evidencias anteriores. Registrar causa, correcao e resultado. Nao contornar protecoes nem ampliar autorizacoes. Integrar a correcao aos documentos oficiais.","alteracoes":"Registro de decisao no checkpoint.","testes":"Integridade da migracao anterior confirmada.","df3":"Descontinuado; historico preservado.","bloqueios":"Incorporacao aos documentos protegidos pendente.","evidencias":"Eventos 000000213.json e 000000214.json.","proxima":"Formalizar GUARD-CAL-01 nos documentos normativos."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:31:13.595Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.2: candidato de calibracao preparado.","decisoes":"Formalizar GUARD-CAL-01 sem enfraquecer protecoes.","alteracoes":"Candidato isolado e backup verificado.","testes":"Suite original executada no candidato sem falhas.","df3":"Descontinuado; historico preservado.","bloqueios":"Migracao normativa ainda pendente.","evidencias":"test-evidence/GOV-01.4.2-20261228-083109260","proxima":"MigrarPadrao com calibracao."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:31:22.045Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.2: GUARD-CAL-01 formalizado e verificado.","decisoes":"Calibracao continua obrigatoria, sem regressao de protecoes.","alteracoes":"GUARD, manifesto e PROT-GUARD-01.md.","testes":"Suites candidata e instalada sem falhas; historico e fontes preservados.","df3":"Descontinuado; historico preservado.","bloqueios":"Governanca, checkpoint integrado e sincronizacao Git pendentes.","evidencias":"test-evidence/GOV-01.4.2-20261228-083109260; C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\PROT-GUARD-01-controle\\000000219.json","proxima":"GOV-01.4.3: governanca e autonomia tecnica."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:37:20.055Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.3: candidato de governanca preparado.","decisoes":"Formalizar responsabilidades e autonomia tecnica.","alteracoes":"Candidato isolado e backup verificado.","testes":"Suite original aprovada no candidato.","df3":"Descontinuado; historico preservado.","bloqueios":"Migracao normativa pendente.","evidencias":"test-evidence/GOV-01.4.3-20261228-083716712","proxima":"MigrarPadrao com governanca."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:37:24.232Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.3: GUARD-GOV-01 formalizado e verificado.","decisoes":"Gestor define estrategia; ChatGPT responde tecnicamente; Codex analisa e implementa; PowerShell executa. Autonomia tecnica dentro do escopo autorizado.","alteracoes":"GUARD, manifesto e PROT-GUARD-01.md.","testes":"Suites candidata e instalada aprovadas; calibracao e historico preservados.","df3":"Descontinuado; historico preservado.","bloqueios":"Checkpoint integrado, consolidacao normativa e sincronizacao Git pendentes.","evidencias":"test-evidence/GOV-01.4.3-20261228-083716712; C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\PROT-GUARD-01-controle\\000000224.json","proxima":"GOV-01.4.4: checkpoint integrado e descontinuacao formal do DF3."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:41:11.732Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.4: candidato de checkpoint preparado.","decisoes":"Descontinuar DF3 e integrar checkpoint.","alteracoes":"Candidato isolado e backup verificado.","testes":"Suite atualizada aprovada no candidato.","df3":"Descontinuado; historico preservado.","bloqueios":"Migracao normativa pendente.","evidencias":"test-evidence/GOV-01.4.4-20261228-084108085","proxima":"MigrarPadrao com checkpoint integrado."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:41:17.352Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.4.4: GUARD-CKP-02 formalizado e verificado.","decisoes":"DF3 descontinuado; checkpoint integrado; Git e GitHub sujeitos a autorizacao.","alteracoes":"GUARD, testes, manifesto e PROT-GUARD-01.md.","testes":"Suites candidata e instalada aprovadas; calibracao e historico preservados.","bloqueios":"Homologacao integral, consolidacao normativa e sincronizacao Git pendentes.","evidencias":"test-evidence/GOV-01.4.4-20261228-084108085; C:\\Users\\DELL\\Documents\\Check-V1\\test-evidence\\PROT-GUARD-01-controle\\000000229.json","proxima":"GOV-01: homologacao integral."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T12:43:09.074Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01: suite oficial e integridade homologadas.","decisoes":"Preservar governanca, calibracao e checkpoint integrado.","alteracoes":"Somente evidencias e checkpoint.","testes":"25/25 testes oficiais; zero falhas; manifesto e sintaxe aprovados.","bloqueios":"Consolidacao normativa e sincronizacao Git pendentes.","evidencias":"test-evidence/GOV-01-HOM-20261228-084304931","proxima":"GOV-01: consolidacao dos MDs."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-28T22:58:18.876Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"Homologacao integral concluida. Retomada CKP-369.","decisoes":"Preservar etapas aprovadas e consolidar normativos.","alteracoes":"Renovacao do checkpoint e exportacao de fontes.","testes":"25/25 aprovados; checkpoint 231 sem DF3 confirmado.","bloqueios":"Commit e push pendentes de autorizacao.","evidencias":"test-evidence/GOV-01-HOM-20261228-084304931; evento 231.","proxima":"GOV-01: consolidacao dos MDs."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:07:48.768Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.6: candidato validado.","decisoes":"Autonomia tecnica por escopo autorizado.","alteracoes":"Candidato de consolidacao normativa.","testes":"25/25 testes do candidato aprovados.","bloqueios":"Nenhum para migracao autorizada.","evidencias":"test-evidence/GOV-01.6-20261228-200742761","proxima":"Migracao controlada GOV-01.6."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:07:55.067Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.6: consolidacao normativa instalada e validada.","decisoes":"Autonomia tecnica por escopo autorizado.","alteracoes":"AGENTS, normativos GUARD, codigo e manifesto.","testes":"25/25 candidato e 25/25 instalado; historico preservado.","bloqueios":"Consolidacao dos registros complementares e Git pendentes.","evidencias":"test-evidence/GOV-01.6-20261228-200742761","proxima":"GOV-01: consolidar registros complementares."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:11:50.056Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01.6 aprovada; registros complementares.","decisoes":"Autonomia tecnica por escopo e preservacao normativa.","alteracoes":"Preparacao dos registros complementares.","testes":"25/25 candidato e 25/25 instalado.","bloqueios":"Commit e push dependem de autorizacao.","evidencias":"test-evidence/GOV-01.6-20261228-200742761; eventos 236 e 237.","proxima":"Consolidar registros complementares."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:11:50.651Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Regularizacao dos padroes determinada pelo proprietario.","progresso":"GOV-01: registros complementares consolidados.","decisoes":"Autonomia tecnica por escopo e preservacao normativa.","alteracoes":"DECISOES_TECNICAS.md e FUT-IA-01.md.","testes":"Historico preservado byte a byte; registros confirmados.","bloqueios":"Commit e push dependem de autorizacao.","evidencias":"test-evidence/GOV-01-REGISTROS-20261228-201149772","proxima":"GOV-01: commit seletivo mediante autorizacao."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:15:17.555Z
+{"tipo":"Pausar","status":"Pausada","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Consolidacao e registros aprovados.","decisoes":"Commit seletivo e push autorizados.","alteracoes":"Atualizacao oficial das permissoes.","testes":"50/50 execucoes aprovadas; auditoria Git concluida.","bloqueios":"Deploy permanece proibido.","evidencias":"Checkpoint 241 e auditoria pre-commit.","proxima":"Commit seletivo da governanca."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:15:17.672Z
+{"tipo":"RETOMADA","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Consolidacao e registros aprovados.","decisoes":"Commit seletivo e push autorizados.","alteracoes":"Atualizacao oficial das permissoes.","testes":"50/50 execucoes aprovadas; auditoria Git concluida.","bloqueios":"Deploy permanece proibido.","evidencias":"Checkpoint 241 e auditoria pre-commit.","proxima":"Commit seletivo da governanca."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:48:45.947Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Permissoes confirmadas; commit seletivo REV02.","decisoes":"Versionar somente sete arquivos normativos.","alteracoes":"Corrigida recursao PowerShell Git/ git.","testes":"25/25 candidato e 25/25 instalado.","bloqueios":"Documentos historicos mistos fora deste commit.","evidencias":"test-evidence/GOV-01-GIT-REV02-20261228-204842196","proxima":"Commit e push normativos."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:50:02.854Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV03: corrigir conversao de bytes no index.","decisoes":"Preservar bytes originais e escopo seletivo.","alteracoes":"RFP-005 corrigido; RFP-006 identificado.","testes":"25/25 candidato e 25/25 instalado.","bloqueios":"Deploy proibido; documentos mistos preservados.","evidencias":"test-evidence/GOV-01-GIT-REV03-20261228-205000975","proxima":"Preparar blobs sem filtros e validar."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:51:32.670Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV04: causa CRLF confirmada.","decisoes":"Preservar bytes dos arquivos protegidos.","alteracoes":"Preparar atributos Git e RFP-01.","testes":"Diff convencional EXIT2; CRLF EXIT0.","bloqueios":"Deploy proibido.","evidencias":"Diagnostico REV04; index original preservado.","proxima":"Formalizar protecao Git e registro de falhas."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:51:34.056Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Protecao Git e RFP-01 gravados.","decisoes":"Preservar bytes dos arquivos protegidos.","alteracoes":".gitattributes e docs/RFP-01.md.","testes":"Sete atributos -text e hashes preservados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV05-20261228-205132512","proxima":"Validar checkout isolado e concluir commit seletivo."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:52:18.395Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV05 aprovada; RFP-01 gravado.","decisoes":"Validar checkout antes do commit.","alteracoes":"Protecao Git e sete registros RFP.","testes":"25/25 candidato; 25/25 instalado; hashes preservados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV06-20261228-205216768; checkpoint 253.","proxima":"Validar nove arquivos e checkout isolado."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:54:29.886Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV06 bloqueada; reincidencia RFP-006.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV07-20261228-205428736","proxima":"Registrar RFP-008 e preparar commit."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:54:30.227Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-008 gravado.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV07-20261228-205428736","proxima":"Preparar blobs explicitos e validar checkout."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:55:09.576Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV06 bloqueada; reincidencia RFP-006.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV07-20261228-205508319","proxima":"Registrar RFP-008 e preparar commit."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:55:10.187Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-008 gravado.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV07-20261228-205508319","proxima":"Preparar blobs explicitos e validar checkout."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:56:57.256Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"REV06 bloqueada; reincidencia RFP-006.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV08-20261228-205654529","proxima":"Registrar RFP-008 e preparar commit."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:56:58.658Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-008 gravado.","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"REV03: sete blobs preservados; REV05: atributos aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV08-20261228-205654529","proxima":"Preparar blobs explicitos e validar checkout."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:57:07.392Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Commit confirmado: a562b9be5915bb6fe29ca1f8f63fa702144e3500","decisoes":"Combinar atributos -text e blobs explicitos.","alteracoes":"Registrar reincidencia e corrigir staging.","testes":"Sete blobs e sete hashes de checkout aprovados.","bloqueios":"Deploy proibido.","evidencias":"test-evidence/GOV-01-GIT-REV08-20261228-205654529","proxima":"Push autorizado."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:58:46.242Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-PRE-01 autorizado.","decisoes":"Prevenir reincidencias antes da entrega.","alteracoes":"Nucleo inicial e testes preventivos.","testes":"Seis casos aprovados em ambiente isolado.","bloqueios":"REV08 suspensa; deploy proibido.","evidencias":"test-evidence/RFP-PRE-01.1-20261228-205845889","proxima":"Instalar e testar nucleo preventivo."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T00:58:47.103Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Nucleo preventivo instalado.","decisoes":"Prevenir reincidencias antes da entrega.","alteracoes":"scripts/rfp-preflight.cjs; tests/rfp-preflight.test.cjs; docs/RFP-REGRAS.json","testes":"Suite preventiva executada com EXIT0.","bloqueios":"REV08 suspensa; deploy proibido.","evidencias":"test-evidence/RFP-PRE-01.1-20261228-205845889","proxima":"Ampliar cobertura e integrar barreira ao GUARD."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T01:00:25.205Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-PRE-01.2: fontes consultadas.","decisoes":"Usar parser AST nativo PowerShell.","alteracoes":"Validador estrutural complementar.","testes":"Nucleo anterior: 6/6 aprovados.","bloqueios":"Push e deploy retidos.","evidencias":"test-evidence/RFP-PRE-01.2-20261228-210025046","proxima":"Instalar e testar validador AST."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:07:32.417Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-PRE-01.2 bloqueada pela politica PowerShell.","decisoes":"Preservar politica de seguranca.","alteracoes":"Registrar RFP-010 e recuperar candidato.","testes":"Parser do candidato aprovado.","bloqueios":"Push e deploy retidos.","evidencias":"test-evidence/RFP-PRE-01.2-REV02-20261228-220731851","proxima":"Executar testes em processo separado."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:07:34.747Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Validador AST instalado e testado.","decisoes":"Preservar politica de seguranca.","alteracoes":"RFP-010 registrado; validador recuperado.","testes":"12/12 AST e regressao Node EXIT0.","bloqueios":"Push e deploy retidos.","evidencias":"test-evidence/RFP-PRE-01.2-REV02-20261228-220731851","proxima":"Integrar barreira preventiva ao GUARD."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:11:07.250Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Validadores AST e Node aprovados.","decisoes":"Consolidar registros preventivos.","alteracoes":"RFP-010 a RFP-013 e catalogo.","testes":"12/12 AST e 6/6 Node confirmados.","bloqueios":"Push e deploy retidos.","evidencias":"test-evidence/RFP-PRE-01.3-20261228-221106860","proxima":"Atualizar catalogo preventivo."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:11:08.201Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Catalogo RFP consolidado.","decisoes":"Consolidar registros preventivos.","alteracoes":"RFP-01.md e RFP-REGRAS.json v0.2.0.","testes":"13 registros conferidos; regressao Node EXIT0.","bloqueios":"Push e deploy retidos.","evidencias":"test-evidence/RFP-PRE-01.3-20261228-221106860","proxima":"Migracao da barreira preventiva GUARD."}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:21:17.964Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-PRE-01.4 iniciada; status e manifesto conferidos; consulta obrigatoria em andamento","decisoes":"Preservar alteracoes locais e NEO V8; nao executar CHECK/E2E","alteracoes":"Nenhuma alteracao de implementacao","testes":"Ainda nao executados","bloqueios":"Checkpoint anterior vencido; renovado por esta operacao","evidencias":"Status GUARD: manifesto 38ccd42078159515d883187ee8058f9b1e99f78ef4af0651b4b774fb2ddf9ffb","proxima":"Concluir consulta e revisar escopo RFP-PRE-01.4"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:22:08.309Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"RFP-PRE-01.4: estado e parte das fontes consultados; integracao nao instalada","decisoes":"Preservar politica PowerShell; nao contornar bloqueio","alteracoes":"Somente checkpoints GUARD; codigo e catalogo preservados","testes":"Tentativa AST SelfTest bloqueada por UnauthorizedAccess; nenhum teste aprovado nesta sessao","bloqueios":"PowerShell efetivo Restricted bloqueia execucao do validador AST; homologacao e integracao automatica dependem de executor permitido","evidencias":"Evento 293; saida da tentativa registrada na conversa; RFP-010 registra antecedente","proxima":"Disponibilizar executor autorizado sem alterar politica; retomar consulta e integracao"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:25:20.159Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Candidato isolado parcial de hashes e testes Node","decisoes":"Nao instalar candidato incompleto; preservar politica PowerShell","alteracoes":"experiments/rfp-pre-01.4/evidence.cjs e evidence.test.cjs","testes":"Node 9/9 exit 0; AST nao executado nesta retomada","bloqueios":"Integracao e matriz completas nao implementadas; consulta integral nao comprovada; revisao 295 declarou consulta inicial mas nao comprova consulta integral","evidencias":"test-evidence/RFP-PRE-01.4-node-20261228-222510133","proxima":"Completar consulta, calibracao, integracao e testes isolados antes de migracao"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:27:02.353Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Regressao GUARD existente executada; historico AST consultado","decisoes":"Nao instalar candidato incompleto nem contornar politica","alteracoes":"Somente evidencias e checkpoint","testes":"GUARD 25/25, exit 0, 3783 ms; evidencia historica AST 12/12","bloqueios":"Integracao e matriz nao concluidas; nao ha bloqueio integral demonstrado","evidencias":"test-evidence/RFP-PRE-01.4-guard-20261228-222647481","proxima":"Completar candidato isolado, calibracao e testes de migracao"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:30:20.025Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Ampliado teste isolado de integridade para script, norma, catalogo e validador","decisoes":"Hashes nao comprovam execucao; nao instalar candidato incompleto","alteracoes":"experiments/rfp-pre-01.4/evidence.test.cjs","testes":"4/4 testes isolados aprovados, exit 0, 289 ms","bloqueios":"Integracao, consulta integral, calibracao e matriz de migracao nao concluidas; bloqueio integral nao demonstrado","evidencias":"test-evidence/RFP-PRE-01.4-integridade-20261228-223010348","proxima":"Concluir candidato e matriz sem alterar politica"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:33:32.287Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Retomada checkpoint 301; contratos GUARD e validadores conferidos","decisoes":"Candidato isolado, AST bloqueado se indisponivel","alteracoes":"Nenhuma nesta retomada","testes":"Reutilizar evidencias existentes","bloqueios":"Homologacao AST depende de executor permitido","evidencias":"checkpoint 301","proxima":"Implementar candidato integrado"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:35:02.533Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Candidato GUARD isolado com preflight em ExecutarScript; registro de reincidencia RFP-001","decisoes":"Nao instalar: operacao explicita pode ser omitida pelo chamador e AST nao validado","alteracoes":"Candidatos GUARD e validadores em experiments/rfp-pre-01.4; RFP-01 acrescentado","testes":"2/2 integracao candidata aprovados em 806 ms; homologacao integral nao realizada","bloqueios":"Cobertura de operacoes obrigatorias incompleta; AST e migracao/restauracao pendentes","evidencias":"test-evidence/RFP-PRE-01.4-candidato-20261228-223449305","proxima":"Corrigir omissao da classificacao e concluir testes de integracao e migracao"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:37:04.077Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"GOV-01.7 autorizada; consulta direcionada e estado verificados","decisoes":"Suspender integracao RFP; preservar candidato e evidencias","alteracoes":"Nenhuma implementacao","testes":"Suite historica previamente 25/25","bloqueios":"Migracao depende de candidato e validacao","evidencias":"checkpoint 305 e manifesto vigente","proxima":"Preparar candidato simplificado isolado"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:37:59.565Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"GOV-01.7 candidato parcial isolado implementado","decisoes":"RFP experimental preservado e integracao suspensa; nao migrar candidato incompleto","alteracoes":"experiments/gov-01.7/prot-guard.cjs e guard.test.cjs","testes":"5/5 testes direcionados aprovados, 1052 ms","bloqueios":"Liberacoes redundantes, migracao/restauracao e consolidacao normativa ainda nao implementadas nem testadas","evidencias":"test-evidence/GOV-01.7-candidato-20261228-223748200","proxima":"Completar candidato e validar migracao antes de instalar"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:43:08.290Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Retomada GOV-01.7; estado e candidato conferidos","decisoes":"Preservar controles criticos e nao instalar candidato nao validado","alteracoes":"Nenhuma nesta retomada","testes":"Reutilizar 5 testes anteriores","bloqueios":"Migracao e normativos ainda pendentes","evidencias":"checkpoint 309","proxima":"Ajustar liberacao tecnica no candidato"}
+
+## PROT-CKP-01 GOV-01 — 2026-12-29T02:43:55.946Z
+{"tipo":"Checkpoint","status":"Ativa","escopo":"Governanca, protocolos e documentacao","autorizacao":"Proprietario autorizou commit seletivo, push da governanca, encerramento GOV-01 e retomada NEO V8, sem deploy.","progresso":"Candidato isolado ajustado: operacoes ordinarias sem exigencia de revisao na liberacao","decisoes":"Nao instalar sem validar migracao, restauracao e normativos","alteracoes":"experiments/gov-01.7/prot-guard.cjs e guard.test.cjs","testes":"6/6 direcionados aprovados","bloqueios":"Candidato incompleto; migracao e restauracao nao testadas; normativos nao consolidados","evidencias":"test-evidence/GOV-01.7-kiss-20261228-224345856","proxima":"Concluir implementacao, migracao isolada e consolidacao"}
+
+## Descontinuacao definitiva PROT-GUARD-01 - 20261228-224649597
+
+- Decisao expressa do proprietario.
+- GUARD operacional descontinuado.
+- GOV-01 encerrada por descontinuacao do mecanismo.
+- Candidatos experimentais arquivados, sem homologacao.
+- Checkpoint anterior: 313.
+- Evidencias historicas preservadas.
+- RFP mantido como registro preventivo.
+- KISS restabelecido.
+- NEO V8 preservada.
+- Proxima etapa: retomar NEO V8.
+- Nenhum commit, push ou deploy nesta operacao.
+- Backup: C:\Users\DELL\Documents\CHECK-GUARD-ARQUIVO-20261228-224649597
+
+## NEO V8 — retomada KISS
+
+- Consulta direcionada: NEO-01.9, NEO-01.8, checkpoint e folha experimental V8.
+- A folha local declara trilho e cursor de 10 px; a evidencia anterior mede cursor pintado de 4,27 px, sem comprovar 10 px visiveis.
+- O ajuste de Extrato para 70% nao foi identificado na folha V8. A medicao de largura e altura no dispositivo permanece pendente.
+- SHA-256 atual da folha V8: C2A0177E0F20B77C57E790AC8E20FAE1BD670A9F79144E43F7D039C752C67D78; diverge do hash CB4F439BE0077D39FEEEF2721283FD3A9FC58509B6F531A52D52DC091B20C1FB registrado em NEO-01.9. Causa ainda nao investigada; nao presumir perda.
+- Nenhuma alteracao visual, teste de dispositivo, CHECK ou E2E nesta retomada. Consolidacao e verificacao permanecem pendentes; evidencias e alteracoes locais preservadas.
+
+## NEO V8 — implementação oficial Mobile
+
+- V8 incorporada a mobile.css e mobile.js: Financeiro Mobile, fundo condicionado à visibilidade, trilho/cursor de 10 px declarados e Extrato com 70% da largura original, sem alterar sua altura por CSS ou escalar seu conteúdo. Sem dependência de injeção CDP.
+- Comparação estática confirmou a preservação das declarações da V8 local, salvo o seletor de ativação e o bloco de dimensionamento do Extrato. Referência e comandos do operador em [NEO-01.9](NEO-01.9.md).
+- CHECK local: 593/593; suíte financeira direcionada: 99/99. [Evidência do CHECK](../test-evidence/NEO-V8-check-09ba055f37d14860a1401c41dc85764b/result.json).
+- ADB sem aparelho conectado. Equivalência com a WebView aprovada, largura pintada, E2E, APK e persistência após recarga/reinício pendentes de homologação pelo operador. Nenhum commit, push ou deploy.
+
+## NEO V8 — correção do seletor do Extrato visível
+
+- Confirmado em script.js: Mobile renomeia .botao-comprovantes para Extrato e oculta .botao-extrato. Corrigidos exclusivamente os seletores de dimensionamento em mobile.css/mobile.js para .botao-comprovantes:not(.botao-extrato); medição documental corrigida.
+- Fatores 0.7 e margens 0.15 mantidos. Nenhuma declaração de altura, fonte, ícone, botão adjacente ou outro estilo V8 alterada. Preservação visual efetiva depende da conferência no APK.
+- Sintaxe mobile.js, diff e inspeção literal aprovados. Tentativa inicial de inspeção Node falhou por quoting no PowerShell; evidência preservada e inspeção refeita em PowerShell.
+- [Evidências estáticas](../test-evidence/NEO-V8-seletor-6567964189924bdfbbdbac43e943bfaa/resultado.json). CHECK/E2E não executados nesta etapa. Comandos completos em [NEO-01.9](NEO-01.9.md). Sem build, instalação, GUARD, V9, commit, push ou deploy.
+
+
+## NEO-V8-HOMOLOGACAO-DEFINITIVA-20261228
+
+- Status: DEFINITIVAMENTE HOMOLOGADA.
+- Data da homologacao: 28/12/2026.
+- Aprovacao expressa pelo proprietario.
+- Referencia visual oficial Mobile: NEO V8.
+- Implementacao permanente no codigo oficial.
+- CHECK: 593/593 aprovados.
+- E2E Mobile: 20/20 aprovados.
+- Build Android: aprovado.
+- Instalacao no Check.ing Test: aprovada.
+- Homologacao fisica: 7/7 criterios aprovados.
+- Persistencia apos reinicio: aprovada.
+- Evidencia: test-evidence/NEO-V8-instalacao-20261228-230828051.
+
+### Criterios homologados
+
+1. Cores, gradientes e contrastes.
+2. Sombras e efeitos neumorficos.
+3. Trilho e cursor.
+4. Dimensionamento do Extrato.
+5. Altura, fonte e icone do Extrato.
+6. Rolagem e funcionalidades.
+7. Persistencia visual apos reinicio.
+
+### Continuidade
+
+- NEO V8 encerrada no escopo tecnico e visual.
+- Preservar o design como referencia oficial.
+- Preservar arquivos experimentais e evidencias.
+- Nao reabrir sem necessidade identificada.
+- KISS permanece vigente.
+- PROT-GUARD-01 permanece descontinuado.
+- DF3 permanece descontinuado.
+- Nenhuma V9 autorizada nesta etapa.
+- Proximo passo: commit e push seletivos,
+  mediante autorizacao do proprietario.
+- Deploy nao autorizado.

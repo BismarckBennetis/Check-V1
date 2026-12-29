@@ -1,3 +1,30 @@
+# DIRETRIZ VIGENTE - KISS
+
+PROT-GUARD-01 e seus mecanismos derivados estao
+definitivamente descontinuados por decisao do proprietario.
+
+Esta diretriz prevalece sobre todas as referencias
+anteriores que exijam a utilizacao do GUARD.
+
+- Nao executar prot-guard.cjs ou prot-guard.ps1.
+- Nao exigir revisoes, liberacoes ou encerramentos GUARD.
+- Nao bloquear atividades por ausencia do GUARD.
+- Nao recriar o GUARD automaticamente.
+- Nao exigir integracao obrigatoria RFP-PRE-01.
+- Consultar os documentos pertinentes ao escopo.
+- Executar autonomamente as operacoes tecnicas autorizadas.
+- Manter KISS, seguranca, testes e evidencias.
+- Manter checkpoints como registros de continuidade.
+- Manter RFP como registro de falhas e prevencao.
+- Preservar autorizacoes de commit, push e deploy.
+- DF3 permanece descontinuado.
+- Preservar NEO V8 e retomar o desenvolvimento.
+
+Referencias anteriores ao GUARD possuem valor
+exclusivamente historico.
+
+---
+
 # PROT-ECO-01 — Protocolo permanente
 
 - Aplicar o princípio KISS: preferir soluções simples e mudanças mínimas.
@@ -132,3 +159,43 @@ Consulta efetiva por ciclo operacional e quando houver mudancas relevantes nos p
 
 ## GOV-01.6 — Fluxo por escopo autorizado
 A consulta efetiva ocorre no inicio do ciclo e quando fontes, versoes, escopo ou riscos mudarem. Reutilizar revisao vigente e hashes intactos; renovar a revisao quando exigida pelo GUARD. Fila unica significa uma tarefa, nao uma microetapa. A autorizacao do escopo abrange decisoes tecnicas ordinarias e testes proporcionais, respeitando permissoes e CHECK/E2E pelo operador. Liberacoes tecnicas podem ser realizadas pelo responsavel tecnico sem nova aprovacao humana quando ja abrangidas pelo escopo. Checkpoint a cada cinco minutos ativos e marcos, sem interromper a producao desnecessariamente. Consultar, implementar, testar, corrigir e entregar na mesma interacao quando possivel. Nao encerrar apenas com promessa ou planejamento se houver meios de executar. Bloquear somente a operacao afetada por fonte indispensavel ausente, conflito relevante, permissao ausente ou risco; nao contornar GUARD. Acoes criticas, ampliacao de escopo, commit, push, deploy e alteracao normativa continuam exigindo autorizacao aplicavel. DF3 descontinuado; registros historicos preservados, sem novas metricas obrigatorias.
+
+
+## NEO-V8-HOMOLOGACAO-DEFINITIVA-20261228
+
+- Status: DEFINITIVAMENTE HOMOLOGADA.
+- Data da homologacao: 28/12/2026.
+- Aprovacao expressa pelo proprietario.
+- Referencia visual oficial Mobile: NEO V8.
+- Implementacao permanente no codigo oficial.
+- CHECK: 593/593 aprovados.
+- E2E Mobile: 20/20 aprovados.
+- Build Android: aprovado.
+- Instalacao no Check.ing Test: aprovada.
+- Homologacao fisica: 7/7 criterios aprovados.
+- Persistencia apos reinicio: aprovada.
+- Evidencia: test-evidence/NEO-V8-instalacao-20261228-230828051.
+
+### Criterios homologados
+
+1. Cores, gradientes e contrastes.
+2. Sombras e efeitos neumorficos.
+3. Trilho e cursor.
+4. Dimensionamento do Extrato.
+5. Altura, fonte e icone do Extrato.
+6. Rolagem e funcionalidades.
+7. Persistencia visual apos reinicio.
+
+### Continuidade
+
+- NEO V8 encerrada no escopo tecnico e visual.
+- Preservar o design como referencia oficial.
+- Preservar arquivos experimentais e evidencias.
+- Nao reabrir sem necessidade identificada.
+- KISS permanece vigente.
+- PROT-GUARD-01 permanece descontinuado.
+- DF3 permanece descontinuado.
+- Nenhuma V9 autorizada nesta etapa.
+- Proximo passo: commit e push seletivos,
+  mediante autorizacao do proprietario.
+- Deploy nao autorizado.

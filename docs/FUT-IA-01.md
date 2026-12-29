@@ -759,3 +759,86 @@ Capturar IDs confirmados, reler e comparar conjunto elegível imediatamente ante
 ## CPD-11.4.1 — Testes de exclusão
 
 Após introdução de diálogo HTML de escolha, testes anteriores de exclusão de parcela precisam selecionar explicitamente a opção pretendida; handler de confirmação nativa não interage com esse diálogo. Retestes pendentes.
+
+## AUD-01.4.7 — Validação de transições
+Controlar o frame de publicação e reexecutar callbacks cancelados para verificar o contrato de prontidão. Registrar DOM, geometria e pintura como evidências independentes; aprovação por snapshot estabilizado não comprova ausência de exposição transitória.
+
+## AUD-01.4.10 — Funções extraídas para testes
+Ao adicionar estado lexical a uma função avaliada por recorte, verificar o escopo e as interfaces do fixture. Modele o ramo Mobile explicitamente para evitar que ausência de matchMedia reduza a cobertura.
+
+## AUD-01.4.13 — Oráculo geométrico
+Não usar diferença de strings SVG como substituto da execução de um callback quando o resultado pode ser idempotente. Medir separadamente o consumidor selecionado e a geometria projetada com uma perturbação controlada.
+
+## AUD-01.4.17 — Atributo e geometria renderizada
+Distinguir escrita síncrona de d, caixa do SVG vivo e pintura. Para o contrato dos atributos publicados, medir caminhos recém-montados com a API geométrica do navegador.
+
+## PROT-GUARD-01
+Consulta e nao regressao de padroes; checkpoints de cinco minutos ativos. DF3 indisponivel, sem inferir consumo ou configuracao efetiva.
+
+
+## PROT-GUARD-02 v1.1 | 2026-12-28T05:23:01.296Z | 24/24 isolados | test-evidence/GUARD02-51923069-f9ac-440c-a84a-588e8b785a03 | DF3 indisponivel | aceite pendente | AUD-01.4.26 suspensa | sem CPD
+Encerrar requer revisao, prazo, hashes e liberacao Homologar. Proxima acao: conferir migracao e obter aceite.
+
+## AUD-01.4.27 - VIS-02
+Separar prontidao visual de parser concluido: verificar recursos decodificados, bootstrap e contingencia com bloqueios controlados de rede, sem pausas no caminho normal.
+
+## AUD-01.4.30 - Artefato versus codigo-fonte
+Diagnosticar divergencia verificando o ZIP retirado do aparelho, nao apenas o fonte local. Para atualizacao sem perda de dados, comparar ID, certificado, versionCode, SDK/ABI e integridade dos assets; confirmar a identidade do APK instalado imediatamente antes de adb install -r e verificar seu hash depois.
+
+## VIS-02 - Encerramento definitivo
+Preservar resultados complementares: confirmacao por SHA-256 do APK e do artefato coletado; ADB TotalTime para abertura nativa, CDP para estado renderizado e amostragem do video para transientes. Video recuperado nao apaga a falha inicial de coleta; registrar ressalvas, e nao tratar ausencia na amostra como prova continua.
+
+## NEO-01.1 - Revisao visual no app test
+Separar inspecao remota, experimento CSS transitorio e promocao para producao. Preservar anexos efetivos com hash e registrar divergencia de nomes. Medir contraste no pior ponto do gradiente, nao apenas nos tokens nominais.
+
+## NEO-01.2 - CSSOM e limites da validacao
+O CSSOM expande shorthands; a lista de propriedades de pintura deve aceitar longhands seguros sem aceitar layout. Validacao CSSOM sem injecao nao equivale a homologar contraste, cascata aplicada ou estética.
+
+## NEO-01.3 - Cascata e estabilidade da afericao
+Separar ramos :is() de IDs e classes quando precisam de prioridades distintas. Verificar pseudo-elementos sobrepostos e aguardar fim das transicoes de pintura antes de comparar sombras computadas.
+
+## NEO-01.4 - Superficies e contraste computado
+Validar superficie e curva separadamente na cascata; um pseudo rosa nao prova fundo rosa. Amostrar stops computados para triagem de contraste, sem equiparar a auditoria pixel a pixel. Aumentar peso visual por pintura preserva metricas.
+
+## NEO-01.5 - Icones SVG e contraste
+Inspecionar stroke/fill e opacidades no path, alem de color no ancestral. Quando stroke herda currentColor, mudar o ancestral localizado conserva desenho e transparencia. Medir o titulo efetivamente renderizado no DOM, nao um seletor auxiliar ausente.
+
+## NEO-01.6 - Faixa visual sem reflow
+Dimensionar a pintura no pseudo-elemento, nao o controle. CSSOM resolve insets percentuais em pixels; calcular a proporcao pela largura e pelos recuos computados. Comparar capacidade de titulos em canvas sem modificar dados.
+
+## NEO-01.7 - Geometria pintada
+Insets simetricos no CSSOM nao garantem centralizacao quando largura e transform legados coexistem. Comparar capturas com e sem a camada permite medir a faixa efetivamente pintada.
+
+## NEO-01.8 - Validar pintura real
+Medir faixa cromatica no PNG, nao inferir espessura do retangulo DOM. Para tonalidade, comparar regioes equivalentes excluindo texto, etiqueta e decoracao.
+
+## NEO-01.10 - Geometria sem deformacao
+Reservar espaço dos irmãos ao alterar flex-basis; validar largura, overflow e SVG sem transformar o conteúdo. Pintura do trilho requer confirmação por pixels, não apenas CSSOM.
+
+## REV03 - CSSOM
+Valores com var() podem preservar .7; shorthands logicos podem produzir margin-inline-start/end. Nao inferir rollback sem evento ou estado confirmado.
+
+## GOV-01 - Aprendizado operacional
+- Planejamento nao substitui implementacao.
+- Executar continuamente as etapas tecnicas do escopo autorizado.
+- Reutilizar consultas e validacoes ainda validas.
+- Nao encerrar interacoes apenas com promessas quando houver condicoes para executar.
+- Entregar resultado, codigo executavel, evidencias ou bloqueio objetivo.
+- Corrigir falhas autonomamente, preservando controles e historico.
+- Distinguir checkpoint, commit, push e deploy.
+- DF3 permanece apenas como historico, sem novas metricas obrigatorias.
+
+## Descontinuacao definitiva PROT-GUARD-01 - 20261228-224649597
+
+- Decisao expressa do proprietario.
+- GUARD operacional descontinuado.
+- GOV-01 encerrada por descontinuacao do mecanismo.
+- Candidatos experimentais arquivados, sem homologacao.
+- Checkpoint anterior: 313.
+- Evidencias historicas preservadas.
+- RFP mantido como registro preventivo.
+- KISS restabelecido.
+- NEO V8 preservada.
+- Proxima etapa: retomar NEO V8.
+- Nenhum commit, push ou deploy nesta operacao.
+- Backup: C:\Users\DELL\Documents\CHECK-GUARD-ARQUIVO-20261228-224649597
