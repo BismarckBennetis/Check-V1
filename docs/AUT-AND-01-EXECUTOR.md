@@ -219,3 +219,15 @@ Diretório-base: `test-evidence/aut-and/`. Cada linha referencia seu relatório 
 A execução 4 ocorreu após reinicialização do Appium. Resultado físico: **4/4 execuções aprovadas, 4/4 limpezas concluídas e 4/4 retornos ao painel principal confirmados**; zero timeouts, erros secundários ou estados remotos desconhecidos. Retorno pós-limpeza: média **6626,75 ms**, mínimo **6389 ms**, máximo **7068 ms**, amplitude **679 ms**.
 
 CHECK consolidado do operador: **574/574 aprovados**, zero falhas, cancelamentos, skips ou TODO; duração **12885,5942 ms**. Não executado novamente nesta intervenção. Não repetir diagnósticos ou execuções aprovadas sem nova evidência concreta. [Decisão e limites do aceite](DECISOES_TECNICAS.md#aut-and-01525--homologação-formal-do-and02); [continuidade condicionada à autorização](AUT-AND-01-MATRIZ.md#aut-and-01525--estado-consolidado-e-próxima-etapa).
+
+## Continuidade operacional - AUD-01.4.29
+Neste ambiente a conexao fisica usa ADB via Wi-Fi, restabelecida por novo pareamento quando necessario. O operador informa o serial ativo; endereco e porta nao sao constantes nem devem ser persistidos em configuracao. Confirmar estado device, modelo SM-M556B e pacote exclusivo de homologacao antes de iniciar. Registrar etapas, bloqueios, resolucoes e evidencias; confirmar cada gravacao local por releitura.
+
+## AUD-01.4.30 - Atualizacao do APK de homologacao
+Reutilizado android:sync e :app:assembleHomologacaoDebug, sem repetir web. APK e validacao em test-evidence/AUD-01.4.30-e863dac3a6d74926ab14f4234c169b83. A instalacao por atualizacao e exclusiva do operador apos GUARD Instalar; confirmar serial Wi-Fi ativo, modelo e SHA-256 do base.apk instalado. Nunca tentar desinstalar/limpar se Android rejeitar a atualizacao. A coleta fisica da .29 segue pendente.
+
+## AUD-01.4.30 - Instalacao confirmada
+APK test atualizado por adb install -r, SHA-256 confirmado, GUARD 58. Sem desinstalacao ou limpeza. Evidencia: test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120. Retomada da AUD-01.4.29 pelo Shell; aceite fisico pendente.
+
+## VIS-02 - Encerramento definitivo
+Android fisico homologado no pacote com.checking.app.test. ADB TotalTime 922 ms, CDP aprovado e MP4 recuperado; amostra visual aprovada pelo operador com ressalva temporal. Evidencias: test-evidence/AUD-01.4.29-aa5f22b76e2c4c6e8d2f1058ca1a85f0 e test-evidence/AUD-01.4.30-install-dfeb528d-502c-4690-a751-fc256983c120. Encerramentos GUARD 72 e 76; fila livre. Sem nova execucao.
