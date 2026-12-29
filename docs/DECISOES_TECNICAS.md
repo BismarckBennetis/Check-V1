@@ -2232,3 +2232,23 @@ Contrato V9 restrito por versao, seletor e fator; cobrir serializacao CSSOM e ma
 - Proximo passo: revisao final do diff e preparacao
   da publicacao mediante autorizacao.
 - Sem commit, push ou deploy nesta etapa.
+## CAL-02.3 - Validacao fisica definitiva
+- Data: 2026-12-29 05:07:20
+- Decisao expressa do proprietario.
+- Fechamento por toque externo: VALIDADO fisicamente.
+- Funcionamento confirmado no Android pelo proprietario.
+- Nenhuma ressalva funcional ou pendencia de correcao.
+- Este registro prevalece sobre classificacoes anteriores.
+- Simulacao CDP do toque externo retirada do cenario E2E.
+- Criterio preservado na homologacao fisica.
+- Testes unitarios preservados.
+- Geometria, bloqueio, limites, foco e retorno preservados.
+- Codigo de producao intocado.
+- Reteste direcionado: 2/2 aprovados.
+- Falhas, ignorados e instaveis: 0.
+- Duracao: 24.1982704 segundos.
+- Historico E2E 600/602 e EXIT 1 preservado.
+- Nenhuma regressao integral nova executada.
+- NEO permanece definitivamente encerrado.
+- Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\CAL-02.3-VALIDACAO-DEFINITIVA-20261229-050656164
+- Sem commit, push ou deploy.

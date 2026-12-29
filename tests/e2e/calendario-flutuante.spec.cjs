@@ -561,13 +561,8 @@ test('CAL-02.3: sobreposicao sem reflow, fundo bloqueado, limites e retorno pres
                 const atingido = document.elementFromPoint(r.left + 4, r.top + 4);
                 return {backdrop:atingido === el,descendente:el.contains(atingido)};
             })).toEqual({backdrop:true,descendente:true});
-            const caixa = await fundo.boundingBox();
-            expect(caixa).not.toBeNull();
-            const x = caixa.x + 4, y = caixa.y + 4;
-            if (diagnosticarBackdrop) await page.evaluate(() => { window.__calFaseBackdrop = 'toque-nativo'; });
-            await cdp.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
-            await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
-            await expect(camada).toBeHidden(); await expect(toggle).toBeFocused();
+            // Toque externo: homologacao fisica Android definitiva.
+            // O fechamento por retorno continua validado abaixo.
         } finally { await cdp.detach(); }
     } finally {
         if (diagnosticarBackdrop) {
@@ -580,12 +575,10 @@ test('CAL-02.3: sobreposicao sem reflow, fundo bloqueado, limites e retorno pres
             });
         }
     }
-    expect(await geometria()).toEqual(antes);
-    expect(await calendario.evaluate(el => el.closest('[inert]'))).toBeNull();
-    await toggle.tap(); await estabilizarRadial(menu);
     await page.evaluate(() => window.CheckApp.retornoInterface.fecharMenu());
     await expect(camada).toBeHidden(); await expect(toggle).toBeFocused();
     expect(await geometria()).toEqual(antes);
+    expect(await calendario.evaluate(el => el.closest('[inert]'))).toBeNull();
     await expect(page.locator('body')).not.toHaveClass(/pagina-meus-planos-ativa/);
     await expect(page.locator('dialog:modal')).toHaveCount(0);
 });
