@@ -136,6 +136,51 @@ function setup({ records = {}, missing = false, partial = false, fallback = fals
 const record = (titulo, extra = {}) => ({titulo, data:'2026-12-09', horario:'09:00', ...extra});
 const buttons = h => h.status.querySelectorAll('button');
 
+for (const modulo of modules) {
+    for (const estado of ['ausente', 'normal', 'atrasado', 'misto']) {
+        test('NEO-AJUSTE-04: ' + modulo + ' / ' + estado, () => {
+            const pendente = record('pendente', {
+                tipo: modulo === 'estudo' ? 'atividade' : 'despesa',
+                data: '2026-12-08', dataPrazo: '2026-12-08'
+            });
+            const concluido = {...pendente, pago:true, concluida:true, concluido:true};
+            const registros = {
+                ausente: [], normal: [concluido], atrasado: [pendente], misto: [pendente, concluido]
+            }[estado];
+            const h = setup({mobile:true, records:{[modulo]:registros}});
+            h.select('2026-12-08');
+            h.status.querySelector('.check-calendario-adicionar').click();
+            const botoes = h.document.querySelectorAll('.check-radial-item');
+            assert.equal(botoes[modules.indexOf(modulo)].dataset.estado, estado);
+            assert.ok(botoes.filter(b => b.dataset.modulo !== modulo).every(b => b.dataset.estado === 'ausente'));
+            assert.match(botoes[modules.indexOf(modulo)].attributes['aria-label'], new RegExp({
+                ausente:'sem registros', normal:'sem atraso', atrasado:'todos atrasados', misto:'com e sem atraso'
+            }[estado]));
+            const original = JSON.stringify(registros);
+            h.setRecords({[modulo]:[concluido]}); h.event();
+            assert.equal(botoes[modules.indexOf(modulo)].dataset.estado, 'normal');
+            assert.equal(JSON.stringify(registros), original);
+            h.select('2026-12-09');
+            h.status.querySelector('.check-calendario-adicionar').click();
+            assert.ok(h.document.querySelectorAll('.check-radial-item').every(b => b.dataset.estado === 'ausente'));
+        });
+    }
+    test('NEO-AJUSTE-04: virada civil e navegacao / ' + modulo, () => {
+        const h = setup({mobile:true, initialTime:[2026,11,9,10,30], records:{[modulo]:[
+            record('regular', {tipo:modulo === 'estudo' ? 'atividade' : 'despesa',
+                dataPrazo:'2026-12-09', horario:'23:59'})
+        ]}});
+        h.select('2026-12-09');
+        h.status.querySelector('.check-calendario-adicionar').click();
+        const botao = h.document.querySelectorAll('.check-radial-item')[modules.indexOf(modulo)];
+        assert.equal(botao.dataset.estado, 'normal');
+        h.setClock([2026,11,10,0,1]); h.win.CheckClock.atualizar();
+        assert.equal(botao.dataset.estado, 'atrasado');
+        botao.click();
+        assert.deepEqual(h.navigation, [[modulo]]);
+    });
+}
+
 test('regressão AT-01.9: reinicializar Calendário preserva seleção, nós, assinantes e timer', () => {
     const h = setup();
     h.select('2026-12-09');

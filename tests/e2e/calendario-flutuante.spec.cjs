@@ -429,13 +429,13 @@ test('CAL-02.2: branco selecionado, Compromisso completo, simbolo centrado e cin
                     selecionado:el.classList.contains('is-selected'),cor:getComputedStyle(svg).color,
                     financeiro:getComputedStyle(financeiro.querySelector('svg')).color,
                     preenchimento:window.__calInspecionarPreenchimento(svg),
-                    branco:detalhe ? ['rect','circle'].every(tag => getComputedStyle(detalhe.querySelector(tag)).fill === 'rgb(255, 255, 255)') : null};
+                    branco:detalhe ? ['rect','circle'].every(tag => getComputedStyle(detalhe.querySelector(tag)).fill === 'rgb(48, 59, 54)') : null};
             }, {once:true});
         });
         await opcao.tap();
         const visual = await page.evaluate(() => window.__calVisualSelecionado);
         expect(visual).not.toBeNull(); expect(visual.selecionado).toBe(true);
-        expect(visual.checked).toBe('true'); expect(visual.cor).toBe('rgb(255, 255, 255)');
+        expect(visual.checked).toBe('true'); expect(visual.cor).toBe('rgb(48, 59, 54)');
         expect(visual.preenchimento).toHaveLength(estrutura.preenchimentoOriginal.length);
         for (const [indice, item] of visual.preenchimento.entries()) {
             const original = estrutura.preenchimentoOriginal[indice];
@@ -444,15 +444,15 @@ test('CAL-02.2: branco selecionado, Compromisso completo, simbolo centrado e cin
                 expect(item.computado).toBe('none');
             } else {
                 expect(item.computado).toBe(item.dinamico || item.preenchimentoPorCss
-                    ? 'rgb(255, 255, 255)' : original.computado);
+                    ? 'rgb(48, 59, 54)' : original.computado);
             }
             if (original.traco.computado === 'none') {
                 expect(item.traco.computado).toBe('none');
             } else {
-                expect(item.traco.computado).toBe(item.traco.dinamico ? 'rgb(255, 255, 255)' : original.traco.computado);
+                expect(item.traco.computado).toBe(item.traco.dinamico ? 'rgb(48, 59, 54)' : original.traco.computado);
             }
         }
-        if (nome !== 'Financeiro') expect(visual.financeiro).toBe('rgb(33, 104, 68)');
+        if (nome !== 'Financeiro') expect(visual.financeiro).toBe('rgb(48, 59, 54)');
         if (nome === 'Compromisso') {
             expect(estrutura.interno).toEqual({viewBox:'0 0 8 22',width:'5.4545',height:'15',integro:true});
             expect(visual.branco).toBe(true);
@@ -656,27 +656,42 @@ test('CAL-04.3: estados radiais preservam botoes, SVGs e geometria', async ({pag
    const externa=partes.find(p=>!p.includes('inset')&&p.includes(cor));
    const canais=externa&&externa.match(/rgba?\(([^)]+)\)/);
    const alpha=canais ? (canais[1].split(',').length===4 ? Number(canais[1].split(',')[3]) : 1) : 0;
-   return Boolean(externa)&&alpha>=alphaMinimo&&externa.includes('6px')&&c.visibility==='visible'&&Number(c.opacity)>0&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   return Boolean(externa)&&alpha>=alphaMinimo&&externa.includes('8px')&&c.visibility==='visible'&&Number(c.opacity)>0&&n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
   },{cor,alphaMinimo})).toBe(true);
  }
  const caixasAntes=await indicadores.evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height];}));
- await conferirSombra(0,'33, 104, 68',1);
+ const conferirTinta = async () => expect(await indicadores.evaluateAll(ns =>
+  ns.every(n => getComputedStyle(n).color === 'rgb(48, 59, 54)' &&
+   [...n.querySelectorAll('svg')].every(svg => getComputedStyle(svg).color === 'rgb(48, 59, 54)'))
+ )).toBe(true);
+ await conferirTinta();
+ await conferirSombra(0,'16, 61, 50');
  await aplicar(['financeiro'],false,true);await expect(indicadores.nth(0)).toHaveAttribute('data-estado','normal');
- await conferirSombra(0,'65, 237, 134');
+ await conferirTinta();
+ expect(await indicadores.first().evaluate(n=>getComputedStyle(n).backgroundImage)).toContain('128, 203, 164');
+ await conferirSombra(0,'16, 61, 50');
  await aplicar(['financeiro','estudo'],false,true);await expect(indicadores.nth(1)).toHaveAttribute('data-estado','normal');
  await aplicar(['rotina']);await expect(indicadores.nth(2)).toHaveAttribute('data-estado','atrasado');
- await conferirSombra(2,'240, 107, 107');
+ await conferirTinta();
+ expect(await indicadores.nth(2).evaluate(n=>getComputedStyle(n).backgroundImage)).toContain('239, 200, 205');
+ await conferirSombra(2,'16, 61, 50');
  await aplicar(['rotina'],true);await expect(indicadores.nth(2)).toHaveAttribute('data-estado','misto');
- // CAL-04.3.4: duas sombras externas no losango, sem halo mascarado concorrente.
+ // NEO-AJUSTE-04 substitui o halo neon por dois relevos internos e duas sombras externas.
  await expect.poll(()=>indicadores.nth(2).evaluate(n=>{
   const sombras=getComputedStyle(n).boxShadow.split(/,(?![^()]*\))/);
-  return sombras.length===2 && sombras[0].includes('65, 237, 134, 0.85') && sombras[1].includes('240, 107, 107, 0.85');
+  return sombras.length===4 && sombras.slice(0,2).every(s=>s.includes('inset')) &&
+   sombras.slice(2).every(s=>!s.includes('inset'));
  })).toBe(true);
  const halo=await indicadores.nth(2).evaluate(n=>{
   const c=getComputedStyle(n),pseudo=getComputedStyle(n,'::after'),r=n.getBoundingClientRect();
-  const sombras=c.boxShadow.split(/,(?![^()]*\))/).map(parte=>({
-   inset:parte.includes('inset'), medidas:parte.replace(/rgba?\([^)]*\)/g,'').trim().split(/\s+/).map(parseFloat)
-  }));
+  const sombras=c.boxShadow.split(/,(?![^()]*\))/).map(parte=>{
+   const inset = /\binset\b/.test(parte);
+   const medidas = parte.replace(/rgba?\([^)]*\)/g,'').replace(/\binset\b/g,'').trim().split(/\s+/);
+   if (medidas.length !== 4 || medidas.some(valor => !/^-?(?:\d+(?:\.\d+)?|\.\d+)px$/.test(valor))) {
+    throw new Error('Sombra computada com medidas inesperadas: ' + parte);
+   }
+   return {inset, medidas:medidas.map(valor => Number(valor.slice(0,-2)))};
+  });
   let recorte=false;
   for(let p=n;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(['hidden','clip','scroll','auto'].includes(s.overflowX)||['hidden','clip','scroll','auto'].includes(s.overflowY))recorte=true;}
   const matriz=new DOMMatrixReadOnly(c.transform);
@@ -684,16 +699,19 @@ test('CAL-04.3: estados radiais preservam botoes, SVGs e geometria', async ({pag
    rotacao:Math.atan2(matriz.b,matriz.a)*180/Math.PI,recorte,
    atingivel:n.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};
  });
- expect(halo.sombras).toEqual([{inset:false,medidas:[0,3,6,-1]},{inset:false,medidas:[0,-3,6,-1]}]);
+ expect(halo.sombras).toEqual([{inset:true,medidas:[-2,0,3,0]},{inset:true,medidas:[2,0,4,0]},
+  {inset:false,medidas:[-3,0,7,0]},{inset:false,medidas:[3,0,8,0]}]);
  expect(halo.conteudo).toBe('none');expect(halo.rotacao).toBeCloseTo(45,3);
- expect(halo.gradiente).toContain('0deg');expect(halo.gradiente).toContain('65, 237, 134');expect(halo.gradiente).toContain('240, 107, 107');
+ expect(halo.gradiente).toContain('0deg');expect(halo.gradiente).toContain('128, 203, 164');expect(halo.gradiente).toContain('239, 200, 205');
+ expect(halo.gradiente.match(/50%/g)).toHaveLength(2);
  expect(halo.recorte).toBe(false);expect(halo.atingivel).toBe(true);
  expect(await indicadores.evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height];}))).toEqual(caixasAntes);
- // Estado branco visual sem disparar navegacao; fluxo real permanece no CAL-02.2.
+ // Selecao mantem tinta escura sobre a superficie perolada, sem disparar navegacao.
  const selecao=await indicadores.nth(2).evaluate(n=>{n.classList.add('is-selected');try{return getComputedStyle(n.querySelector('svg')).color;}finally{n.classList.remove('is-selected');}});
- expect(selecao).toBe('rgb(255, 255, 255)');
+ expect(selecao).toBe('rgb(48, 59, 54)');
 
  const ordem=['financeiro','estudo','rotina','compromisso','lembrete'];await aplicar(ordem,true);
+ await conferirTinta();
  expect(await indicadores.evaluateAll(ns=>ns.map(n=>n.dataset.modulo))).toEqual(ordem);
  expect(await indicadores.evaluateAll(ns=>ns.every((n,i)=>n===window.botoesCal043[i]&&n.querySelector('svg')===window.svgsCal043[i]&&!n.disabled&&n.getAttribute('aria-label').includes('com e sem atraso')))).toBe(true);
  const gradientes=menu.locator('linearGradient[id^="check-cal-indicador-misto-"]');await expect(gradientes).toHaveCount(5);
