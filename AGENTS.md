@@ -212,3 +212,15 @@ A consulta efetiva ocorre no inicio do ciclo e quando fontes, versoes, escopo ou
 - Proximo passo: commit e push seletivos,
   mediante autorizacao do proprietario.
 - Deploy nao autorizado.
+
+## DIRETRIZ PERMANENTE - CODIFICACAO UTF-8
+
+- Configurar UTF-8 antes de qualquer leitura ou saida PowerShell.
+- Definir explicitamente a codificacao de leitura e gravacao.
+- Preservar acentos e caracteres Unicode validos.
+- Capturar stdout e stderr de processos externos em UTF-8.
+- Usar indicadores ASCII seguros quando necessario.
+- Validar logs e relatorios contra caracteres corrompidos.
+- Preservar arquivos historicos; nao reescrever indiscriminadamente.
+- Comunicar falhas de codificacao antes de avancar.
+- Aplicar esta diretriz cumulativamente, mantendo KISS.

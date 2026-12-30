@@ -15422,3 +15422,445 @@ svg[aria-label="Sem horário"] {
     row-gap: 7px;
   }
 }
+
+/* NEO-EXTRATO-01.2: uma estrutura de cartao, duas identidades de lancamento. */
+@media (max-width: 652px) {
+  dialog.comprovantes-dialog[open] {
+    --extrato-tinta: #092c20;
+    --extrato-relevo: inset 1px 2px 3px #ffffffcf, inset -2px -3px 5px #517c653c,
+      -3px -3px 7px #ffffff80, 4px 5px 9px #11412e40;
+    color: var(--extrato-tinta);
+    background: linear-gradient(145deg, #e7f3ed, #c9dfd5);
+    border-color: #bed9cc;
+    box-shadow: var(--extrato-relevo), 0 12px 32px #103d3259;
+  }
+  dialog.comprovantes-dialog::backdrop { background: #234b3be6; }
+  .comprovantes-dialog header {
+    border-image: none;
+    border-bottom-color: #a9cbbb;
+    color: var(--extrato-tinta);
+  }
+  .comprovantes-dialog :is(header h2, footer, [data-documento]) {
+    color: var(--extrato-tinta);
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .comprovantes-dialog [data-documento] svg,
+  .comprovantes-dialog header [data-voltar] svg { color: #075038; }
+  .comprovantes-dialog :is(.comprovantes-data, .comprovantes-ordem) {
+    color: var(--extrato-tinta);
+    background: #dcebe3;
+    border-color: #a9cbbb;
+  }
+  .comprovantes-dialog .comprovantes-data span { color: var(--extrato-tinta); }
+  .comprovantes-dialog :is(.comprovantes-data button, .comprovantes-seletor-gatilho) {
+    min-width: 44px;
+    min-height: 44px;
+    color: #075038;
+    background: linear-gradient(145deg, #edf7f1, #c9dfd5);
+    border: 1px solid #a9cbbb;
+    border-radius: 10px;
+    box-shadow: var(--extrato-relevo);
+  }
+  .comprovantes-dialog .comprovantes-seletor-opcoes {
+    background: #e0eee7;
+    border-color: #a9cbbb;
+    box-shadow: var(--extrato-relevo);
+  }
+  .comprovantes-dialog .comprovantes-seletor-opcoes [role="option"] { color: #092c20; }
+  .comprovantes-dialog .comprovantes-seletor-opcoes [aria-selected="true"] {
+    background: #075038;
+    color: #fff;
+  }
+  .comprovantes-dialog .comprovantes-seletor-opcoes [aria-selected="true"]::after { color: #fff; }
+  .comprovantes-dialog .comprovantes-tipos button {
+    opacity: 1;
+    color: #075038;
+    background: linear-gradient(145deg, #edf7f1, #c9dfd5);
+    border: 1px solid #a9cbbb;
+    box-shadow: var(--extrato-relevo);
+    text-shadow: none;
+  }
+  .comprovantes-dialog .comprovantes-tipos button::before,
+  .comprovantes-dialog .comprovantes-tipos button::after,
+  .comprovantes-dialog header button::before {
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  .comprovantes-dialog header button {
+    background: linear-gradient(145deg, #edf7f1, #c9dfd5);
+    border: 1px solid #a9cbbb;
+    border-radius: 10px;
+    box-shadow: var(--extrato-relevo);
+  }
+  .comprovantes-dialog .comprovantes-tipos button[aria-pressed="false"] {
+    opacity: 1;
+    color: #075038;
+    background: linear-gradient(145deg, #edf7f1, #c9dfd5);
+    box-shadow: var(--extrato-relevo);
+  }
+  .comprovantes-dialog .comprovantes-tipos button[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(180deg, #297b53, #075038);
+    border-color: #075038;
+    box-shadow: inset 2px 3px 5px #05241d80, inset -1px -1px 2px #80c8a4;
+  }
+  .comprovantes-dialog .comprovantes-tipos .comprovantes-despesas[aria-pressed="true"] {
+    background: linear-gradient(180deg, #a92942, #86162e);
+    border-color: #86162e;
+  }
+  .comprovantes-dialog .comprovantes-lista {
+    color: var(--extrato-tinta);
+    background: #dcebe3;
+    box-shadow: inset 2px 3px 5px #11412e30, inset -2px -2px 4px #ffffffa8;
+  }
+  .comprovantes-dialog .comprovantes-registro {
+    --comprovante-cor: #86162e;
+    --extrato-sombra: #9a394c35;
+    --extrato-botao: linear-gradient(145deg, #fae7e9, #efc8cd);
+    position: relative;
+    padding: 14px 10px;
+    border: 1px solid #bed9cc;
+    border-radius: 14px;
+    color: #092c20;
+    background: linear-gradient(145deg, #edf7f1, #c9dfd5);
+    box-shadow: inset 1px 2px 3px #ffffffcf, inset -2px -3px 5px var(--extrato-sombra),
+      -2px -2px 5px #ffffff80, 3px 5px 8px var(--extrato-sombra);
+  }
+  .comprovantes-dialog .comprovantes-registro[data-tipo="receita"] {
+    --comprovante-cor: #075038;
+    --extrato-sombra: #11412e35;
+    --extrato-botao: linear-gradient(145deg, #edf7f1, #a9cbbb);
+  }
+  .comprovantes-dialog .comprovantes-registro::after {
+    content: "";
+    position: absolute;
+    inset-inline: 10px;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--comprovante-cor) 15%, var(--comprovante-cor) 85%, transparent);
+    pointer-events: none;
+  }
+  .comprovantes-dialog .comprovantes-registro::after { bottom: 6px; }
+  .comprovantes-dialog .extrato-registro-cabecalho {
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+  .comprovantes-dialog .extrato-registro-cabecalho::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--comprovante-cor) 15%, var(--comprovante-cor));
+  }
+  .comprovantes-dialog .extrato-registro-cabecalho .comprovantes-dia {
+    flex: 0 1 auto;
+    flex-direction: row-reverse;
+    gap: 5px;
+    color: var(--comprovante-cor);
+  }
+  .comprovantes-dialog .comprovantes-dia::after { content: none; }
+  .comprovantes-dialog .extrato-registro-calendario svg { display: block; width: 16px; height: 16px; }
+  .comprovantes-dialog .comprovantes-documento {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) fit-content(55%);
+    align-items: start;
+    gap: 8px;
+    padding: 4px 0 4px 9px;
+    color: #092c20;
+    border: 0;
+    border-image: none;
+  }
+  .comprovantes-dialog .comprovantes-documento::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    height: auto;
+    border-radius: 999px;
+    background: var(--comprovante-cor);
+  }
+  .comprovantes-dialog .comprovantes-icone svg { color: var(--comprovante-cor); }
+  .comprovantes-dialog .comprovantes-detalhes > strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .comprovantes-dialog .comprovantes-detalhes small {
+    color: #284d3c;
+    overflow-wrap: anywhere;
+  }
+  .comprovantes-dialog .comprovantes-detalhes .extrato-registro-estado {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #075038;
+  }
+  .comprovantes-dialog .extrato-registro-confirmacao { order: -1; display: inline-flex; }
+  .comprovantes-dialog .extrato-registro-confirmacao svg { width: 14px; height: 14px; }
+  .comprovantes-dialog .comprovantes-valor {
+    max-width: none;
+    min-width: 0;
+    color: var(--comprovante-cor);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  .comprovantes-dialog .extrato-registro-acoes {
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .comprovantes-dialog :is(.extrato-registro-editar, .extrato-registro-download) {
+    color: var(--comprovante-cor);
+    background: var(--extrato-botao);
+    border-color: var(--comprovante-cor);
+    box-shadow: inset 1px 2px 3px #ffffffcf, -2px -2px 4px #ffffff85, 2px 3px 5px var(--extrato-sombra);
+  }
+  .comprovantes-dialog :is(button, a, [role="option"]):focus-visible {
+    outline: 2px solid #075038;
+    outline-offset: 2px;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 01 */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-data > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .comprovantes-dialog .comprovantes-data > button > svg {
+    display: block;
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .comprovantes-dialog .comprovantes-data > button > svg > use {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 02 */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-ordem {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 03 REV02 */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-registro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+    column-gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .comprovantes-dialog .comprovantes-registro::after {
+    content: none;
+  }
+
+  .comprovantes-dialog .extrato-registro-cabecalho {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .comprovantes-dialog .extrato-registro-cabecalho::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--comprovante-cor) 15%,
+      var(--comprovante-cor)
+    );
+  }
+
+  .comprovantes-dialog .comprovantes-documento {
+    grid-column: 1 / -1;
+    grid-row: 2 / 4;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) fit-content(55%);
+    gap: 5px;
+    padding-block: 2px;
+    min-width: 0;
+  }
+
+  .comprovantes-dialog .comprovantes-valor {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .comprovantes-dialog .extrato-registro-acoes {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    justify-content: flex-end;
+    margin-top: 0;
+    gap: 4px;
+    z-index: 1;
+  }
+
+  .comprovantes-dialog :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  ) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 04 */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-data span {
+    font-size: 16px;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .comprovantes-dialog .comprovantes-ordem {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .comprovantes-dialog .comprovantes-seletor-gatilho,
+  .comprovantes-dialog .comprovantes-seletor-opcoes [role="option"] {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .comprovantes-dialog .comprovantes-tipos button {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .comprovantes-dialog .comprovantes-tipos [data-extrato-anexos] {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .comprovantes-dialog .comprovantes-lista:not(:has(.comprovantes-registro)) {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+
+  .comprovantes-dialog footer {
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 05 */
+@media (max-width: 652px) {
+  .comprovantes-dialog .comprovantes-registro {
+    --extrato-botao: linear-gradient(145deg, #a92942, #86162e);
+  }
+
+  .comprovantes-dialog .comprovantes-registro[data-tipo="receita"] {
+    --extrato-botao: linear-gradient(145deg, #297b53, #075038);
+  }
+
+  .comprovantes-dialog .comprovantes-registro :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  ) {
+    background: var(--extrato-botao);
+    color: #ffffff;
+  }
+
+  .comprovantes-dialog .comprovantes-registro :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  ) svg {
+    color: #ffffff;
+  }
+}
+
+
+/* NEO-EXTRATO-01.4 - Ajuste 06 */
+@media (max-width: 652px) {
+  .comprovantes-dialog header [data-voltar],
+  .comprovantes-dialog .comprovantes-data > button {
+    background: linear-gradient(145deg, #297b53, #075038);
+    color: #ffffff;
+    border: 1px solid #075038;
+    border-radius: 9px;
+    box-shadow:
+      inset 1px 2px 3px #ffffffcf,
+      -2px -2px 4px #ffffff85,
+      2px 3px 5px #07503840;
+  }
+
+  .comprovantes-dialog header [data-voltar] svg,
+  .comprovantes-dialog .comprovantes-data > button > svg {
+    color: #ffffff;
+  }
+
+  .comprovantes-dialog .comprovantes-registro :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  ) {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #ffffff;
+  }
+
+  .comprovantes-dialog .comprovantes-registro :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  )::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: 37.4px;
+    height: 37.4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--comprovante-cor);
+    border-radius: 7.65px;
+    background: var(--extrato-botao);
+    box-shadow:
+      inset 1px 2px 3px #ffffffcf,
+      -2px -2px 4px #ffffff85,
+      2px 3px 5px var(--extrato-sombra);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .comprovantes-dialog .comprovantes-registro :is(
+    .extrato-registro-editar,
+    .extrato-registro-download
+  ) svg {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    color: #ffffff;
+  }
+}

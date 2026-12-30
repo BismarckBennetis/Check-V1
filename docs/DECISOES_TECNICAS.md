@@ -2252,3 +2252,350 @@ Contrato V9 restrito por versao, seletor e fator; cobrir serializacao CSSOM e ma
 - NEO permanece definitivamente encerrado.
 - Evidencias: C:\Users\DELL\Documents\Check-V1\test-evidence\CAL-02.3-VALIDACAO-DEFINITIVA-20261229-050656164
 - Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.2 — CHECK-NEO-01 no Extrato Mobile
+
+- Base consultada: b6cb4f7, AGENTS vigente (suites exclusivamente pelo operador), checkpoint, NEO-01.9, CHECK-NEO-01, V8 experimental e trechos de criarLinhaComprovante/comprovantes.js/CPD-10.5.60. Imagens mencionadas no pedido nao acessiveis nesta mensagem; implementacao baseada na especificacao textual e referencia local, sem declarar equivalencia pixel a pixel.
+- Acrescentado CSS limitado a .comprovantes-dialog ate 652px, preservando a caixa geral e a rolagem: menta, backdrop verde profundo, relevo direcional, tinta escura e controles selecionados preenchidos. Titulo, icone informativo e contador sem relevo de botao.
+- Um unico layout para Receitas/Despesas, variando tokens: topo com linha/calendario/data, barra lateral, documento, titulo/valor na mesma linha de grade, status, parcela e identificacao; acoes no rodape direito e linha inferior. Titulos mantem texto integral e title acessivel; valores nao usam ellipsis nem overflow hidden e podem quebrar em telas/textos ampliados para evitar truncamento.
+- Receita verde; Despesa vinho/rosa, inclusive icones e botoes, mas Paga e seu simbolo de confirmacao permanecem verdes. Elementos decorativos novos sao aria-hidden. Alteracao DOM apenas no ramo Mobile do renderizador; Desktop intacto.
+- Mantidos validacao de comprovante, href/download existentes, mesma ancora e handlers nativo/navegador, botoes de edicao, filtros, ordenacao, armazenamento, parcelamento, origem e retorno. financeiro/comprovantes.js foi consultado, nao alterado.
+- Preparados seis cenarios E2E por resolucao (2 tipos x 3 condicoes de anexo), cobrindo parcelas, titulo longo, valores altos, alinhamento/overflow, botoes 44x44, cores, status, texto 200%, filtros, download e edicao cancelada sem alterar persistencia. Regressao existente deve ser executada junto; snapshots existentes nao atualizados automaticamente.
+- Sintaxe e diff aprovados; nenhum CHECK/E2E/build/instalacao executado. Evidencia: test-evidence/NEO-EXTRATO-01.2-estatica-bb0db2d86c424372b79a84ebc6e45ea4/resultado.json. Homologacao pendente do operador.
+
+## EXT-01 — encerramento por confirmacao do proprietario
+
+Comportamento condicional do download confirmado pelo proprietario: exibicao exclusiva para comprovante valido, sem defeito funcional identificado. EXT-01 encerrada sem alteracao de codigo para esse comportamento; a implementacao visual NEO-EXTRATO nao muda o contrato.
+
+## NEO-EXTRATO-01.4 - Encerramento visual
+
+- Data do registro: 2026-12-29 07:04:50.
+- Escopo: Extrato Mobile ate 652px.
+- Aprovacao visual geral expressa pelo proprietario.
+- Ajuste 01: centralizacao do calendario e reforco do icone.
+- Ajuste 02: aproximacao do rotulo Ordenar por ao seletor.
+- Ajuste 03 original reprovado por deslocamento do valor.
+- Ajuste 03 REV02 aprovado: cartoes compactados, titulo e valor alinhados, botoes elevados, linha superior e barra lateral preservadas, linha inferior removida.
+- Ajuste 04: tipografia reforçada nos filtros, periodo, ordenacao, lista vazia e contador; italico do periodo removido.
+- Ajuste 05 aprovado: botoes de receita verdes, despesa vinho e icones brancos.
+- Dimensoes de 44px dos botoes preservadas no CSS.
+- Alteracoes desta rodada exclusivamente em mobile.css.
+- Sem alteracao funcional intencional.
+- Evidencias anteriores preservadas.
+- CHECK e E2E desta rodada ainda pendentes.
+- Acessibilidade e regressao funcional ainda pendentes.
+- Proxima etapa: NEO-EXTRATO-01.5, homologacao tecnica geral.
+- Testes executados exclusivamente pelo operador.
+- Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.4 - Ajuste 06 aprovado
+
+- Data: 2026-12-29 07:24:52.
+- Aprovacao visual definitiva pelo proprietario.
+- Voltar e Calendario: gradiente verde-esmeralda e icones brancos.
+- Download e Editar: superficie visual reduzida de 44px para 37.4px.
+- Icones reduzidos de 20px para 17px.
+- Area de toque preservada em 44px.
+- Cores de receitas e despesas preservadas.
+- Implementacao restrita ao Mobile.
+- Seletor de edicao de receita corrigido no teste.
+- Declaracoes de dimensoes verificadas e corrigidas quando ausentes.
+- Reteste tecnico de 12 casos pendente de resultado.
+- Evidencia da implementacao: test-evidence/NEO-EXTRATO-01.4-AJUSTE06-20261229-072311223.
+- Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.5.8 - Snapshots homologados
+
+- NEO-EXTRATO-01.5: CHECK EXIT 0; E2E inicial 16/30.
+- NEO-EXTRATO-01.5.3: 6/12; falha no seletor de edicao de receita.
+- NEO-EXTRATO-01.5.5: reteste funcional 12/12 aprovado.
+- NEO-EXTRATO-01.5.6: falso positivo geometrico diagnosticado.
+- NEO-EXTRATO-01.5.7: detector corrigido; geometria 12/12.
+- NEO-EXTRATO-01.5.8: oito imagens aprovadas pelo proprietario.
+- Snapshots 8/8 atualizados; backup e SHA256 confirmados.
+- Reteste independente 2/2; Playwright 38.5s; total 69.063s.
+- E2E EXIT 0; diff EXIT 0; tolerancia original preservada.
+- Evidencia: test-evidence/NEO-EXTRATO-01.5.8-20261229-181806426.
+- Codificacao UTF-8 obrigatoria por decisao do proprietario.
+- Proximo passo: CHECK e E2E direcionado.
+- Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.5.14 - Consolidacao da regressao
+
+- Data: 2026-12-29 19:48:49.
+- CHECK aprovado; E2E direcionado 30/30.
+- Integridade documental restabelecida na etapa 01.5.9-DOC.
+- Regressao integral original: 611/614; EXIT 1.
+- Menu lateral: reteste isolado 1/1; snapshot preservado.
+- CPD-08.3: cinco expectativas visuais legadas atualizadas.
+- Reteste CPD-08.3: 2/2; 26.465 segundos; EXIT 0.
+- CSS preservado; nenhuma alteracao de producao nesta correcao.
+- Resultado consolidado: 614/614; 100 por cento.
+- Consolidacao de execucoes distintas, nao nova suite integral.
+- Nenhuma tolerancia flexibilizada.
+- Preservar historico das falhas e evidencias.
+- Pendencia de codificacao dos logs anteriores preservada.
+- Evidencia regressao: test-evidence/NEO-EXTRATO-01.5.10-20261229-182647755.
+- Evidencia menu: test-evidence/NEO-EXTRATO-01.5.11-20261229-194301066.
+- Evidencia CPD-08.3: test-evidence/NEO-EXTRATO-01.5.13-20261229-194621637.
+- Proximo passo: verificar evidencias de acessibilidade 200 por cento.
+- Depois: build APK, instalacao e homologacao Appium.
+- Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.6 - Acessibilidade aprovada
+
+- Data: 2026-12-29 19:55:15.
+- Acessibilidade geral 200%: 2/2.
+- Casos especificos Extrato: 12/12.
+- Mobile-360 e Mobile-390 aprovados.
+- Geometria, rolagem, valores e alvos interativos conferidos.
+- Simulacao CSS; nao equivale a acessibilidade nativa Android.
+- Evidencias anteriores reaproveitadas; zero testes repetidos.
+- Evidencia: test-evidence/NEO-EXTRATO-01.6-20261229-194933954.
+- Proxima etapa: build e instalacao do APK de homologacao.
+- Sem commit, push ou deploy.
+
+## NEO-EXTRATO-01.8.3.1 - Consolidacao Android
+
+- Data: 2026-12-29 20:01:41.
+- Regressao consolidada: 614/614; acessibilidade: 14/14.
+- Build e instalacao APK de homologacao aprovados.
+- SHA256 do APK gerado e instalado identicos.
+- Appium e WebView ativos; resolucao logica 384x776.
+- CheckData disponivel; 11 registros originais e IDs unicos.
+- Preparacao Android sem alteracao dos registros.
+- PSReadLine apresentou falhas de renderizacao na colagem.
+- Remocao temporaria do modulo na sessao; sem reincidencia observada.
+- Homologacao funcional Android ainda pendente.
+- Proximo passo: matriz de seis cenarios com massa sintetica.
+- Preservar integralmente os registros originais.
+- Sem commit, push ou deploy.
+- Evidencias:
+  - test-evidence/NEO-EXTRATO-01.7-20261229-195514633.
+  - test-evidence/NEO-EXTRATO-01.8.1-20261229-195923422.
+  - test-evidence/NEO-EXTRATO-01.8.2-20261229-200014710.
+  - test-evidence/NEO-EXTRATO-01.8.3.1-20261229-200056715.
+
+## NEO-EXTRATO-01.8.5.5 - Correcao da automacao Android
+
+- Data: 2026-12-29 20:17:41.
+- Bloqueio inicial de ExecutionPolicy superado em processo temporario.
+- Appium rejeitou GET /session/{id}: unknown method.
+- Validacao do pacote corrigida via ADB.
+- WebView confirmada: https://localhost; 384x776.
+- Registros originais 11/11 e metadados preservados.
+- Zero registros adicionais; somente atualizadoEm divergente.
+- Tratamento de excecoes com localizacao tecnica.
+- Integridade final exige releitura e comparacao integral do envelope.
+- Helper JavaScript preservado.
+- 143 criterios previstos; zero executados nesta correcao.
+- Regressao 614/614 e acessibilidade 14/14 preservadas.
+- Evidencias anteriores:
+  - test-evidence/NEO-EXTRATO-01.8.5.3-20261229-201446825.
+  - test-evidence/NEO-EXTRATO-01.8.5.4-20261229-201649079.
+- Evidencia atual: test-evidence/NEO-EXTRATO-01.8.5.5-20261229-201741963.
+- Proximo passo: homologacao funcional pelo operador.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.7.5 - Correcao da interpretacao W3C
+
+- Data: 2026-12-29 20:24:36.
+- Reteste 01.8.6 bloqueado por falso erro na resposta Appium.
+- Transporte JSON integral aprovado: 109437 caracteres.
+- Insercao isolada aprovada: 6/6 registros sinteticos.
+- Limpeza aprovada: 6/6; originais 11/11 preservados.
+- Envelope financeiro integralmente restaurado.
+- Causa confirmada: coercao booleana de propriedades de arrays.
+- Diagnostico W3C: 7 casos; 2 falsos erros reproduzidos.
+- Correcao exclusiva da condicao de erro em Requisitar.
+- Validacao local da condicao corrigida: 12/12.
+- Erros W3C reais continuam identificados.
+- Helper JavaScript e codigo de producao preservados.
+- Regressao 614/614 e acessibilidade 14/14 preservadas.
+- Homologacao funcional ainda pendente.
+- Evidencias:
+  - test-evidence/NEO-EXTRATO-01.8.7.3-20261229-202238125.
+  - test-evidence/NEO-EXTRATO-01.8.7.4-20261229-202345567.
+- Evidencia atual: test-evidence/NEO-EXTRATO-01.8.7.5-20261229-202435938.
+- Proximo passo: reteste funcional Android pelo operador.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.8.3 - Diagnostico HTTP centralizado
+
+- Data: 2026-12-29 20:28:17.
+- Reteste 01.8.8 interrompido por WebException.
+- Massa sintetica gerada; integridade final aprovada.
+- Refresh isolado aprovado em 1,050 segundo.
+- Causa especifica da WebException ainda nao confirmada.
+- Instrumentacao centralizada da funcao Requisitar.
+- Registro de metodo, rota, acao, HTTP e codigo W3C.
+- Sem registro de corpos HTTP, anexos ou dados financeiros.
+- Preservados helper, producao e 143 criterios originais.
+- Evidencia anterior: test-evidence/NEO-EXTRATO-01.8.8.2-20261229-202732768.
+- Evidencia atual: test-evidence/NEO-EXTRATO-01.8.8.3-20261229-202816973.
+- Proximo passo: validar resultado e executar reteste autorizado.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.9 - Ajuste do valor sintetico
+
+- Data: 2026-12-29 20:31:12.
+- Ajuste solicitado pelo proprietario.
+- Valor anterior: R$ 987.654.321,00.
+- Novo valor: R$ 1.000.000,00.
+- Representacao interna: 100000000 centavos.
+- Valor destinado exclusivamente a massa de testes Android.
+- Nao constitui limite financeiro do aplicativo.
+- Preservados os 143 criterios de homologacao.
+- Preservados codigo de producao, snapshots e testes Playwright.
+- Evidencias historicas preservadas.
+- Regressao anterior: 614/614.
+- Acessibilidade anterior: 14/14.
+- Evidencia: test-evidence/NEO-EXTRATO-01.8.9-VALOR-20261229-203112340.
+- Proximo passo: reteste Android instrumentado.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.9.6 - Integracao da navegacao Android
+
+- Data: 2026-12-29 20:36:34.
+- 01.8.9: valor sintetico ajustado para R$ 1.000.000,00.
+- Falha HTTP 400: element not interactable.
+- 01.8.9.1/2: pagina inicial oculta pela restauracao de Meus Planos.
+- 01.8.9.3: retorno real pelo logo aprovado.
+- 01.8.9.4: botao abaixo do viewport; centro Y 832,41 px.
+- 01.8.9.5: validacao isolada aprovada 7/7 em 4,131 s.
+- Gesto W3C: scroll 545,42 px; centro final Y 286,99 px.
+- Abertura e fechamento reais aprovados.
+- Envelope financeiro integralmente preservado.
+- Navegacao incorporada exclusivamente ao script de homologacao.
+- Helper e valor sintetico preservados.
+- Validacao desta integracao exclusivamente estatica.
+- Regressao consolidada anterior: 614/614.
+- Acessibilidade anterior: 14/14.
+- Progresso geral: 10/13 (76,92%).
+- Evidencia: test-evidence/NEO-EXTRATO-01.8.9.6-20261229-203634538.
+- Proximo passo: reteste Android integral instrumentado.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.10.4 - Correcao dos seletores do editor
+
+- Data: 2026-12-29 20:42:05.
+- Reteste 01.8.10: 23/143 aprovados.
+- Uma reprovacao, 119 pendencias e um bloqueio adicional.
+- HTTP 404 no fluxo de edicao de receita.
+- Integridade financeira: 11/11 originais preservados.
+- Diagnosticos 01.8.10.1 a 01.8.10.3 preservados.
+- Causa confirmada: aria-label incorreto na automacao.
+- Implementacao real: aria-labelledby, script.js 2423-2427.
+- Seletor do formulario financeiro corrigido.
+- Confirmacao de dialogo aberto, titulo e visibilidade.
+- Espera limitada de abertura e fechamento.
+- Cancelamento exige fechamento e preservacao do registro.
+- Valor sintetico de R$ 1.000.000,00 preservado.
+- Validacao estatica; homologacao funcional pendente.
+- Nenhuma alteracao no codigo de producao.
+- Progresso geral: 10/13 (76,92%).
+- Evidencia: test-evidence/NEO-EXTRATO-01.8.10.4-20261229-204205644.
+- Proximo passo: reteste direcionado do editor.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.11 - Consolidacao Android
+
+- Data: 2026-12-29 20:45:31.
+- Homologacao automatizada Android: 141/141 aprovada.
+- Matriz geral: 141/143 (98,60%).
+- Reprovados: 0. Bloqueados: 0. Pendentes: 2.
+- Abertura dos editores: 6/6.
+- Cancelamento dos editores: 6/6.
+- Cartoes: 96/96.
+- Acessibilidade CSS 200%: 24/24.
+- Integridade financeira: 11/11 originais preservados.
+- Seis registros sinteticos removidos; zero residuos.
+- Envelope financeiro e metadados preservados.
+- Erros HTTP: 0.
+- Duracao: 38,471 segundos.
+- Falha anterior 01.8.10.5: erro de sintaxe na preparacao.
+- REV02 executada diretamente com os scripts aprovados.
+- Pendencias: download.nativo e acessibilidade.nativa200.
+- EXIT 1 do wrapper representa pendencias, nao reprovacao.
+- Evidencia consolidada: test-evidence/NEO-EXTRATO-01.8.10.5-REV02-20261229-204356635.
+- Regressao Playwright consolidada: 614/614.
+- Acessibilidade Playwright: 14/14.
+- Progresso geral: 10/13 (76,92%).
+- Proximo passo: homologacao dos dois criterios nativos.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.13.5 - Consolidacao e recuperacao WebView
+
+- Data: 2026-12-29 20:52:42.
+- Homologacao Android: 142/143 (99,30%).
+- Reprovados: 0. Pendente: acessibilidade.nativa200.
+- Download nativo aprovado com SHA-256 identico.
+- Evidencia download: test-evidence/NEO-EXTRATO-01.8.12.2-20261229-204803270.
+- Alteracao nativa para 200% confirmada em 01.8.13.2.
+- Medicao bloqueada por perda da janela WebView.
+- Contagem Cartoes200 anterior invalida; desconsiderada.
+- Diagnostico 01.8.13.3: HTTP 404 no such window.
+- Recuperacao 01.8.13.4 aprovada.
+- Alternancia NATIVE_APP para WEBVIEW.
+- Enumeracao e selecao explicita da janela.
+- Sessao Appium original preservada.
+- Escala original 100% confirmada.
+- Envelope financeiro identico; 11/11 registros.
+- Evidencia recuperacao: test-evidence/NEO-EXTRATO-01.8.13.4-20261229-205152953.
+- Proximo teste: medir escala nativa de 200%.
+- Recuperar janela apos cada alteracao de escala.
+- Restaurar escala original obrigatoriamente.
+- Nao repetir os 142 criterios aprovados.
+- Regressao consolidada: 614/614.
+- Acessibilidade Playwright: 14/14.
+- Progresso geral: 10/13 (76,92%).
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.8.14 - Encerramento da homologacao Android
+
+- Data: 2026-12-29 20:56:14.
+- Exclusão expressamente autorizada pelo proprietário.
+- Critério excluído: acessibilidade.nativa200.
+- Investigação e retestes de fonte nativa 200% encerrados.
+- Matriz histórica: 143 critérios.
+- Escopo revisado: 142 critérios.
+- Homologação Android: 142/142 (100%).
+- Reprovados: 0. Pendentes: 0. Bloqueados: 0.
+- Excluídos por decisão de escopo: 1.
+- Critério excluído não contabilizado como aprovado.
+- Acessibilidade CSS anteriormente aprovada preservada.
+- Regressão Playwright: 614/614.
+- Acessibilidade Playwright: 14/14.
+- Download nativo aprovado com SHA-256 idêntico.
+- Integridade financeira: 11/11 registros preservados.
+- Evidências e scripts históricos preservados.
+- Não exigir novamente o critério nativo excluído neste escopo.
+- Progresso geral: 11/13 (84,62%).
+- Próximo passo: encerramento técnico.
+- Sem commit, push, merge ou deploy.
+
+## NEO-EXTRATO-01.10.2 - Encerramento tecnico e CPD
+
+- Data: 2026-12-29 21:01:17.
+- Encerramento técnico aprovado.
+- Regressão Playwright consolidada: 614/614.
+- E2E direcionado: 30/30.
+- Acessibilidade CSS: 14/14.
+- Snapshots: 8/8.
+- Build e instalação Android aprovados.
+- Homologação Android: 142/142.
+- Reprovados: 0. Pendentes: 0. Bloqueados: 0.
+- Fonte nativa 200% excluída por autorização.
+- Download nativo aprovado por SHA-256.
+- Integridade financeira: 11/11.
+- Conferência final: NEO-EXTRATO-01.9.
+- Escopo autorizado: 18 arquivos.
+- Commit, push e deploy autorizados pelo proprietário.
+- CPD inicial interrompido por ausência do GitHub CLI.
+- Diagnóstico confirmou GitHub CLI não encontrado.
+- WinGet indisponível.
+- Retomada pelo Git convencional, sem instalações.
+- Deploy será confirmado pelo GitHub Actions.
+- Evidências históricas preservadas.
+- Nenhum teste aprovado será repetido.
+- CPD pendente de confirmação efetiva.

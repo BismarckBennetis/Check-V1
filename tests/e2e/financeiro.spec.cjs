@@ -47,11 +47,11 @@ test('CPD-08.3: interface unica, consulta visual e retorno sem navegacao', async
             tracos:[...n.querySelectorAll('[data-documento] svg > [stroke]')].map(el=>getComputedStyle(el).stroke),
             preenchimentos:[...n.querySelectorAll('[data-documento] svg > [fill="#ffffff"]')].map(el=>getComputedStyle(el).fill)};
     });
-    expect([ajuste.w,ajuste.h,ajuste.pw,ajuste.ph]).toEqual([44,44,36,36]);
+    expect([ajuste.w,ajuste.h,ajuste.pw,ajuste.ph]).toEqual([44,44,34,34]);
     expect(ajuste.raio).toBe('9px'); expect(ajuste.dx).toBeLessThan(1); expect(ajuste.dy).toBeLessThan(1);
-    expect(ajuste.altura).toBe('32px'); expect(ajuste.curva).toBe('12px');
+    expect(ajuste.altura).toBe('44px'); expect(ajuste.curva).toBe('10px');
     expect(ajuste.tracos.length).toBeGreaterThan(0);
-    expect([...ajuste.tracos,...ajuste.preenchimentos].every(c=>c==='rgb(65, 237, 134)')).toBe(true);
+    expect([...ajuste.tracos,...ajuste.preenchimentos].every(c=>c==='rgb(7, 80, 56)')).toBe(true);
     await expect(dialogo).toHaveAttribute('data-origem', 'inicio');
     expect(await page.evaluate(() => document.body.classList.contains('pagina-meus-planos-ativa'))).toBe(base.pagina);
     const seletor = dialogo.locator('select');
@@ -66,7 +66,7 @@ test('CPD-08.3: interface unica, consulta visual e retorno sem navegacao', async
     botoes.forEach(b=>{
         expect(b.w).toBeGreaterThan(0);
         expect(b.h).toBeGreaterThanOrEqual(44);
-        expect(b.visual).toBe(38);
+        expect(b.visual).toBe(36);
         expect(b.raio).toBe('11px');
     });
     expect(botoes[1].x-botoes[0].right).toBeGreaterThanOrEqual(7);

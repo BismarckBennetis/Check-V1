@@ -502,25 +502,118 @@ test("Comprovantes: estados visuais mobile e filtro", async ({ page }, info) => 
             if (raiz.scrollWidth > raiz.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1) {
                 achados.push("Overflow horizontal");
             }
-            const itens = [...raiz.querySelectorAll(".check-receipt-link,.check-record-actions button,.check-record-state,.check-module-receipts,.extrato-registro-editar,[data-extrato-tipo],[data-extrato-anexos]")];
+            const itens = [...raiz.querySelectorAll(
+                ".check-receipt-link,.check-record-actions button,.check-record-state," +
+                ".check-module-receipts,.extrato-registro-editar,.extrato-registro-download," +
+                "[data-extrato-tipo],[data-extrato-anexos]"
+            )];
             const caixas = [];
+            const intersecao = (a, b, tolerancia = 1) =>
+                Math.min(a.right, b.right) - Math.max(a.left, b.left) > tolerancia &&
+                Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > tolerancia;
+
+            const conteudo = elemento => {
+                const rects = [];
+                const walker = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    const no = walker.currentNode;
+                    if (!no.textContent.trim()) continue;
+                    const pai = no.parentElement;
+                    const estilo = getComputedStyle(pai);
+                    if (estilo.visibility === "hidden" || estilo.display === "none") continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(no);
+                    const limiteTexto = pai.getBoundingClientRect();
+                    for (const r of range.getClientRects()) {
+                        const caixa = {
+                            left: Math.max(r.left, limiteTexto.left),
+                            right: Math.min(r.right, limiteTexto.right),
+                            top: Math.max(r.top, limiteTexto.top),
+                            bottom: Math.min(r.bottom, limiteTexto.bottom)
+                        };
+                        if (caixa.right > caixa.left && caixa.bottom > caixa.top) {
+                            rects.push(caixa);
+                        }
+                    }
+                }
+                for (const svg of elemento.querySelectorAll("svg")) {
+                    const r = svg.getBoundingClientRect();
+                    if (r.width > 0 && r.height > 0) rects.push(r);
+                }
+                return rects;
+            };
+
             for (const item of itens) {
                 const r = item.getBoundingClientRect();
                 if (r.width === 0 || r.height === 0) continue;
                 const range = document.createRange();
                 range.selectNodeContents(item);
                 const t = range.getBoundingClientRect();
+
                 if (r.left < limite.left - 1 || r.right > limite.right + 1 ||
                     t.left < limite.left - 1 || t.right > limite.right + 1) {
                     achados.push("Controle ou texto excede o bloco: " + item.textContent.trim());
                 }
+
+                const acao = item.matches(
+                    ".extrato-registro-editar,.extrato-registro-download"
+                );
+
+                if (acao && (r.width < 44 || r.height < 44)) {
+                    achados.push("Area de toque insuficiente: " + item.className);
+                }
+
                 for (const anterior of caixas) {
-                    if (Math.min(r.right, anterior.r.right) - Math.max(r.left, anterior.r.left) > 1 &&
-                        Math.min(r.bottom, anterior.r.bottom) - Math.max(r.top, anterior.r.top) > 1) {
+                    if (!intersecao(r, anterior.r)) continue;
+
+                    const corpoInativo = n => n.matches(
+                        "span.check-receipt-link.comprovantes-documento[aria-disabled='true']"
+                    );
+
+                    const parEstrutural =
+                        (corpoInativo(anterior.item) && acao) ||
+                        (corpoInativo(item) && anterior.acao);
+
+                    if (parEstrutural) {
+                        const corpo = corpoInativo(item) ? item : anterior.item;
+                        const botao = acao ? item : anterior.item;
+                        const partes = conteudo(corpo);
+                        const b = botao.getBoundingClientRect();
+
+                        if (!partes.length || partes.some(p => intersecao(p, b, 0))) {
+                            achados.push("Sobreposicao real de conteudo: " +
+                                corpo.textContent.trim() + " / " + botao.className);
+                        }
+                    } else {
                         achados.push("Sobreposicao: " + anterior.texto + " / " + item.textContent.trim());
                     }
                 }
-                caixas.push({ r, texto: item.textContent.trim() });
+
+                caixas.push({ r, item, acao, texto: item.textContent.trim() });
+            }
+
+            // Verifica tambem os corpos sem a classe legada check-receipt-link.
+            const cartoes = raiz.matches(".comprovantes-registro")
+                ? [raiz]
+                : [...raiz.querySelectorAll(".comprovantes-registro")];
+
+            for (const cartao of cartoes) {
+                const corpo = cartao.querySelector(".comprovantes-documento");
+                if (!corpo) {
+                    achados.push("Corpo do cartao ausente");
+                    continue;
+                }
+                const partes = conteudo(corpo);
+                if (!partes.length) achados.push("Conteudo do cartao ausente");
+
+                for (const botao of cartao.querySelectorAll(
+                    ".extrato-registro-editar,.extrato-registro-download"
+                )) {
+                    const b = botao.getBoundingClientRect();
+                    if (partes.some(p => intersecao(p, b, 0))) {
+                        achados.push("Acao sobre texto ou icone: " + botao.className);
+                    }
+                }
             }
             return achados;
         });

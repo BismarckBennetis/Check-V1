@@ -631,10 +631,18 @@
         chevron.setAttribute('aria-hidden', 'true');
         if (valido) link.appendChild(chevron);
         if (window.matchMedia('(max-width: 652px)').matches) {
+            detalhes.querySelector('strong').title = registro.titulo;
+            var calendario = dependencias.elemento('span', 'extrato-registro-calendario');
+            calendario.setAttribute('aria-hidden', 'true');
+            calendario.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18"/></svg>';
+            linha.querySelector('.comprovantes-dia').appendChild(calendario);
+            var confirmacao = dependencias.elemento('span', 'extrato-registro-confirmacao');
+            confirmacao.setAttribute('aria-hidden', 'true');
+            confirmacao.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/></svg>';
+            detalhes.querySelector('.extrato-registro-estado').appendChild(confirmacao);
             var cabecalho = dependencias.elemento('div', 'extrato-registro-cabecalho');
             var acoes = dependencias.elemento('div', 'extrato-registro-acoes');
             cabecalho.appendChild(linha.querySelector('.comprovantes-dia'));
-            cabecalho.appendChild(acoes);
             linha.appendChild(cabecalho);
 
             if (valido) {
@@ -653,6 +661,7 @@
             } else {
                 linha.appendChild(link);
             }
+            linha.appendChild(acoes);
         } else {
             linha.appendChild(link);
         }
